@@ -21,12 +21,19 @@ Khi thuyền phó của bạn sống trên một máy Mac, dòng bên dưới da
 Trên máy tính điều khiển thuyền phó, dòng này nêu tên máy Mac đó, chẳng hạn “Lưu trên Mac mini, nơi thuyền phó của bạn ở. Thủy thủ đoàn dùng chúng nhưng không bao giờ thấy nội dung.”
 Trên Linux và Windows, dòng này cho biết thủy thủ đoàn của bạn chỉ dùng chúng khi bạn duyệt, nhưng bất kỳ chương trình nào bạn chạy cũng có thể truy cập chúng khi kho bí mật của hệ thống đang mở khóa.
 
-Trên máy Linux không có màn hình hoặc sau khi khởi động với chuỗi khóa bị khóa, Miko Crew dùng TPM của máy nếu có thể ngay khi bạn mở chuỗi khóa.
-Máy tính dùng TPM mà không có kho bí mật sẽ không giữ bản sao trong chuỗi khóa.
+Trên máy Linux không có màn hình hoặc sau khi khởi động với chuỗi khóa bị khóa, Miko Crew dùng TPM của máy nếu có thể.
+Nếu chuỗi khóa đang bị khóa, hãy mở khóa một lần trước.
+Máy tính dùng TPM mà không có kho bí mật hoặc không có chuỗi khóa sẽ không giữ bản sao trong chuỗi khóa.
 TPM mở Bí mật khi khởi động.
 Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng.
 Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.
 systemd 250–255: Các thành viên khác của nhóm tss cũng có thể mở chúng.
+
+Ví dụ: trên Ubuntu 24.04, thẻ sau khi khởi động lại có thể đề xuất lệnh `sudo usermod -aG tss` kèm theo tên tài khoản của bạn.
+Lệnh này cấp cho tài khoản của bạn quyền truy cập toàn bộ TPM.
+Chọn **Chạy qua SSH** trên máy tính điều khiển thuyền phó hoặc chọn **Sao chép dòng lệnh**, tự chạy lệnh rồi chọn **Tôi đã tự chạy**.
+Sau khi lệnh thành công, hãy khởi động lại máy tính Linux và mở khóa chuỗi khóa một lần để TPM có thể mở Bí mật trong những lần khởi động lại sau.
+Nếu thẻ hiển thị tên các gói còn thiếu thay cho lệnh, hãy cài các gói đó trước.
 
 Các bí mật ở lại trên máy tính nơi thuyền phó của bạn đang ở.
 Trên một máy tính điều khiển thuyền phó của bạn từ nơi khác, **Cài đặt**, rồi **Bí mật** hiển thị cùng các bí mật đó.
@@ -86,11 +93,15 @@ Nếu bạn nhờ nó lấy một giá trị, nó sẽ mang đến cho bạn m�
 
 ## Cho phép một lần dùng {#allow-a-use}
 
-Khi một thủy thủ muốn dùng một bí mật, Miko Crew đưa ra một thẻ, chẳng hạn “Cấp khóa App Store Connect cho python3?”, với tác vụ đã yêu cầu ở phía trên tiêu đề.
+Khi một thủy thủ muốn dùng một bí mật, Miko Crew đưa ra một thẻ có tiêu đề nêu tác vụ yêu cầu, chẳng hạn “Cho phép ‘Phát hành bản dựng’ dùng khóa App Store Connect?”.
 Thẻ cho biết chính xác cái gì sẽ nhận được bí mật:
 
+- **Vì sao hỏi**: vì sao bạn được hỏi lúc này, chẳng hạn đây là lần đầu tác vụ này dùng bí mật đó.
 - **Bí mật**: từng bí mật, và tên mà chương trình nhận nó.
 - **Chạy**: lệnh chính xác.
+- **Chạy trong**: container hoặc máy ảo riêng của tác vụ, khi các lệnh của tác vụ [chạy trong đó](/vi/projects/#working-copies).
+  Chương trình khởi động ở đó, và trong lúc nó chạy, bí mật không được che khỏi các chương trình khác trong đó.
+  Trong một [sandbox đám mây](/vi/projects/#cloud-sandboxes), bí mật rời khỏi các máy tính của bạn, nên Miko Crew hỏi mỗi lần, dù trước đó bạn đã cho phép điều gì.
 - **Lý do của thủy thủ**: lý do của thủy thủ, bằng lời của chính nó.
 
 **Mọi thứ đã được kiểm tra** liệt kê những gì Miko Crew đã kiểm tra về chương trình, và những gì nó không thể kiểm tra.
@@ -107,7 +118,8 @@ Sau đó hãy chọn:
   Bất cứ điều gì khác đi sẽ hỏi lại.
 - **Để sau** từ chối, và lần chạy tiếp theo sẽ hỏi lại.
 
-Một dòng phía trên các nút cho biết mỗi nút có phạm vi đến đâu.
+Các lựa chọn cho phép nằm chung trong một nút **Cho phép**, bắt đầu ở **Cho phép trong tác vụ này** khi thẻ có lựa chọn đó; mũi tên của nút mở các lựa chọn khác ([Chọn kiểu cho phép](/vi/cards-and-decisions/#choose-which-yes)).
+Dòng phía trên nút cho biết lựa chọn đang ghi trên nút có phạm vi đến đâu.
 
 Mỗi lần cho phép đều yêu cầu bạn xác nhận trước: trên Mac bằng Touch ID hoặc mật khẩu của bạn, trên Linux bằng mật khẩu của bạn, và trên Windows bằng Windows Hello hoặc mật khẩu Windows của bạn.
 Ở nơi đã thiết lập Windows Hello, Windows hỏi khuôn mặt, vân tay hoặc mã PIN của bạn thay cho mật khẩu.
@@ -144,6 +156,21 @@ Hãy nhấn nút đó trên máy tính nơi thuyền phó của bạn ở: đi�
 Những gì bạn đã đặt Luôn cho phép ở đó vẫn giữ nguyên, và bạn có thể thêm máy chủ mới bằng cùng một lần nhấn.
 Nếu chương trình không khởi chạy được với khóa đó, không có gì thay đổi.
 Kết nối giữ bản sao riêng: **Thay thế** cũng cập nhật bản sao ở đó, còn **Quên** để nó lại đó cho đến khi bạn gỡ kết nối.
+
+### Khi một dịch vụ khác cần bí mật {#when-another-service-needs-one}
+
+Thuyền phó cũng có thể cấp một bí mật đã giữ cho mọi mục khác trong Cài đặt cần khóa, nên bạn không bao giờ phải dán khóa vào đó:
+
+- một dịch vụ **Tìm kiếm trên web**, Gemini hoặc OpenAI trong **Giọng nói trực tiếp**, một mô hình quyết định và **Báo cáo sử dụng**
+- bot Discord, ứng dụng khách Google của riêng bạn và ứng dụng của riêng bạn cho một máy chủ MCP
+- một máy chủ mã nguồn, như GitLab, và một API tùy chỉnh
+
+Thẻ nêu bí mật, nơi nhận và từng địa chỉ mà khóa được gửi đến.
+**Cho phép** yêu cầu bạn xác nhận một lần; sau đó Miko Crew thử khóa ở đó và chỉ giữ bản sao nếu nó hoạt động.
+Bản sao được dùng mà không hỏi thêm cho đến khi bạn gỡ nó trong Cài đặt.
+Google và máy chủ MCP vẫn yêu cầu bạn đăng nhập trong trình duyệt sau đó.
+**Thay thế** cũng cập nhật bản sao ở đó, còn **Quên** để nó lại đó và cho biết ở đâu.
+Bạn vẫn có thể tự nhập khóa trong Cài đặt.
 
 ## Quyết định đã lưu {#saved-decisions}
 
@@ -253,6 +280,7 @@ Trên máy tính Linux cài gói .deb, .rpm hoặc gói Arch mà không có màn
 Trên máy tính Windows như vậy, thông báo hướng dẫn đặt mật khẩu trong Cài đặt Windows, mục Tài khoản → Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.
 Sau mỗi lần khởi động Miko Crew, thông báo xuất hiện khi bạn bấm OK trong Bảo mật Windows mà không nhập mật khẩu.
 **Thêm bí mật** và **Chuyển từ công cụ khác** bị tắt, cũng như **Duyệt việc dùng bí mật** trong Cài đặt → **Thiết bị** trên máy tính đó, **Gỡ bỏ** trong **Quyết định đã lưu** và **Dừng duyệt**.
+**Lưu bản sao lưu đã mã hóa** và **Khôi phục từ bản sao lưu** cũng bị tắt, vì cả hai đều cần máy tính đó xác nhận đó là bạn.
 Một lần dùng bạn đã lưu bằng **Luôn cho phép** vẫn chạy.
 Nếu một điện thoại, máy Mac hoặc PC Windows đã duyệt việc dùng bí mật, mục này và từng lần dùng đang chờ đều nêu tên thiết bị đó: hãy cho phép từng lần dùng từ đó, một lần hoặc cho tác vụ của nó, và **Thêm bí mật** cùng **Chuyển từ công cụ khác** vẫn bật.
 Nếu một cửa sổ Mac hoặc PC Windows đã liên kết đã được thiết lập để duyệt, **Gỡ bỏ** và **Dừng duyệt** lại dùng được trong phần cài đặt **Bí mật** của thuyền phó.
@@ -296,6 +324,7 @@ Nếu thuyền phó của bạn ở trên một máy tính Linux không có màn
 Nếu kho đó là GNOME Keyring, hãy mở **Cài đặt**, rồi **Bí mật** trên máy tính bạn dùng để điều khiển thuyền phó: **Thiết lập chuỗi khóa** hỏi mật khẩu chuỗi khóa mới hai lần, và **Mở khóa** hỏi mật khẩu chuỗi khóa.
 Mật khẩu được gửi đến máy tính không có màn hình một lần và không được lưu ở đâu cả.
 Với một kho bí mật khác, Bí mật cho biết chỉ màn hình của chính máy tính đó mới mở được nó.
+Nếu máy tính đó có TPM hoạt động và chưa có chuỗi khóa, Miko Crew dùng TPM và không có chuỗi khóa nào cần thiết lập.
 
 Nếu Miko Crew không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
 **Tùy chọn khôi phục** mở **Sao lưu và khôi phục**, để khôi phục từ một bản sao lưu.

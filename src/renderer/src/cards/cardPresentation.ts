@@ -25,15 +25,18 @@ type Presentation = {
 /**
  * An element's height as laid out. A card growing into place (the stage's
  * arrival, a card coming forward after a close) is scaled on screen for a
- * moment; its natural height is still its laid-out one. Unscaled, the
- * on-screen height keeps its fraction: `offsetHeight` rounds it to the
- * nearest whole pixel, so only a difference that rounding explains is the
- * fraction, and a larger one, however small, is the scale.
+ * moment; its natural height is still its laid-out one. The on-screen height
+ * cannot tell the two apart: in the arrival's last frames it is under half a
+ * pixel short, as a fraction `offsetHeight` rounded off would be, and a card
+ * sized by it keeps a scrollbar with nothing to scroll. The computed height is
+ * layout, fraction and all; one that is not the whole box (`content-box`, or an
+ * inline element's `auto`) leaves the rounded height.
  */
 function laidOutHeight(element: Element): number {
-  const seen = element.getBoundingClientRect().height;
-  const laidOut = element instanceof HTMLElement ? element.offsetHeight : seen;
-  return Math.abs(seen - laidOut) <= 0.5 ? seen : laidOut;
+  if (!(element instanceof HTMLElement)) return element.getBoundingClientRect().height;
+  const rounded = element.offsetHeight;
+  const exact = Number.parseFloat(getComputedStyle(element).height);
+  return Math.abs(exact - rounded) <= 0.5 ? exact : rounded;
 }
 
 /**
@@ -52,9 +55,10 @@ function heldHeight(shown: HTMLElement): number {
 }
 
 /**
- * A card's parts besides its body: the head, the title and the revised line
+ * A card's parts besides its body: the head, the camera and microphone row
  * in its middle (ResponseCard's `data-card-middle`, which holds the body),
- * and the rows under it. Their heights are the card's chrome, and each is an
+ * and the rows under it. The title and its lines are the body's own first
+ * child, counted in the body's height. These parts' heights are the card's chrome, and each is an
  * intrinsic input the natural height follows.
  */
 function chromeParts(card: Element): Element[] {
@@ -90,6 +94,30 @@ function shownEntry(shell: HTMLElement): HTMLElement | null {
   return shell.querySelector<HTMLElement>(SHOWN);
 }
 
+/**
+ * What the natural height is made of: only these may remeasure it. The
+ * animated wrapper, body scroller and flex thread viewport are left out, and a
+ * prepared or leaving entry never moves it.
+ */
+function intrinsicInputs(shell: HTMLElement): Element[] {
+  const envelope = shell.closest("[data-card-envelope]");
+  const shown = shownEntry(shell);
+  const inputs: Element[] = envelope ? [envelope] : [];
+  if (!shown) return inputs;
+  inputs.push(...selfSized(shown));
+  for (const card of shown.querySelectorAll("[data-response-card]")) {
+    inputs.push(...chromeParts(card));
+    for (const body of card.querySelectorAll(":scope > [data-card-middle] > [data-card-body]"))
+      inputs.push(...body.children);
+  }
+  inputs.push(
+    ...shown.querySelectorAll(
+      "[data-thread-message], [data-thread-working], [data-thread-status], [data-card-reply]",
+    ),
+  );
+  return inputs;
+}
+
 /** Inside an entry that is leaving or prepared: never the card the captain acts on. */
 function inRetiredEntry(shell: HTMLElement, element: Element): boolean {
   const entry = element.closest("[data-stage-entry]");
@@ -114,9 +142,10 @@ export function useCardPresentation(
   safety: string,
   ready: boolean,
   onSettled?: (entry: string) => void,
+  revealed = false,
 ) {
-  const latest = useRef({ entry, documentKey, safety, ready });
-  latest.current = { entry, documentKey, safety, ready };
+  const latest = useRef({ entry, documentKey, safety, ready, revealed });
+  latest.current = { entry, documentKey, safety, ready, revealed };
   const onSettledRef = useRef(onSettled);
   onSettledRef.current = onSettled;
   const scheduleRef = useRef<() => void>(() => {});
@@ -135,8 +164,7 @@ export function useCardPresentation(
   });
   const reconcile = useRef<() => void>(() => {});
   const watch = useRef<() => void>(() => {});
-  const watched = useRef<HTMLElement | null>(null);
-  const watchedSurfaces = useRef<Element[]>([]);
+  const watched = useRef<Element[]>([]);
 
   reconcile.current = () => {
     const shell = ref.current;
@@ -211,7 +239,10 @@ export function useCardPresentation(
       });
     const target = boundedShell(natural, chrome, cap);
     if (held.waiting && !current.ready) {
-      shell.style.height = `${boundedShell(visible || target, chrome, cap)}px`;
+      // Shown before its body drew, the card is never shorter than it lays
+      // out: a maximized card's floor is the whole room it has.
+      const height = current.revealed ? Math.max(visible, target) : visible || target;
+      shell.style.height = `${boundedShell(height, chrome, cap)}px`;
       shell.dataset.cardGeometry = "waiting";
       return;
     }
@@ -221,7 +252,11 @@ export function useCardPresentation(
     const now = performance.now();
     const remaining = remainingEntrance(held.deadline, now);
     const active = held.animation !== null && remaining > 0;
-    if (Math.abs(held.target - target) < 0.5 && !wasWaiting && !changed && !unsafe) {
+    // While the body overflows, the overflow is whole pixels, so the target can
+    // be half a pixel off. The read at rest is exact and corrects it; only the
+    // 1/64 px the browser itself rounds to counts as no move there.
+    const still = active ? 0.5 : 0.02;
+    if (Math.abs(held.target - target) < still && !wasWaiting && !changed && !unsafe) {
       if (active) shell.dataset.cardGeometry = "animating";
       else if (current.entry) onSettledRef.current?.(current.entry);
       return;
@@ -334,52 +369,33 @@ export function useCardPresentation(
     queueMicrotask(() => {
       queued.current = false;
       const shell = ref.current;
-      const shown = shell ? shownEntry(shell) : null;
-      // A surface mounts after its entry when its code loads late (the
-      // Crewmate tab's), so a new surface is watched as a new entry is.
+      // A part can mount after its entry: a surface whose code loads late
+      // (the Crewmate tab's), and a card's body, which takes its
+      // placeholder's place once its thread is read. Unwatched, a fold opened
+      // in that body would leave the card at its closed height.
       // Watching again only on a change matters: observing reports at once,
       // which schedules this again.
-      if (
-        shell &&
-        (shown !== watched.current || !sameParts(selfSized(shown), watchedSurfaces.current))
-      )
-        watch.current();
+      if (shell && !sameParts(intrinsicInputs(shell), watched.current)) watch.current();
       reconcile.current();
     });
   };
   const present = entry !== null;
   useLayoutEffect(() => {
-    latest.current = { entry, documentKey, safety, ready };
+    latest.current = { entry, documentKey, safety, ready, revealed };
     scheduleRef.current();
-  }, [entry, documentKey, safety, ready]);
+  }, [entry, documentKey, safety, ready, revealed]);
   useLayoutEffect(() => {
     if (!present) return;
     const shell = ref.current;
     if (!shell) return;
+    const presented = state.current;
     const observer = new ResizeObserver(() => {
       scheduleRef.current();
     });
     watch.current = () => {
       observer.disconnect();
-      const envelope = shell.closest("[data-card-envelope]");
-      if (envelope) observer.observe(envelope);
-      // Do not observe the animated wrapper, body scroller, or flex thread
-      // viewport: only the shown entry's intrinsic inputs may remeasure the
-      // natural target. A prepared or leaving entry never moves it.
-      const shown = shownEntry(shell);
-      watched.current = shown;
-      watchedSurfaces.current = selfSized(shown);
-      if (!shown) return;
-      for (const surface of watchedSurfaces.current) observer.observe(surface);
-      for (const card of shown.querySelectorAll("[data-response-card]")) {
-        for (const part of chromeParts(card)) observer.observe(part);
-        for (const body of card.querySelectorAll(":scope > [data-card-middle] > [data-card-body]"))
-          for (const content of body.children) observer.observe(content);
-      }
-      for (const message of shown.querySelectorAll(
-        "[data-thread-message], [data-thread-working], [data-thread-status], [data-card-reply]",
-      ))
-        observer.observe(message);
+      watched.current = intrinsicInputs(shell);
+      for (const input of watched.current) observer.observe(input);
     };
     const mutations = new MutationObserver(() => {
       scheduleRef.current();
@@ -400,9 +416,8 @@ export function useCardPresentation(
       mutations.disconnect();
       observer.disconnect();
       watch.current = () => {};
-      watched.current = null;
-      watchedSurfaces.current = [];
-      state.current.animation?.cancel();
+      watched.current = [];
+      presented.animation?.cancel();
       motion.removeEventListener("change", reduced);
       window.removeEventListener("resize", resize);
       window.removeEventListener("blur", blur);

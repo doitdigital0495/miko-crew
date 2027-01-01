@@ -45,6 +45,7 @@ import { type Artifact, newestArtifact } from "../scripts/intake/shadow/newest-a
 import { TOKEN_SHAPES, tokenShapes } from "../scripts/intake/shadow/token-shape.mjs";
 import { DISPOSITIONS } from "../scripts/triage-mark.mjs";
 import { artifactReader, type ListedRun, OUTSIDE_RUN, OWN_RUN } from "./helpers/intakeArtifacts";
+import { batchesOf } from "./helpers/intakeBatches";
 
 const STRATEGY = join(process.cwd(), "STRATEGY.md");
 const CREWMATE = readMethodTemplates().crewmateLine;
@@ -69,7 +70,7 @@ afterEach(() => {
 });
 
 describe("the list's caps", () => {
-  const batches = Array.from({ length: 40 }, (_, i) => [i * 20 + 1]);
+  const batches = batchesOf(40, 20);
   const noon = Date.parse("2026-12-19T20:00:00Z");
 
   it("starts at most 25 batches in one run and keeps the rest waiting", () => {
@@ -228,7 +229,7 @@ describe("Rule: however GitHub orders its artifacts, one Pacific day starts at m
     const RUNS = 5;
     // Midnight in Los Angeles is 08:00 UTC; runs are 10 minutes apart.
     const MIDNIGHT = Date.parse("2026-12-24T08:00:00Z");
-    const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
+    const batches = batchesOf(40, 20);
     const broken: string[] = [];
     let cases = 0;
     type Kept = { row: Artifact; ledger: { day: string; batches: number } };
@@ -298,7 +299,7 @@ describe("Rule: however a day's runs are started again, every batch an agent rea
     jobs: Job[];
     ledgers: { made: number; ledger: Ledger }[];
   };
-  const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
+  const batches = batchesOf(40, 20);
   const iso = (ms: number) => new Date(ms).toISOString();
   /** What GitHub answers about `runs`: this workflow's runs, and every attempt's jobs of one. */
   const github = (runs: Run[]) => ({
@@ -616,6 +617,20 @@ describe("the digest's schema", () => {
     );
     expect(digest.items).toEqual([digestItem()]);
     expect(digest.unread).toEqual([{ number: 413, reason: "not in the digest" }]);
+  });
+
+  it("carries the reader's reason for an item it could not read, unless the reason breaks the schema", () => {
+    const answer = {
+      items: [],
+      unread: [
+        { number: 412, reason: "only a picture" },
+        { number: 413, reason: "see https://x.io" },
+      ],
+    };
+    expect(checkDigest(answer, [412, 413]).unread).toEqual([
+      { number: 412, reason: "the reader could not read it: only a picture" },
+      { number: 413, reason: "not in the digest" },
+    ]);
   });
 
   it("leaves out an item with a link, a reading or platform off the list or a number outside the batch", () => {
@@ -959,6 +974,21 @@ describe("the gate", () => {
     expect(decide({ ...base(), meta }).reasons).toContain(
       "the draft calls a pull request an issue",
     );
+  });
+
+  it("names GitHub's author where a reply kept the page's @author, in the body it passes", () => {
+    const body = answeredBody.replace("@octo-reporter", "@author");
+    const [decision] = gateBatch({
+      batch: [412],
+      digest: { items: [digestItem({ actAt: "2026-12-19T09:10:00Z" })] },
+      drafts: { drafts: [{ ...plainDraft(), body }] },
+      answers: { items: judgedAnswered() },
+      verdicts: { verdicts: [holdsVerdict()] },
+      metas: { 412: openMeta() },
+      releases: [],
+      strategyFile: STRATEGY,
+    });
+    expect(decision).toMatchObject({ decision: "would-send", body: answeredBody });
   });
 
   it("refuses a draft holding a token shape and keeps no body of it", () => {
@@ -1737,13 +1767,17 @@ it("gives the drafter the crewmate line exactly as draft-check requires it", () 
 });
 
 it("builds each agent's prompt from its role file and the method's sections, each once", () => {
-  for (const role of ["reader", "drafter", "checker", "judge"] as const) {
+  for (const role of Object.keys(ROLES) as (keyof typeof ROLES)[]) {
     const prompt = systemPrompt(role);
-    const own = readFileSync(
-      join(process.cwd(), "scripts/intake/shadow/prompts", `${role}.md`),
-      "utf8",
+    // The three readers that each look for one kind of fault share how they read.
+    const files = ["states", "callers", "rules"].includes(role) ? ["look", role] : [role];
+    const own = files.map((name) =>
+      readFileSync(
+        join(process.cwd(), "scripts/intake/shadow/prompts", `${name}.md`),
+        "utf8",
+      ).trim(),
     );
-    expect(prompt.startsWith(own.trim()), role).toBe(true);
+    expect(prompt.startsWith(own.join("\n\n")), role).toBe(true);
     for (const title of ROLES[role].sections) {
       const headings = prompt.match(new RegExp(`^#{2,4} ${title}$`, "gm")) ?? [];
       expect(headings, `${role}: ${title}`).toHaveLength(1);

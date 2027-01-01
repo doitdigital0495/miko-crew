@@ -42,7 +42,7 @@ function engineBody(probe: string): string {
   const script = `(async function () {
   var block = document.getElementById("engine");
   var src = block.getAttribute("src");
-  var engine = await Harbour.start(await inf.bytes(src));
+  var engine = await Harbour.start(await miko.bytes(src));
   var told = ["engine: " + engine.add(2, 3)];
   told.push("library text: " + (engine.template === "<script>tide<" + "/script>" ? "whole" : "changed"));
   async function tried(name, way) {
@@ -51,7 +51,7 @@ function engineBody(probe: string): string {
     told.push(name + ": " + outcome);
   }
   await tried("another file", async function () {
-    await inf.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32)));
+    await miko.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32)));
     return "answered";
   });
   await tried("fetch", async function () { await fetch(${JSON.stringify(`${probe}?library`)}); return "reached"; });
@@ -98,7 +98,7 @@ function libraryAloneBody(): string {
   var bytes = new Uint8Array(${JSON.stringify([...ADDING_ENGINE])});
   try { told.push("WebAssembly: " + (await Harbour.start(bytes)).add(2, 3)); }
   catch (error) { told.push("WebAssembly: refused"); }
-  try { await inf.bytes("app-frame://binary/t1-" + "0".repeat(32) + ".bin"); told.push("engine's file: answered"); }
+  try { await miko.bytes("app-frame://binary/t1-" + "0".repeat(32) + ".bin"); told.push("engine's file: answered"); }
   catch (error) { told.push("engine's file: refused"); }
   document.querySelector("[role=status]").textContent = told.join("; ");
 })();`;

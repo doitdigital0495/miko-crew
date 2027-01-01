@@ -129,21 +129,6 @@ export function windowsGitProbe(env: NodeJS.ProcessEnv): WindowsGitProbe {
   };
 }
 
-let chosen: WindowsGit | undefined;
-
-/**
- * The Git this run uses, set once before the window opens. Its `cmd` folder
- * joins the children's search path (`hostEnv.ts`) and its Git Bash runs
- * the crew's commands (`pi/windowsBash.ts`).
- */
-export function configureWindowsGit(git: WindowsGit | undefined): void {
-  chosen = git;
-}
-
-export function windowsGit(): WindowsGit | undefined {
-  return chosen;
-}
-
 /** What PowerShell's `Get-AuthenticodeSignature` read of a downloaded installer. */
 export type InstallerSignature = {
   /** `Valid` when Windows trusts the signature and the file is unchanged. */

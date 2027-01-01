@@ -13,6 +13,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** The name `src/core/taskPrograms.ts` starts it by. */
+const TASK_KEEPER = "infinitary-keeper";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Like the git launcher: built for both Mac chips; Linux builds its own executable. */
@@ -80,6 +83,24 @@ export function buildFseventsdRestartHelper(): void {
 export function buildFolderWatchHelper(): void {
   if (process.platform !== "darwin") return;
   buildNative("scripts/folder-watch.c", "infinitary-folder-watch", true, ["CoreServices"]);
+}
+
+/**
+ * The program that reads a Mac's graphics chip (scripts/graphics-use.c),
+ * shipped and signed as the folder watch program is.
+ */
+export function buildGraphicsUseHelper(): void {
+  if (process.platform !== "darwin") return;
+  buildNative("scripts/graphics-use.c", "infinitary-graphics-use", true, ["CoreFoundation", "IOKit"]);
+}
+
+/**
+ * What stands between the app and each crew program (scripts/task-keeper.c),
+ * Linux only, since only Linux lets a process adopt another's leftovers.
+ */
+export function buildTaskKeeper(): void {
+  if (process.platform !== "linux") return;
+  buildNative("scripts/task-keeper.c", TASK_KEEPER, false);
 }
 
 function buildNative(

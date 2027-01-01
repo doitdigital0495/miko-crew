@@ -257,8 +257,8 @@ export function AllowanceReaderSheet({
                 display: "flex",
                 flexDirection: "column",
                 gap: 2,
-                fontFamily: "var(--font-mono)",
-                fontSize: "var(--text-xs)",
+                fontFamily: "var(--font-ui)",
+                fontSize: "var(--text-sm)",
                 color: "var(--fg-2)",
               }}
             >

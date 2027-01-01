@@ -1,8 +1,9 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
 import { heroShot, windowShot } from "./pictures";
@@ -49,7 +50,9 @@ test("an Allow the home's stop cut off says nothing ran, and the crewmate asks a
   await resizeWindow(first.app, first.page, { width: 1280, height: 860 });
   await first.app.evaluate(
     async (_electron, input) => {
-      await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put(input);
+      await (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+        services.secrets.put(input),
+      );
     },
     { ...ENTRY, value: TOKEN, expectedVersion: 0, expectedRevision: null },
   );
@@ -74,7 +77,7 @@ test("an Allow the home's stop cut off says nothing ran, and the crewmate asks a
       },
     },
   ]);
-  const title = SECRET_APPROVAL_CARD_WORDS.titleProgram([ENTRY.label], SH);
+  const title = askTitle.secret("Upload the release", ENTRY.label);
   await expect
     .poll(() => secretsView(first.app).then((v) => v.uses.length), { timeout: 90_000 })
     .toBe(1);
@@ -82,18 +85,17 @@ test("an Allow the home's stop cut off says nothing ran, and the crewmate asks a
   await first.app.evaluate(() => {
     (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = new Promise(() => {});
   });
-  await pressKey(
-    shownCard(first.page, title).getByRole("button", { name: SECRETS_WORDS.task, exact: true }),
-    "Enter",
-  );
+  await pressAllow(shownCard(first.page, title), "task");
   await expect
     .poll(() =>
       first.app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations),
     )
     .toBe(1);
   // INA-549: the press took the card down; this one says where the password is awaited.
-  const computer = await first.app.evaluate(
-    () => (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.ownComputerName,
+  const computer = await first.app.evaluate(() =>
+    (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(
+      ({ services }) => services.ownComputerName,
+    ),
   );
   const waiting = shownCard(first.page, SECRET_APPROVAL_CARD_WORDS.waitingTitle(computer));
   await expect(waiting).toBeVisible();
@@ -150,10 +152,7 @@ test("an Allow the home's stop cut off says nothing ran, and the crewmate asks a
     await stageAtRest(again.page);
     await again.page.screenshot({ path: join(evidence, "asked-again.png") });
   }
-  await pressKey(
-    shownCard(again.page, title).getByRole("button", { name: SECRETS_WORDS.once, exact: true }),
-    "Enter",
-  );
+  await pressAllow(shownCard(again.page, title), "once");
   await expect.poll(() => existsSync(ran), { timeout: 30_000 }).toBe(true);
   await expect
     .poll(() => endings(heard().at(-1) ?? "", "completed").length, { timeout: 60_000 })

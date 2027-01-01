@@ -12,7 +12,12 @@ type IntegrationHandlers = {
 export function integrationHandlers(
   services: Pick<
     CoreServices,
-    "integrations" | "integrationInbox" | "onepassword" | "integrationDiscord"
+    | "integrations"
+    | "integrationInbox"
+    | "onepassword"
+    | "integrationDiscord"
+    | "cloudSandboxes"
+    | "repos"
   >,
   signInReturns: SignInReturns | undefined,
   say: (text: string) => void,
@@ -28,6 +33,23 @@ export function integrationHandlers(
       if (request.ask === "token")
         await services.integrationDiscord.replaceToken(request.id, request.token);
       else await services.integrationDiscord.chooseYou(request.id, request.member);
+      return { view: services.integrations.changed() };
+    },
+    "miko:integrations:cloud": async (request) => {
+      const { cloudSandboxes: cloud, repos } = services;
+      if (request.ask === "add") {
+        const { ask: _ask, ...account } = request;
+        return services.integrations.add("cloud-sandboxes", account);
+      }
+      if (request.ask === "key") await cloud.setKey(request.id, request.key);
+      else if (request.ask === "limits") cloud.setLimits(request.id, request.limits);
+      else if (request.ask === "first") cloud.first(request.id);
+      else {
+        if (request.repoIds.some((id) => repos.get(id)?.kind !== "project"))
+          // i18n-exempt: only a hand-made call names no project of the list
+          throw new Error("No such project.");
+        cloud.allow(request.ids, request.repoIds);
+      }
       return { view: services.integrations.changed() };
     },
     "miko:integrations:sign-in-again": (id) => services.integrations.signInAgain(id),
@@ -71,6 +93,7 @@ export function integrationHandlers(
       services.integrations.setSecret(id, slot, value),
     "miko:integrations:client": (kind, file, target) =>
       services.integrations.keepClient(kind, file, target),
+    "miko:integrations:forget-client": (kind) => services.integrations.forgetClient(kind),
     "miko:integrations:bank:prepare": () => services.integrations.bank.prepare(),
     "miko:integrations:bank:app": (input) => services.integrations.bank.saveApp(input),
     "miko:integrations:bank:aspsps": (country) => services.integrations.bank.aspsps(country),

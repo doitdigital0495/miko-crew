@@ -1,7 +1,14 @@
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { appendFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { linesHolding } from "./lineScan";
+import {
+  afterLine,
+  type LineScan,
+  lineScanStart,
+  linesHolding,
+  type ScannedLine,
+  takeBytes,
+} from "./lineScan";
 import {
   heldAt,
   type KeptFile,
@@ -11,7 +18,6 @@ import {
   readKept,
 } from "./packedSession";
 import {
-  READ_PIECE_BYTES,
   type SessionCopier,
   type SessionMirrorOutcome,
   sessionCopyThread,
@@ -53,6 +59,14 @@ export type { SessionMirrorOutcome } from "./sessionCopyThread";
 export type SessionRecordEntry = { type: string; uuid?: string; [key: string]: unknown };
 
 /**
+ * What a held copy keeps of an entry: the fields that say what it is and
+ * where it sits in its chain. Its words stay in the file (`json`), because a
+ * seat's copy grows to hundreds of megabytes and every one of them held
+ * parsed took more of the main process's heap than the file's own size.
+ */
+const HELD_FIELDS = ["type", "subtype", "uuid", "parentUuid", "scope", "originalModel"] as const;
+
+/**
  * One served message, by the id the client acknowledged it under: its
  * transcript records a prompt as its own entry under that uuid, and a steer
  * folded into a running turn as an attachment naming it as `source_uuid`.
@@ -75,7 +89,7 @@ export type SessionSidecarRecord =
   | {
       kind: "served";
       /** Digests of the explicit personal instruction file and SKILL.md index. */
-      personalResources?: { instructions: string | null; skills: string };
+      personalResources?: { instructions: string | null; skills: string | null };
       at: number;
       /** The prompt, when the client took it in. */
       prompt: SessionServedMessage | null;
@@ -105,63 +119,25 @@ type CopyQueue = {
   done: Promise<void>;
 };
 
+/** How much of a copy one read takes: a whole copy can be longer than a string may be. */
+const READ_BYTES = 4 * 1024 * 1024;
+
+/** The line an entry was read from: its file, and where its bytes are in it. */
+type EntryPlace = { path: string; at: number; length: number };
+
 /**
- * A copy's lines, parsed once and extended as the copy grows: a rolling
- * session is never re-read or re-parsed whole at a turn's end. What is kept
- * of each line is an `IndexedEntry`, never its words.
+ * A copy's entries, each held as `HELD_FIELDS`, read once and extended as the
+ * copy grows: a rolling session is never re-read or re-parsed whole at a
+ * turn's end.
  */
 type ParsedCopy = {
-  entries: IndexedEntry[];
-  byUuid: Map<string, IndexedEntry>;
-  /** Bytes of the copy read so far. */
-  offset: number;
-  /** The bytes after the last newline read: a line the client was still writing. */
-  partial: Buffer;
+  entries: SessionRecordEntry[];
+  byUuid: Map<string, SessionRecordEntry>;
+  /** How far the copy was read, and the line the client was still writing there. */
+  scan: LineScan;
   /** The file read, by its inode: a copy written again whole (`SavedOutsideData`) is read from its start. */
   ino: number;
 };
-
-/**
- * What a held copy keeps of a line: the ids the seat's turn close follows, and
- * where the line stands in the file. A long conversation's lines held whole
- * took more heap than the file takes on disk, for as long as its session was
- * open (INA-484). Serializing one reads its line back, so the prefix
- * fingerprint hashes the same bytes a whole entry gives.
- */
-class IndexedEntry implements SessionRecordEntry {
-  [key: string]: unknown;
-  readonly type: string;
-  readonly uuid?: string;
-  readonly parentUuid?: string;
-  readonly attachment?: { source_uuid: string };
-  readonly #path: string;
-  readonly #start: number;
-  readonly #length: number;
-
-  constructor(entry: SessionRecordEntry, path: string, start: number, length: number) {
-    this.type = entry.type;
-    if (typeof entry.uuid === "string") this.uuid = entry.uuid;
-    if (typeof entry.parentUuid === "string") this.parentUuid = entry.parentUuid;
-    const source = (entry.attachment as { source_uuid?: unknown } | null | undefined)?.source_uuid;
-    if (typeof source === "string") this.attachment = { source_uuid: source };
-    this.#path = path;
-    this.#start = start;
-    this.#length = length;
-  }
-
-  toJSON(): SessionRecordEntry {
-    const file = openKept(this.#path);
-    try {
-      const [entry] = parseLines(readAt(file, this.#start, this.#length).toString("utf8"));
-      if (!entry || entry.uuid !== this.uuid) {
-        throw new Error("The transcript copy no longer holds a line where it was read.");
-      }
-      return entry;
-    } finally {
-      file.close();
-    }
-  }
-}
 
 export type SessionRecordIndex = {
   entries: readonly SessionRecordEntry[];
@@ -172,6 +148,8 @@ export class SessionRecordStore {
   /** Each sidecar's pending append, so stamps land in call order. */
   private readonly tails = new Map<string, Promise<void>>();
   private readonly parsed = new Map<string, ParsedCopy>();
+  /** Where each held entry's whole line is, for as long as the entry is held. */
+  private readonly places = new WeakMap<SessionRecordEntry, EntryPlace>();
   /** Each copy's read in progress (`catchUp`), so two never parse the same lines. */
   private readonly reading = new Map<string, Promise<void>>();
   /** Each copy's passes asked and not yet done. */
@@ -271,8 +249,11 @@ export class SessionRecordStore {
     await rm(this.sidecarPath(sessionId), { force: true });
   }
 
-  /** Every complete line of the copy, parsed whole and kept by nobody here. */
-  entries(sessionId: string): readonly SessionRecordEntry[] {
+  /**
+   * Every complete line of the copy, parsed whole, read from the file at each
+   * call and kept by nobody here.
+   */
+  entries(sessionId: string): SessionRecordEntry[] {
     const path = this.transcriptPath(sessionId);
     if (!isHeld(path)) return [];
     const bytes = readKept(path);
@@ -280,42 +261,62 @@ export class SessionRecordStore {
   }
 
   /**
-   * The copy's lines and their index by uuid, as `IndexedEntry` keeps them,
-   * reading only what the copy gained since the last call. A complete line is
-   * parsed once; a line the client was still writing waits for its end.
+   * A held entry's JSON, whole: `JSON.stringify` of the line it was read
+   * from. Throws when the file no longer holds that line there.
+   */
+  json(entry: SessionRecordEntry): string {
+    return JSON.stringify(this.whole(entry));
+  }
+
+  private whole(entry: SessionRecordEntry): SessionRecordEntry {
+    const place = this.places.get(entry);
+    if (!place) throw new Error("Not an entry of a session's copy");
+    const line = withKept(place.path, (file) => readAt(file, place.at, place.length));
+    const [read] = parseLines(line.toString("utf8"));
+    if (!read || read.uuid !== entry.uuid || read.type !== entry.type) {
+      throw new Error("The session's copy no longer holds an entry where it was read");
+    }
+    return read;
+  }
+
+  /**
+   * The copy's entries (`HELD_FIELDS` of each) and their index by uuid,
+   * reading only what the copy gained since the last call, `READ_BYTES` at a
+   * time. A complete line is parsed once; a line the client was still writing
+   * waits for its end.
    */
   index(sessionId: string): SessionRecordIndex {
     const path = this.transcriptPath(sessionId);
     const { copy, size } = this.parsedCopy(path);
-    if (size <= copy.offset) return copy;
-    const file = openKept(path);
-    try {
-      while (copy.offset < size) {
-        const fresh = readAt(file, copy.offset, Math.min(READ_PIECE_BYTES, size - copy.offset));
+    if (size <= copy.scan.offset) return copy;
+    withKept(path, (file) => {
+      while (copy.scan.offset < size) {
+        const { offset } = copy.scan;
+        const fresh = readAt(file, offset, Math.min(READ_BYTES, size - offset));
         if (fresh.length === 0) break;
-        const bytes = Buffer.concat([copy.partial, fresh]);
-        const start = copy.offset - copy.partial.length;
-        copy.offset += fresh.length;
-        let from = 0;
-        for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, from)) {
-          take(copy, path, bytes.subarray(from, end), start + from);
-          from = end + 1;
-        }
-        // A copy of the unfinished line, never a view: a view keeps the whole
-        // read alive for as long as the copy is held (INF-2392).
-        copy.partial = Buffer.from(bytes.subarray(from));
+        const { lines, next } = takeBytes(copy.scan, fresh);
+        for (const line of lines) this.hold(path, copy, line);
+        copy.scan = next;
       }
-    } finally {
-      file.close();
-    }
+    });
     return copy;
+  }
+
+  /** Holds the entry of one complete line. */
+  private hold(path: string, copy: ParsedCopy, { at, bytes }: ScannedLine): void {
+    for (const entry of parseLines(bytes.toString("utf8"))) {
+      const held = heldOf(entry);
+      this.places.set(held, { path, at, length: bytes.length });
+      copy.entries.push(held);
+      if (typeof held.uuid === "string") copy.byUuid.set(held.uuid, held);
+    }
   }
 
   /**
    * The copy's first entry that holds `text` as a whole string and that
    * `wanted` accepts, found without parsing the other lines or keeping any:
    * for a session whose entries nothing else reads. An index parses every line
-   * and keeps each one's ids for as long as its session is open.
+   * and keeps each one's `HELD_FIELDS` for as long as its session is open.
    */
   find(
     sessionId: string,
@@ -350,8 +351,8 @@ export class SessionRecordStore {
 
   /**
    * Read what the copy gained since the last read without holding the main
-   * thread (INF-2408): the bytes are read off it, and their lines are parsed
-   * one per turn of the event loop. Each line parsed moves the copy on by
+   * thread (INF-2408): the bytes are read off it, `READ_BYTES` at a time, and
+   * their lines are parsed one per turn of the event loop. Each line parsed moves the copy on by
    * itself, so an `index` in between carries on from where the read stands.
    * One read runs per copy at a time; a second waits for it and reads what
    * came after. It settles once the copy holds every complete line the file
@@ -370,7 +371,7 @@ export class SessionRecordStore {
       if (held && !this.parsed.has(path)) return;
       const { copy, size } = this.parsedCopy(path);
       held = copy;
-      const offset = copy.offset;
+      const { offset } = copy.scan;
       if (size <= offset) return;
       const read = this.readLines(path, copy, size).finally(() => {
         if (this.reading.get(path) === read) this.reading.delete(path);
@@ -378,33 +379,26 @@ export class SessionRecordStore {
       this.reading.set(path, read);
       await read;
       // A file that gave no more than it had read before has nothing left to read.
-      if (this.parsed.get(path) === copy && copy.offset === offset) return;
+      if (this.parsed.get(path) === copy && copy.scan.offset === offset) return;
     }
   }
 
   private async readLines(path: string, copy: ParsedCopy, size: number): Promise<void> {
-    const start = copy.offset;
-    const carried = copy.partial;
-    // One piece; `catchUp` asks again until the copy holds the file's end.
-    const fresh = await readRange(path, start, Math.min(READ_PIECE_BYTES, size - start));
-    const bytes = Buffer.concat([carried, fresh]);
+    const started = copy.scan;
+    const { offset } = started;
+    const fresh = await readRange(path, offset, Math.min(READ_BYTES, size - offset));
+    const { lines, next } = takeBytes(started, fresh);
     // The read stops wherever anything else read further or started the copy over.
-    const ours = (at: number) => this.parsed.get(path) === copy && copy.offset === at;
-    let from = 0;
-    let at = start;
-    for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, from)) {
+    let ours = started;
+    const stillOurs = () => this.parsed.get(path) === copy && copy.scan === ours;
+    for (const line of lines) {
       await new Promise<void>((resolve) => setImmediate(resolve));
-      if (!ours(at)) return;
-      take(copy, path, bytes.subarray(from, end), start - carried.length + from);
-      at = start + end + 1 - carried.length;
-      copy.offset = at;
-      copy.partial = Buffer.alloc(0);
-      from = end + 1;
+      if (!stillOurs()) return;
+      this.hold(path, copy, line);
+      ours = afterLine(line);
+      copy.scan = ours;
     }
-    if (!ours(at)) return;
-    copy.offset = start + fresh.length;
-    // A copy of the unfinished line, never a view of the whole read (INF-2392).
-    copy.partial = Buffer.from(bytes.subarray(from));
+    if (stillOurs()) copy.scan = next;
   }
 
   /** A copy's parsed state, started over when the file was written again whole. */
@@ -413,8 +407,8 @@ export class SessionRecordStore {
     const size = facts?.size ?? 0;
     const ino = facts?.ino ?? 0;
     let copy = this.parsed.get(path);
-    if (!copy || (copy.offset > 0 && copy.ino !== ino)) {
-      copy = { entries: [], byUuid: new Map(), offset: 0, partial: Buffer.alloc(0), ino };
+    if (!copy || (copy.scan.offset > 0 && copy.ino !== ino)) {
+      copy = { entries: [], byUuid: new Map(), scan: lineScanStart(), ino };
       this.parsed.set(path, copy);
     }
     copy.ino = ino;
@@ -474,8 +468,27 @@ function checked(sessionId: string): string {
   return sessionId;
 }
 
+function heldOf(entry: SessionRecordEntry): SessionRecordEntry {
+  const held: SessionRecordEntry = { type: entry.type };
+  for (const field of HELD_FIELDS as readonly string[])
+    if (field in entry) held[field] = entry[field];
+  // A steer folded into a running turn is found by the uuid it was sent under.
+  const source = (entry.attachment as { source_uuid?: unknown } | null | undefined)?.source_uuid;
+  if (source !== undefined) held.attachment = { source_uuid: source };
+  return held;
+}
+
 function isHeld(path: string): boolean {
   return existsSync(heldAt(path));
+}
+
+function withKept<T>(path: string, read: (file: KeptFile) => T): T {
+  const file = openKept(path);
+  try {
+    return read(file);
+  } finally {
+    file.close();
+  }
 }
 
 function readAt(file: KeptFile, position: number, length: number): Buffer {
@@ -493,15 +506,6 @@ async function readRange(path: string, position: number, length: number): Promis
     return buffer.subarray(0, bytesRead);
   } finally {
     await file.close();
-  }
-}
-
-/** Notes a complete line, which starts at byte `start` of the file, in the copy that reads it. */
-function take(copy: ParsedCopy, path: string, line: Buffer, start: number): void {
-  for (const entry of parseLines(line.toString("utf8"))) {
-    const indexed = new IndexedEntry(entry, path, start, line.length);
-    copy.entries.push(indexed);
-    if (indexed.uuid !== undefined) copy.byUuid.set(indexed.uuid, indexed);
   }
 }
 

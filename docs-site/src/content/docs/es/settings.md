@@ -37,7 +37,7 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 | **Integraciones** | Tus inicios de sesión de GitHub, GitLab y Bitbucket, los servicios que conectas, como Google, y lo que cada uno puede hacer sin preguntarte | [Integraciones](/es/integrations/) |
 | **Secretos** | Valores que tu tripulación usa pero nunca ve, y los sitios en los que iniciaste sesión en el navegador de una tarea | [Secretos](/es/secrets/) |
 | **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran la computadora donde vive tu primer oficial | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
-| **Comunidad** | El proyecto en GitHub | [Abajo](#community) |
+| **Comunidad** | Manuales y paneles que comparte la gente, y el proyecto en GitHub | [Abajo](#community) |
 
 En una computadora que controla a tu primer oficial desde otro lugar, Apariencia, Teclado y Paneles pertenecen a esa computadora, y las demás secciones a la computadora donde vive tu primer oficial.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
@@ -50,6 +50,8 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Las notas propias de Miko Crew, como las novedades tras una actualización, nunca envían notificaciones en ningún dispositivo al llegar; la respuesta a lo que contestes debajo de una sí.
 - **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
   Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
+  Las contraseñas y otros secretos en la pestaña **Tripulante** de una tarea y en sus informes guardados también son barras.
+  Cada uno espera su propio clic, incluso con el interruptor activado.
   ⌥⌘S (Ctrl+Alt+S en Linux y Windows) activa o desactiva el interruptor.
   Las imágenes se quedan como están, y nada de lo que leen tu primer oficial y tu tripulación cambia.
   Las notificaciones y las peticiones de Touch ID, contraseña o Windows Hello dicen [correo oculto] y similares en su lugar.
@@ -57,6 +59,8 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Al principio está desactivado; activado, muestra cada hook de tu configuración de usuario de Claude Code, de la configuración `.claude` de tus proyectos y los que agregas allí, con su comando exacto y los archivos que ejecuta.
   Ninguno se ejecuta hasta que presionas su **Activar**, y un hook puede detener una llamada o dar su resultado por fallido.
   Si el comando o los archivos de un hook cambian después, muestra **Cambiado**, y la versión que activaste se sigue ejecutando hasta que presionas **Volver a activar**.
+  Un programa de tu carpeta personal o de la del proyecto, como Python, se ejecuta donde está instalado y no desde una copia; si cambia, el hook detiene todas las llamadas que cubre hasta que presionas **Volver a activar**.
+  En tus otras computadoras, la misma versión tiene que estar instalada en el mismo lugar; si no, el hook detiene allí todas las llamadas que cubre.
   Cada archivo que ejecuta un comando tiene un botón **Leer** que muestra su texto, y la fila indica que los hooks se ejecutan en la computadora que ejecuta al tripulante, en su copia de trabajo.
   En una computadora que gestiona tu organización, sus hooks aparecen primero en **Establecidos por tu organización**, con dónde se estableció cada uno; se ejecutan antes que los tuyos en cualquier modelo, esté Hooks activado o no, y no puedes cambiarlos.
   En un tripulante de Claude, un hook que también tienen los ajustes administrados de Claude Code queda en manos de Claude Code, que lo responde según sus propias reglas y lo ejecuta junto a los tuyos.
@@ -72,6 +76,12 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Una computadora con una versión anterior sigue borrando la carpeta temporal de una tarea al cerrarse, y deja sus demás archivos donde están hasta que termina el tiempo.
   Algunos archivos se van por su propia regla elijas lo que elijas: los archivos de Google a los 30 días, la copia de trabajo de una tarea al cerrarse y los archivos que Miko Crew crea para sí mismo.
   Otros quedan fuera del alcance de Miko Crew: los archivos propios de los programas de IA, los borradores que dejan en la carpeta temporal de tu computadora, lo que guardan los proveedores de IA, los registros en el host de tu proyecto y tus copias de seguridad.
+- **Copias antiguas de una mudanza** aparece cuando una computadora guarda lo que una mudanza de tu primer oficial apartó.
+  Cuando tu primer oficial se muda a otra computadora o toma el relevo del trabajo en una, lo que había allí antes se aparta, no se elimina, y puede ocupar mucho espacio.
+  Cada línea indica la computadora, la fecha y el espacio máximo que recuperas; puede ser menos, porque las copias en una Mac pueden compartir espacio.
+  Presiona **Eliminar** y luego **Eliminar para siempre**: también se pierde lo que solo está en esa copia, como una rama que nunca subiste.
+  Los archivos de trabajo que elegiste conservar se quedan, igual que los archivos de un trabajo en segundo plano que pediste mantener en marcha.
+  Una copia que la mudanza aún necesita no tiene **Eliminar** todavía, y una computadora fuera de alcance o con una versión anterior no aparece.
 - **Eliminar los datos de las tareas** quita todas las tareas, con su copia de trabajo, sus notas, sus tarjetas y sus archivos de trabajo conservados, y el conocimiento que registró tu tripulación.
   Tus proyectos, inicios de sesión y configuración se conservan.
   Presiona **Eliminar** y luego **Confirmar la eliminación**.
@@ -111,6 +121,7 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
   La fila muestra algunos; presiona **Mostrar los 15 temas** para ver los demás.
   Tu elección cambia al instante los colores de la ventana, sus tarjetas y sus paneles, y las flechas del teclado pasan de una opción a otra.
   Para tener un tema propio, descríbeselo a tu primer oficial, por ejemplo «una terminal verde antigua»: lo guarda en **Tuyos** y lo aplica al instante, e Miko Crew mantiene cada color fácil de leer.
+  Un tema tuyo también puede cambiar el aspecto de Miko Crew: pide esquinas rectas, líneas más marcadas, ningún resplandor, texto más blanco en las tarjetas o una barra de desplazamiento más ancha.
   **Describe el tuyo** empieza ese mensaje, y **Quitar** borra el tema tuyo que tienes puesto.
   Tus temas están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo tenía puesto vuelve a **Oscuro** o **Claro**.
 
@@ -142,7 +153,7 @@ Está desactivada hasta que la activas.
   Empieza en **Miko Crew**.
 - **Tu propia música** tiene **Describe la tuya**, que empieza un mensaje para tu primer oficial.
   Describe la música que quieres, y tu primer oficial la escribe como un estilo, en la lista **Tuyos** de **Estilo**.
-  **Quitar** aparece mientras está elegido uno de tus propios estilos, y lo saca de la lista.
+  **Quitar** aparece mientras está elegido uno de tus propios estilos. Primero pregunta en la misma fila: solo el **Quitar** que está junto a **Cancelar** saca el estilo de la lista.
   Tus estilos también están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo reproducía pasa a **Miko Crew**.
 - **Volumen** define qué tan fuerte suena la música.
 - **Pausar cuando no estés**, en una Mac o una PC con Windows, pausa la música mientras tu pantalla está apagada o bloqueada, para que no mantenga despierta tu computadora.
@@ -168,8 +179,29 @@ Consulta [Manuales](/es/runbooks/).
 
 ## Comunidad {#community}
 
-Comunidad tiene la página del proyecto en GitHub.
-Su botón abre la página en tu navegador.
+Comunidad tiene cuatro pestañas y se abre en la última que usaste, hasta que cierras la ventana.
+
+- **Buscar** muestra los manuales y paneles que comparte la gente.
+  Se abre con los más recientes de cada tipo, y **Mostrar los…** abre la lista completa de manuales o de paneles.
+  Escribe en **Buscar un manual o panel** para buscar en las dos listas, con las mejores coincidencias primero.
+  **Orden** pone primero los más recientes, los más agregados o los actualizados recientemente.
+  Cada uno dice, aquí, en su página y en **Míos**, cuántas veces se agregó, o que fueron menos de 10.
+  Cada panel aparece con una imagen suya, que Miko Crew dibuja con datos inventados al compartirlo.
+  Pulsa uno para abrir su página, que dice qué contiene según sus propios archivos: cuándo se usa un manual y quién lo usa, sus habilidades y todos sus archivos, o lo que un panel lee, usa y cambia.
+  La página también tiene sus versiones, su licencia, su repositorio, **Denunciar** y más de la misma persona; el botón para volver o Esc te devuelve a donde estabas en la lista.
+  **Agregar** abre la misma tarjeta que pedírselo a tu primer oficial, y no se agrega nada hasta que pulsas **Agregar** en ella.
+- **Agregados** muestra cada manual y panel que agregaste de otra parte, con **Quitar**, y con **Actualizar** cuando hay una versión más nueva en la lista.
+  Lo que trae la versión nueva, en palabras de quien la hizo, aparece junto a **Actualizar** y en la página del elemento.
+- **Míos** muestra cada manual y panel que creaste, y si cada uno está compartido.
+  Uno compartido dice qué copia cambió desde la última vez que lo compartiste: la tuya, la de GitHub o las dos.
+  **Qué cambió** lo cuenta con las palabras de los informes de tu tripulación y de los cambios en GitHub, y **Guardar para mí** deja un cambio tuyo fuera de las versiones siguientes.
+  **Compartir**, **Compartir versión nueva** y **Retirar** ponen a trabajar a un tripulante, y nada se hace público ni se retira antes de que pulses el botón de su tarjeta.
+  Cuando un tripulante termina un cambio en algo que compartiste, la tarjeta que te lo cuenta también tiene **Compartir versión nueva**; su **Entendido** funciona como siempre.
+  Una versión nueva parte de la copia de GitHub tal como está ahora y agrega lo que cambió en la tuya, así que no deshace el cambio de nadie; su tarjeta dice con palabras qué cambió, qué conserva de GitHub y qué deja fuera.
+  **Incorporar** agrega a tu copia lo que cambió en GitHub, y **Unir ambas** lo hace cuando cambiaron las dos copias.
+  La tarjeta de un tripulante dice con palabras qué hacen esos cambios y si leen o cambian más que antes, y tu copia sigue como está hasta que elijas ahí incorporarlos, o incorporarlos y compartir el resultado como versión nueva.
+- **GitHub** tiene la página del proyecto en GitHub.
+  Su botón abre la página en tu navegador.
 
 - **Miko Crew en GitHub** abre la página del proyecto, donde puedes darle la estrella tú.
   Miko Crew nunca da estrellas por ti.

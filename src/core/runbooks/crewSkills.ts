@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import type { RunbookSkillFiles } from "../../shared/runbooks";
-import { appToolWordsServed, renderAppToolMentions } from "../axi/appToolWords";
+import { renderAppToolMentions } from "../axi/appToolWords";
 import { SkillShelf } from "../session/heldSkills";
 import { skillFolders } from "../session/projectResources";
 
@@ -22,14 +22,12 @@ export class CrewSkills {
   private readonly shelf = new SkillShelf();
 
   serve(text: string, roots: string[]): { skills: RunbookSkillFiles[]; sha: string } {
-    // A skill's text names the app's tools in the words of the session that opens.
-    const words = appToolWordsServed();
     const from = roots.join("\0");
     const skills = once(this.folders, from, () => skillFolders(roots)).map(({ name, dir }) => ({
       name,
-      files: once(this.files, `${words}\0${dir}`, () => this.shelf.share(textFiles(dir))),
+      files: once(this.files, dir, () => this.shelf.share(textFiles(dir))),
     }));
-    const served = createHash("sha256").update(`${words}\0${from}\0\0${text}`).digest("hex");
+    const served = createHash("sha256").update(`${from}\0\0${text}`).digest("hex");
     const sha = once(this.shas, served, () =>
       createHash("sha256").update(JSON.stringify({ text, skills })).digest("hex"),
     );

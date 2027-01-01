@@ -16,7 +16,7 @@ const BODY = [
   "",
   "<details><summary>Diagnostics from the app</summary>",
   "",
-  "- App (this computer): Miko Crew 0.8.6-alpha.23 · alpha · app · en",
+  "- App (this computer): Miko Crew 0.8.6-alpha.23\u2003alpha\u2003app\u2003en",
   "",
   "</details>",
   "",
@@ -135,7 +135,7 @@ describe("a merge past the branch rules' strip", () => {
       "GitHub",
     );
     expect(strip).toContain(
-      '<li data-miko-skip="rule">required checks <span class="miko-muted">· rule set main checks</span></li>',
+      '<li data-miko-skip="rule">required checks\u2003<span class="miko-muted">rule set main checks</span></li>',
     );
     expect(strip).not.toContain('data-miko-skip="check"');
     expect(strip).toContain(
@@ -156,13 +156,13 @@ describe("a merge past the branch rules' strip", () => {
     });
     const strip = inLanguage("de", () => skipRulesStrip(review, "GitHub"));
     expect(strip).toContain(
-      '<div class="miko-call-line" data-miko-call-line>#500 bei 31b7187 · Squash · überspringt</div>',
+      '<div class="miko-call-line" data-miko-call-line>#500 bei 31b7187\u2003Squash\u2003überspringt</div>',
     );
     expect(strip).toContain(
-      '<li data-miko-skip="rule">ein Review vor dem Zusammenführen <span class="miko-muted">· Regelsatz main</span></li>',
+      '<li data-miko-skip="rule">ein Review vor dem Zusammenführen\u2003<span class="miko-muted">Regelsatz main</span></li>',
     );
     expect(strip).toContain(
-      '<li data-miko-skip="rule">erforderliche Überprüfungen <span class="miko-muted">· Regelsatz main</span></li>',
+      '<li data-miko-skip="rule">erforderliche Überprüfungen\u2003<span class="miko-muted">Regelsatz main</span></li>',
     );
   });
 
@@ -177,7 +177,7 @@ describe("a merge past the branch rules' strip", () => {
       ),
     );
     expect(strip).toContain(
-      '<li data-miko-skip="rule">required checks <span class="miko-muted">· Regelsatz main</span></li>',
+      '<li data-miko-skip="rule">required checks\u2003<span class="miko-muted">Regelsatz main</span></li>',
     );
   });
 });

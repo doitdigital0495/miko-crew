@@ -8,6 +8,8 @@ import {
 } from "@shared/keyboard";
 import { openStyleList } from "../ambient/styleList";
 import { anyCallOn, endCall, startCall, toggleMute } from "../call/callController";
+import { callElsewhere, endOtherCall } from "../call/callElsewhere";
+import { captureDesk, useCapture } from "../capture/windowCapture";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -18,8 +20,8 @@ import {
   stepCardCursorQuestion,
 } from "../cards/cardVisual";
 import { CARD_BUTTONS } from "../cards/footerLift";
+import { MENU_CHEVRON } from "../cards/MenuSplit";
 import { askQuestionStep } from "../cards/questionEvent";
-import { REVIEW_MODEL_CHEVRON } from "../cards/ReviewModelSplit";
 import { SHOWN_CARD_SHARE, shareShownCard } from "../cards/share/CardShareMenu";
 import { SHOWN_CARD_LINK_INPUT, showShownCardLinkInput } from "../cards/share/LinkInputPanel";
 import {
@@ -36,12 +38,14 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
 import { callFromOverlay } from "../overlay/overlayCall";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { phoneCommand } from "../phone/phoneCommands";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
 import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { budgetSheetField, offersBudget, openBudgetSheet } from "../settings/BudgetSheet";
+import { showCommunityTab } from "../settings/communityTabs";
 import { DECISIONS_ITEM, DECISIONS_LANDING } from "../settings/decisionsLanding";
 import { startFirstmateMove } from "../settings/firstmateMove";
 import { HOME_UPDATE_CHECK, HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
@@ -60,6 +64,7 @@ import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
+import { pressInterrupt } from "./interrupt";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
@@ -200,9 +205,21 @@ const moveComputerButton = (entryId: string) =>
 /** The shown record's Model value, a button where its model menu may switch the task. */
 const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
 
-/** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
-const reviewModelChevron = (entryId: string) =>
-  shownPart(entryId, `[${REVIEW_MODEL_CHEVRON}]:enabled`);
+/** The chevron the command opens on the shown card's buttons (`MenuSplit`), while its press can wait. */
+const menuChevronOf =
+  (command: "cards.review-model" | "cards.build-settings") => (entryId: string) =>
+    shownPart(entryId, `[${MENU_CHEVRON}="${command}"]:enabled`);
+const cardMenuChevron = menuChevronOf("cards.review-model");
+const buildMenuChevron = menuChevronOf("cards.build-settings");
+
+/** Opens a button's menu, never closes it: a second press leaves it open. */
+const openMenu = (chevron: HTMLElement) => {
+  if (chevron.getAttribute("aria-expanded") !== "true") chevron.click();
+};
+
+/** The shown card's Clear beside the picks brought over (`BroughtOver`). */
+const clearBroughtOver = (entryId: string) =>
+  shownPart(entryId, "[data-card-brought-over] button:enabled");
 
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
@@ -238,6 +255,12 @@ const threadJumpButton = (entryId: string) => shownPart(entryId, "[data-thread-j
 const soundToggle = (entryId: string) =>
   shownPart(entryId, "[data-card-sound] button[data-sound-toggle]:not(:disabled)");
 
+/** The shown card's camera and microphone row (../cards/CardCapture). */
+const captureAllow = (entryId: string) =>
+  shownPart(entryId, "[data-card-capture] button[data-capture-allow]");
+const captureNotNow = (entryId: string) =>
+  shownPart(entryId, "[data-card-capture] button[data-capture-not-now]");
+
 /**
  * The shown card's Done or Got it, or on the resting list the lit row's
  * check (docs/renderer.md, "The list view"), which presses the same note.
@@ -252,6 +275,10 @@ function litListRowPart(entryId: string, selector: string): HTMLElement | null {
   );
   return part && available(part) ? part : null;
 }
+
+/** The shown note's first Share new version still to press (docs/listing-share.md, "Offered when a change is finished"). */
+const shareVersionButton = (entryId: string) =>
+  shownPart(entryId, "button[data-card-share-version]:not(:disabled)");
 
 /** The shown decision's way to say no (INF-3108): the app's Decline or the author's own. */
 const declineButton = (entryId: string) =>
@@ -388,8 +415,8 @@ function searchField(): HTMLElement | null {
 }
 
 /**
- * Opens command search: on every row, or on open cards or Settings' rows
- * alone (`only`), its field starting with `words`, such as those typed into
+ * Opens command search: on every row, or on open cards, the shown card's
+ * sections or Settings' rows alone (`only`), its field starting with `words`, such as those typed into
  * Settings' own search field.
  */
 export function openCommandSearch(only: CommandSearchOnly = null, words = ""): void {
@@ -490,6 +517,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
+  "cards.show-section": () => openCommandSearch("sections"),
   "settings.find": () => openCommandSearch("settings"),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
@@ -511,6 +539,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.minimize-all": () => toggleCardsAside(useShellStore.getState()),
   "cards.done": (via) =>
     toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
+  "cards.share-version": (via) =>
+    toShownPart(shareVersionButton, (button) =>
+      pressForCommand(button, "cards.share-version", via),
+    ),
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
@@ -555,6 +587,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.capture-allow": (via) =>
+    toShownPart(captureAllow, (button) => pressForCommand(button, "cards.capture-allow", via)),
+  "cards.capture-not-now": () => toShownPart(captureNotNow, (button) => button.click()),
+  "cards.capture-stop": () => captureDesk().end(),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -575,11 +611,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
   "task.switch-model": () => toShownPart(modelMenuButton, (button) => button.click()),
-  // Opens the menu, never closes it: a second press leaves it open.
-  "cards.review-model": () =>
-    toShownPart(reviewModelChevron, (button) => {
-      if (button.getAttribute("aria-expanded") !== "true") button.click();
-    }),
+  "cards.review-model": () => toShownPart(cardMenuChevron, openMenu),
+  "cards.clear-brought-over": () => toShownPart(clearBroughtOver, (button) => button.click()),
+  "cards.build-settings": () => toShownPart(buildMenuChevron, openMenu),
   // The click itself: the one confirm opens with focus on Cancel.
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
@@ -618,7 +652,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "call.toggle": () => {
     if (anyCallOn()) endCall();
-    else callFirstMate();
+    else if (!endOtherCall()) callFirstMate();
   },
   "call.mute": () => toggleMute(),
   "firstmate.reply": () => {
@@ -626,9 +660,16 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (s.view !== "home") s.setView("home");
     s.showView("conversation");
   },
+  "firstmate.interrupt": pressInterrupt,
   "message.take-back": () => void useShellStore.getState().takeBackLast(),
   "settings.runbooks": () => openSettingsAt("runbooks", "[data-runbooks] button"),
-  "settings.community": () => openSettingsAt("community", "[data-community] button"),
+  "settings.community": () => {
+    showCommunityTab("find");
+    openSettingsAt(
+      "community",
+      '[data-community-panel="find"]:not([hidden]) [data-community-find]',
+    );
+  },
   "runbooks.open-folder": () =>
     openSettingsAt("runbooks", "[data-runbooks-open-folder]", (button) => button.click()),
   "settings.usage": openUsage,
@@ -829,10 +870,15 @@ export function openLiveVoiceModels(): void {
   openSettingsAt("subscriptions", LIVE_VOICE_LANDING);
 }
 
-/** The menu on Live voice's Google row, where a kept Gemini key is replaced or removed; Secrets' row opens it. */
+/** The menu on Live voice's Google or OpenAI row, where a kept key is replaced or removed; Secrets' row opens it. */
 export function openLiveVoiceKey(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
   openSettingsAt("subscriptions", LIVE_VOICE_KEY_MENU);
+}
+
+/** Settings → Intelligence at the first custom API connection's menu, from a kept key on Secrets. */
+export function openCustomApis(): void {
+  openSettingsAt("subscriptions", '[data-custom-api-row] [aria-haspopup="menu"]');
 }
 
 /**
@@ -865,6 +911,7 @@ function windowFacts(s: ShellState): WindowFacts {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     dialogOpen: modalOpen(),
     onCall: anyCallOn(),
+    callElsewhere: callElsewhere() !== null,
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     browserPointAt: (() => {
@@ -873,9 +920,17 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     cardFinding: useCardFind.getState().open,
     cardBodyShown: shownBodyFrame() !== null,
+    answersToSend: (() => {
+      const entry = shownEntry(useShellStore.getState());
+      return entry !== undefined && shownPart(entry.id, "[data-card-send-answers]") !== null;
+    })(),
     answerDoneReady: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && answerDoneButton(id) !== null;
+    })(),
+    shareVersionReady: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && shareVersionButton(id) !== null;
     })(),
     shareReady: document.querySelector(SHOWN_CARD_SHARE) !== null,
     linkInputReady: document.querySelector(SHOWN_CARD_LINK_INPUT) !== null,
@@ -907,6 +962,15 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && threadJumpButton(id) !== null;
     })(),
+    captureAllow: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && captureAllow(id) !== null;
+    })(),
+    captureNotNow: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && captureNotNow(id) !== null;
+    })(),
+    captureOn: useCapture.getState().on !== null,
     soundStrip: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
@@ -919,9 +983,17 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && modelMenuButton(id) !== null;
     })(),
+    cardsBroughtOver: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && clearBroughtOver(id) !== null;
+    })(),
     cardsReviewModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
-      return !!id && reviewModelChevron(id) !== null;
+      return !!id && cardMenuChevron(id) !== null;
+    })(),
+    cardsBuildSettings: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && buildMenuChevron(id) !== null;
     })(),
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
@@ -1047,6 +1119,8 @@ export function focusPanelCard(entryId: string): void {
  */
 export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: CommandVia): boolean {
   if (windowCommandRefusal(id) !== null) return false;
+  const onPhone = phoneCommand(id);
+  if (onPhone !== "window") return onPhone === "done";
   if (isPanelCommandId(id)) runPanelCommand(pluginHost, id, focusPanelCard);
   else if (isShellCommand(id)) SHELL_COMMANDS[id](via);
   else void window.mikocrew.keyboard.run(id).catch(() => {});

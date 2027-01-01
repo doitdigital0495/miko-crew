@@ -20,6 +20,7 @@ import {
   SECRETS_WORDS,
 } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import {
@@ -31,7 +32,12 @@ import {
 } from "./linkedCredential";
 import { regionShot } from "./pictures";
 import { savedText } from "./savedText";
-import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import {
+  launchSecrets,
+  type SecretsJourneyGlobal,
+  secretsArea,
+  secretsStatus,
+} from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
@@ -152,18 +158,21 @@ esac
     );
     chmodSync(script, 0o755);
 
-    const { shell, ref } = await app.evaluate(async (_electron, task) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-      services.tasks.create({ ...task, prompt: task.title, repoId: null });
-      const view = await services.secrets.view();
-      const linked = view.entries.find((e) => e.linked !== undefined);
-      if (!linked) throw new Error("Expected linked secret entry.");
-      const granted = services.taskCommands.grant("secret-op-proof", {
-        secrets: services.secrets.commandFor({ task: task.id }),
-      });
-      return { shell: granted, ref: linked.ref };
-    }, TASK);
+    const { shell, ref } = await app.evaluate(
+      async (_electron, task) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+          if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+          services.tasks.create({ ...task, prompt: task.title, repoId: null });
+          const view = await services.secrets.view();
+          const linked = view.entries.find((e) => e.linked !== undefined);
+          if (!linked) throw new Error("Expected linked secret entry.");
+          const granted = services.taskCommands.grant("secret-op-proof", {
+            secrets: services.secrets.commandFor({ task: task.id }),
+          });
+          return { shell: granted, ref: linked.ref };
+        }),
+      TASK,
+    );
     const [bin] = shell.path;
     if (!bin) throw new Error("No command bin folder.");
     const cmdEnv = { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") };
@@ -186,12 +195,9 @@ esac
     );
     const parsed1 = decode(req1.stdout) as { receipt: { request: string; state: string } };
     expect(parsed1.receipt.state).toBe("waiting");
-    const useCard1 = shownCard(
-      page,
-      SECRET_APPROVAL_CARD_WORDS.titleProgram(["Grafana token"], "check-op.sh"),
-    );
+    const useCard1 = shownCard(page, askTitle.secret(TASK.title, "Grafana token"));
     await expect(useCard1).toBeVisible();
-    await useCard1.getByRole("button", { name: "Only this time" }).click();
+    await pressAllow(useCard1, "once");
     await expect(useCard1).toHaveCount(0);
 
     await expect
@@ -226,12 +232,9 @@ esac
       { cwd: project, env: cmdEnv, encoding: "utf8" },
     );
     const parsed2 = decode(req2.stdout) as { receipt: { request: string; state: string } };
-    const useCard2 = shownCard(
-      page,
-      SECRET_APPROVAL_CARD_WORDS.titleProgram(["Grafana token"], "check-op.sh"),
-    );
+    const useCard2 = shownCard(page, askTitle.secret(TASK.title, "Grafana token"));
     await expect(useCard2).toBeVisible();
-    await useCard2.getByRole("button", { name: "Only this time" }).click();
+    await pressAllow(useCard2, "once");
     await expect(useCard2).toHaveCount(0);
 
     await expect
@@ -276,12 +279,9 @@ esac
       { cwd: project, env: cmdEnv, encoding: "utf8" },
     );
     const parsed3 = decode(req3.stdout) as { receipt: { request: string; state: string } };
-    const useCard3 = shownCard(
-      page,
-      SECRET_APPROVAL_CARD_WORDS.titleProgram(["Grafana token"], "check-op.sh"),
-    );
+    const useCard3 = shownCard(page, askTitle.secret(TASK.title, "Grafana token"));
     await expect(useCard3).toBeVisible();
-    await useCard3.getByRole("button", { name: "Only this time" }).click();
+    await pressAllow(useCard3, "once");
     await expect(useCard3).toHaveCount(0);
     await expect
       .poll(async () => {
@@ -295,14 +295,17 @@ esac
       .toEqual({ request: parsed3.receipt.request, state: "completed", exitCode: 22 });
 
     // 4. Crew ask card: Choose from 1Password using pasted op:// reference.
-    await app.evaluate(async (_electron, taskId) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      await services.secrets.askToKeep(taskId, {
-        id: "ask-op-1",
-        reason: "Need metrics API key",
-        secrets: [{ name: "Metrics API key", place: "Staging" }],
-      });
-    }, TASK.id);
+    await app.evaluate(
+      async (_electron, taskId) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+          await services.secrets.askToKeep(taskId, {
+            id: "ask-op-1",
+            reason: "Need metrics API key",
+            secrets: [{ name: "Metrics API key", place: "Staging" }],
+          });
+        }),
+      TASK.id,
+    );
     const askFieldset = page.locator("[data-secret-ask]").first();
     await expect(askFieldset).toBeVisible();
     await askFieldset.locator('[data-secret-ask-op="s1"]').click();
@@ -385,13 +388,15 @@ test("a linked credential comes back from an encrypted backup on a new home and 
     await connectAccount(first);
     const ref = await linkCredential(first);
     await first.app.evaluate(async (_electron, { label, value }) => {
-      await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put({
-        label,
-        environment: "",
-        value,
-        expectedVersion: 0,
-        expectedRevision: null,
-      });
+      await (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+        services.secrets.put({
+          label,
+          environment: "",
+          value,
+          expectedVersion: 0,
+          expectedRevision: null,
+        }),
+      );
     }, stored);
     await runFromSearch(first.app, first.page, "settings.secrets");
     await expect(row(first, LINKED.label)).toBeVisible();
@@ -401,7 +406,7 @@ test("a linked credential comes back from an encrypted backup on a new home and 
       recovery(first).getByRole("button", { name: SECRETS_RECOVERY_WORDS.saveButton, exact: true }),
       "Enter",
     );
-    await expect(settingsSection(first.page, "secrets").getByRole("status")).toHaveText(
+    await expect(secretsStatus(settingsSection(first.page, "secrets"))).toHaveText(
       SECRETS_RECOVERY_WORDS.save.saved,
     );
     const files = await first.app.evaluate(
@@ -424,7 +429,7 @@ test("a linked credential comes back from an encrypted backup on a new home and 
       }),
       "Enter",
     );
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
     await pressKey(section.locator("[data-secrets-management-back]"), "Enter");
     await expect(row(second, stored.label)).toBeVisible();
     await regionShot(section, test.info().outputPath("restored-secrets.png"));
@@ -483,14 +488,17 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
   const { app, page, userDataDir } = launched;
   try {
     await connectAccount(launched);
-    const shell = await app.evaluate(async (_electron, task) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-      services.tasks.create({ ...task, prompt: task.title, repoId: null });
-      return services.taskCommands.grant("secret-op-find", {
-        secrets: services.secrets.commandFor({ task: task.id }),
-      });
-    }, TASK);
+    const shell = await app.evaluate(
+      async (_electron, task) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) => {
+          if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+          services.tasks.create({ ...task, prompt: task.title, repoId: null });
+          return services.taskCommands.grant("secret-op-find", {
+            secrets: services.secrets.commandFor({ task: task.id }),
+          });
+        }),
+      TASK,
+    );
     const [bin] = shell.path;
     if (!bin) throw new Error("No command bin folder.");
     const env = { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") };
@@ -541,12 +549,9 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
       expect(asked.receipt.state).toBe("waiting");
       return asked.receipt.request;
     };
-    const use = async (id: string, choice: string) => {
+    const use = async (id: string, choice: "deny" | "once") => {
       const request = await ask(id);
-      const title = SECRET_APPROVAL_CARD_WORDS.titleProgram(
-        [LINKED.target.itemName],
-        "check-found.sh",
-      );
+      const title = askTitle.secret(TASK.title, LINKED.target.itemName);
       const card = shownCard(page, title);
       await expect(cardBody(page, title).locator("body")).toContainText(
         SECRET_APPROVAL_CARD_WORDS.fromOnePassword(
@@ -555,15 +560,16 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
           LINKED.target.fieldName,
         ),
       );
-      await card.getByRole("button", { name: choice, exact: true }).click();
+      if (choice === "once") await pressAllow(card, choice);
+      else await card.getByRole("button", { name: SECRETS_WORDS.deny, exact: true }).click();
       await expect(card).toHaveCount(0);
       return request;
     };
 
-    await use("found-refused", SECRETS_WORDS.deny);
+    await use("found-refused", "deny");
     await expect.poll(linked).toBe(0);
 
-    const allowed = await use("found-allowed", SECRETS_WORDS.once);
+    const allowed = await use("found-allowed", "once");
     await expect
       .poll(async () => (await run<{ receipt: object }>("status", allowed)).receipt)
       .toEqual({ request: allowed, state: "completed", exitCode: 11 });

@@ -173,7 +173,7 @@ internal fun trailingSide() = if (LocalLayoutDirection.current == LayoutDirectio
  * line beside Done goes under it, across the whole head, for up to three lines, since a log's file name has no set length.
  */
 @Composable
-internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneMessages.`phoneCommonDone`()) {
+internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneMessages.`phoneCommonDone`(), doneTag: String = "viewer-done") {
     val palette = LocalPalette.current
     Layout(
         content = {
@@ -182,7 +182,7 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
                 modifier = Modifier.testTag("viewer-title"),
             )
             Box(
-                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clickable(role = Role.Button, onClick = onDone).testTag("viewer-done"),
+                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clickable(role = Role.Button, onClick = onDone).testTag(doneTag),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(done, style = PhoneFonts.headline, color = palette.accent, modifier = Modifier.padding(horizontal = PhoneTheme.space2))
@@ -355,7 +355,7 @@ private fun PassiveCardMedia(source: String, alt: String, assets: PhoneCardAsset
 private fun css(color: Color) = "rgb(${(color.red * 255).roundToInt()},${(color.green * 255).roundToInt()},${(color.blue * 255).roundToInt()})"
 
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
-private class PassiveMediaView(context: Context, private val assets: PhoneCardAssets, private val zoom: CardMediaZoom?) : WebView(context) {
+internal class PassiveMediaView(context: Context, private val assets: PhoneCardAssets, private val zoom: CardMediaZoom?) : ClippedWebView(context) {
     var close: () -> Unit = {}
     private val loading = SupervisorJob()
     private val scope = CoroutineScope(loading + Dispatchers.Main)

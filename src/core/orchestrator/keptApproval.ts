@@ -32,12 +32,12 @@ import {
   keptApprovalEndedSaid,
   outstandingGuidance,
   putInFront,
-  retryAfter,
   samePullTarget,
   standingAuthorization,
   taskPull,
 } from "./mergeAuthorization";
 import { approvalOwner } from "./mergeIssuerWords";
+import { retryAfter } from "./mergeWaits";
 import { publicationRepo } from "./publicationRepo";
 import { carryReplaced } from "./replacedApprovals";
 import { readingBasesOf } from "./reviewCarry";
@@ -82,6 +82,9 @@ function waitOf(result: SettleOutcome, undecided: boolean): MergeWait {
     case "host-removed":
     case "host-held":
     case "questions":
+    case "decisions":
+    case "continuation":
+    case "allowance":
       return result.stop;
     default:
       if (result.refusal?.refused === "not-signed-in") return "sign-in";
@@ -303,6 +306,7 @@ export class KeptApproval {
       direction?: MergeAuthorization["direction"];
       questionHead?: string;
       fromWords?: true;
+      withoutApproval?: true;
     } = {},
   ): "standing" | "queued" | undefined {
     if (declared.issuer === "direction" && !DIRECTIONS_DECIDE_MERGES) return undefined;
@@ -334,8 +338,7 @@ export class KeptApproval {
       const other = beside && changePart(record, beside.target.prNumber);
       if (authorization.issuer === "direction" && authorization.direction) {
         const id = `d:${authorization.direction.id}`;
-        const { words } = authorization.direction;
-        const source = saidPart("mergeDirectionSource", { id, words });
+        const source = saidPart("mergeDirectionSource", { id });
         return other !== undefined
           ? said("recordNoteMergeApprovedDirectionBeside", { source, head, other })
           : said("recordNoteMergeApprovedDirection", { source, head });
@@ -534,6 +537,7 @@ export class KeptApproval {
     ended: MergeAuthorization,
     why: string | SaidPart,
     drop: (item: MergeAuthorization) => boolean = () => true,
+    directionRevision?: number,
   ): void {
     const record = this.host.tasks.get(taskId);
     const dropped = ended.queued?.filter(drop) ?? [];
@@ -548,6 +552,9 @@ export class KeptApproval {
       },
     });
     if (TaskService.isClosed(record)) return;
+    for (const item of dropped)
+      if (item.issuer !== "captain")
+        this.host.appApprovalEnded?.(taskId, item, why, directionRevision);
     const names = dropped.map((item) => changeName(record, item.target.prNumber)).join(", ");
     this.host.tasks.note(taskId, said("recordNoteMergeQueuedEndedToo", { names, why }), {
       news: true,
@@ -602,6 +609,7 @@ export class KeptApproval {
       direction?: MergeAuthorization["direction"];
       questionHead?: string;
       fromWords?: true;
+      withoutApproval?: true;
     } = {},
   ): MergeAuthorization | undefined {
     const repo = record.repoId ? this.host.repos.get(record.repoId) : undefined;
@@ -685,6 +693,7 @@ export class KeptApproval {
       ...(declared.questionHead ? { questionHead: declared.questionHead } : {}),
       ...(declared.direction ? { direction: declared.direction } : {}),
       ...(declared.fromWords ? { fromWords: true } : {}),
+      ...(declared.withoutApproval ? { withoutApproval: true } : {}),
       ...(handoff && shown?.afterDraft ? { afterDraft: shown.afterDraft } : {}),
       at: now,
       card: {
@@ -763,12 +772,23 @@ export class KeptApproval {
    * stops before it sends anything. Only `options.holds` holds the task's
    * merge for the captain. `options.newerVersion` keeps that a version the
    * direction has not answered ended it (`MergeAuthorization.newerVersion`).
+   * An approval the app gave itself that is revoked, or invalidated with
+   * `options.givesBack` while its version is still the one on offer, leaves
+   * the merge to the captain on the card it was taken from
+   * (`appApprovalEnded`); any other end brings a new card or none.
+   * `options.directionRevision` is the revision read of the one direction `why` names.
    */
   endAuthorization(
     taskId: string,
     status: "revoked" | "invalidated" | "superseded",
     why: string | SaidPart,
-    options: { holds?: boolean; feed?: boolean; newerVersion?: boolean } = {},
+    options: {
+      holds?: boolean;
+      feed?: boolean;
+      newerVersion?: boolean;
+      givesBack?: boolean;
+      directionRevision?: number;
+    } = {},
   ): boolean {
     const record = this.host.tasks.get(taskId);
     const authorization = standingAuthorization(record?.delivery);
@@ -788,7 +808,7 @@ export class KeptApproval {
     // An approval of another pull request waiting behind it stands next,
     // unless this end ends it too (INF-2746, `endsWith`).
     const drop = endsWith(ended);
-    if (drop) this.dropQueued(taskId, ended, why, drop);
+    if (drop) this.dropQueued(taskId, ended, why, drop, options.directionRevision);
     if (this.host.tasks.get(taskId)?.delivery?.mergeAuthorization?.queued?.length)
       this.locks.retryWhenFree(taskId);
     if (!TaskService.isClosed(record)) {
@@ -796,6 +816,11 @@ export class KeptApproval {
         news: true,
         feed: options.feed ?? false,
       });
+      if (
+        authorization.issuer !== "captain" &&
+        (status === "revoked" || (status === "invalidated" && options.givesBack))
+      )
+        this.host.appApprovalEnded?.(taskId, ended, why, options.directionRevision);
     }
     return true;
   }
@@ -980,6 +1005,7 @@ export class KeptApproval {
       head,
       approval: authorization.id,
       issuer: authorization.issuer,
+      ...(authorization.withoutApproval ? { withoutApproval: true } : {}),
       prNumber: authorization.target.prNumber,
       unattended,
       approvedAt: authorization.at,

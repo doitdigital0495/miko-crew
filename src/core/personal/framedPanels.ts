@@ -6,6 +6,7 @@ import {
   type PluginCapabilities,
 } from "@shared/plugins/manifest";
 import { checkPluginTree } from "../plugins/installTree";
+import type { ParsedFiles } from "./compiler";
 
 /*
  * The panels the panel service serves as added panels are
@@ -15,11 +16,14 @@ import { checkPluginTree } from "../plugins/installTree";
  * is checked the way the installer checks one and compiled for the frame
  * realm.
  */
-/** One plugin the captain added, as its record says: its name and what he agreed to. */
+/** One plugin the captain added, as its record says: its maker and what he agreed to. */
 export type InstalledPluginEntry = {
   id: string;
-  name: string;
+  /** Null for a folder's panel that names no maker, which is titled as the captain's own. */
+  name: string | null;
   capabilities: PluginCapabilities;
+  /** Added from a folder of the captain's computer, so its manifest may name no maker or version. */
+  fromFolder: boolean;
 };
 
 export type InstalledRoot = {
@@ -35,11 +39,12 @@ export type InstalledRoot = {
    */
   runbooks?: () => RunbookPanelEntry[];
   /**
-   * Added panels the administrator policy keeps from serving, since it no
-   * longer allows where they came from (`allowedInstallSources`): never
-   * mounted, only listed so they can be removed. Absent, none.
+   * Added panels kept from serving, by an administrator policy that no
+   * longer allows where they came from (`allowedInstallSources`) or, with
+   * `stopped`, by a harmful withdrawal: never mounted, only listed so they
+   * can be removed. Absent, none.
    */
-  blocked?: () => { id: string; name: string }[];
+  blocked?: () => { id: string; name: string | null; stopped?: true }[];
 };
 
 /**
@@ -63,6 +68,20 @@ export type RunbookPanelEntry = {
   project?: { id: string; name: string };
   /** A newer version of it asks for more than agreed; its status mark offers Allow. */
   asksMore?: true;
+};
+
+/** One panel served as an added one, whichever of the lists above names it. */
+export type FramedPanel = {
+  id: string;
+  /** Where its saved data is kept, when not under its own id. */
+  slice?: string;
+  dir: string;
+  /** Its owner word: its maker, its runbook's name or its project's; null when it names no maker. */
+  by: string | null;
+  runbook: string | null;
+  project?: { id: string; name: string };
+  asksMore?: true;
+  fromFolder?: boolean;
 };
 
 /** What a served-as-added panel may be served (`checkFramed`). */
@@ -109,9 +128,10 @@ export type FramedCheck = {
  * nothing.
  */
 export async function checkFramed(
-  panel: { id: string; dir: string; runbook: string | null; project?: boolean },
+  panel: FramedPanel,
   grants: FramedGrants,
   cacheRoot: string,
+  parsed?: ParsedFiles,
 ): Promise<FramedCheck> {
   const result: FramedCheck = {
     manifest: {},
@@ -125,6 +145,8 @@ export async function checkFramed(
   const checked = await checkPluginTree(panel.dir, panel.id, cacheRoot, {
     inRunbook: panel.runbook !== null && !panel.project,
     ...(panel.project ? { inProject: true } : {}),
+    ...(panel.fromFolder ? { fromFolder: true } : {}),
+    ...(parsed ? { parsed } : {}),
   });
   if ("refusal" in checked) {
     result.error = { stage: "manifest", message: `${panel.id}: ${checked.refusal}` };

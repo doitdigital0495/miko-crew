@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { type ElectronApplication, expect, type TestInfo, test } from "@playwright/test";
 import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { TASK_BROWSER_PAGE } from "../../src/shared/taskBrowser";
+import { importMetaOf } from "../helpers/cjsBundle";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite, pageSays } from "./taskBrowser";
@@ -104,6 +105,7 @@ async function withActions(
     bundle: true,
     platform: "node",
     format: "cjs",
+    define: importMetaOf(bundle),
     external: ["electron"],
     tsconfig: "tsconfig.node.json",
     outfile: bundle,

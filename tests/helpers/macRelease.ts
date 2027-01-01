@@ -10,7 +10,7 @@ import { BUILDS_FILE } from "../../src/core/update/releaseBuilds";
 import { PUBLIC_RELEASE_NAMES } from "../../src/core/update/releaseSource";
 import { buildDownloadUrl, publicTagFor } from "../../src/core/update/updateChannels";
 import { writeNodeStandIn } from "./nodeStandIn";
-import { scratchDir } from "./scratchDirs";
+import { plainPath, scratchDir } from "./scratchDirs";
 
 /** INF-322: a real zip, SHA-256 and HTTPS release, with no public connection.
  * The SSH fixture substitutes only the release address; curl, TLS, checksum,
@@ -164,7 +164,9 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
         return [];
       }
     },
-    programs: { "/usr/bin/codesign": verifier },
+    /** The stand-in codesign's path, for a check that takes a program rather than shell text. */
+    verifier,
+    programs: { "/usr/bin/codesign": plainPath(verifier) },
     downloads: { [publicUrl]: `https://127.0.0.1:${address.port}/redirect` },
     proxy: `http://127.0.0.1:${tunnelAt.port}`,
     mode: (value: typeof mode) => {

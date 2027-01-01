@@ -12,6 +12,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { readInMain } from "./mainProcess";
 import { expandDock, nowRow, openGroup, pressRow } from "./rails";
+import { joinByLink } from "./replacedPage";
 import { shownCard } from "./stack";
 
 /**
@@ -261,9 +262,7 @@ test("a paired window offers no Run over SSH for a step on the first mate's comp
       },
     });
     apps.push(view);
-    await view.page.evaluate((link) => {
-      void window.mikocrew.devices.join(link);
-    }, invite.link);
+    await joinByLink(view.page, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",

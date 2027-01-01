@@ -9,28 +9,24 @@ export const PRIVACY_POLICY_PAGE = `${BRAND_REPOSITORY_PAGE}/blob/main/PRIVACY.m
 /** Where a person gets the app for their computer, which the phone's first screen names. */
 export const DOWNLOADS_PAGE = BRAND_RELEASE_PAGE;
 /**
- * Miko Crew for iPhone and iPad on the App Store: About in the iPhone's Settings opens it, the desktop's phone panel
- * draws it as a code for the phone's camera, and `infinitary link --phone` prints it. The address names no country, so
- * Apple sends each visitor to their own country's store.
+ * Miko Crew for iPhone and iPad on the App Store, which About in the iPhone's Settings opens. The address names no
+ * country, so Apple sends each visitor to their own country's store.
  */
 export const APP_STORE_PAGE = "https://apps.apple.com/app/infinitary/id6838484382";
 /**
- * Miko Crew for Android phones on Google Play, which the desktop's phone panel draws beside the App Store's code and
- * `infinitary link --phone` prints. It stays null until the listing is live, since a code for an app Google Play does
- * not list opens its "not found" page; the listing's address is `https://play.google.com/store/apps/details?id=` and
- * the Android app's package name.
+ * Where a phone gets Miko Crew, which the desktop's phone panel draws as its one code and `infinitary link --phone`
+ * prints. The fork has no page of its own that sends each phone to its store, so this is the App Store's; an Android
+ * phone gets its app from the release page (docs/fork-brand.md, "Service addresses and rollbacks").
  */
-export const GOOGLE_PLAY_PAGE: string | null = null;
-
-/** Where each phone gets Miko Crew, in the order the phone panel and the link command show them. */
-export function phoneAppStores(
-  googlePlay: string | null = GOOGLE_PLAY_PAGE,
-): readonly { store: "app-store" | "google-play"; page: string }[] {
-  return [
-    { store: "app-store", page: APP_STORE_PAGE },
-    ...(googlePlay ? [{ store: "google-play" as const, page: googlePlay }] : []),
-  ];
-}
+export const GET_APP_PAGE: string = APP_STORE_PAGE;
+/**
+ * Miko Crew for Android phones on Google Play. The address names no country or language, so Google Play shows each
+ * visitor their own.
+ */
+export const GOOGLE_PLAY_PAGE =
+  "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
+/** Where a person asks for help: the fork's own issues, never the project it was made from (docs/fork-brand.md, "Links"). */
+export const HELP_ADDRESS = `${BRAND_REPOSITORY_PAGE}/issues`;
 /**
  * A page of the repository's own docs folder and one of its sections. The pages are English only and name the
  * section by its heading's id.

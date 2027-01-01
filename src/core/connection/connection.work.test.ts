@@ -8,7 +8,7 @@ import { PLACED_WORK_SINCE } from "@shared/contractFeatures";
 import { HOME } from "@shared/deviceNames";
 import type { DeviceGrant } from "@shared/devices";
 import { PROTOCOL_VERSION } from "@shared/ipc";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { ANOTHER_USER, changed, home } from "../../../tests/helpers/connectionHome";
@@ -19,6 +19,7 @@ import {
   type WorkDeviceContact,
 } from "./connection";
 import { FIRST_REQUEST_ID, frameRoom, orderFrameBytes, shortestChannel } from "./orderFrame";
+import { OrderUnansweredError } from "./orderLimits";
 
 /**
  * A version too old to hold a conversation: one minor before `PLACED_WORK_SINCE` while
@@ -51,6 +52,10 @@ async function pausable(
 
 /** The connection and the computers that run work: new work by version, running versions, work requests and the home's own requests to them. */
 describe("the home's connection", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("lets a computer that runs work take new work only on the home's own major", async () => {
     const at = await home({ protocolVersion: "3.2.0" });
     const grant = await at.join("work", "Mini");
@@ -353,6 +358,38 @@ describe("the home's connection", () => {
     const again = await connectClient(joined, { answer });
     expect(restarted.connection.framing?.(joined.deviceId, channel)?.id).toBe(FIRST_REQUEST_ID);
     await again.close();
+  });
+
+  // Outside issue #2549: a computer that stayed in reach and left one request unanswered held
+  // its asker for good, and nothing said which computer it was.
+  it("ends an order a connected computer never answers, by its name, and still takes the next one's answer", async () => {
+    const at = await home({ deviceName: () => "Mini" });
+    const grant = await at.join("work", "Mini");
+    let answerLate: (value: unknown) => void = () => {};
+    const late = new Promise((resolve) => {
+      answerLate = resolve;
+    });
+    const mini = await connectClient(grant, {
+      answer: (channel) => (channel.endsWith("read-allowance") ? late : { read: "now" }),
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const outcome = at.connection
+      .ask(grant.deviceId, "miko:sign-ins:read-allowance", [])
+      .catch((error: unknown) => error);
+    await vi.waitFor(() => expect(mini.asked).toHaveLength(1));
+    await vi.advanceTimersByTimeAsync(2 * 60_000);
+    const error = await outcome;
+    expect(error).toBeInstanceOf(OrderUnansweredError);
+    // Work that waits for a computer to come back would wait for good on this one.
+    expect(error).not.toBeInstanceOf(DeviceOutOfReachError);
+    expect((error as Error).message).toBe(
+      "Mini did not answer within 2 minutes. It may still do what was asked, so check there before trying again.",
+    );
+    answerLate({ read: "too late" });
+    expect(await at.connection.ask(grant.deviceId, "miko:sign-ins:list", [])).toEqual({
+      read: "now",
+    });
+    await mini.close();
   });
 
   it("gives work only to a computer whose version can hold a conversation", async () => {

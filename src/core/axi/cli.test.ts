@@ -179,6 +179,43 @@ describe("the isolated task AXI runtime", () => {
     }
   });
 
+  // INF-19186, "lose no rule": CREWMATE_STOPS_LINE sends a crewmate to `add --help` before it starts a
+  // program that outlives its command, so that help holds what the line no longer says.
+  it("says in stops command help when stops run, where files go and what to stop before waiting", async () => {
+    const tool = stopsAxi("1.0.0", async () => {
+      throw new Error("help must not connect");
+    });
+    for (const argv of [["--help"], ["add", "--help"]]) {
+      process.exitCode = 0;
+      let text = "";
+      await runTaskAxiCli(tool, argv, {
+        write: (chunk) => {
+          text += chunk;
+        },
+      });
+      expect(process.exitCode).toBe(0);
+      const parsed = decode(text) as {
+        description?: string;
+        commands?: { command: string; description: string }[];
+      };
+      const description =
+        argv[0] === "--help"
+          ? parsed.commands?.find((entry) => entry.command === "add")?.description
+          : parsed.description;
+      for (const sentence of [
+        "On task close, the app runs stops newest first, then ends programs still holding your working copy or temp folder.",
+        "Keep disks, PID files and logs in your temp folder where allowed.",
+        "Before waiting on the captain, stop what rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>` (the bare command lists ids).",
+        "A browser server saved with `infinitary-browser-axi open <url> --start` needs no registered stop.",
+      ]) {
+        expect(description, `${argv.join(" ")} missing: ${sentence}`).toContain(sentence);
+      }
+    }
+    expect(CREWMATE_STOPS_LINE).toContain(
+      "Before you start it, read `infinitary-stops-axi add --help`",
+    );
+  });
+
   // INF-9559 piece E (captain approved): infinitary-secrets-axi help carries the
   // ask, place and --how details verbatim alongside its existing description, and CREWMATE_SECRETS_LINE points to it.
   it("carries the moved secrets ask, place and --how sentences verbatim in secrets command help", async () => {
@@ -268,7 +305,7 @@ describe("the isolated task AXI runtime", () => {
       commands?: { command: string; description: string }[];
     };
     expect(parsed.description).toContain(
-      "The line never kills, pauses or slows running work; only cancel stops a run, and only one of this task's own.",
+      "The line never kills, pauses or slows running work; cancel stops only a run of this task's own.",
     );
     const run = parsed.commands?.find((entry) => entry.command === "run")?.description;
     expect(run).toContain("Wait in this computer's line, which this task shows,");

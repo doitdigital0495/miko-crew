@@ -1,5 +1,6 @@
 import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { type SecretsStillLocked, STILL_LOCKED_WORDS } from "./secretsUnlock.ts";
 
 /**
  * The ask card's own words (INF-4239, direction A; INF-5516's plan): Add
@@ -58,14 +59,12 @@ export const SECRET_ASK_CARD_WORDS = {
   },
   /**
    * The warning at the top of a card while storage is locked, which holds
-   * Unlock instead of Save (`still` after an Unlock that left it locked). On a
-   * Mac the Keychain's Allow reads an item once and keeps no trust, so only
-   * Always Allow opens Secrets.
+   * Unlock instead of Save (`still` is what an Unlock that left it locked came to).
    */
-  lock: (still: boolean, mac: boolean) => ({
+  lock: (still: SecretsStillLocked | undefined, mac: boolean) => ({
     title: still ? m.secretsAskStillLockedTitle() : m.secretsAskLockedTitle(),
     how: still
-      ? SECRET_ASK_CARD_WORDS.stillLocked(mac)
+      ? SECRET_ASK_CARD_WORDS.stillLocked(still)
       : mac
         ? m.secretsAskLockedHowMac()
         : m.secretsAskLockedHow(),
@@ -94,8 +93,8 @@ export const SECRET_ASK_CARD_WORDS = {
    * mate's computer has no screen for the store's prompt.
    */
   noScreen: (computer: string) => m.secretsAskNoScreen({ computer }),
-  /** What to do after an Unlock that left storage locked, on the card and in Settings. */
-  stillLocked: (mac: boolean) => (mac ? m.secretsAskStillLockedMac() : m.secretsAskStillLocked()),
+  /** What an Unlock that left storage locked came to and what to do, on the card and in Settings. */
+  stillLocked: (why: SecretsStillLocked): string => STILL_LOCKED_WORDS[why](),
   get recovery() {
     return m.secretsAskRecovery();
   },

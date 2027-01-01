@@ -2,6 +2,7 @@
   "$schema": "../docs-site/public/schemas/project-settings.schema.json",
   "ownPlaceCommands": [
     "pnpm check:changed",
+    "pnpm check:quick",
     "pnpm typecheck",
     "pnpm build",
     "pnpm test",

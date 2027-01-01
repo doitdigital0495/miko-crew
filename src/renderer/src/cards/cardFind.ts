@@ -47,15 +47,15 @@ export const useCardFind = create<CardFindState>(() => ({
 /** The parts of a shown entry that are read, in reading order (a part inside another is read once). */
 const REGIONS = [
   "[data-card-title]",
-  "[data-past-title]",
   "[data-record-title]",
   "[data-card-body]",
   "[data-card-facts]",
   "[data-thread-messages]",
   "[data-crew-log]",
 ].join(",");
-/** Never read: code, a field's value, and the find field itself. */
-const SKIP = "script,style,textarea,select,option,input,noscript,template,[data-card-find]";
+/** Never read: code, a field's value, the find field itself, and what stands with the title in the body's scroller. */
+const SKIP =
+  "script,style,textarea,select,option,input,noscript,template,[data-card-find],[data-card-aside],[data-card-revised],[data-card-asked-row],[data-card-unsafe-data]";
 /** A change of block between two runs of words: a match never runs from one into the next. */
 const BLOCK =
   "p,li,dt,dd,td,th,pre,h1,h2,h3,h4,h5,h6,summary,figcaption,blockquote,legend,label,caption,div,section,article,aside,header,footer,nav,main,figure,details,fieldset,table,tr,ul,ol,dl,button";
@@ -292,7 +292,7 @@ export function bringIntoView(element: Element, top: number, bottom: number): vo
  * after a section in it opens. The frame's height is rounded up to a whole
  * pixel, so a pixel more is allowed.
  */
-function holds(frame: HTMLIFrameElement, box: { top: number; height: number }): boolean {
+export function holds(frame: HTMLIFrameElement, box: { top: number; height: number }): boolean {
   return box.top + box.height <= frame.clientHeight + 1;
 }
 

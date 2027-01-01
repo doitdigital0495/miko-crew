@@ -5,6 +5,10 @@ The source and documentation are under the MIT License (see `LICENSE`, which kee
 This repository is the home for Miko Crew's source, issues, pull requests and releases. Problems with Miko Crew go here, never to Infinitary Labs.
 For a large change, open an issue to discuss it before sending a pull request.
 
+If your idea or pull request adds a model provider or subscription, say whether it runs through Pi or introduces a new agent program (harness) for the project to support.
+Say whether the vendor's terms of service allow the proposed use, and link to the relevant terms or the vendor's written answer.
+If either answer is missing, the crew asks you for it before bringing the proposal to a maintainer.
+
 There is no contributor license agreement: by sending a pull request you agree that your contribution is licensed under the same MIT License as the rest of the project.
 Material that is not your own work keeps the copyright and license information it came with; say in the pull request's description where it comes from.
 
@@ -25,6 +29,7 @@ A pull request adds a release note under `release-notes/changes/` when people us
 - Passing checks never grants merge permission.
 - All UI work follows the design skill under `.claude/skills/miko-crew-design/`.
 - Commit subjects and pull request titles use `type(scope): summary` or `type: summary`, optionally with `!` and a `BREAKING CHANGE` footer. Types are `feat`, `fix`, `chore`, `test`, `refactor`, `docs`, and `perf`; scopes are open-ended. `feat`, `fix` and breaking changes drive release versions, so do not call a fix a feature to force a release.
+- A maintainers' change made for an outside issue names it in its squash message on a line of its own, `Outside-issue: #N`, or `Outside-issue: #N 1 of 2` when more changes must ship first (`docs/outside-intake.md`, "The line in the commit"). Your own pull request needs no such line.
 - A pull request says why it is needed, what changed, what stood before and after, how it was verified, its risks, required actions and unfinished work.
   New pull and merge requests written by the app share the completion card's saved story (`docs/forge.md`, "Saved change stories"): public GitHub and GitLab carry native attachments, while other description hosts carry text and keep media on the card.
   Plain branches and local-only changes keep the same story on their completion card; existing PRs that predate stories keep the five-heading format.
@@ -32,7 +37,9 @@ A pull request adds a release note under `release-notes/changes/` when people us
 
 ## Translations
 
-The maintainers' crew writes every catalog language for each change that adds or rewords English, in the app catalog and on the docs site (`docs/i18n.md`, "Translating").
+The maintainers' crew writes every catalog language for its own changes, in the app catalog and on the docs site (`docs/i18n.md`, "Translating").
+A pull request from outside that adds or rewords English carries every catalog language itself, following that same section and each language's glossary.
+The checks fail while a new message or a docs site page is behind in any of its languages; a reworded message that keeps its old translations can pass them, so the crew asks for those before it reviews the pull request.
 Native speakers are welcome to send corrections as pull requests touching only their language's lines (under `src/shared/i18n/messages/<tag>/` or `docs-site/src/content/docs/<tag>/`) and its glossary (`.claude/skills/miko-crew-design/copy/glossary/<tag>.md`).
 When a correction changes a term in the glossary, update every place that uses that term in the same pull request so the wording stays consistent.
 A new language is welcome as one pull request once its issue is accepted: its catalog folder, its docs site pages and words, its phone strings and its glossary (`docs/i18n.md`, "Adding a language").

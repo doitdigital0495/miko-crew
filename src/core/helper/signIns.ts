@@ -468,10 +468,13 @@ export class SignInHost {
         );
         return { ok: true };
       }
-      case "miko:sign-ins:read-allowance":
+      case "miko:sign-ins:read-allowance": {
+        const [asked] = request as SignInOrderRequest<"miko:sign-ins:read-allowance">;
+        if (asked?.recheck) this.options.accounts.recheckCredits?.();
         // The reading reaches the home as this computer's sign-ins, whole.
         await this.options.accounts.readAllowance("demand");
         return { ok: true };
+      }
       default:
         throw new Error(`${channel} is not a request this computer answers.`);
     }

@@ -1,6 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { ApprovalMode } from "@shared/approvalMode";
-import { INTEGRATION_ASK_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { savedWriteAsks } from "./apiWriteCases";
 import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
@@ -11,7 +10,6 @@ import { promptInput } from "./prompt";
 import {
   GITHUB_MODE_CALLS,
   GITHUB_MODE_MARKER,
-  GITHUB_MODE_REASON,
   GITHUB_PLACE_REPORT_PREFIX,
   GITHUB_TOOL_MODE_MARKER,
   githubCrewMode,
@@ -43,10 +41,13 @@ test.afterEach(async () => {
 });
 
 const [READ, WRITE] = GITHUB_MODE_CALLS;
-const CHANGE_TITLE = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
-
-const titles = (page: Page) =>
-  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
+/** The app's approval cards for an integration's action, which this journey expects none of. */
+const approvalCards = (page: Page) =>
+  page.evaluate(async () =>
+    (await window.mikocrew.cards.list())
+      .filter((card) => card.id.startsWith("integration-ask-"))
+      .map((card) => card.title),
+  );
 
 /** Launch with the GitHub sign-in, set the crew's mode, and Always allow both GitHub actions. */
 async function start(
@@ -133,7 +134,7 @@ test("under Ask first a crewmate's bare integrations command stops at the action
   const { outcome } = await reported(page, GITHUB_MODE_MARKER, GITHUB_PLACE_REPORT_PREFIX);
   expect(github?.requests()).not.toContain(`GET ${READ.path}`);
   expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
-  expect(await titles(page)).not.toContain(CHANGE_TITLE);
+  expect(await approvalCards(page)).toEqual([]);
   expect(outcome).toContain("action gate stopped this call");
 });
 
@@ -170,6 +171,6 @@ for (const mode of ["ask", "auto"] as const) {
     ]);
     expect(savedWriteAsks(userDataDir, id)[0]?.sentAt).toBeUndefined();
     expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
-    expect(await titles(page)).not.toContain(CHANGE_TITLE);
+    expect(await approvalCards(page)).toEqual([]);
   });
 }

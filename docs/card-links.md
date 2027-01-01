@@ -7,7 +7,7 @@ every build reads sharing as closed and sends nothing (`docs/fork-brand.md`,
 "Service addresses and rollbacks").
 The rest of this page describes the feature as the code implements it for a build that has a service.
 
-A card shared as a link opens on the web at `https://share.getinfinitary.com/c/<id>#<key>`.
+A card shared as a link opens on the web at `https://share.getinfinitary.com/c/<id>/<code>#<key>`, or at `/c/<id>#<key>` while the link has no preview of its own ("Preview in posts and chats").
 Whoever has the link sees the card drawn as the app draws it, votes on its options and buttons, and leaves notes on its words, parts and pictures, live with everyone else on the link.
 There are no accounts and no permissions: the link is the access.
 This page owns the web page and the app's side,
@@ -22,6 +22,13 @@ what the page shares with the app is `src/shared/share/` and `src/shared/plugins
 
 The part after `#` is the link's 32-byte key; browsers never send it, so the service never sees it (`src/shared/share/sealing.ts`).
 HKDF-SHA256 turns it into four keys: AES-256-GCM keys for the card, for notes and for the author's shown decision, and an HMAC key for votes.
+A fifth,
+16 bytes under the label `preview`,
+is the code in the link's address (`previewCode`,
+`src/core/cardLinks/linkPreview.ts`);
+it opens the link's preview and nothing else,
+and the page reads the address with or without it (`readShareLink`,
+`src/shared/share/sharedCard.ts`).
 The page reads the sealed card (`GET /v1/links/:id/card`),
 opens it with the card key and checks it against `sharedCardSchema` (`src/shared/share/sharedCard.ts`):
 the card's title,
@@ -43,6 +50,10 @@ The card is a stranger's page.
 It runs in an `<iframe sandbox="allow-scripts">` loaded from a second address,
 `https://share-frame.getinfinitary.com/frame.html`,
 whose only job is to write the document the page hands it (`src/share-page/frame.html`).
+It asks for that document only once it has loaded itself:
+a document written while Firefox still reads `frame.html` hears `DOMContentLoaded` twice,
+so the card's vote script would start twice and list a select's options twice.
+A late end of `frame.html` therefore delays the card instead.
 The page builds that document with the app's own `buildFrameDocument` and bridge,
 so the card draws exactly as in the app,
 under the policy `shareFrameCsp` (`src/shared/share/shareFrame.ts`):
@@ -148,6 +159,7 @@ Every browser then clicks only what holds both ends of the press, or nothing, so
 
 - **On the card.**
   A press let go where its option, chart mark or line button stood acts on that one, once, and the browser's own click for it is dropped (`src/share-page/pressKept.ts`).
+  A finger's click can land on the page instead, where a ballot button came to stand under it; the page drops a tap it never heard go down (`src/share-page/strayTap.ts`).
   A press slid off before it is let go stays a change of mind and votes for nothing.
 - **On the page.**
   What others send is drawn once the press is over, at most five seconds after it began (`src/share-page/pressHold.ts`), so the ballot's rows, the note box and the notes stay under it.
@@ -160,7 +172,7 @@ The card cannot be held back the same way: it runs apart from the page, which he
 The page draws the card as a card with a thread is drawn in the app (the design skill's `components/cards/CardThread.prompt.md`).
 Before the first note there are no notes; from 760 px they then sit beside the card's body in the same box, as its thread, with the note box and the card's buttons moved under them.
 Collapse folds them back into the card: the note box returns to the card's foot with the newest note's line above it, which opens them again, and so does any new note.
-Below 760 px the card's head switches its body for its notes in place (Card, Notes · N), and the note box stays at the card's foot; only the viewer's own note turns the card to its notes.
+Below 760 px the card's head switches its body for its notes in place (Card, NotesN), and the note box stays at the card's foot; only the viewer's own note turns the card to its notes.
 A note points at selected words,
 a part picked with Point at,
 or a place marked on a picture,
@@ -310,7 +322,8 @@ Sharing opens to alpha builds before stable builds:
 `GET /v1/status` answering `{ "open": true }` opens it to a build whose version is an alpha (`isAlphaVersion`),
 and a stable build also needs `"stable": true` in the same answer,
 so the service opens it to stable builds without a new release;
-`"open": false` closes it to every build (`ShareServiceClient.open`).
+`"open": false` closes it to every build (`ShareServiceClient.status`).
+`"previews": true` in the same answer says a link may take a preview of its own; without it neither the panel nor a phone offers one.
 The menu asks the service whether it is open only as it opens,
 for Find or for Share alike,
 at most once in ten minutes (`GET /v1/status`,
@@ -334,13 +347,21 @@ The panel shows, top to bottom:
    The page's wrapper is one marked part around the whole page, so words selected anywhere, the title and a plain-text card's words included, are reported.
    Tab or Enter on selected words moves focus to Hide selected words, and clearing the selection (`selection-cleared`) leaves nothing to hide.
 3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
-   Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) and are never shown.
+   Keys and tokens in a format the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) are never shown.
+   A value that follows a sensitive name,
+   as in `API_KEY=VALUE`,
+   `token: VALUE` or `--api-key VALUE`,
+   is listed as Possible password or key with its words,
+   and can be shown again,
+   since it may be ordinary text (`docs/private-details.md`,
+   "Values found by their name").
    A file path or a local network name is hidden whole even when part of it reads as a key; the panel lists it with that part as `•••••`, and showing it leaves that part hidden.
    Where a path starts and ends, and which signs its folders' names may hold, is in `docs/private-details.md`, "Where a path starts" and "Where a path ends".
    The finder is the app's one list of private details (`PrivateDetailFinder`, `docs/private-details.md`).
 4. Pictures, each of which can be left out; text inside a picture is not found, and the panel says so.
 5. The name people see, optional and never checked.
-6. What is never sent:
+6. Preview in posts and chats, while the service takes previews ("Preview in posts and chats").
+7. What is never sent:
    the thread,
    earlier versions,
    the task,
@@ -350,7 +371,7 @@ The panel shows, top to bottom:
    which the page names only,
    and recordings and sounds,
    whose still picture the page shows.
-7. How long the link lasts, and the free links in use, without a limit when the service counts none ("The allowance"); in the first week, the smaller allowance and when it grows.
+8. How long the link lasts, and the free links in use, without a limit when the service counts none ("The allowance"); in the first week, the smaller allowance and when it grows.
    The Link lasts list keeps the lengths past the first week's allowance,
    unavailable and naming the day the week ends,
    or saying they open after the first week before the first link has started it (`ShareDaysSelect`).
@@ -361,13 +382,18 @@ and each press sends it back:
 a card revised while the panel was open is refused as changed,
 sending nothing,
 and the panel draws the page again.
-After Create link the panel offers Copy link, End link, Show what I decide, and Update link once the card was revised or a choice changed.
+After Create link the panel offers Copy link, End link, Show what I decide, and Update link once the card was revised, a choice changed or the link's preview is not the one the switch asks for.
 
 ### The copy
 
 `cardCopy` (`src/core/cardLinks/cardCopy.ts`) walks the body's markup as the card frame draws it (`cardBodyMarkup` of the worded body) and changes only what must not leave:
 
 - Comments are dropped; every text, attribute and the title has private details and hidden words replaced.
+- The words of a card's own scripts are left out,
+  since none runs in the preview or on the page:
+  each script element and `on…` attribute stays,
+  empty,
+  so the page still shows its warning ("Where a card's own scripts run").
 - A picture the card keeps,
   or one its markup already carries as a `data:` address - an image's address or a style's `url()` - is listed under Pictures and carried inside the copy as a `data:` address without its hidden metadata (`withoutMetadata`,
   `src/core/cardLinks/pictureMetadata.ts`),
@@ -397,6 +423,51 @@ After Create link the panel offers Copy link, End link, Show what I decide, and 
 - Live data is not read again: the copy is the markup as it stands when shared.
 
 The envelope is checked against `sharedCardSchema` and sealed with a new 32-byte link key before it leaves.
+
+### Preview in posts and chats
+
+A post or chat that shows a link asks the service for the link's address, without the key, and draws the picture and title it answers.
+The service cannot open the card, so the app sends it a preview apart from the card: a picture of 1200 x 630, a title, a title for X, and a description.
+X lays its title over the picture, so that one says what to do with the card, which the picture does not say; the description is the number of choices and the closing day.
+The words say who shared the card,
+whether it wants input,
+is one to read or shows a view before and after,
+how many choices it holds and until when the link is open,
+in the card's language (`postWords`,
+`src/core/cardLinks/linkPreview.ts`).
+A post takes its title's direction from the first letter, so an Arabic title that opens with a Latin name is led by a right-to-left mark (`ledRightToLeft`).
+No word or picture of the card is in them, and no vote count.
+They are read from the finished copy, so a choice left out of it is not counted, and a name holding a word the author hid reads "Someone".
+
+The first mate's computer draws the picture (`src/main/linkPreview/`):
+the dark eclipse,
+the Miko Crew mark and the words,
+in a hidden window with no network that answers only the eclipse and the app's own typeface.
+Long names shrink to fit, no text is under 44 px, the lower left stays clear for the label some apps lay there, and Arabic reads right to left.
+A host with no window to draw in offers no preview.
+
+The section in the panel holds the switch,
+the picture and title exactly as they will be sent,
+and a sentence saying that anyone who sees the link sees them,
+that apps may keep them,
+and that our server can read them.
+The switch starts on and keeps the person's last choice for every next link (`CardLinkStore.previewsOn`).
+Turned off, for a card that runs scripts, or when the picture could not be drawn, the section shows Sealed, the picture and words the service shows for every link without a preview, and says why.
+
+A shared card's link can still hold a preview that the switch, the card or a failed drawing would now take away.
+The section then says only that, since the other sentences become true at Update link (`postsOwed`).
+
+A press names the preview its panel showed (`ShareLook.post`).
+A press can come before the picture has caught up with the choices, such as right after a name is typed.
+It then waits for that picture, three seconds at most, and sends the choices the panel then shows.
+`settled` in `useSharePosts` holds that wait, and `settledPost` does in each phone's Share sheet.
+`CardLinks.postToSend` sends that one only while the switch is on and the copy being sent still gives the very words it was drawn from; anything else sends none.
+So with the switch off nothing the service can read leaves, whatever the order of presses (`linkPreview.sends.bounded.test.ts`).
+The preview is sealed under the code in the link's address, which the service does not keep: it can open the preview only while it answers a request for that address.
+Create link never fails for a preview, and answers with the link after three seconds at most while the preview follows.
+Update link replaces or removes the preview before the card, so a failure in between never leaves an older preview beside a newer card.
+A link made before previews has none; Update link adds one, and the panel says to copy the link again, since its address then carries the code.
+End link deletes the preview with the rest, though an app that already showed it may keep its own copy.
 
 ### The first mate's fingerprint
 
@@ -451,7 +522,7 @@ sealed under the decision key.
 A link made for a card already answered closes voting from the start.
 A decision the service could not take is kept and told again on the next call that reaches it.
 Turning the switch on after deciding sends the decision then; the service keeps a shown decision, so turning it off later does not take it back from the page.
-End link deletes the copy, votes and notes from the service; a link the service already ended counts as ended.
+End link deletes the copy, its preview, votes and notes from the service; a link the service already ended counts as ended.
 
 ### Open links
 
@@ -510,6 +581,9 @@ The Share sheet shows the panel's parts in its order;
 the finished page is drawn by the phone's card host (`phoneCard.preview`,
 `ios/MikoCrew/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`),
 and the look it sends is that host's card stylesheet.
+While the computer also lists `card-link-previews`,
+the sheet asks it what posts and chats would show and draws the same section;
+the phone draws no picture itself and its press names the one it showed.
 Link lasts lists the panel's lengths,
 those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit):
 on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off,
@@ -546,9 +620,14 @@ takes.
 ## Testing the page
 
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
-`share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request whose own changes touch the page, its sealing, its frame or its words.
+`share-page.yml` runs one job per browser on GitHub's hosted Linux, each at both widths with one worker because the containment tests share a collector.
+The workflow runs for pushed task branches and pull requests that touch the page, its sealing, its frame, its shared language code or a catalog area the bundle uses.
 A pushed branch starts it as `docs/testing/own-files-checks.md` says.
-Firefox starts only there.
+`tests/share-page-checks.test.ts` reads the production bundle's retained catalog exports and checks their source files against the workflow's path list.
+Playwright's own Firefox starts only there.
+`tests/share-page/frame-focus.spec.ts` and `frame-focus-mark.spec.ts` run in a Firefox people run instead, which the Firefox job downloads from Mozilla at a pinned version and checksum:
+in Playwright's own build, focus that goes from a field of the page to a frame is lost to both, the page hears nothing of it and can no longer move it.
+`STOCK_FIREFOX` names that program elsewhere; without it Playwright looks for an installed Firefox.
 The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`),
 which holds every system library they load,
 so the check downloads no Ubuntu package,

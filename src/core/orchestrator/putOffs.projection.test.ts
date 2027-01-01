@@ -84,7 +84,7 @@ describe("put-off projection reads (INA-574 Part 1)", () => {
       heldBy: (record) => ladder.heldBy(record),
       runtime: () => undefined,
       putOffWait: (taskId) => putOffs.postureOf(taskId),
-      outsideOwner: (record) => ladder.declaredOutside(record),
+      outsideOwner: (record) => ladder.rungs.declaredOutside(record),
     });
 
     try {

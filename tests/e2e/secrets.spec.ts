@@ -28,6 +28,7 @@ import {
 } from "../../src/shared/secrets";
 import { disposableCustody } from "../helpers/disposableCustody";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { regionShot } from "./pictures";
 import { savedText } from "./savedText";
@@ -41,7 +42,12 @@ import {
   SH,
   TOKEN,
 } from "./secretsFixtures";
-import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import {
+  launchSecrets,
+  type SecretsJourneyGlobal,
+  secretsArea,
+  secretsStatus,
+} from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { cardMeta, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -88,14 +94,18 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
 
     // Grant only the closed facade, just as the local task channel does.
     // A task name is not authority; listing names does not approve a use.
-    const shell = await app.evaluate((_electron, task) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-      services.tasks.create({ ...task, prompt: task.title, repoId: null });
-      return services.taskCommands.grant("secrets-ui-proof", {
-        secrets: services.secrets.commandFor({ task: task.id }),
-      });
-    }, USING_TASK);
+    const shell = await app.evaluate(
+      (_electron, task) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const services = core.services;
+          if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+          services.tasks.create({ ...task, prompt: task.title, repoId: null });
+          return services.taskCommands.grant("secrets-ui-proof", {
+            secrets: services.secrets.commandFor({ task: task.id }),
+          });
+        }),
+      USING_TASK,
+    );
     const [bin] = shell.path;
     if (!bin) throw new Error("The task channel supplied no command folder.");
     const axi = async (args: string[]) => {
@@ -171,7 +181,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       section.getByRole("button", { name: SECRETS_WORDS.waiting, exact: true }),
       "Enter",
     );
-    const title = programTitle([{ ref: ENTERED, label: LABEL }], SH);
+    const title = askTitle.secret(USING_TASK.title, LABEL);
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
     // Since INF-7339's plan, piece 4, the task that asked sits in the line above the title.
@@ -187,10 +197,10 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
         .locator("dl > div")
         .filter({ has: page.locator("dt").getByText(name, { exact: true }) });
     await expect(line(SECRET_CHECKED_WORDS.program)).toContainText(
-      `${shPath} · ${SECRET_CHECKED_WORDS.inPlace}`,
+      `${shPath}\u2003${SECRET_CHECKED_WORDS.inPlace}`,
     );
     await expect(line(SECRET_CHECKED_WORDS.file)).toContainText(
-      `${join(cwd, "check.sh")} · ${SECRET_CHECKED_WORDS.input}`,
+      `${join(cwd, "check.sh")}\u2003${SECRET_CHECKED_WORDS.input}`,
     );
     await expect(line(SECRET_CHECKED_WORDS.secrets)).toContainText(
       `SERVICE_TOKEN ${SECRET_CHECKED_WORDS.gets} ${LABEL}`,
@@ -210,32 +220,29 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     await expect(open(SECRET_APPROVAL_CARD_WORDS.runs)).toHaveText(`${shPath} check.sh`);
     // INF-7339's plan, piece 4: the folder left the open rows, and the reason is the crewmate's.
     await expect(body.locator('dl[aria-label="The request"] > div > dt')).toHaveText([
+      m.allowLabelTask(),
+      m.allowLabelWhy(),
       SECRET_APPROVAL_CARD_WORDS.secret,
       SECRET_APPROVAL_CARD_WORDS.runs,
       SECRET_APPROVAL_CARD_WORDS.reason(USING_TASK.title),
     ]);
     await expect(open(SECRET_APPROVAL_CARD_WORDS.reason(USING_TASK.title))).toContainText(REASON);
-    // Answer 5: Don't allow stands apart, left of the two allows.
+    // Answer 5: Don't allow stands apart, left of the Allow button, whose menu holds the yeses.
+    await expectYeses(card, ["once", "task", "always"]);
     const left = async (name: string) =>
       (await card.getByRole("button", { name, exact: true }).boundingBox())?.x ?? Number.NaN;
-    const [deny, always, once] = [
-      await left(SECRETS_WORDS.deny),
-      await left(SECRETS_WORDS.always),
-      await left(SECRETS_WORDS.once),
-    ];
-    expect(deny).toBeLessThan(always);
-    expect(always).toBeLessThan(once);
+    expect(await left(SECRETS_WORDS.deny)).toBeLessThan(await left(SECRETS_WORDS.task));
 
     await app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = false;
     });
-    await pressKey(card.getByRole("button", { name: SECRETS_WORDS.once, exact: true }), "Enter");
+    await pressAllow(card, "once");
     await expect(cardBody(page, title).getByRole("status")).toBeVisible();
     expect((await run(["status", requested.request])).state).toBe("waiting");
     await app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
     });
-    await pressKey(card.getByRole("button", { name: SECRETS_WORDS.once, exact: true }), "Enter");
+    await pressAllow(card, "once");
     await expect
       .poll(async () => (await run(["status", requested.request])).state)
       .toBe("completed");
@@ -279,74 +286,82 @@ test("ending bounded access makes the next exact read ask again", async () => {
   const { app, page } = launched;
   const section = settingsSection(page, "secrets");
   try {
-    await app.evaluate(async () => {
-      const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      const token = "ya29.invented-calendar-read-proof";
-      fixture.readProbe = { deliveries: 0, credentialMatched: true };
-      fixture.core.services.secrets.registerBroker(
-        fixture.httpBroker({
-          id: "calendar-read-proof",
-          label: "Planning calendar",
-          resolve: () => ({
-            url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-            method: "GET",
-            credentials: {
-              access: {
-                ref: "planning-calendar",
-                delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+    await app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+        const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
+        const token = "ya29.invented-calendar-read-proof";
+        fixture.readProbe = { deliveries: 0, credentialMatched: true };
+        core.services.secrets.registerBroker(
+          fixture.httpBroker({
+            id: "calendar-read-proof",
+            label: "Planning calendar",
+            resolve: () => ({
+              url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+              method: "GET",
+              credentials: {
+                access: {
+                  ref: "planning-calendar",
+                  delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+                },
               },
+              operation: "Read planning meetings",
+              read: true,
+              result: "Calendar response to the trusted owner only",
+            }),
+            send: async (_url, options) => {
+              const probe = fixture.readProbe;
+              if (!probe) throw new Error("No calendar proof was prepared.");
+              probe.deliveries += 1;
+              probe.credentialMatched &&=
+                new Headers(options?.headers).get("authorization") === `Bearer ${token}`;
+              return new Response(
+                JSON.stringify({ items: [{ id: "planning", summary: "Planning meeting" }] }),
+              );
             },
-            operation: "Read planning meetings",
-            read: true,
-            result: "Calendar response to the trusted owner only",
           }),
-          send: async (_url, options) => {
-            const probe = fixture.readProbe;
-            if (!probe) throw new Error("No calendar proof was prepared.");
-            probe.deliveries += 1;
-            probe.credentialMatched &&=
-              new Headers(options?.headers).get("authorization") === `Bearer ${token}`;
-            return new Response(
-              JSON.stringify({ items: [{ id: "planning", summary: "Planning meeting" }] }),
-            );
-          },
-        }),
-      );
-      await fixture.core.services.secrets.put({
-        ref: "planning-calendar",
-        label: "Planning calendar",
-        value: token,
-        expectedVersion: 0,
-        expectedRevision: null,
-        environment: "Personal",
-      });
-    });
+        );
+        await core.services.secrets.put({
+          ref: "planning-calendar",
+          label: "Planning calendar",
+          value: token,
+          expectedVersion: 0,
+          expectedRevision: null,
+          environment: "Personal",
+        });
+      }),
+    );
     const request = (id: string) =>
       app.evaluate(
-        async (_electron, id) =>
-          (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.broker(
-            {
-              id,
-              reason: "Read the next planning meeting",
-              broker: "calendar-read-proof",
-              input: { calendar: "primary" },
-            },
-            "",
+        (_electron, id) =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+            core.services.secrets.broker(
+              {
+                id,
+                reason: "Read the next planning meeting",
+                broker: "calendar-read-proof",
+                input: { calendar: "primary" },
+              },
+              "",
+            ),
           ),
         id,
       );
     const completed = (request: string) =>
       expect
         .poll(() =>
-          app.evaluate(async (_electron, request) => {
-            const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-            const view = await fixture.core.services.secrets.view();
-            return {
-              state: view.uses.find((use) => use.request === request)?.state,
-              confirmations: fixture.confirmations,
-              message: view.message,
-            };
-          }, request),
+          app.evaluate(
+            (_electron, request) =>
+              (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+                const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
+                const view = await core.services.secrets.view();
+                return {
+                  state: view.uses.find((use) => use.request === request)?.state,
+                  confirmations: fixture.confirmations,
+                  message: view.message,
+                };
+              }),
+            request,
+          ),
         )
         .toMatchObject({ state: "completed" });
     const first = await request("first-calendar-read");
@@ -364,7 +379,7 @@ test("ending bounded access makes the next exact read ask again", async () => {
     // drawn frame, then enter chrome through its own keyboard command.
     await expect(cardBody(page, title).locator("body")).toBeVisible();
     await runFromSearch(app, page, "focus.card-actions");
-    await pressKey(card.getByRole("button", { name: SECRETS_WORDS.short, exact: true }), "Enter");
+    await pressAllow(card, "short");
     await completed(first.request);
     await completed((await request("second-calendar-read")).request);
     await runFromSearch(app, page, "settings.secrets");
@@ -413,10 +428,10 @@ test("saved decisions are made on the approval card and removed from Settings", 
   const argv = ["/bin/sh", script, "--staging"];
   const run = (id: string, args: readonly string[] = argv) =>
     app.evaluate(
-      async (_electron, use) =>
-        (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
-          .commandFor({ task: "" })
-          .inject(use),
+      (_electron, use) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+          core.services.secrets.commandFor({ task: "" }).inject(use),
+        ),
       {
         id,
         reason: "Deploy the website to staging and check it",
@@ -430,48 +445,55 @@ test("saved decisions are made on the approval card and removed from Settings", 
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = ok;
     }, ok);
   const state = (request: string) =>
-    app.evaluate(async (_electron, request) => {
-      const f = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      const view = await f.core.services.secrets.view();
-      return {
-        state: view.uses.find((use) => use.request === request)?.state,
-        confirmations: f.confirmations,
-      };
-    }, request);
-  const saved = () =>
     app.evaluate(
-      async () =>
-        (await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view())
-          .rules.length,
+      (_electron, request) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const f = (globalThis as SecretsJourneyGlobal).secretsJourney;
+          const view = await core.services.secrets.view();
+          return {
+            state: view.uses.find((use) => use.request === request)?.state,
+            confirmations: f.confirmations,
+          };
+        }),
+      request,
+    );
+  const saved = () =>
+    app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(
+        async (core) => (await core.services.secrets.view()).rules.length,
+      ),
     );
   const title = programTitle([entry], SH);
-  const answer = async (card: string, label: string) => {
+  const answer = async (card: string, choice: "always" | "deny") => {
     // The shown card's frame, never one page-wide: the card answered just
     // before, with the same title, keeps its frame drawn while it leaves, and
     // command search refuses Go to the card's buttons until a card is shown.
     await expect(cardBody(shownCard(page, card), card).locator("body")).toBeVisible();
     await runFromSearch(app, page, "focus.card-actions");
-    await pressKey(
-      shownCard(page, card).getByRole("button", { name: label, exact: true }),
-      "Enter",
-    );
+    const shown = shownCard(page, card);
+    if (choice === "always") return pressAllow(shown, choice);
+    await pressKey(shown.getByRole("button", { name: SECRETS_WORDS.deny, exact: true }), "Enter");
   };
   const decisions = () =>
     section.getByRole("region", { name: SECRETS_WORDS.decisionsRegion, exact: true });
   try {
-    await app.evaluate(async (_electron, entry) => {
-      await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put({
-        ...entry,
-        value: "invented-deploy-proof-token",
-        expectedVersion: 0,
-        expectedRevision: null,
-      });
-    }, entry);
+    await app.evaluate(
+      (_electron, entry) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          await core.services.secrets.put({
+            ...entry,
+            value: "invented-deploy-proof-token",
+            expectedVersion: 0,
+            expectedRevision: null,
+          });
+        }),
+      entry,
+    );
 
     const first = await run("deploy-1");
     expect(first.state).toBe("waiting");
     await expect(shownCard(page, title)).toBeVisible();
-    await answer(title, SECRETS_WORDS.always);
+    await answer(title, "always");
     await expect.poll(() => state(first.request)).toEqual({ state: "completed", confirmations: 1 });
     // The use runs before its decision is saved; the next run waits for the save.
     await expect.poll(saved).toBe(1);
@@ -484,20 +506,20 @@ test("saved decisions are made on the approval card and removed from Settings", 
     expect(other.state).toBe("waiting");
     await expect(shownCard(page, title)).toBeVisible();
     await confirming(false);
-    await answer(title, SECRETS_WORDS.always);
+    await answer(title, "always");
     await expect.poll(() => state(other.request)).toEqual({ state: "waiting", confirmations: 2 });
     // The card comes back drawn anew with its notice; answer it only once that
     // card is the one shown, or the keys reach the card being replaced.
     await expect(cardBody(page, title).getByRole("status")).toBeVisible();
     await confirming(true);
     expect(await saved()).toBe(1);
-    await answer(title, SECRETS_WORDS.deny);
+    await answer(title, "deny");
     await expect.poll(() => state(other.request)).toEqual({ state: "denied", confirmations: 2 });
     await expect(shownCard(page, title)).toHaveCount(0);
     expect(await saved()).toBe(1);
     const otherAgain = await run("deploy-other-2", ["/bin/sh", script, "--production"]);
     expect(otherAgain.state).toBe("waiting");
-    await answer(title, SECRETS_WORDS.deny);
+    await answer(title, "deny");
     await expect
       .poll(() => state(otherAgain.request))
       .toEqual({
@@ -576,7 +598,7 @@ test("saved decisions are made on the approval card and removed from Settings", 
     await expect(section).toBeHidden();
     const asks = await run("deploy-3");
     expect(asks.state).toBe("waiting");
-    await answer(title, SECRETS_WORDS.deny);
+    await answer(title, "deny");
     await expect.poll(() => state(asks.request)).toEqual({ state: "denied", confirmations: 3 });
     expect(await saved()).toBe(0);
     expect(readFileSync(marker, "utf8")).toBe("ran\nran\nran\n");
@@ -591,25 +613,27 @@ test("saved decisions are made on the approval card and removed from Settings", 
 
     // Always allow this saves the decision once the run starts, while it still runs.
     const preview = { ref: "website-preview", label: "Website preview", environment: "Preview" };
-    const previewRevision = await app.evaluate(async (_electron, preview) => {
-      const view = await (
-        globalThis as SecretsJourneyGlobal
-      ).secretsJourney.core.services.secrets.put({
-        ...preview,
-        value: "invented-preview-proof-token",
-        expectedVersion: 0,
-        expectedRevision: null,
-      });
-      return view.entries.find((one) => one.ref === preview.ref)?.revision ?? null;
-    }, preview);
+    const previewRevision = await app.evaluate(
+      (_electron, preview) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const view = await core.services.secrets.put({
+            ...preview,
+            value: "invented-preview-proof-token",
+            expectedVersion: 0,
+            expectedRevision: null,
+          });
+          return view.entries.find((one) => one.ref === preview.ref)?.revision ?? null;
+        }),
+      preview,
+    );
     const held = join(cwd, "held.sh");
     writeFileSync(held, '#!/bin/sh\nwhile [ ! -e "$PWD/release" ]; do sleep 0.05; done\n');
     const previewRun = (id: string, args: readonly string[]) =>
       app.evaluate(
-        async (_electron, use) =>
-          (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
-            .commandFor({ task: "" })
-            .inject(use),
+        (_electron, use) =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+            core.services.secrets.commandFor({ task: "" }).inject(use),
+          ),
         {
           id,
           reason: "Publish the website preview",
@@ -624,7 +648,7 @@ test("saved decisions are made on the approval card and removed from Settings", 
     );
     const long = await previewRun("preview-held", ["/bin/sh", held]);
     expect(long.state).toBe("waiting");
-    await answer(previewTitle, SECRETS_WORDS.always);
+    await answer(previewTitle, "always");
     await expect.poll(saved).toBe(1);
     expect(await state(long.request)).toEqual({ state: "executing", confirmations: 4 });
     writeFileSync(release, "");
@@ -637,15 +661,16 @@ test("saved decisions are made on the approval card and removed from Settings", 
     expect(renamed.state).toBe("waiting");
     await expect(shownCard(page, previewTitle)).toBeVisible();
     await app.evaluate(
-      async (_electron, { preview, revision }) => {
-        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put({
-          ...preview,
-          label: "Old website preview",
-          value: "invented-preview-proof-token-2",
-          expectedVersion: 1,
-          expectedRevision: revision,
-        });
-      },
+      (_electron, { preview, revision }) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          await core.services.secrets.put({
+            ...preview,
+            label: "Old website preview",
+            value: "invented-preview-proof-token-2",
+            expectedVersion: 1,
+            expectedRevision: revision,
+          });
+        }),
       { preview, revision: previewRevision },
     );
     await runFromSearch(app, page, "settings.secrets");
@@ -656,7 +681,7 @@ test("saved decisions are made on the approval card and removed from Settings", 
     await expect(
       shownCard(page, SECRET_APPROVAL_CARD_WORDS.titleProgram(["Old website preview"], SH)),
     ).toHaveCount(0);
-    await answer(previewTitle, SECRETS_WORDS.deny);
+    await answer(previewTitle, "deny");
     await expect.poll(() => state(renamed.request)).toEqual({ state: "denied", confirmations: 4 });
   } finally {
     // The held script loops until this file exists, so write it whatever happened.
@@ -684,20 +709,20 @@ test("recovery controls keep files private and restore without replaying history
     await section.getByLabel(SECRETS_WORDS.name, { exact: true }).fill(LABEL);
     await section.getByLabel(SECRETS_WORDS.value, { exact: true }).fill(TOKEN);
     await pressKey(section.getByRole("button", { name: SECRETS_WORDS.save, exact: true }), "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_WORDS.saved);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_WORDS.saved);
     const original = await app.evaluate(
-      async (_electron, { cwd, ref, reason }) => {
-        const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-        const settings = fixture.core.services.secrets;
-        const receipt = await settings.commandFor({ task: "" }).inject({
-          id: "pending-before-recovery",
-          reason,
-          argv: ["/bin/sh", "-c", "exit 0"],
-          cwd,
-          env: { SERVICE_TOKEN: ref },
-        });
-        return { home: (await settings.view()).home, request: receipt.request };
-      },
+      (_electron, { cwd, ref, reason }) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const settings = core.services.secrets;
+          const receipt = await settings.commandFor({ task: "" }).inject({
+            id: "pending-before-recovery",
+            reason,
+            argv: ["/bin/sh", "-c", "exit 0"],
+            cwd,
+            env: { SERVICE_TOKEN: ref },
+          });
+          return { home: (await settings.view()).home, request: receipt.request };
+        }),
       { cwd, ref: ENTERED, reason: REASON },
     );
     const area = await secretsArea(page, "copy");
@@ -716,28 +741,30 @@ test("recovery controls keep files private and restore without replaying history
     await pressKey(area, "Tab");
     await expect(backup).toBeFocused();
     await pressKey(backup, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.save.saved);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.save.saved);
     await pressKey(backup, "Tab");
     await expect(restore).toBeFocused();
     await app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = false;
     });
     await pressKey(restore, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.restore.refused);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.restore.refused);
     expect(
-      await app.evaluate(async () =>
-        (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
-          .view()
-          .then((view) => view.home),
+      await app.evaluate(() =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+          core.services.secrets.view().then((view) => view.home),
+        ),
       ),
     ).toBe(original.home);
     await app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
     });
     await pressKey(restore, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
-    const current = await app.evaluate(async () =>
-      (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view(),
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
+    const current = await app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+        core.services.secrets.view(),
+      ),
     );
     expect(current.home).not.toBe(original.home);
     expect(current.rules).toEqual([]);
@@ -763,7 +790,7 @@ test("recovery controls keep files private and restore without replaying history
     await expect(section).toContainText(SECRET_QUESTION_WORDS.historyDeleted);
     await secretsArea(page, "copy");
     await pressKey(restore, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.restore.restored);
     await secretsArea(page, "history");
     await expect(history).toContainText(SECRETS_RECOVERY_WORDS.recoveredHistory);
   } finally {
@@ -827,18 +854,20 @@ test("items a removed data folder left in custody start Secrets over by keys aft
 
     await confirm(false);
     await pressKey(startOver, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.startOver.refused);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.startOver.refused);
     await expect(section.getByText(SECRETS_RECOVERY_WORDS.needed(), { exact: true })).toBeVisible();
     expect(await confirmations()).toBe(1);
 
     await confirm(true);
     await pressKey(startOver, "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_RECOVERY_WORDS.startOver.started);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_RECOVERY_WORDS.startOver.started);
     await expect(startOver).toHaveCount(0);
     expect(await confirmations()).toBe(2);
     expect(
-      await app.evaluate(async () =>
-        (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view(),
+      await app.evaluate(() =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+          core.services.secrets.view(),
+        ),
       ),
     ).toMatchObject({ availability: "available", entries: [], rules: [], devices: [] });
 
@@ -846,7 +875,7 @@ test("items a removed data folder left in custody start Secrets over by keys aft
     await section.getByLabel(SECRETS_WORDS.name, { exact: true }).fill(LABEL);
     await section.getByLabel(SECRETS_WORDS.value, { exact: true }).fill(TOKEN);
     await pressKey(section.getByRole("button", { name: SECRETS_WORDS.save, exact: true }), "Enter");
-    await expect(section.getByRole("status")).toHaveText(SECRETS_WORDS.saved);
+    await expect(secretsStatus(section)).toHaveText(SECRETS_WORDS.saved);
   } finally {
     await launched.close();
   }

@@ -1,12 +1,13 @@
 import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
+import type { MessageName } from "@shared/i18n/messages.generated";
 import * as m from "@shared/i18n/messages.generated";
-import { saidPart, wordSaid } from "@shared/i18n/said";
-import { levelModel } from "@shared/levelWords";
-import { providerLabel } from "@shared/modelSlots";
+import { type SaidPart, saidPart, wordSaid } from "@shared/i18n/said";
+import { providerLabel, type Slot } from "@shared/modelSlots";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
+import { firstmateReadsFiling } from "./filingPriority";
 import { failedStartOf, type SavedStartNotice } from "./roomRetry";
 import type { ProjectShares } from "./tagProjects";
 import { blockerCleared, gateFacts, liveGate, liveGates } from "./taskHolds";
@@ -21,6 +22,14 @@ import { type CrewFilingState, crewFilingWaitWords, gateLevel, waitedTaskWords }
 export function eventStartWait(record: Pick<TaskRecord, "status" | "gate">): string | undefined {
   const gate = record.status === "open" ? liveGates(record).continuation : null;
   return gate && gate.until === undefined && gate.reason ? gate.reason : undefined;
+}
+
+/** The start time an unstarted row still waits for, whether its gate holds it now or its outside event does first. */
+export function startTimeOf(
+  record: Pick<TaskRecord, "status" | "gate" | "shape">,
+): number | undefined {
+  if (record.status !== "open") return undefined;
+  return eventStartWait(record) ? record.shape?.start_after : record.gate?.until;
 }
 
 /** A step for the captain whose card still waits: shown, put off or waiting on work. */
@@ -48,6 +57,22 @@ export function gateAfterEventWait(
 }
 
 /**
+ * What an unstarted row waits on once its outside event's wait lifts: the
+ * start time its plan's approval set, while that is still ahead (`start_after`),
+ * so it starts at the later of the two; else what `gateAfterEventWait` leaves.
+ */
+export function gateAfterStartEvent(
+  record: Pick<TaskRecord, "kind" | "delivery" | "shape"> | undefined,
+  now: number,
+): TaskRecord["gate"] {
+  const until = record?.shape?.start_after;
+  return (
+    gateAfterEventWait(record) ??
+    (until !== undefined && until > now ? { kind: "at-time", until } : null)
+  );
+}
+
+/**
  * A crew filing's state: open, unstarted work on request that a crewmate
  * filed (`TaskService.crewFilingOrigin`), which the
  * captain did not stop, the first mate was not assigned and no merge waits
@@ -56,14 +81,15 @@ export function gateAfterEventWait(
  * own fields qualify.
  */
 export function crewFilingStateOf(
-  record: Pick<TaskRecord, "status" | "kind" | "startPolicy" | "shape" | "verdict">,
-  crewFiled: boolean,
+  record: Pick<TaskRecord, "status" | "kind" | "startPolicy" | "shape" | "verdict" | "priority">,
+  origin: Pick<TaskRecord, "shape"> | undefined,
   stoppedByCaptain: () => boolean,
 ): CrewFilingState | undefined {
-  if (!crewFiled || record.status !== "open" || record.kind !== "work") return undefined;
+  if (!origin || record.status !== "open" || record.kind !== "work") return undefined;
   if (record.startPolicy !== "on-request" || assignedToFirstmate(record)) return undefined;
   if (record.shape?.side_effect || stoppedByCaptain()) return undefined;
-  return record.verdict?.trim() ? "yours" : "unread";
+  if (record.verdict?.trim()) return "yours";
+  return firstmateReadsFiling(record.priority, origin) ? "unread" : "yours";
 }
 
 /** Only unstarted work reads a start wait; callers can avoid fetching its unused inputs. */
@@ -112,6 +138,29 @@ function sinceWords(since: number): string {
  * tag-moment waits merged in more than one project, each project's share.
  */
 export type FirstmateGo = "nothing-merged" | "plan-parts" | { projects: ProjectShares };
+
+/**
+ * A level gate's wait by its level: the model it waits for, that model
+ * reading pictures, and that model with allowance left.
+ */
+const LEVEL_WAITS = {
+  premium: [
+    "taskQueueWaitLevelPremium",
+    "taskQueueWaitLevelPremiumPictures",
+    "taskQueueWaitLevelPremiumAllowance",
+  ],
+  high: [
+    "taskQueueWaitLevelHigh",
+    "taskQueueWaitLevelHighPictures",
+    "taskQueueWaitLevelHighAllowance",
+  ],
+  medium: [
+    "taskQueueWaitLevelMedium",
+    "taskQueueWaitLevelMediumPictures",
+    "taskQueueWaitLevelMediumAllowance",
+  ],
+  low: ["taskQueueWaitLevelLow", "taskQueueWaitLevelLowPictures", "taskQueueWaitLevelLowAllowance"],
+} as const satisfies Record<Slot, readonly [MessageName, MessageName, MessageName]>;
 
 /** A start wait reads typed sources only. No scheduler decision or cached readiness. */
 export function queueWaitOf(
@@ -165,10 +214,17 @@ export function queueWaitOf(
       ...(at === undefined ? {} : { since: at }),
     };
   };
-  const dated = (reason: string, since?: number): NonNullable<TaskView["queueWait"]> => {
+  // A wait given as its fact is saved with it, so the phone words it in its
+  // own language (`PhoneTask.QueueWait`); words given as they are stay so.
+  const dated = (wait: string | SaidPart, since?: number): NonNullable<TaskView["queueWait"]> => {
+    const reason = typeof wait === "string" ? wait : (wordSaid(wait) ?? wait.m);
     if (failed) return failedLine(failed, failed.at ?? since, reason);
     return {
-      line: `${reason} · ${since === undefined ? "start of wait not recorded" : `since ${sinceWords(since)}`}`,
+      line:
+        since === undefined
+          ? m.taskQueueWaitSinceUnrecorded({ wait: reason })
+          : m.taskQueueWaitSince({ wait: reason, since: sinceWords(since) }),
+      ...(typeof wait === "string" ? {} : { said: wait }),
       ...(since === undefined ? {} : { since }),
     };
   };
@@ -182,8 +238,13 @@ export function queueWaitOf(
   const holding = blockers.filter((task) => !blockerCleared(task));
   if (holding.length) {
     const dates = holding.map((task) => sinceByBlocker.get(task.id));
+    const words = holding.map(waitedTaskWords);
+    const tasks = words.join(", ");
+    // A mark beside a key (not started, dropped) is worded here, in this
+    // computer's language, so only a list of bare keys is saved as a fact.
+    const bare = holding.every((task, at) => words[at] === (task.key || task.id));
     return dated(
-      `Waiting for ${holding.map(waitedTaskWords).join(", ")}`,
+      bare ? saidPart("taskQueueWaitTasks", { tasks }) : m.taskQueueWaitTasks({ tasks }),
       dates.every((at) => at !== undefined) ? Math.min(...(dates as number[])) : undefined,
     );
   }
@@ -196,7 +257,7 @@ export function queueWaitOf(
       task.closedAt == null ? undefined : Math.max(task.closedAt, sinceByBlocker.get(task.id) ?? 0),
     );
     return dated(
-      m.taskQueueWaitPlanParts(),
+      saidPart("taskQueueWaitPlanParts"),
       answered.every((at) => at !== undefined)
         ? Math.max(record.createdAt, ...(answered as number[]))
         : undefined,
@@ -218,28 +279,44 @@ export function queueWaitOf(
             ),
             project: rest.project,
           })
-        : m.taskQueueWaitTag({ tasks: keys(untagged) }),
+        : saidPart("taskQueueWaitTag", { tasks: keys(untagged) }),
       merged.every((at) => at != null) ? Math.max(...(merged as number[])) : undefined,
     );
   }
   const holdingParts = parts.filter((part) => part.status === "open" || part.status === "active");
   if (holdingParts.length) {
-    return dated("Waiting for its parts", Math.min(...holdingParts.map((part) => part.createdAt)));
+    return dated(
+      saidPart("taskQueueWaitParts"),
+      Math.min(...holdingParts.map((part) => part.createdAt)),
+    );
   }
   const gate = liveGate(record);
   const stamps = record.shape?.start_wait_since;
   const event = eventStartWait(record);
-  if (event) return dated(m.taskQueueWaitEvent({ event }), stamps?.gate);
+  if (event) return dated(saidPart("taskQueueWaitEvent", { event }), stamps?.gate);
   if (gate) {
+    const startsAt = gateFacts(gate).continuation === null ? undefined : gate.until;
+    if (gateFacts(gate).decision === null && startsAt !== undefined && !failed)
+      // Its fact is a typed time, not `said`: a reader words a `said` wait with
+      // when it began, which this line leaves out.
+      return {
+        line: m.taskQueueWaitStarts({ time: sinceWords(startsAt) }),
+        starts: startsAt,
+        ...(stamps?.gate === undefined ? {} : { since: stamps.gate }),
+      };
     const level = gateLevel(gate.ref);
     const reason =
       gateFacts(gate).decision !== null
-        ? "Waiting for your decision"
+        ? saidPart("taskQueueWaitDecision")
         : gateFacts(gate).continuation !== null
-          ? "Waiting for its start time"
+          ? saidPart("taskQueueWaitStartTime")
           : level
-            ? `Waiting for ${levelModel(level)}${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
-            : `Waiting for ${gate.ref ? providerLabel(gate.ref) : "a plan’s"} allowance`;
+            ? saidPart(
+                LEVEL_WAITS[level][gate.cause === "pictures" ? 1 : gate.cause === "empty" ? 0 : 2],
+              )
+            : gate.ref
+              ? saidPart("taskQueueWaitProviderAllowance", { provider: providerLabel(gate.ref) })
+              : saidPart("taskQueueWaitPlanAllowance");
     return dated(reason, stamps?.gate);
   }
   const since = Math.max(
@@ -262,12 +339,13 @@ export function queueWaitOf(
     };
   }
   if (record.startPolicy === "on-request" || awaitsGo)
-    return dated("Waiting for the first mate’s go", since);
+    return dated(saidPart("taskQueueWaitFirstmateGo"), since);
   const placement = record.shape?.placement_wait;
   if (placement) {
     const at = placement.since === undefined ? undefined : Math.max(since, placement.since);
     const wait = placement.said && wordSaid(placement.said);
-    if (!placement.said || !wait) return dated(placement.words, at);
+    const startNow = placement.start_now ? { startNow: placement.start_now } : {};
+    if (!placement.said || !wait) return { ...dated(placement.words, at), ...startNow };
     // A wait saved with its fact is worded whole in each display's language:
     // the phone words `said` and `since` itself (`PhoneTask.QueueWait`).
     return {
@@ -277,7 +355,8 @@ export function queueWaitOf(
           : m.taskQueueWaitSince({ wait, since: sinceWords(at) }),
       said: placement.said,
       ...(at === undefined ? {} : { since: at }),
+      ...startNow,
     };
   }
-  return dated("Waiting for a computer to start it", since);
+  return dated(saidPart("taskQueueWaitComputer"), since);
 }

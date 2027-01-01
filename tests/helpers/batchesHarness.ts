@@ -1,16 +1,20 @@
 import { createHash } from "node:crypto";
 import { Batches, type BatchesOptions, type BatchHeld } from "../../src/core/batches/batches";
+import type { BatchNames } from "../../src/core/batches/batchNames";
 import {
   type Combined,
   type CombineInput,
   LEFT_OUT_WORDS,
   type MergedBase,
 } from "../../src/core/batches/combine";
+import type { FixStopped } from "../../src/core/batches/fixWait";
+import type { ConfirmedFix } from "../../src/core/batches/trial";
 import type { BatchUnmerged } from "../../src/core/batches/unmerged";
 import type {
   Forge,
   ForgeChange,
   ForgeCheck,
+  ForgeJob,
   ForgePull,
   ForgeReadiness,
 } from "../../src/core/forge";
@@ -25,14 +29,13 @@ import {
 import type { MergeWait } from "../../src/core/storage/taskRecordTypes";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { seedProject } from "../../src/core/workspace/seedProject";
-import {
-  BATCH_BRANCH_PREFIX,
-  type BatchChange,
-  type BatchCredit,
-  type BatchMember,
-  type CreditPerson,
-  type MergeWay,
-  type MergeWays,
+import type {
+  BatchChange,
+  BatchCredit,
+  BatchMember,
+  CreditPerson,
+  MergeWay,
+  MergeWays,
 } from "../../src/shared/batches";
 import type { Said } from "../../src/shared/i18n/said";
 import { freshDatabase } from "./database";
@@ -47,6 +50,7 @@ import { freshDatabase } from "./database";
  */
 
 export const REPO = "repo-meter";
+export const METER_ORIGIN = "https://github.com/acme/meter.git";
 export const MAIN_AT_START = "9d1c7e2a4b6f8091a3c5e7d9f1b3a5c7e9d1f3b5";
 /** The merges a GitHub project allows by default, as its settings read answers them. */
 export const EVERY_WAY: MergeWays = { squash: true, rebase: true, merge: true };
@@ -146,6 +150,8 @@ function standInHost(ways: MergeWays) {
     generated: new Map<string, { parent: string; title: string }>(),
     pulls: new Map<number, StandInPull>(),
     checks: new Map<string, ForgeCheck[]>(),
+    /** The jobs behind those checks, by version, where the host names them (`ForgeChecks.jobs`). */
+    jobs: new Map<string, ForgeJob[]>(),
     /** The host's words when it could not list every check, as a partial reading carries them. */
     checksProblem: undefined as string | undefined,
     merges: [] as {
@@ -193,6 +199,10 @@ function standInHost(ways: MergeWays) {
     duringClose: undefined as (() => void) | undefined,
     /** The host does not answer a pull request's reading, as when GitHub answers 502. */
     pullUnreadable: false,
+    /** Every pull request's reading waits for this, so the pass asking keeps the record it read. */
+    pullWaits: undefined as Promise<void> | undefined,
+    /** Something that happens as the host is next asked for a pull request, once. */
+    duringPull: undefined as (() => void) | undefined,
     /** The connection drops as the next pull request opens: its answer is lost, and so is every read after. */
     loseNextOpen: false,
     offline: false,
@@ -250,8 +260,11 @@ function standInHost(ways: MergeWays) {
       return mergedSha;
     },
     /** The checks the host reports on the open batch's version. */
-    report(checks: ForgeCheck[]): void {
-      host.checks.set(host.batchHead(), checks);
+    report(checks: ForgeCheck[], jobs?: ForgeJob[]): void {
+      const head = host.batchHead();
+      host.checks.set(head, checks);
+      if (jobs) host.jobs.set(head, jobs);
+      else host.jobs.delete(head);
     },
     batchHead(): string {
       const open = [...host.pulls.values()].find((pull) => pull.state === "open");
@@ -346,6 +359,10 @@ function standInHost(ways: MergeWays) {
       host.rewrites.push({ number: pull.number, ...(title ? { title } : {}) });
     },
     pull: async (number: number): Promise<ForgePull> => {
+      if (host.pullWaits) await host.pullWaits;
+      const act = host.duringPull;
+      host.duringPull = undefined;
+      act?.();
       if (host.pullUnreadable) throw new ForgeError("transient", "GitHub answered 502.");
       const pull = synced(host.pulls.get(number) as StandInPull);
       return {
@@ -363,9 +380,13 @@ function standInHost(ways: MergeWays) {
     checks: async (change: ForgeChange) => {
       host.beforeChecks?.();
       const items = host.checks.get(change.headSha) ?? [];
-      return host.checksProblem
-        ? { complete: false, problem: host.checksProblem, items }
-        : { complete: true, items };
+      const jobs = host.jobs.get(change.headSha);
+      return {
+        complete: !host.checksProblem,
+        ...(host.checksProblem ? { problem: host.checksProblem } : {}),
+        items,
+        ...(jobs ? { jobs } : {}),
+      };
     },
     putIn: async (change: ForgeChange, headSha: string, way?: MergeWay) => {
       const number = change.number as number;
@@ -469,12 +490,43 @@ function standInHost(ways: MergeWays) {
  * app has read the branch without it, or it never lands.
  */
 export type PushCut = "landed" | "lands-later" | "lost";
+/**
+ * How git says a push got no answer: stopped by the time limit, the host failed before it took
+ * the push, or the connection dropped, which git over SSH ends with one exit code and git over
+ * HTTPS with the code of a refused push.
+ */
+export type PushSilence = "limit" | "ssh" | "https" | "unavailable";
+const SILENCES: Record<PushSilence, { killed?: true; code: number | null; stderr: string }> = {
+  limit: { killed: true, code: null, stderr: "" },
+  ssh: {
+    code: 128,
+    stderr:
+      "Connection to github.com closed by remote host.\nfatal: Could not read from remote repository.",
+  },
+  https: {
+    code: 1,
+    stderr: [
+      "error: RPC failed; curl 52 Empty reply from server",
+      "send-pack: unexpected disconnect while reading sideband packet",
+      "fatal: the remote end hung up unexpectedly",
+    ].join("\n"),
+  },
+  unavailable: {
+    code: 128,
+    stderr:
+      "fatal: unable to access 'https://github.com/acme/meter.git/': The requested URL returned error: 503",
+  },
+};
+/** A read a pass makes that a test can keep waiting (`slowRead`). */
+export type SlowRead = "combine" | "builtOnVersion" | "story" | "checks";
 
 export function setup(
   ways: MergeWays = EVERY_WAY,
   /** Whether a crewmate is told to rebuild a change that clashes with the open batch, as the app does. */
   opts: {
     rebuilding?: boolean;
+    /** Waiting changes are tried before their batch, as in the app; it needs `rebuilding`. */
+    practice?: boolean;
     /** The project lives on a host that runs no checks, as a plain Git host. */
     hostWithoutChecks?: boolean;
     /** An interruption here tests delivery persistence after receipt lookup but before completion. */
@@ -487,6 +539,13 @@ export function setup(
     request?: BatchesOptions["request"];
     /** The timer a crewmate's write waits its turn under, which the test moves. */
     schedule?: BatchesOptions["schedule"];
+    /** The name a new batch takes and what a merged one shows of it, as `BatchNames` answers them. */
+    names?: () => Pick<BatchNames, "forBatch" | "merged">;
+    /** What a waiting change sits on, as the app reads it from the change's branch. */
+    unnamedBase?: BatchesOptions["unnamedBase"];
+    /** Real git writes each combine in place of the stand-in's, in the project's folder at `path`. */
+    combine?: (input: CombineInput) => Promise<Combined>;
+    path?: string;
     /** A migrated database the test opened and closes itself, for one that sets up many homes. */
     db?: ReturnType<typeof freshDatabase>;
   } = {},
@@ -496,8 +555,8 @@ export function setup(
   seedProject(db, {
     id: REPO,
     name: "meter",
-    path: "/code/meter",
-    origin: "https://github.com/acme/meter.git",
+    path: opts.path ?? "/code/meter",
+    origin: METER_ORIGIN,
     delivery: "queue-pr",
   });
   const { host, forge } = standInHost(ways);
@@ -513,6 +572,13 @@ export function setup(
       land?.();
     }
   };
+  const { checks } = forge;
+  forge.checks = async (change) => {
+    await slowReads.get("checks");
+    return checks(change);
+  };
+  /** The story each task last confirmed on its own branch, which the app keeps across a restart. */
+  const confirmedStories = new Map<string, ConfirmedFix>();
   /** Each task's standing merge approval: the version the captain approved. */
   const approvals = new Map<string, string>();
   const approvedOrigins = new Map<string, string | null>();
@@ -554,14 +620,17 @@ export function setup(
   const lostCredit = new Map<string, CreditPerson[]>();
   /** Whether a push leaves the app and never comes back, as when it stops or the network drops. */
   let pushesStop = false;
-  let pushRefusal: string | undefined;
+  let pushRefusal: { code: number; stderr: string } | undefined;
   /** How each of the next pushes ends when the time limit cuts it, as `cutPushes` says. */
   const cuts: PushCut[] = [];
+  let silence: PushSilence = "limit";
   /** A cut push the host finishes only once the app has read the branch without it. */
   let landsLater: (() => void) | undefined;
   /** The looks for leftover branches waiting for the test to let them go, while `looksHeld`. */
   const looks: (() => void)[] = [];
   let looksHeld = false;
+  /** The reads that wait for the test to let them go, as git does on a computer short of processor time. */
+  const slowReads = new Map<SlowRead, Promise<void>>();
   /** How many more reads of a merged batch's landed commits fail to fetch the default branch. */
   let landedUnread = 0;
   const heard = {
@@ -569,12 +638,14 @@ export function setup(
     sentBack: [] as { taskId: string; reason: string }[],
     addressMoved: [] as { taskId: string; reason: string }[],
     held: [] as BatchHeld[],
+    /** Each time a look or a failed pass told of an approved fix that stopped (`FixWaits`). */
+    fixStopped: [] as FixStopped[],
     /** Each pass that found a batch whose checks passed unmerged past `BATCH_UNMERGED_WAKE_MS`. */
     unmerged: [] as BatchUnmerged[],
     /** Each failure of a held batch's early run with its fix: the fix's task and the checks that failed. */
     trialFailed: [] as { task: string; failed: string[] | undefined }[],
     /** Each early run with a confirmed fix that did not start, though nothing was left out. */
-    trialNotStarted: [] as { taskId: string; head: string; reason: string }[],
+    trialNotStarted: [] as { taskId: string; head: string; reason: string; retry?: true }[],
     /** Each stop-rule refusal on a held batch's fix or member (INF-5323). */
     repairRefused: [] as {
       kind: "fix" | "member";
@@ -619,16 +690,16 @@ export function setup(
     /** Each change tried against the open batch's version. */
     tried: [] as { head: string; batch: string }[],
   };
-  const names = ["infinitary-batch/3fa9c1d2", "infinitary-batch/8be04a67"];
+  const codes = ["3fa9c1d2", "8be04a67"];
   let named = 0;
   /**
-   * A new branch name for each batch the app forms, as its random ones are: the first two as
+   * A new code for each batch branch the app forms, as its random ones are: the first two as
    * the tests name them, then more of the same form. A supply that ran out would name a later
    * batch's branch undefined, and a second opening would pass unseen.
    */
-  const branchName = () => {
+  const branchCode = () => {
     named += 1;
-    return names[named - 1] ?? `${BATCH_BRANCH_PREFIX}${id(`batch ${named}`).slice(0, 8)}`;
+    return codes[named - 1] ?? id(`batch ${named}`).slice(0, 8);
   };
   let clock = 10_000;
   /** Something that happens while the app combines a batch at home. */
@@ -669,7 +740,11 @@ export function setup(
       },
       merged: (taskId) => mergedTasks.get(taskId),
       mergedBase: (change) => mergedBases.get(change.taskId),
-      story: async (member) => storyOf(member),
+      story: async (member) => {
+        const told = storyOf(member);
+        await slowReads.get("story");
+        return told;
+      },
       settle: (taskIds) => heard.settled.push(taskIds),
       // As the app does it: a change sent back keeps its approval, and its crewmate hears why.
       sentBack: (change, sent) =>
@@ -677,11 +752,14 @@ export function setup(
       // A former address's change leaves the line with its approval ended, and no send-back.
       addressMoved: (change, reason) => heard.addressMoved.push({ taskId: change.taskId, reason }),
       held: (held) => heard.held.push(held),
+      fixStopped: (stopped) => heard.fixStopped.push(stopped),
       unmerged: (facts) => heard.unmerged.push(facts),
       trialFailed: ({ trial }) =>
         heard.trialFailed.push({ task: trial.task, failed: trial.failed }),
-      trialNotStarted: ({ taskId, head, reason }) =>
-        heard.trialNotStarted.push({ taskId, head, reason }),
+      trialNotStarted: ({ taskId, head, reason, retry }) =>
+        heard.trialNotStarted.push({ taskId, head, reason, ...(retry ? { retry } : {}) }),
+      confirmedFix: (_repo, taskId) =>
+        closedTasks.has(taskId) ? undefined : confirmedStories.get(taskId),
       repairRefused: ({ open, kind, taskId, head, reason, base, trial, repairOnly }) =>
         heard.repairRefused.push({
           kind,
@@ -696,12 +774,21 @@ export function setup(
       checksRead: (repoId) => heard.checksRead.push(repoId),
       taskNote: (taskId, text) => heard.taskNotes.push({ taskId, text }),
       // As git reads it (combine.test.ts): the open batch version a change's branch builds on.
-      builtOnVersion: async (input) =>
-        input.versions.find((version) => builtOn.get(input.head) === version),
+      builtOnVersion: async (input) => {
+        await slowReads.get("builtOnVersion");
+        return input.versions.find((version) => builtOn.get(input.head) === version);
+      },
       ...(opts.name ? { name: opts.name } : {}),
+      ...(opts.names
+        ? {
+            batchName: (repo, base) => opts.names?.().forBatch(repo, base) as Promise<() => string>,
+            batchMerged: (...merged) => opts.names?.().merged(...merged),
+          }
+        : {}),
       ...(opts.mergeWait ? { mergeWait: opts.mergeWait } : {}),
       ...(opts.request ? { request: opts.request } : {}),
       ...(opts.schedule ? { schedule: opts.schedule } : {}),
+      ...(opts.practice ? { practice: true } : {}),
       ...(opts.rebuilding
         ? {
             rebuild: ({ change, reason, told }) =>
@@ -718,12 +805,22 @@ export function setup(
             },
           }
         : {}),
+      ...(opts.unnamedBase ? { unnamedBase: opts.unnamedBase } : {}),
       combine: async (input: CombineInput): Promise<Combined> => {
         duringCombine?.();
         duringCombine = undefined;
         heard.combinedOn.push(input.held);
         heard.combinedRegenerates.push(input.regenerates);
         heard.excludedHeads.push(input.excludeHeads);
+        await slowReads.get("combine");
+        if (opts.combine) {
+          const real = await opts.combine(input);
+          host.carried.set(
+            real.head,
+            real.members.map(({ commit, title }) => ({ sha: commit, title })),
+          );
+          return real;
+        }
         const base = host.branches.get(input.defaultBranch) as string;
         let head = base;
         const members: BatchMember[] = [];
@@ -819,18 +916,18 @@ export function setup(
       leftovers: async (input) => {
         heard.leftoverLooks.push([...input.named]);
         if (looksHeld) await new Promise<void>((resolve) => looks.push(resolve));
-        return [];
+        return { removed: [], gone: [] };
       },
       startFailed: ({ reason }) => heard.startFailed.push(reason),
       push: async (input) => {
         heard.pushTries.push({ branch: input.branch, head: input.head });
         if (pushesStop) throw new Error("the push did not come back");
         // As `runGitProcess` rejects a push the host refused.
-        if (pushRefusal !== undefined)
-          throw Object.assign(new Error(`Command failed: git push --quiet\n${pushRefusal}`), {
-            code: 1,
-            stderr: pushRefusal,
-          });
+        if (pushRefusal)
+          throw Object.assign(
+            new Error(`Command failed: git push --quiet\n${pushRefusal.stderr}`),
+            pushRefusal,
+          );
         // The lease: a branch that is not where the app last pushed it is refused.
         if ((host.branches.get(input.branch) ?? null) !== input.expected)
           throw new Error(`stale info: ${input.branch} is not at ${input.expected}`);
@@ -846,11 +943,13 @@ export function setup(
         if (!cut) return land();
         if (cut === "landed") land();
         if (cut === "lands-later") landsLater = land;
-        // As `runGitProcess` rejects a git the time limit stopped.
-        throw Object.assign(new Error("Command failed: git push --quiet"), {
-          killed: true,
-          signal: "SIGTERM",
-          stderr: "",
+        // As `runGitProcess` rejects a git that failed or that the time limit stopped.
+        const cmd = `git push --quiet origin ${input.head}:refs/heads/${input.branch}`;
+        const { stderr } = SILENCES[silence];
+        throw Object.assign(new Error(`Command failed: ${cmd}\n${stderr}`), {
+          killed: false,
+          cmd,
+          ...SILENCES[silence],
         });
       },
       // As git answers it (combine.test.ts): the generated commit written again on the
@@ -893,7 +992,7 @@ export function setup(
           }),
         );
       },
-      branchName,
+      branchCode,
     };
     return {
       batches: new Batches(untilClosed(options, isClosed)),
@@ -931,13 +1030,17 @@ export function setup(
     stopPushes(stop: boolean) {
       pushesStop = stop;
     },
-    /** Every push is refused, git writing `stderr`. */
-    refusePushes(stderr: string) {
-      pushRefusal = stderr;
+    /** Every push is refused, git writing `stderr` and ending with `code`; undefined takes them again. */
+    refusePushes(stderr: string | undefined, code = 1) {
+      pushRefusal = stderr === undefined ? undefined : { code, stderr };
     },
     /** The next pushes are cut at the time limit, each ending as named. */
     cutPushes(...ends: PushCut[]) {
       cuts.push(...ends);
+    },
+    /** How git says it from now on when a push is cut (`cutPushes`). */
+    silencePushes(how: PushSilence) {
+      silence = how;
     },
     /**
      * The next pass past the hour stays running at its look for leftover branches, as one waiting
@@ -950,6 +1053,20 @@ export function setup(
         for (const go of looks.splice(0)) go();
       };
     },
+    /** Each `read` from now on waits until the answered function lets it go. */
+    slowRead(read: SlowRead) {
+      let go = () => {};
+      slowReads.set(
+        read,
+        new Promise<void>((resolve) => {
+          go = resolve;
+        }),
+      );
+      return () => {
+        slowReads.delete(read);
+        go();
+      };
+    },
     get batches() {
       return app.batches;
     },
@@ -958,6 +1075,20 @@ export function setup(
       approvals.set(change.taskId, change.head);
       approvedOrigins.set(change.taskId, repos.get(REPO)?.origin ?? null);
       return app.batches.enqueue(REPO, change);
+    },
+    /** A crewmate confirms its change's story on its own branch, as `open_change` does: kept, then told to the batch. */
+    confirm(change: BatchChange, sameFiles?: (first: string, second: string) => boolean) {
+      const { taskId, branch, head, title, squashSubject, body } = change;
+      const story = {
+        taskId,
+        branch,
+        head,
+        title,
+        body,
+        ...(squashSubject ? { squashSubject } : {}),
+      };
+      confirmedStories.set(taskId, story);
+      return app.batches.revise(REPO, story, sameFiles);
     },
     /** The next `times` reads of a merged batch's landed commits cannot fetch the default branch. */
     landedUnreadFor(times: number) {
@@ -969,6 +1100,16 @@ export function setup(
     },
     /** One more pass, after every pass already asked for. */
     pass: () => app.batches.pass(REPO),
+    /** One pass, with `act` run while it reads the open batch's pull request from the host. */
+    async duringPass(act: () => void) {
+      let acted = 0;
+      host.duringPull = () => {
+        acted++;
+        act();
+      };
+      await app.batches.pass(REPO);
+      if (acted === 0) throw new Error("The pass never read the batch's pull request");
+    },
     advance(ms: number) {
       clock += ms;
     },

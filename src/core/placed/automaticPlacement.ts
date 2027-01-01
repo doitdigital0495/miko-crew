@@ -9,6 +9,9 @@ import type { ComputerLoadReading } from "@shared/load";
 import { namesOffering, offeringKey } from "@shared/modelSlots";
 import {
   directionQuote,
+  LEVELS_WAIT,
+  MODEL_WAIT,
+  ONE_TASK_ROOM_WAIT,
   PLACEMENT_FACT_MAX_AGE_MS,
   PLACEMENT_FACTS_ORDER,
   PLACEMENT_FACTS_SINCE,
@@ -23,22 +26,34 @@ import {
   placementWait,
   publishedSystems,
 } from "@shared/placement";
+import type { ProjectBlock } from "@shared/projectBlocks";
 import type { RepoView } from "@shared/repos";
 import { type ComputerResourceReading, RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { ComputerForges, ComputerSignIns } from "@shared/signIns";
 import type { WorkHours } from "@shared/workHours";
-import { type AccountSelectors, choiceThere } from "../computers/accountChoice";
+import {
+  type AccountSelectors,
+  choiceThere,
+  choiceWhateverUseOn,
+} from "../computers/accountChoice";
+import { contractChange, listsChange } from "../connection/contractChanges";
+import type { RuntimeAsk } from "../environments/runtimeFacts";
+import type { ProjectReading } from "../forge/forge";
+import type { HomeForges } from "../forge/homeForges";
 import { narrowServedThere } from "../models/piAccountLists";
 import { thisDeviceSystem } from "../platform";
 import type { QuotaCatalogModel } from "../quota/auth";
-import { actualComputerPool } from "../routing/computerPool";
+import { actualComputerPool, type PoolChoice, withLeftOut } from "../routing/computerPool";
 import {
   evaluatePlacement,
   floorHold,
+  keptByUseOn,
   type LeftOut,
   leftOutComputers,
+  leftOutHold,
   type PlacementCandidate,
+  type PlacementDecision,
   pickable,
   resolvePlacementRequirements,
   type SystemUnserved,
@@ -47,6 +62,7 @@ import {
 } from "../routing/placementEngine";
 import type { RouteResult, Router } from "../routing/router";
 import type { TaskRecord } from "../storage/taskRecords";
+import { runsInOf } from "../tasks/taskRunsIn";
 import type { TaskService } from "../tasks/taskService";
 import {
   type ComputerAnswer,
@@ -64,7 +80,7 @@ import {
   platformUnread,
   signInUnread,
 } from "./moveReasons";
-import { readPlacementFacts } from "./placementFacts";
+import { projectReadingOf, readPlacementFacts } from "./placementFacts";
 import { resourceCapacity } from "./resourceCapacity";
 import type { WorkDevices } from "./workDevices";
 import { nextOpening } from "./workHours";
@@ -73,10 +89,12 @@ type Facts = {
   facts: PlacementFacts;
   /** What a computer that runs work said it is signed in to; absent for this computer. */
   signIns?: ComputerSignIns | null;
-  pool?: ReturnType<typeof actualComputerPool>;
+  /** What it serves one task, its accounts' Use on read for the task's project; absent for this computer. */
+  poolFor?: (taskId: string) => ReturnType<typeof actualComputerPool>;
   started: number;
   generation: number;
 };
+type TaskFacts = Omit<Facts, "poolFor"> & { pool?: ReturnType<typeof actualComputerPool> };
 type Read = { result: Promise<Facts | null>; started: number };
 
 /** The shortest processor window that may leave a computer short of processors for a start. */
@@ -125,10 +143,16 @@ export type AutomaticWait = {
    * The computer that would take it once signed in where the project lives
    * (`signInHold`): the supervisor holds it on that sign-in and asks for it,
    * as a start refused for it is held. `place` is the host in a person's words.
+   * With `block`, that computer is signed in and an organization stops it.
    */
-  signIn?: { computerId: string | null; host: string; place: string };
+  signIn?: { computerId: string | null; host: string; place: string; block?: ProjectBlock };
+  /** Use on alone keeps the task from a model (`leftOutHold`): the start words the wait (`heldForUseOn`). */
+  useOnOnly?: true;
   leftOut?: NamedLeftOut[];
 };
+
+/** The placement ask names the account the project uses (`project-organization-block.md`). */
+const PROJECT_ACCOUNT_ASKED = contractChange("project-organization-block");
 
 /** The one start-time admission owner. Resource demand uses the screen/panel feed,
  * not a second sampler. Fresh compatibility is transient; only commitments persist.
@@ -168,6 +192,14 @@ export class AutomaticPlacement {
    * placement chooses among the others for that task while this run lasts.
    */
   private readonly notNow = new Map<string, Set<string>>();
+  /** Each computer's physical identity as it last answered it, this one under "". */
+  private readonly physicalIds = new Map<string, string>();
+  /**
+   * The physical computer of each start on the runtime default, by task,
+   * until that start has run (`startRan`): it commits no reservation, so
+   * another comparison between its choice and its first turn reads it here.
+   */
+  private readonly defaultStarts = new Map<string, string>();
   private readonly stop: (() => void)[];
 
   constructor(
@@ -205,6 +237,8 @@ export class AutomaticPlacement {
       /** Evidence that the conversation is running, including one reconciled after restart. */
       running: (task: TaskRecord) => boolean;
       localFacts?: typeof readPlacementFacts;
+      /** What a container runtime of this computer says of itself (`TaskEnvironments.fact`). */
+      runtimeFact?: RuntimeAsk;
       /**
        * This computer's own sign-ins where projects live, with each one's
        * health, as it lists them for a home (`ForgeSignIns.view`): the same
@@ -213,6 +247,8 @@ export class AutomaticPlacement {
       forgeSignIns?: () => ComputerForges["signIns"];
       /** The forge hosts on the person's own servers this computer knows. */
       knownForgeHosts?: () => readonly KnownForgeHost[];
+      /** Whether this computer's own sign-in opens a project, and what its host names as stopping it. */
+      projectReading?: HomeForges["projectReading"];
       /** This computer's system and chip; absent, the running process's. */
       home?: () => ReturnType<typeof thisDeviceSystem>;
       /** Re-read inherited choices after asynchronous compatibility reads. */
@@ -270,6 +306,59 @@ export class AutomaticPlacement {
     this.picks.clear();
     this.moveAnswers.clear();
     this.notNow.clear();
+    this.physicalIds.clear();
+    this.defaultStarts.clear();
+  }
+
+  /** The task's start has run, whatever came of it: from here its turn, if any, says it is at work. */
+  startRan(taskId: string): void {
+    this.defaultStarts.delete(taskId);
+  }
+
+  /**
+   * The physical computers with a crewmate's turn starting or running now,
+   * tasks a person sent to a computer included, and those of starts on the
+   * runtime default. A computer in reach that has not said which physical
+   * computer it is reads null, since it may be another user of one compared;
+   * one that last said it runs another system than macOS, or that is out of
+   * reach and never said, is left out.
+   */
+  private atWork(taskId: string): (string | null)[] {
+    const devices = this.options.devices();
+    return [
+      ...this.options.tasks.workingDevices().flatMap((id) => {
+        const known = this.physicalIds.get(id ?? "");
+        if (known) return [known];
+        const system = devices.find((device) => device.id === id)?.system;
+        return id === null || (this.options.work.inReach(id) && (!system || system === "macos"))
+          ? [null]
+          : [];
+      }),
+      ...[...this.defaultStarts].flatMap(([id, physical]) => (id === taskId ? [] : [physical])),
+    ];
+  }
+
+  /**
+   * Reads who each computer at work is when no comparison of this task will:
+   * one whose Can take work is off, or whose person said Not now, may be
+   * another user of a Mac that is compared.
+   */
+  private async identifyAtWork(
+    compared: readonly { computerId: string | null }[],
+    cwd: string,
+  ): Promise<void> {
+    const unread = new Set(
+      this.options.tasks
+        .workingDevices()
+        .filter(
+          (id) =>
+            id !== null &&
+            !this.physicalIds.has(id) &&
+            this.options.work.inReach(id) &&
+            !compared.some((computer) => computer.computerId === id),
+        ),
+    );
+    await Promise.all([...unread].map((id) => this.facts(id, cwd, [])));
   }
 
   /** The person at a computer said Not now to this task's start: the task is placed elsewhere. */
@@ -301,6 +390,12 @@ export class AutomaticPlacement {
        * their hours, and an only computer is not asked about.
        */
       captainStart?: boolean;
+      /**
+       * The captain's word passed the task's room wait (the `room-wait`
+       * hold): with no computer that has room, it starts on the one with the
+       * most among those refused for room alone (`evaluatePlacement`).
+       */
+      anyway?: boolean;
     } = {},
   ): Promise<AutomaticChoice | AutomaticWait | undefined> {
     const needs = options.images ? { images: true } : {};
@@ -308,11 +403,13 @@ export class AutomaticPlacement {
     if (existing && existing.reservation !== "ended") {
       // Reconcile the SAME preparation. Saved readings are never scheduling inputs.
       const id = existing.snapshot.computerId;
-      const facts = await this.facts(
+      const facts = await this.factsFor(
+        record.id,
         id,
         repo.path,
         existing.snapshot.requirements.tools ?? [],
         repo.origin ? withoutSignIn(repo.origin) : undefined,
+        repo.forgeAccount,
       );
       if (
         !facts ||
@@ -357,6 +454,9 @@ export class AutomaticPlacement {
           !preview.named?.exact &&
           offeringKey(preview.result.choice) !== offeringKey(committed) &&
           namesOffering(preview.named?.model ?? "", committed);
+        if (preview && keptByUseOn(preview))
+          return { wait: MODEL_WAIT, useOnOnly: true } satisfies AutomaticWait;
+        if (preview?.result.levelsWait) return { wait: LEVELS_WAIT } satisfies AutomaticWait;
         if (preview?.named && (!preview.named.served || swapped))
           return {
             wait: placementNamedModelWait(preview.named.model),
@@ -385,6 +485,8 @@ export class AutomaticPlacement {
       task: shape.placement_requirements,
       home,
       workingCopy: true,
+      // It compares computers alone: a task its Runs on sends to a cloud sandbox never comes here.
+      runsIn: runsInOf(record, repo, null),
     });
     // The same round that views use, finished before the probes below start: a
     // quiet feed's first window is a quarter second, which the processes those
@@ -425,13 +527,23 @@ export class AutomaticPlacement {
         })),
     ];
     const origin = repo.origin ? withoutSignIn(repo.origin) : undefined;
-    const facts = await Promise.all(
-      computers.map((computer) =>
-        computer.inReach
-          ? this.facts(computer.computerId, repo.path, requirements.tools, origin)
-          : null,
+    const [facts] = await Promise.all([
+      Promise.all(
+        computers.map((computer) =>
+          computer.inReach
+            ? this.factsFor(
+                record.id,
+                computer.computerId,
+                repo.path,
+                requirements.tools,
+                origin,
+                repo.forgeAccount,
+              )
+            : null,
+        ),
       ),
-    );
+      this.identifyAtWork(computers, repo.path),
+    ]);
     if (existing) {
       const bound =
         facts[
@@ -528,6 +640,7 @@ export class AutomaticPlacement {
           tools: valid ? read.facts.tools : {},
           projectAccess: valid ? read.facts.projectAccess : "unknown",
           ...(valid && read.facts.projectSignIn ? { projectSignIn: read.facts.projectSignIn } : {}),
+          ...(valid && read.facts.projectBlock ? { projectBlock: read.facts.projectBlock } : {}),
           ...(valid && read.facts.projectUnanswered ? { projectUnanswered: true } : {}),
           resources: liveRow?.reading ?? { status: "unknown", reason: "missing" },
           waitingRuns: waitingRunsOf(liveRow?.load),
@@ -559,7 +672,9 @@ export class AutomaticPlacement {
       }
       let routed: RouteResult | undefined;
       let wait: AutomaticWait | undefined;
-      let onDefault: { computerId: string | null; name: string } | undefined;
+      let onDefault:
+        | { computerId: string | null; name: string; oneTask?: true; anyway?: true }
+        | undefined;
       let leftOut: NamedLeftOut[] = [];
       const committed = this.options.tasks.placement.commitPlacement(record.id, (pending) => {
         now = this.now();
@@ -575,6 +690,7 @@ export class AutomaticPlacement {
             candidate.physicalComputerId = null;
             candidate.projectAccess = "unknown";
             delete candidate.projectSignIn;
+            delete candidate.projectBlock;
             delete candidate.projectUnanswered;
             candidate.model = null;
           }
@@ -587,10 +703,13 @@ export class AutomaticPlacement {
         const basis = continued?.task;
         const basisComputer = continued ? { computerId: continued.computerId } : undefined;
         const approvedBaseReaders = this.approvedBaseReaders(current);
-        const evaluate = (compared: PlacementCandidate[]) =>
+        const atWork = this.atWork(record.id);
+        const evaluate = (compared: PlacementCandidate[], anyway = false) =>
           evaluatePlacement({
+            ...(anyway ? { anyway: true as const } : {}),
             requirements,
             candidates: compared,
+            atWork,
             ...(basisComputer ? { basisComputer } : {}),
             ...(approvedBaseReaders ? { approvedBaseReaders } : {}),
             reservations: pending.flatMap((task) =>
@@ -608,11 +727,25 @@ export class AutomaticPlacement {
             ...(pick && !existing ? { pick } : {}),
           });
         let decision = evaluate(candidates);
+        // Work hours hold for a start past the room wait, so this reading with them kept
+        // names its computer, whatever the captain's first Start compares below.
+        const inHours = candidates;
+        const { roomOnly } = decision;
         // A captain's Start now starts at once: inside its computer's hours
-        // when one can take it, else on one outside them.
-        if (!decision.chosen && reading.captainStart && closed.size > 0) {
-          candidates = candidates.map(({ outsideHours: _closed, ...open }) => open);
-          decision = evaluate(candidates);
+        // when one has room, else on one outside them, and on a Mac short on
+        // memory that takes one task only when neither has.
+        if ((!decision.chosen || decision.oneTask) && reading.captainStart && closed.size > 0) {
+          const opened = candidates.map(({ outsideHours: _closed, ...open }) => open);
+          const anyHour = evaluate(opened);
+          if (!decision.chosen || (anyHour.chosen && !anyHour.oneTask)) {
+            candidates = opened;
+            decision = anyHour;
+          }
+        }
+        // Asked last, so any computer the ordinary rules choose comes first.
+        if (!decision.chosen && options.anyway && roomOnly) {
+          candidates = inHours;
+          decision = evaluate(inHours, true);
         }
         const chosen = decision.chosen;
         const nameOf = (id: string | null) =>
@@ -632,11 +765,18 @@ export class AutomaticPlacement {
             !this.options.work.inReach(pick.computerId ?? "") && pick.computerId !== null;
           const direction = saved?.direction;
           const waitingFor = pick.computerId === null ? null : nameOf(pick.computerId);
+          const oneTaskTaken = decision.candidates.some(
+            (row) => row.computerId === pick.computerId && row.oneTaskTaken,
+          );
+          const shown =
+            pick.mode === "hold"
+              ? placementDirectedHoldWait(waitingFor, direction)
+              : // A direction that decided is the reason it waits for this one computer.
+                oneTaskTaken && !direction
+                ? ONE_TASK_ROOM_WAIT
+                : placementPickedWait(waitingFor, away, direction);
           wait = {
-            wait:
-              pick.mode === "hold"
-                ? placementDirectedHoldWait(waitingFor, direction)
-                : placementPickedWait(waitingFor, away, direction),
+            wait: this.startableWait(shown, roomOnly, nameOf),
             ...(leftOut.length ? { leftOut } : {}),
           };
           return undefined;
@@ -662,10 +802,12 @@ export class AutomaticPlacement {
               name: nameOf(row.computerId),
               ...(row.computerId === null ? { here: true as const } : {}),
               rejections: row.rejections,
+              ...(row.model?.result.levelsWait ? { levelsWait: true as const } : {}),
               ...(row.reach ? { reach: row.reach } : {}),
               ...(this.updating(row.computerId) ? { updating: true as const } : {}),
               ...(this.restarting(row.computerId) ? { restarting: true as const } : {}),
               capacity: row.capacity,
+              ...(row.oneTaskTaken ? { oneTaskTaken: true as const } : {}),
               opensAt: closed.get(row.computerId) ?? undefined,
             })),
             requirements.demand,
@@ -673,8 +815,11 @@ export class AutomaticPlacement {
           );
           // A wait for the level is held on that level's reset alone.
           const signIn = held ? undefined : signInHold(candidates, decision.candidates);
+          const useOnOnly =
+            shown.kind === "model" && !held && !signIn && leftOutHold(decision.candidates);
           wait = {
-            wait: shown,
+            wait: this.startableWait(shown, roomOnly, nameOf),
+            ...(useOnOnly ? { useOnOnly } : {}),
             ...(held ? { held } : {}),
             ...(signIn
               ? { signIn: { ...signIn, place: this.forgeWord(origin, signIn.host) } }
@@ -691,7 +836,13 @@ export class AutomaticPlacement {
         // start takes the existing unrouted start there, the way it would with
         // routing off, and holds no reservation.
         if (!model) {
-          onDefault = { computerId: chosen.computerId, name: nameOf(chosen.computerId) };
+          onDefault = {
+            computerId: chosen.computerId,
+            name: nameOf(chosen.computerId),
+            ...(decision.oneTask ? { oneTask: true as const } : {}),
+            ...(decision.anyway ? { anyway: true as const } : {}),
+          };
+          this.defaultStarts.set(record.id, chosen.physicalComputerId);
           return undefined;
         }
         // The chosen candidate is retained even for a fleet exceeding the explanation cap.
@@ -729,6 +880,8 @@ export class AutomaticPlacement {
                 },
               }
             : {}),
+          ...(decision.oneTask ? { oneTask: true as const } : {}),
+          ...(decision.anyway ? { anyway: true as const } : {}),
           demand: requirements.demand,
           model,
           acceptedFallback: options.ignoreAsk === true,
@@ -774,6 +927,8 @@ export class AutomaticPlacement {
         const reason = placementReasonNote({
           computerId: onDefault.computerId,
           computerName: onDefault.name,
+          ...(onDefault.oneTask ? { oneTask: true as const } : {}),
+          ...(onDefault.anyway ? { anyway: true as const } : {}),
         });
         this.options.tasks.note(record.id, reason.text, {
           news: true,
@@ -822,6 +977,19 @@ export class AutomaticPlacement {
       this.picks.delete(record.id);
     }
     return result;
+  }
+
+  /** A room wait with the computer Start now would start its task on, by that computer's own name. */
+  private startableWait(
+    wait: PlacementWait,
+    roomOnly: PlacementDecision["roomOnly"],
+    nameOf: (id: string | null) => string,
+  ): PlacementWait {
+    if (wait.kind !== "room" || !roomOnly) return wait;
+    const { computerId, short } = roomOnly;
+    const computer =
+      computerId === null ? (this.options.homeName?.() ?? nameOf(null)) : nameOf(computerId);
+    return { ...wait, start_now: { computer, short } };
   }
 
   /** Every computer that takes work, by id, this one first as null, for `HoursEnd`. */
@@ -1033,8 +1201,45 @@ export class AutomaticPlacement {
           latest.origin,
           latest.runsOn,
           latest.placementRequirements,
-        ]) === JSON.stringify([repo.path, repo.origin, repo.runsOn, repo.placementRequirements]),
+          latest.runsIn,
+        ]) ===
+          JSON.stringify([
+            repo.path,
+            repo.origin,
+            repo.runsOn,
+            repo.placementRequirements,
+            repo.runsIn,
+          ]),
     );
+  }
+
+  /** The facts as one task reads them: tasks of many projects share a read, never its pool. */
+  private async factsFor(
+    taskId: string,
+    ...asked: Parameters<AutomaticPlacement["facts"]>
+  ): Promise<TaskFacts | null> {
+    const read = await this.facts(...asked);
+    if (!read) return null;
+    const { poolFor, ...facts } = read;
+    return { ...facts, ...(poolFor ? { pool: poolFor(taskId) } : {}) };
+  }
+
+  /**
+   * Whether a computer's own sign-in opens a project now, for the tasks
+   * held on the organization that stopped it (`OrganizationWaits`): asked of
+   * the computer that holds the sign-in, null being the first mate's.
+   */
+  async projectReading(
+    computerId: string | null,
+    origin: string,
+    account?: string,
+  ): Promise<ProjectReading> {
+    if (computerId)
+      return projectReadingOf(
+        (await this.facts(computerId, tmpdir(), [], withoutSignIn(origin), account))?.facts,
+      );
+    const ask = { ...(account ? { account } : {}), fresh: true };
+    return (await this.options.projectReading?.(origin, ask)) ?? { reads: "unknown" };
   }
 
   private facts(
@@ -1042,6 +1247,7 @@ export class AutomaticPlacement {
     cwd: string,
     tools: string[],
     origin?: string,
+    account?: string,
   ): Promise<Facts | null> {
     if (id && !speaksSince(this.options.work.version(id)?.contract ?? "", PLACEMENT_FACTS_SINCE))
       return Promise.resolve(null);
@@ -1052,12 +1258,19 @@ export class AutomaticPlacement {
       id === null
         ? this.options.forgeSignIns?.()?.map((each) => [each.key ?? each.host, each.state])
         : undefined;
-    const key = `${id ?? "home"}\n${JSON.stringify({ origin, tools, cwd: id === null ? cwd : undefined, signIns })}`;
+    const key = `${id ?? "home"}\n${JSON.stringify({ origin, account, tools, cwd: id === null ? cwd : undefined, signIns })}`;
     const previous = this.reads.get(key);
     if (previous && this.now() - previous.started < 2_000) return previous.result;
     const started = this.now();
     const generation = id ? (this.generations.get(id) ?? 0) : 0;
-    const request = { tools, ...(origin ? { origin } : {}) };
+    // A computer without the change refuses a field it does not know.
+    const named =
+      account && id && listsChange(this.options.work.version(id)?.changes, PROJECT_ACCOUNT_ASKED);
+    const request = {
+      tools,
+      ...(origin ? { origin } : {}),
+      ...(named ? { account } : {}),
+    };
     const ending = new AbortController();
     const reading = id
       ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then((raw) => {
@@ -1066,20 +1279,24 @@ export class AutomaticPlacement {
             this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
             this.options.protectedIds,
           );
-          const pool = actualComputerPool(
-            id,
-            signIns,
-            this.options.catalog(),
-            Date.now(),
-            choiceThere(
-              this.options.selectors().over(id, () => signIns),
-              signIns,
-            ),
-          );
+          const catalog = this.options.catalog();
+          const now = Date.now();
+          const poolFor = (taskId: string) => {
+            const selector = this.options.selectors().over(id, () => signIns);
+            const poolOf = (choice: PoolChoice) =>
+              actualComputerPool(id, signIns, catalog, now, choice);
+            const pool = poolOf(choiceThere(selector, signIns, taskId));
+            return (
+              pool && {
+                ...withLeftOut(pool, poolOf(choiceWhateverUseOn(selector))),
+                deviceId: id,
+              }
+            );
+          };
           return {
             facts: answer,
             signIns: answer.signIns,
-            pool: pool && { ...pool, deviceId: id },
+            poolFor,
             started,
             generation,
           };
@@ -1087,6 +1304,11 @@ export class AutomaticPlacement {
       : (this.options.localFacts ?? readPlacementFacts)(request, cwd, {
           signal: ending.signal,
           knownForgeHosts: this.options.knownForgeHosts?.() ?? [],
+          projectBlock: async (asked) => {
+            const reading = await this.options.projectReading?.(asked);
+            return reading?.reads === "blocked" ? reading.block : undefined;
+          },
+          ...(this.options.runtimeFact ? { runtimeFact: this.options.runtimeFact } : {}),
         }).then((facts) => ({
           facts,
           started,
@@ -1115,7 +1337,11 @@ export class AutomaticPlacement {
     this.reads.set(key, held);
     void reading
       .then(
-        (value) => done(value),
+        (value) => {
+          const physical = value.facts.physicalComputerId;
+          if (physical) this.physicalIds.set(id ?? "", physical);
+          done(value);
+        },
         () => done(null),
       )
       .finally(() => {
@@ -1134,7 +1360,7 @@ export class AutomaticPlacement {
    * Undefined when nothing stops it.
    */
   async moveRefusal(
-    record: Pick<TaskRecord, "shape">,
+    record: Pick<TaskRecord, "shape" | "startedAt" | "runsIn">,
     repo: RepoView | undefined,
     computerId: string | null,
     name: string,
@@ -1146,10 +1372,17 @@ export class AutomaticPlacement {
         : {}),
       home: this.options.home?.() ?? thisDeviceSystem(),
       workingCopy: true,
+      runsIn: runsInOf(record, repo, null),
     });
     const there = computerId === null ? null : name;
     const origin = repo?.origin ? withoutSignIn(repo.origin) : undefined;
-    const read = await this.facts(computerId, repo?.path ?? tmpdir(), requirements.tools, origin);
+    const read = await this.facts(
+      computerId,
+      repo?.path ?? tmpdir(),
+      requirements.tools,
+      origin,
+      repo?.forgeAccount,
+    );
     if (!read) {
       // Only a computer connected on a version that never answers these
       // facts answered at all; one that dropped its connection has no version.

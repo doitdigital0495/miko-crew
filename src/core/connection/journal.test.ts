@@ -52,14 +52,14 @@ describe("the connection's numbering", () => {
     push("miko:tasks:delta", { baseSeq: 3, seq: 4 });
     const missed = journal.since({ epoch: journal.epoch, seq: 0 }) ?? [];
     expect(
-      replayOf(missed).map(({ entry, replaced }) => [entry.seq, entry.channel, replaced]),
+      replayOf(missed).map(({ entry, replaced, by }) => [entry.seq, entry.channel, replaced, by]),
     ).toEqual([
-      [1, "miko:cards", true],
-      [2, "miko:tasks:delta", true],
-      [3, "miko:cards:thread", false],
-      [4, "miko:tasks", false],
-      [5, "miko:cards", false],
-      [6, "miko:tasks:delta", false],
+      [1, "miko:cards", true, 5],
+      [2, "miko:tasks:delta", true, 4],
+      [3, "miko:cards:thread", false, undefined],
+      [4, "miko:tasks", false, undefined],
+      [5, "miko:cards", false, undefined],
+      [6, "miko:tasks:delta", false, undefined],
     ]);
   });
 });

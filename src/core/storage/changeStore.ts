@@ -18,8 +18,10 @@ import {
   type ProjectedChange,
   projectChange,
   projectOtherChange,
+  savedNumber,
 } from "./changeProjection";
 import type { AppDatabase } from "./db";
+import { hasQueryIndex } from "./indexReadiness";
 import { changeOutcome, type MergeEvent } from "./mergeReceipt";
 import { prepared } from "./statements";
 import type { TaskRecord } from "./taskRecords";
@@ -165,10 +167,15 @@ function version(row: VersionRow): ChangeVersion {
 }
 
 function handleOf(row: ChangeRow): ChangeHandle | null {
-  return row.handle_kind && row.handle_number !== null
+  const number = savedNumber({
+    number: row.handle_number ?? undefined,
+    url: row.handle_url,
+    label: row.handle_label,
+  });
+  return row.handle_kind && number !== undefined
     ? {
         kind: row.handle_kind,
-        number: row.handle_number,
+        number,
         ...(row.handle_url ? { url: row.handle_url } : {}),
         ...(row.handle_label ? { label: row.handle_label } : {}),
       }
@@ -276,19 +283,29 @@ export class ChangeStore {
 
   /**
    * The tasks whose change in a project recorded any of these commits as a
-   * version, each with that commit. A merge card's redraw asks this on the
-   * main thread, so its cost must not grow with the commits: SQLite would
-   * search every change of the project once for each. `CROSS JOIN` and the
-   * `+` hold it to reading each change's versions once.
+   * version, each with that commit. The minute pass asks this on the main
+   * thread once for every open card with its task's facts, so its cost must
+   * follow the commits asked about, never the project's changes: the index
+   * finds each commit's versions. While that index waits to be built, the
+   * `CROSS JOIN` and the `+` hold SQLite to reading each change's versions
+   * once, where it would search every change once for each commit. Both read
+   * a commit that several tasks recorded in one order, since the first task
+   * approved at it is the one `TaskGraph.approvedAmong` takes.
    */
   recordedAt(repoId: string, commits: readonly string[]): { taskId: string; head: string }[] {
     if (!commits.length || !this.exists()) return [];
+    // i18n-exempt: SQL, never shown to a person
+    const from = hasQueryIndex(this.db, "change_versions_head")
+      ? `change_versions v INDEXED BY change_versions_head
+         CROSS JOIN changes c ON c.id = v.change_id
+         WHERE v.head IN (SELECT value FROM json_each(?))`
+      : `changes c CROSS JOIN change_versions v ON v.change_id = c.id
+         WHERE +v.head IN (SELECT value FROM json_each(?))`;
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT DISTINCT c.task_id AS taskId, v.head AS head
-       FROM changes c CROSS JOIN change_versions v ON v.change_id = c.id
-       WHERE +v.head IN (SELECT value FROM json_each(?)) AND c.repo_id = ? AND c.task_id IS NOT NULL`,
+      `SELECT DISTINCT c.task_id AS taskId, v.head AS head FROM ${from}
+       AND c.repo_id = ? AND c.task_id IS NOT NULL ORDER BY c.handle_number, c.rowid`,
     ).all(JSON.stringify(commits), repoId) as { taskId: string; head: string }[];
   }
 
@@ -323,7 +340,7 @@ export class ChangeStore {
     this.write(
       existing,
       task.updatedAt,
-      (recorded) => projectChange(task, repo, recorded, importing),
+      (recorded) => projectChange(task, repo, recorded, importing, existing && handleOf(existing)),
       events.filter((event) => event.own && (!event.repoId || event.repoId === task.repoId)),
     );
     for (const number of otherChangeNumbers(task)) {
@@ -398,18 +415,17 @@ export class ChangeStore {
       prepared(
         this.db,
         `UPDATE changes SET repo_id = ?, base = COALESCE(?, base), head_branch = ?,
-           handle_kind = COALESCE(?, handle_kind), handle_number = COALESCE(?, handle_number),
-           handle_url = COALESCE(?, handle_url), handle_label = COALESCE(?, handle_label),
+           handle_kind = ?, handle_number = ?, handle_url = ?, handle_label = ?,
            override_json = COALESCE(?, override_json), receipt_json = ?, updated_at = ?
          WHERE id = ?`,
       ).run(
         change.repoId,
         change.base,
         change.head.branch,
-        change.handle?.kind ?? null,
-        change.handle?.number ?? null,
-        change.handle?.url ?? null,
-        change.handle?.label ?? null,
+        change.handle?.kind ?? existing.handle_kind,
+        change.handle?.number ?? existing.handle_number,
+        change.handle?.url ?? (samePull ? existing.handle_url : null),
+        change.handle?.label ?? (samePull ? existing.handle_label : null),
         json(change.override),
         json(receipt),
         at,
@@ -495,19 +511,25 @@ export class ChangeStore {
    * stays on the record and its commit still counts for project files,
    * while the own change follows the next pull request. Its versions stay
    * on the own change, which lists every head the branch pushed. Turning
-   * back to that pull request and away again adds to the same change.
+   * back to that pull request and away again adds to the same change. A row
+   * saved with an earlier pull request's number beside this one's page and
+   * name (`savedNumber`) holds that earlier one's merge, which its own row
+   * may already keep on the branch the task had then; the page and name
+   * stay with the pull request they are of.
    */
   private keepEarlier(existing: ChangeRow, at: number): void {
     const receipt = parsed<ChangeReceipt>(existing.receipt_json);
     if (receipt?.outcome !== "merged" || existing.handle_number === null) return;
+    const mixed = handleOf(existing)?.number !== existing.handle_number;
     const kept = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT * FROM changes WHERE task_id IS ? AND repo_id = ? AND head_branch = ?
+      `SELECT * FROM changes WHERE task_id IS ? AND repo_id = ? AND (? OR head_branch = ?)
          AND handle_number = ? AND id IS NOT ?`,
     ).get(
       existing.task_id,
       existing.repo_id,
+      mixed ? 1 : 0,
       existing.head_branch,
       existing.handle_number,
       existing.id,
@@ -534,8 +556,8 @@ export class ChangeStore {
       existing.head_branch,
       existing.handle_kind,
       existing.handle_number,
-      existing.handle_url,
-      existing.handle_label,
+      mixed ? null : existing.handle_url,
+      mixed ? null : existing.handle_label,
       existing.raised_by_json,
       existing.task_id,
       existing.override_json,

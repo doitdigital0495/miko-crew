@@ -10,7 +10,7 @@ A crewmate gets a command where the tool it replaces would bind: `infinitary-bro
 That computer runs its own channel and command process, the same way, for the tasks it holds: its keys live in its work folder's `task-channel/` (`docs/helper.md`), and its commands reach only the browsers there.
 `infinitary-integrations-axi` goes to every task on this Mac when the host has a command process, and to a task on a computer that runs work whose channel there carries it, where each call is asked of this Mac (`docs/integrations.md`, "On a computer that runs work").
 `infinitary-files-axi` goes the same way, to a task on a computer that runs work (`docs/files.md`, "The command").
-`infinitary-feedback-axi` goes to every task on this Mac when the host has a command process (`docs/feedback.md`, "The command").
+`infinitary-feedback-axi` and `infinitary-share-axi` go to every task on this Mac when the host has a command process (`docs/feedback.md` and `docs/listing-share.md`, "The command").
 The crewmate's instructions carry one line for it, `CREWMATE_BROWSER_LINE` (`src/core/pi/piResources.ts`), the captain's approved words: "This task has its own browser: run `infinitary-browser-axi` to see or use a web page.
 Never press the last step of a purchase or booking; ask the captain on a card."
 Its `emit_card` keeps `browser_button` and `browser_handoff`, which carry the sign-in and payment rules (`docs/task-browser.md`, "Asking for help").
@@ -21,12 +21,30 @@ Its record leaves the command's calls out, as it leaves out the app's own tools,
 `resources/axi-bin/infinitary-axi` is the one launcher, a POSIX shell script, and every `infinitary-<tool>-axi` in that folder is an identical copy of it; the name it ran as says which command it is.
 They are copies, not links, because a Windows checkout writes a link as a text file and the build's copy of the source cannot make one there.
 The folder also holds `infinitary-crew-shell`, no command of a crewmate's but the program Claude's client and the Windows `.cmd` task command launchers run through ("Never the crew's" below).
-On Windows, each crew task command (`infinitary-browser-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-feedback-axi`, `infinitary-files-axi`, `infinitary-forge-axi`, `infinitary-integrations-axi`, `infinitary-knowledge-axi`, `infinitary-load-axi`, `infinitary-panel-axi`, `infinitary-secrets-axi`, `infinitary-stops-axi` and `infinitary-task-axi`) also has an identical `.cmd` launcher beside it, found by name through `PATHEXT` from PowerShell and Command Prompt.
+On Windows, each of these but `infinitary-axi` and `infinitary-inbox-axi` also has an identical `.cmd` launcher beside it, found by name through `PATHEXT`.
 The `.cmd` launcher reads `!cmdcmdline!` with delayed expansion so the batch file passes that raw line through `infinitary-crew-shell --exec` into `infinitary-win-launch` in the app's chosen Git Bash (`INFINITARY_AXI_BASH`, set from `windowsBash()`) without a second `cmd.exe` parse (`cmd.exe` itself still parses the `/c` line before the batch runs), and ends the `/c` path with `exit %ERRORLEVEL%` rather than `exit /b` so `cmd.exe` stops before any chained command.
-Starting Git Bash directly on `infinitary-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `infinitary-win-launch` runs; `infinitary-win-launch` accepts only those thirteen crew command names (never `infinitary-axi` or `infinitary-inbox-axi`), refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2, `VALIDATION_ERROR`), refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`, `|`, `<` or `>` outside quotes (exit 2, `VALIDATION_ERROR`; a redirection or pipe still acts before the batch runs), reconstructs arguments from the `/c` line, and runs the target script inside that claimed job.
+Starting Git Bash directly on `infinitary-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `infinitary-win-launch` runs;
+`infinitary-win-launch` accepts only those crew command names (never `infinitary-axi` or `infinitary-inbox-axi`),
+refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2,
+`VALIDATION_ERROR`),
+refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`,
+`|`,
+`<` or `>` outside quotes (exit 2,
+`VALIDATION_ERROR`;
+a redirection or pipe still acts before the batch runs),
+reconstructs arguments from the `/c` line,
+and runs the target script inside that claimed job.
 `infinitary-axi` and `infinitary-inbox-axi` get no `.cmd` launcher.
 The packaged app ships the folder outside its archive (`electron-builder.yml`), and an unpackaged run uses the checkout's.
-The packaged app's run-as-node fuse is off, so a shell has no Node to run: the launcher uses only shell builtins and the system's curl (`/usr/bin/curl`, read with `-q` so no `~/.curlrc` adds options, and with no proxy).
+The packaged app's run-as-node fuse is off,
+so a shell has no Node to run:
+the launcher uses only shell builtins and the system's curl (`/usr/bin/curl`,
+or on Windows,
+where Git Bash has none,
+Windows' own `curl.exe`,
+because the curl on Git Bash's path turns arguments into the ANSI code page;
+read with `-q` so no `~/.curlrc` adds options,
+and with no proxy).
 A bare `-v` answers at once from `INFINITARY_AXI_VERSION`, without the app.
 Anything else goes to the app as one request, each argument its own form field in order, with the command's name, the path it ran from, the shell's working folder (in Windows form, `C:/...`, under Git Bash), the shell's limit, when the shell started and the shell's id; the app's answer is the command's exit code on its first line and what it prints after it.
 A shell with no channel, or a channel that does not answer, prints an error with code `NO_CHANNEL` and exits 1; a load wrapper's claim, which may ask again, has codes of its own ("The load command").
@@ -43,20 +61,26 @@ Pi's own shell (`jobs/jobManager.ts`) and the Claude client, and so every comman
 A request names its task by its key alone: the app looks the key up by its digest, and a command reaches only the tools of the task whose key it holds; nothing in its arguments names a task.
 Anything on this Mac can reach a loopback port, a web page among them, so a request that names another host (a name rebound to this Mac) or carries an origin is refused before its key is read; the launcher sends neither.
 A task granted again keeps its key, so a shell already given it still answers, and the task's close revokes it and deletes its file.
-The app's quit stops every command process, running or waiting, and removes the keys; a heavy program already admitted by the native load wrapper is not a command process and keeps its group reservation.
+The app's quit stops the command process and removes the keys; a heavy program already admitted by the native load wrapper is not a command process and keeps its group reservation.
 
 ## The command process
 
-axi-sdk-js writes `process.exitCode` and reads `process.argv`, so each command runs in a command process, never the app's, and alone in it while it runs (`src/core/axi/axiProcess.ts`, a utility process in the app through `HostCapabilities.axiProcess`, a plain `fork` in tests).
-A process that ended its command itself waits for the next one, whichever task's, because starting and ending a process holds up the app's own thread (`src/core/axi/commandProcesses.ts`): at most four wait, each for two minutes, and commands that run at once each get their own.
-A process that was stopped, or that ended before its command did, never runs another, and a command handed to a process that had ended while it waited starts once more in a new one.
-A process belongs to no task: every message names its run, so what one command asks for late is dropped instead of answered for the next command's task.
-The load wrapper's own `claim`, `receipt` and `peak` are the one exception: the host answers them itself with `answerTaskAxiCommand` (`src/core/axi/cli.ts`), which runs the same command table and prints the same words and exit codes without the SDK's dispatcher, because waiting runs ask often and a process per ask cost the processors the line was waiting for (INF-8835), and every started run asks for its peak as it ends.
-Their help, and every other command, still runs in a command process.
-It runs `runTaskAxiCli` (`src/core/axi/cli.ts`) over the command's table with what the shell passed, its home view naming the path the shell ran it from, and sends back what the command printed and its exit code.
+axi-sdk-js writes `process.exitCode` and reads `process.argv`,
+so each command runs in a thread of its own in one process kept for them all,
+never the app's ([The kept command process](axi-commands/kept-process.md)).
+The load wrapper's own `claim`,
+`receipt` and `peak` are the one exception:
+the host answers them itself with `answerTaskAxiCommand` (`src/core/axi/cli.ts`),
+which runs the same command table and prints the same words and exit codes without the SDK's dispatcher,
+because waiting runs ask often and a command's start per ask costs processors the line waits for (INF-8835),
+and every started run asks for its peak as it ends.
+Their help, and every other command, still runs in the command process.
+Its thread runs `runTaskAxiCli` (`src/core/axi/cli.ts`) over the command's table with what the shell passed,
+its home view naming the path the shell ran it from,
+and sends back what the command printed and its exit code.
 The table reaches the task's tool only through one call per operation, which the app answers against the tool it granted that task: for the browser, `CrewmateBrowser`'s `navigate`, `inspect`, `act`, `capture`, `close` and `pages`, and never a picture's bytes.
 The Node fork stops accepting replies as soon as it is told to stop, and a failed IPC write stops the child through the same exit path instead of raising an uncaught error in the parent.
-A command process that has not answered in a minute is stopped, and a claim, receipt or peak the host answers itself gets the same minute.
+A command that has not answered in a minute is given up, and a claim, receipt or peak the host answers itself gets the same minute.
 An interrupted native load claim returns `CLAIM_UNAVAILABLE` with the existing reading cadence, letting its waiting wrapper keep the same process group and ask again; other commands still fail without retry permission.
 A claim the host is holding ends that way at once when its task's key is revoked or the app quits.
 Its output goes to the app alone, never to the app's log.
@@ -67,11 +91,24 @@ Pi's shell answers within 3 seconds and turns anything longer into a background 
 The app keeps a command within it, counting from when the shell started while that shell can still answer, not from when the request arrives, so a slow launcher still answers before the shell gives up: an operation still running 750 milliseconds before the limit goes on in the browser, and the command prints `running: <command>` with how to read its answer.
 A request that arrives once that limit has already run out counts from when it arrives, as before, and a finished answer kept for the next command is given even then.
 A computer that runs work uses this same channel and this same shell, so its commands keep the same limit.
-That answer is kept for the task's next command: if it has finished by then, that command prints it under `earlier:` and does not run, saying so; if not, it refuses with `BUSY` and does not run either.
+That answer is kept for the task's next command:
+if it has finished by then,
+that command prints it under `earlier:` and does not run,
+saying so;
+if not,
+it refuses with `BUSY` and does not run either,
+but for the browser's `stop`:
+behind an open or a read still running it runs at once,
+ending it and any command waiting behind it,
+and those commands' answers are dropped;
+an action or a picture that finished is read back first.
 A browser command's refusal only because the captain held the browser, or was asked to (`held` on the answer, set where `BrowserControl.held` makes it), did nothing, so it is never served: the next command runs in its place and reads who holds the browser now, so a command kept while the captain took control never answers after Return control that he still holds it.
 The bare browser command never refuses: any other kept refusal it reads goes under `earlier:` above a fresh look at the page.
 The bare command is the way to look again, so an action is never sent twice.
-A shell with no limit, such as the Claude client's, waits for every answer except file copies and bridged app-tool verbs, which still park before the command process's one-minute bound so a slow effect never loses its answer.
+A shell with no limit,
+such as the Claude client's,
+waits for every answer except file copies and bridged app-tool verbs,
+which still park before the command's one-minute bound so a slow effect never loses its answer.
 Every answer comes back through the shell that ran the command, and on a loaded Mac that way back, or the app's own process, can be held up past the limit, which no margin covers.
 So a request tells the shell whose id it carries that its command reached the app (`JobManager.answering`), and that shell waits for the answer to come back instead of turning it into a background job.
 It waits at most one limit more, so a shell that goes on with other work after the command still becomes a job.
@@ -132,7 +169,9 @@ Claim and receipt polling clear the shell cap and shell ID and use separate stab
 Processor reservations end only after verified launch and a complete following aggregate CPU interval; memory growth reservations continue.
 No command table can release another task's group or bypass the recorded `load-line` hold; `cancel` ends only a group of the asking task, and the hold leaves with it, and a job's id reaches only the asking task's own background jobs.
 The caller's demand, admission order, pressure behavior, nested runs and group lifetime are owned by [Declared heavy runs](heavy-runs.md).
-The project-neutral served instruction has one home in `CREWMATE_LOAD_LINE`; it says what to declare and never names this project's test gates.
+The project-neutral served instruction has one home in `CREWMATE_LOAD_LINE`,
+with a Windows computer's one more sentence in `CREWMATE_WINDOWS_LOAD_LINE`;
+it says what to declare and never names this project's test gates.
 
 ## The browser command
 
@@ -158,7 +197,7 @@ A ref is written as the outline shows it, with or without `@`: `@g1:e5`, `g1:e5`
 | `pages`, `selectpage <n>`, `closepage <n>` | The browser's pages, which is current, and closing a second one. |
 | `console`, `network` | The page's bounded diagnostic lists. |
 | `withdraw` | Take back a request still waiting for the captain, keeping the browser as it is. |
-| `stop` | Stop the browser, or withdraw a request still waiting for the captain. |
+| `stop` | Stop the browser, ending an open or a read still running, or withdraw a request still waiting for the captain. |
 
 It offers nothing that runs script on a page (`eval`, `run`), uploads a file the page did not ask for or one from outside the task's working copy, answers a dialog, emulates a device, profiles (`lighthouse`, `perf`, `heap`), updates itself or installs a hook.
 It shows content first, following the captain's ten AXI principles:
@@ -199,7 +238,11 @@ Its kept answers follow the shell's limit as the browser's do.
 A command stopped before it answers - its job stopped by its id, its shell gone, or its task ended - stops its call (`AxiChannel.run`): a call not yet sent is never sent, and an MCP server's call already sent is cancelled (`docs/integrations.md`, "MCP servers").
 The channel reads a shell gone from the launcher's connection closing before its answer.
 A call kept past the shell's limit is the task's next command's to collect, so only the task's end stops it.
-There, a call waits on this Mac at most until 750 milliseconds before the command process would be stopped, or until the command stops, so the command always prints an answer, and a call not yet sent then is never sent.
+There,
+a call waits on this Mac at most until 750 milliseconds before the command would be given up,
+or until the command stops,
+so the command always prints an answer,
+and a call not yet sent then is never sent.
 
 ## The files command
 
@@ -209,7 +252,7 @@ A missing or extra target, or one with no computer before its path, exits 2 befo
 Every decision stays the home's `FileRouter`: a refused path, a computer out of reach and a task that is not running each print its words as an error with exit 1 (`REFUSED`).
 A copy's help tells the crewmate to read it where it is and never to print, quote or paste its content.
 Its kept answers follow the shell's limit as the browser's do, and a later command that finds an earlier copy finished says so before its answer, with the words "this command was not run".
-On a computer that runs work, a call waits on this Mac at most until 750 milliseconds before the command process would be stopped, as the integrations command's does.
+On a computer that runs work, a call waits on this Mac at most until 750 milliseconds before the command would be given up, as the integrations command's does.
 
 ## The feedback command
 
@@ -224,7 +267,10 @@ It never sends anything itself.
 It uses the same launcher, but it enters through the connection's local door (`docs/connection.md`, "The local door"), never the task channel: the launcher reads the door's `address`, `pin` and `key` from `local-door/` in the data folder, `INFINITARY_DATA` or else the release's own (`~/Library/Application Support/infinitary` on a Mac, `$XDG_CONFIG_HOME/infinitary` or `~/.config/infinitary` on Linux), and posts to the door's `/command` path over TLS 1.3 with curl pinned to the door's key, the door's key in a header read from a file only this user can read.
 No door files mean the app is closed: it prints `NO_CHANNEL` and exits 1.
 A task's shell, which carries `INFINITARY_AXI_KEY`, is refused at once, and the door refuses the crew's programs even with that variable cleared: the command is never for the crew ("Never the crew's" below).
-The connection answers the path by the door's key alone, never from a web page, and the door runs each request in a command process as the captain, the actor the window on this computer has (`AxiChannel.person`).
+The connection answers the path by the door's key alone,
+never from a web page,
+and the door runs each request in the command process as the captain,
+the actor the window on this computer has (`AxiChannel.person`).
 It sends no shell limit, start or id, so no answer is kept for a later command.
 The inbox's switch in Settings, Integrations, is the command's: off, every verb is refused with exit 1 and the notes stay (`docs/integrations.md`, "The inbox").
 
@@ -255,8 +301,35 @@ the crewmate's record),
 `allowance`,
 `project`,
 `automation` and `knowledge`.
-Its changes are the window's own buttons, as the captain: `say <words>` sends the captain's words to the first mate as from the window's input, with `--card`, `--task` and `--project` naming what they look at and `--file` adding a text file, and answers at once; `--wait` waits up to `--for` seconds (45 by default, at most 50) for the first mate's reply line beside those words and prints it with any card the first mate showed or revised meanwhile.
-`card act <id> <button>` presses a card's button; `card show` prints an open card's `version`, and `--version` sends it back as the press's offer and lifecycle, which the app checks exactly as it checks a window's press (`docs/card-evidence.md`), so a button whose answer the app binds to the offer shown, such as an approval of a crewmate's held calls, refuses a press on a card redrawn since; a press with no version sends none, which an approval of a crewmate's held calls refuses; with `--answer name=value` (repeated) answering the body's questions and `anything_else=<words>` the card's own field; a checkbox question takes one `--answer` per box it ticks, and `name=` alone leaves every box unticked, as the window sends a question emptied by hand, so `--answer inf-allow-<ask>=` leaves that row of an approval card unticked; a value the question does not offer, or `name=` beside a tick, exits 2 before anything is sent, except under a question with a Something else row, which takes words of your own; `card reply <id> <words>` writes in its thread, and `card close <id>` closes it.
+Its changes are the window's own buttons, as the captain: `say -` sends the captain's words,
+read from standard input or typed in its place,
+to the first mate as from the window's input,
+with `--card`,
+`--task` and `--project` naming what they look at and `--file` adding a text file,
+and answers at once;
+`--wait` waits up to `--for` seconds (45 by default,
+at most 50) for the first mate's reply line beside those words and prints it with any card the first mate showed or revised meanwhile.
+`card act <id> <button>` presses a card's button;
+`card show` prints an open card's `version`,
+and `--version` sends it back as the press's offer and lifecycle,
+which the app checks exactly as it checks a window's press (`docs/card-evidence.md`),
+so a button whose answer the app binds to the offer shown,
+such as an approval of a crewmate's held calls,
+refuses a press on a card redrawn since;
+a press with no version sends none,
+which an approval of a crewmate's held calls refuses;
+with `--answer name=value` (repeated) answering the body's questions and `anything_else=<words>` the card's own field;
+a checkbox question takes one `--answer` per box it ticks,
+and `name=` alone leaves every box unticked,
+as the window sends a question emptied by hand,
+so `--answer inf-allow-<ask>=` leaves that row of an approval card unticked;
+a value the question does not offer,
+or `name=` beside a tick,
+exits 2 before anything is sent,
+except under a question with a Something else row,
+which takes words of your own;
+`card reply <id> -` writes in its thread,
+and `card close <id>` closes it.
 `card list` names each card's place - `on_stack`,
 `aside`,
 `waiting`,
@@ -291,7 +364,9 @@ A card waiting for a story note's merge or its author's answer moves nothing, an
 A move is the captain's from the command, as every change is, though it writes no record of its own to carry the mark.
 A card's kind shows with `--fields`.
 The bare command's cards show the same place in place of their kind.
-`task steer <key> <words>` and `task interrupt <key>` are the Crewmate tab's, and `task start|stop|continue|drop|queue|unqueue <key>` the record's and the board's buttons; a drop sends what the record's review lists and names the tasks waiting on it or underway.
+`task steer <key> -` and `task interrupt <key>` are the Crewmate tab's,
+and `task start|stop|continue|drop|queue|unqueue <key>` the record's and the board's buttons;
+a drop sends what the record's review lists and names the tasks waiting on it or underway.
 Nothing to do is an answer with exit 0 that says so: a closed card closed again answers `closed: already`, a stopped task stopped again `stopped: already`, a running one started again `started: already`.
 A button the card does not have, an unknown question or a verb the noun does not know exits 2 naming the valid ones; the app's own refusal prints its words with exit 1.
 `api` reaches any request of the published contract the command reaches (`docs/contract.json`): `api list` lists them, `api show <channel>` its arguments, and `api <channel> [arg]...` sends one, each argument read as JSON when it parses and else as words (`--string` keeps words, `--input` reads the list from a file); the arguments are checked against the contract before anything is sent, and a refusal names the argument's position with exit 2.
@@ -309,7 +384,16 @@ The window shows "From infinitary-axi" beside the captain's line in the last tur
 `watch` prints the pushes the core sends after a cursor, waiting up to `--for` seconds for the next one; the door keeps the latest pushes numbered from a fresh epoch each run, so a cursor from before answers `reloaded`, and `--only` or `--channel` narrow it.
 `setup` writes a thin skill, `~/.claude/skills/infinitary-axi/SKILL.md` or under `--dir`, that only points a person's own agents at the command (the captain's pick); `setup --check` exits 1 while it is missing or stale.
 The skill stays the person's own: the personal skills a crewmate is given (`personalResources`, `src/core/session/personalResources.ts`) never include `infinitary-axi`, in either skills folder (the captain's answer on its review).
-`note "<words>"` and `receipts --after <cursor>` are the inbox's verbs, word for word: a note records one event and answers its id, whether this drop recorded it, and how many rules listen; `--request-id` makes a repeat record once, and `--source` names where it came from.
+`note -`,
+with the words on standard input,
+or `note "<words>"`,
+and `receipts --after <cursor>` are the inbox's verbs,
+word for word:
+a note records one event and answers its id,
+whether this drop recorded it,
+and how many rules listen;
+`--request-id` makes a repeat record once,
+and `--source` names where it came from.
 A request id or source is one word of letters, digits and `._:@/+-`, at most 128; anything else, or a note with no words, is refused with exit 1.
 `infinitary-inbox-axi`, its old name, answers the same until the captain retires it, each answer opening with the line `notice: infinitary-inbox-axi is now infinitary-axi; the old name still works`; with `--json` the same words are the answer's `notice` field instead, so the answer still parses (`withRenamedNotice`).
 A script written for the old inbox may name the inbox's folder, `<data>/integrations/inbox`, in `INFINITARY_INBOX`; when `INFINITARY_DATA` names no data folder, the launcher takes the one above it.
@@ -342,7 +426,7 @@ and its wrapper reads as having no parent,
 so its programs are the crew's through the shell's job around the run's:
 a program is in a crew shell's job when that job lists it,
 whatever jobs the app made inside it.
-A request whose caller the system could not name is refused too, with help to run the command again.
+A request whose caller the system could not name is refused too, with help to run the command again ([except where Linux hides callers](axi-commands/hidden-callers-on-linux.md)).
 The yes at a computer (`docs/managed-policy.md`, "A yes on this computer") follows the same rule: `infinitary-axi` never reaches its answer and end requests (`PERSON_HERE_CHANNELS`), the local door refuses them to the crew's programs, and the work commands that answer it, `work allow` and `work end`, go through a door of the running work's own that reads the caller the same way (`LocalYesDoorServer`).
 
 The account stays the only boundary on the computer (`docs/connection.md`, "Reading the key is the permission"), and a crewmate's shell runs with no sandbox (the captain's decision in `src/core/pi/bashTool.ts`), so the door cannot refuse:
@@ -360,7 +444,7 @@ Nothing a crewmate is given points it at the command (`docs/personal-resources.m
 
 ## The Secrets foundation command
 
-`infinitary-secrets-axi` uses the same launcher and isolated command process, with no browser dependency.
+`infinitary-secrets-axi` uses the same launcher and command process, with no browser dependency.
 The optional grant is exercised only with disposable adapters today; the normal app entry supplies no protected owner and production tasks do not receive it.
 A local task granted the facade receives `CREWMATE_SECRETS_LINE` from `src/core/secrets/commandWords.ts`, naming discovery, exact requests, withheld values and the separate approval boundary.
 A shell without that grant receives no such instruction.
@@ -385,8 +469,8 @@ The operation boundary, backend requirements and current limitations are owned b
 ## The bridged crewmate app-tool commands
 
 Seven commands (`src/core/axi/appToolRegistry.ts`,
-`src/core/axi/appToolCommands.ts`) carry the 26 crewmate app tools:
-six bridge 23 of them onto the task channel (`AxiChannel.grantAppTools`,
+`src/core/axi/appToolCommands.ts`) carry the 28 crewmate app tools:
+six bridge 25 of them onto the task channel (`AxiChannel.grantAppTools`,
 granted after `openReads.serve` and `serveAnswerFiles` on the home in `CrewSessions` and on computers that run work in `SessionHost`),
 and `infinitary-app-axi` holds the three an unsafe data reader alone is served (`web_read`,
 `integrations`,
@@ -396,25 +480,26 @@ it has no launcher,
 since a reader has no shell,
 and only a command tool runs it ("With no task channel" below);
 panel tools stay home-only.
-Crewmates receive these as tools unless their runtime's switch serves them as commands ("The switch" below);
-`sql` is served only as a command,
-its shell's,
-whichever way the switch stands (`COMMAND_ONLY_TOOLS`,
-`src/core/axi/appToolSwitch.ts`;
-`docs/ui-plugins.md`,
-"Agents' queries").
+Every crewmate reaches these only as commands ("Served as commands" below);
+each one's schema,
+description and code stay one tool's,
+which its command is generated from,
+`sql` (`docs/ui-plugins.md`,
+"Agents' queries") and `guide` among them.
 
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |
-| `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`), `conversation` (`conversation`), `sql` (`sql`) — a command only, never a typed tool |
+| `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`), `conversation` (`conversation`), `sql` (`sql`), `guide` (`guide`) |
 | `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
 | `infinitary-change-axi` | `prepare` (`prepare_change`), `open` (`open_change`), `check` (`check_change`), `merge-card` (`show_merge_card`) |
 | `infinitary-forge-axi` | `read` (`github_read`), `write` (`github_write`), `workflow` (`read_workflow`), `artifact` (`download_artifact`) |
 | `infinitary-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |
-| `infinitary-panel-axi` | `lint` (`lint_panel`), `place` (`place_panel`), `capture` (`capture_panel`) — home only |
+| `infinitary-panel-axi` | `lint` (`lint_panel`), `place` (`place_panel`), `capture` (`capture_panel`) — home only; on the first mate's computer, `capture` with `--folder` and `--samples` also in a task with no project |
 | `infinitary-app-axi` | `integrations` (`integrations`), `use-integration` (`use_integration`), `web-read` (`web_read`) — an unsafe data reader's, through its command tool only |
 
-A granted call reaches its tool through `answerAppToolOp` (`src/core/axi/appToolCalls.ts`), which the channel and the evaluations' shell stand-in (`docs/account-evaluation.md`, "Tools or commands") share.
+A granted call reaches its tool through `answerAppToolOp` (`src/core/axi/appToolCalls.ts`),
+which the channel and the evaluations' shell stand-in (`docs/account-evaluation.md`,
+"The app's tools as commands") share.
 Each verb is generated from its tool's TypeBox schema and description:
 scalars become `--kebab-case` flags (strings also accept `--<flag>-file` when non-colliding,
 and a flag written with underscores,
@@ -456,14 +541,23 @@ the stop of `e.g.` or `i.e.` ends no sentence,
 so a description that opens with an example,
 such as forge read's `--path`,
 keeps it.
-When a cut shortened any description, the answer ends with one `help` line naming `--full`.
+When a cut shortened any description, the answer ends with a `help` line naming `--full`, and the first mate's with a second naming `--help <option>`.
 `<command> <verb> --help --full` gives the same rows with every description word for word, and its `forms` also says how `--input` reads, how to read a shape and a nested field's path (`APP_TOOL_FLAG_FORMS`).
-The 26 verbs' concise help totals at most 0.6 times the text the same tools carry as typed tools (`appToolHelp.test.ts`).
-In commands words, `show_merge_card`'s `story` carries `prepare_change`'s story schema, since a command's schema reaches the crewmate only as its help; as a tool it stays a bare object, since a tool's schema rides every turn.
-Whole help carries the tool's description and every top-level and nested field description word for word; calls validate through the shared `validateToolArgs` check and run through the bound tool's own `run`, so refusals stay with their owner and exit 1 (`REFUSED`), and malformed calls, whether the parser or the schema check refuses them, exit 2 (`VALIDATION_ERROR`) naming the field and listing every flag of the verb with its type, required ones first (`verbFlagLines`), so the retry needs no help read; a refusal quotes at most the first 80 characters of an argument and says how long it was (`quoteArgument`); and verbs past Pi's 3-second cap (or past the command process's one-minute bound on shells without a cap) park and answer `running:`.
+The 28 verbs' concise help totals at most 0.6 times the text the same tools' schemas and descriptions carry (`appToolHelp.test.ts`).
+`show_merge_card`'s `story` carries `prepare_change`'s story schema, since a command's schema reaches the crewmate only as its help.
+Whole help carries the tool's description and every top-level and nested field description word for word;
+calls validate through the shared `validateToolArgs` check and run through the bound tool's own `run`,
+so refusals stay with their owner and exit 1 (`REFUSED`),
+and malformed calls,
+whether the parser or the schema check refuses them,
+exit 2 (`VALIDATION_ERROR`) naming the field and listing every flag of the verb with its type,
+required ones first (`verbFlagLines`),
+so the retry needs no help read;
+a refusal quotes at most the first 80 characters of an argument and says how long it was (`quoteArgument`);
+and verbs past Pi's 3-second cap (or past the command's one-minute bound on shells without a cap) park and answer `running:`.
 Each bare command shows the task's state for it (such as open cards or delivery state) beside the command's bound verbs and help; on a computer that runs work it asks the home for that state (`miko:work:task-command-facts`) when the home lists the `task-command-facts` contract change, and with an older home or the home out of reach it shows the verbs and help alone.
 Command answers pass through `shapeAppToolAnswer` (`src/core/axi/appToolAnswers.ts`) in the command process,
-while direct app tools keep their existing answers:
+while the tool behind it keeps its own answer:
 each shaped answer is TOON with aggregates first,
 minimal default fields,
 definitive empty-list lines (`0 matching tasks`,
@@ -478,14 +572,14 @@ and `help` only where it names a concrete next command,
 such as a list's next page,
 a task's overview or a failed job's log:
 an answer that fully answers its call ends without one.
-`tasks` key overviews keep every field the typed key read keeps (`docs/task-record.md`:
+`tasks` key overviews keep every field the by-key read keeps (`docs/task-record.md`:
 each field of 1,000 characters or fewer,
 and `resolution`,
 `plan_parts` and a closing offer's `card_words` at any length,
 a closing body in `resolution` as its words),
 since each field read costs a crewmate a request,
 with `policies` cut to their values;
-they name each field the typed read left out with its character size and a `--field` read hint,
+they name each field that read left out with its character size and a `--field` read hint,
 and leave out more,
 longest first and named the same way,
 only where the answer would pass the 30,000 characters a crewmate's shell shows whole (`SHELL_WHOLE_MAX_CHARACTERS`);
@@ -500,27 +594,26 @@ and `note_progress` strip `requestId`,
 `nextPath: null`,
 and plentiful `rateLimit` while preserving gateway `note` and `retryAfterSeconds` and emitting compact TOON.
 Tool repetition (`SessionCompletionStore`) and the transcript view (`crewTranscript`) recognize a bridged command and verb as the underlying tool it calls.
-Every served crewmate mention of the 27 bridged tools (prompts,
+Every served crewmate mention of the 28 bridged tools (prompts,
 tool descriptions and parameters,
 refusals,
 wakes,
 briefs,
 runbooks and crew skills) goes through `appTool` and `renderAppToolMentions` (`src/core/axi/appToolWords.ts`),
-which name tools by default (`"tools"` mode) until a runtime's switch enters `withAppToolWords("commands", ...)` to name `<command> <verb>`;
-`AxiChannel.grant` records the active mode on the task's grant so command processes started by the shared channel receive the session's mode.
+which name each as its `<command> <verb>`.
 Text in `src/shared`,
 which cannot import the words helper,
 takes the name from its core caller:
 the Already allowed list (`alreadyAllowedWords`),
 the standing override (`standingOverrideWords`) and the kept write's hold (`softHoldWords`) are each handed `appTool("github_write")`.
-First mate text names the first mate's own commands while its tools are commands, and its tools otherwise ("The first mate's commands" below).
+First mate text names the first mate's own commands ("The first mate's commands" below).
 
 ### Reading a review window
 
 A review, such as a weekly look back over the person's own setup, reads a past window of the record through two reads of `infinitary-task-axi`, with no copy of the database.
 Both answer from the home's record wherever the crewmate runs,
 page with `next` and keep each page within both bands a crewmate reads it through:
-the band its typed tool hands its model whole (`WINDOW_PAGE_CHARACTERS`,
+the band its tool answers whole (`WINDOW_PAGE_CHARACTERS`,
 `src/core/pi/windowPages.ts`) and,
 once the command shapes it,
 the 30,000 characters its shell shows whole (`windowPagePrintsWhole`),
@@ -606,24 +699,20 @@ both go home (`miko:work:tasks` with `since` and `until`,
 with an older home each is refused,
 saying to update Miko Crew there or what to read instead,
 since that home would drop the window and list tasks outside it.
-An unsafe data reader is refused both: it has no task record reads on tools, and on commands its command tool answers both verbs `REFUSED` ("With no task channel").
+An unsafe data reader is refused both: its command tool answers both verbs `REFUSED` ("With no task channel").
 The first mate's `tasks` reads the same window.
 
 ### The first mate's commands
 
 The first mate has no shell and gets none.
-While its runtime's switch is on ("The switch" below) it is served two tools:
-`app_command`,
-which takes one line of the app's own commands,
-and `read_more`,
-which reads on in an answer of it too long to serve whole.
-With the switch off it is served its typed tools, word for word as before.
+It is served two tools: `app_command`, which takes one line of the app's own commands, and `read_more`, which reads on in an answer of it too long to serve whole.
+The tools behind the commands never reach its model as tools of their own.
 
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |
 | `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `flag-duplicate` (`flag_duplicate`) |
 | `infinitary-crew-axi` | `spawn` (`spawn_crewmate`), `steer` (`steer_crewmate`), `interrupt` (`interrupt_crewmate`), `status` (`crew_status`), `log` (`supervision_log`), `flag-missed` (`flag_missed_escalation`) |
-| `infinitary-task-axi` | `tasks` (`tasks`), `create` (`create_task`), `update` (`update_task`), `link` (`link_tasks`), `move` (`move_task`), `settle` (`settle_task`), `open-work` (`open_work`), `sql` (`sql`) — where the seat serves commands |
+| `infinitary-task-axi` | `tasks` (`tasks`), `create` (`create_task`), `update` (`update_task`), `link` (`link_tasks`), `move` (`move_task`), `settle` (`settle_task`), `open-work` (`open_work`), `let-wait` (`let_wait`), `sql` (`sql`) |
 | `infinitary-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |
 | `infinitary-app-axi` | `state` (`app_state`), `change` (`app_change`), `personalize` (`personalize`), `install-plugin` (`install_plugin`), `locate` (`locate_project`), `schedule` (`schedule_prompt`), `cancel-schedule` (`cancel_schedule`), `integrations` (`integrations`), `use-integration` (`use_integration`), `ask-secret` (`ask_secret`), `give-secret` (`give_secret`), `say-on-call` (`say_on_call`), `correction` (`correction_case`) |
 | `infinitary-project-axi` | `read` (`read_project_file`), `search` (`search_project`) |
@@ -633,24 +722,16 @@ A tool a crewmate holds too keeps the crew's command and verb, so one name means
 `read_more` stays a tool because it pages `app_command`'s own answer.
 A new first mate tool adds its verb there.
 Its Automatic summary point comes sooner by what serving commands saves,
-read from what its own conversation is served beside the tools a seat served tools would be built with:
-that seat's typed tools and prompt,
+read from what its own conversation is served beside what the same tools served by name would take:
+their schemas and descriptions,
 less the two tools and the prompt that lists the commands (`seatUnservedToolTokens`,
 `docs/firstmate-runaway-hardening.md`,
 "Conversation length").
 
 #### The first mate's reads
 
-`infinitary-project-axi` reads a project's folder on this computer,
-and only a first mate whose commands are on holds it:
-`buildFirstmateTools` adds its two tools only when the seat serves commands (`src/core/pi/projectReadTools.ts`),
-so with the switch off the first mate is served no read and hands one to a crewmate as before.
-`infinitary-task-axi sql`,
-a query over the record's views,
-follows the same rule and has no `--out`,
-since the first mate has no files (`createFirstmateSqlTool`;
-`docs/ui-plugins.md`,
-"Agents' queries").
+`infinitary-project-axi` reads a project's folder on this computer (`src/core/pi/projectReadTools.ts`).
+`infinitary-task-axi sql`, a query over the record's views, has no `--out` here, since the first mate has no files (`createFirstmateSqlTool`; `docs/ui-plugins.md`, "Agents' queries").
 `read --project <repo id or name> --path <path>` prints a text file's lines with their numbers,
 at most 2,000 lines and 60,000 characters a read,
 each line cut at 2,000 characters;
@@ -696,7 +777,7 @@ a redirection,
 a variable,
 a substitution that is not a quoted heredoc,
 or any other program.
-Each verb then goes through the crew commands' generated flags, help and argument check to the typed tool's own `run` (`answerAppToolOp`), so every refusal and consent stays in the tool.
+Each verb then goes through the crew commands' generated flags, help and argument check to the tool's own `run` (`answerAppToolOp`), so every refusal and consent stays in the tool.
 A flag takes no file: `@<file>` and `--<flag>-file` are left out of the help and refused.
 A field named `input` is the flag `--input-json`, since `--input` takes the whole call, and every other JSON field takes `--<flag>-json` as well as `--<flag>`, an object too.
 A key of `--input` is one of the verb's fields,
@@ -729,7 +810,7 @@ The answers are the tools' own, pictures included, and are not reshaped as a cre
 
 The prompt lists each held tool once: its name, the call template of the command that runs it, the tool's own description, whole, and under it the field rules its verb names (`seatCommandsNote`).
 The template is the crew's (`verbCallTemplate`,
-below under "The switch"),
+below under "Served as commands"),
 built over the tool's spec as its help reads it (`seatToolSpec`),
 so a pointer to another tool's field is never a placeholder,
 and with no file form,
@@ -786,85 +867,43 @@ The prompt orders no help read before a verb's first call,
 as the crew's does not:
 a first mate that copies the template writes a call the verb takes,
 and reads `--help` only for a flag the template does not show and `--help --full` for a field's whole rule.
-A description says when to call a tool as well as what it does, so it is read in the list, before the first mate decides, as a typed tool's is; a field's rule its verb does not name waits in the help.
-Each rule is written once, in the tool's own description or field, and both modes are served it from there.
-`SEAT_COMMANDS` holds a verb's name and its tool and no other words,
-and the sentences around the list say only how a command is run:
-a rule said a second time for one mode is heard by that mode only,
-and drifts from its source.
-One sentence is worded for commands alone (`COMMAND_ONLY_WORDS`):
+A description says when to call a tool as well as what it does, so it is read in the list, before the first mate decides; a field's rule its verb does not name waits in the help.
+Each rule is written once, in the tool's own description or field, and the list and the help are served it from there.
+`SEAT_COMMANDS` holds a verb's name and its tool and no other words, and the sentences around the list say only how a command is run: a rule said a second time drifts from its source.
+One sentence is the command's alone (`COMMAND_ONLY_WORDS`):
 the close command's description,
 in the list and in its help,
 ends "While a task's note is still on the captain's screen,
 leave the task open."
-Without the sentence a first mate on commands closes a finished answer's task with its note still up, which one on typed tools, served the same wake, does not.
-A typed tool's field may point at another tool's ("As create_task's short_title."), which a model reads beside it; a help is read alone, so it writes the rule out (`seatToolSpec`).
+Without the sentence a first mate closes a finished answer's task with its note still up.
+A tool's field may point at another tool's ("As create_task's short_title."); a help is read alone, so it writes the rule out (`seatToolSpec`).
 Everything the first mate reads names its commands:
-the prompt and the tools' descriptions through `inSeatCommands`,
+the prompt,
+the tools' descriptions and fixed text through `inSeatCommands`,
 and wakes,
-context and refusals through `seatTool` and `seatWords` (`src/core/axi/appToolWords.ts`),
-asked at each mention because a wake can be written before the conversation opens.
-Text that names a read in words, such as `app_state read models.offered`, goes through `inSeatCommands` or `seatWords` whole, which write the flags that run it.
+context and refusals through `seatTool` (`src/core/axi/appToolWords.ts`).
+Text that names a read in words, such as `app_state read models.offered`, goes through `inSeatCommands` whole, which writes the flags that run it.
 Prose also uses `tasks`,
 `knowledge` and `integrations` as ordinary words,
 so `inSeatCommands` rewords those only in wording that can mean nothing but the tool,
 such as "the tasks tool" or "tasks by key";
 text naming one any other way calls `seatTool`.
-A steer's refusal answers its sender, so it is worded in the sender's words, never in those of the task it was meant for.
-A saved direction, an older message or a wake kept from before the switch may still name a tool; the prompt's list gives its command.
+A steer's refusal answers its sender, so it is worded in the sender's words.
+A saved direction, or an older message or wake kept from a version that served tools by name, may still name one; the prompt's list gives its command.
 A person's own words are never reworded.
 
-Each typed tool a line runs is heard as that tool's call (`FirstmateSeat.toolHeard`), so activity, emotes, decision records and the answer check read the same events in both modes.
-The contract stamp covers the command tool and the typed tools behind it, so a changed description starts a Claude conversation over in either mode, and so does turning the switch.
+Each tool a line runs is heard as that tool's call (`FirstmateSeat.toolHeard`), so activity, emotes, decision records and the answer check read the same events.
+The contract stamp covers the command tool and the tools behind it, so a changed description starts a Claude conversation over.
 A Pi or Antigravity conversation resumes with its earlier calls as they were made.
 Observe, in development and alpha builds, shows a first mate's call as `app_command`, as it shows a crewmate's as its shell.
 
-### The switch
+### Served as commands
 
-Crewmates and the first mate each have a row per runtime (Claude,
-Pi,
-Antigravity),
-with an alpha setting and a release setting (`APP_TOOL_COMMANDS_SWITCH` in `src/core/axi/appToolSwitch.ts`):
-a build whose version `isAlphaVersion` reads as an alpha reads the alpha setting,
-and every other build the release setting.
-Every alpha setting is on: an alpha build serves every runtime's crewmates and first mate commands.
-A release build serves commands to every crewmate, on every runtime, and to a first mate on Claude or Pi; Antigravity seats no first mate, so its first mate row is never read.
-Claude crewmates passed every bar of the evaluation's rules on the second day of alpha work;
-Antigravity crewmates passed every run of the crew evaluation on commands,
-as on tools,
-at about a third fewer input tokens a request,
-and on tools a project with many skills overflows the program's tool budget ("The tool budget" in `docs/antigravity-client.md`);
-Pi crewmates passed four of the six bars on a later day of alpha work,
-missing refused reports and cards and input per build call,
-neither of which came from the commands themselves,
-and the captain chose release builds for them.
-A Claude first mate passed the first mate evaluation,
-which runs the same cases on tools and on commands,
-and the captain chose release builds for it although 3 in 100 of its command lines on a day of alpha work ran nothing for their form,
-most often a field name its call template did not show,
-and were sent again;
-a Pi first mate passed the same evaluation,
-235 of 300 runs on commands against 224 on tools,
-on the rerun the captain's choice waited for:
-a card reply had first needed a title,
-and a call template had dropped its words on replies.
-Each Claude first mate conversation starts over once at the first release build that serves it commands (the contract stamp,
-"The first mate's commands" above),
-while a Pi one resumes with its earlier calls as they were made,
-since Pi serves its prompt and tools afresh on every request.
-A development build and an evaluation run read the release setting, since neither version is an alpha.
-`INFINITARY_APP_TOOL_COMMANDS` sets the switch whatever the build,
-for a test or evaluation run:
-`all`,
-or a comma-separated list such as `claude,pi`,
-turns those runtimes on,
-and `none` turns every runtime off;
-any other word leaves the table's settings.
+Every crewmate and first mate, on every runtime and in every build, reaches the app's tools only as commands; no setting serves them by name.
 Under a Claude Code policy that turns permission bypass off,
 a Claude crewmate runs in auto mode,
 and each of its commands is a `Bash` call the client's own reviewer reads,
-one reviewer request for a call it allows and two for one it blocks,
-where the app's tools ran under the app's own allow rule;
+one reviewer request for a call it allows and two for one it blocks;
 a call the reviewer blocks never reaches the app.
 Under a Claude Code policy that turns its sandbox on with no unsandboxed commands,
 in auto mode or in bypass,
@@ -874,31 +913,26 @@ a command run there answers that it could not reach Miko Crew,
 and the turn goes on;
 a Claude crewmate is then served the app's command tool instead ("Under a sandbox policy").
 `claudeBypassPolicy.integration.test.ts` measures both on the real client.
-An evaluation's tools arm,
-every journey's hermetic start (`hermeticEnv`,
-`tests/e2e/launch.ts`) and the phone test home (`startPhoneHome`,
-`tests/helpers/phoneHome.ts`) set `none`,
-since a journey and the phone test home run at a release version and their stand-in models script tool calls;
-a journey that reads the shipped switch sets the empty word,
-as `tests/e2e/claude-crew-commands.spec.ts` does.
-`CrewSessions.openCrewmate` reads the switch for the binding's backend when a crewmate's conversation opens and records the words mode on the task's runtime.
-`FirstmateSeat` reads it for its binding's backend each time it opens a conversation, so a first mate moved to another runtime follows that runtime's switch.
-A crewmate is served commands in its shell only where a task channel grants them:
+In the journeys and the phone test home (`startPhoneHome`,
+`tests/helpers/phoneHome.ts`) the stand-in model writes each scripted tool call as the command line its session is served (`docs/e2e-contracts.md`).
+A crewmate runs the commands in its shell where a task channel grants them:
 here,
 where this Mac's channel opened,
 and on a computer that runs work,
-where it lists the `app-tool-commands` contract change and supports a task channel.
+where it lists the `app-tool-commands` contract change and supports a task channel (`appCommandsCarrier`,
+`src/core/orchestrator/crewAppCommands.ts`).
 The home reads that capability from `taskCommands`, falling back to the legacy `browsers` flag only when `taskCommands` is absent.
 A fenced unsafe data reader,
 which has no shell,
-and a crewmate with no task channel are served them through a command tool instead ("With no task channel" below),
-here and on a computer that lists `app-command-tool`;
-on a computer that lists neither change,
-both keep their tools (`servesAppCommands`,
-`src/core/orchestrator/crewAppCommands.ts`).
-When on,
-`crewmateSessionSpec` binds the tools in commands words,
-serves only the tools that are not bridged,
+and a crewmate with no task channel run them through a command tool instead ("With no task channel" below),
+here and on a computer that lists `app-command-tool`.
+A computer that lists no change the crewmate's commands need gets no new crewmate until it updates:
+the open is refused as behind,
+as a reader's is where its fence cannot be kept (`appCommandsRefusal`,
+`src/core/placed/placedSpecs.ts`;
+`docs/helper.md`,
+"Waiting for its update").
+`crewmateSessionSpec` serves only the tools that are not bridged,
 hands the bridged ones to the shell as `appCommands` (granted by `homeShell` here and by `SessionHost` on a computer that runs work,
 which binds them from the spec's names with `appCommands: true`),
 and adds one prompt line per command whose verbs it holds,
@@ -919,7 +953,7 @@ backtick,
 backslash or line break,
 otherwise the field's schema `title` when that fits the same way,
 and otherwise the field's name (`templatePlaceholder`),
-so a commands session reads the short rule a tools session reads in the schema;
+so a session reads the field's short rule on the line;
 `origin`'s title names the ids it takes,
 since a first mate shown `--origin "<origin>"` named the card the captain had replied under.
 A verb's entry in `APP_TOOL_COMMANDS` may name optional fields its template shows too,
@@ -932,7 +966,6 @@ a small object as its flag per field and a switch as its bare flag,
 and optional fields it shows in brackets after the rest,
 passed only when they apply (`showsWhenNeeded`);
 and it may mark that its tool's description sits whole on the line under its template,
-as a tools session reads it,
 because the description says when to call the verb,
 which a template cannot show and a help read comes too late to tell.
 A shown list gives its flag twice, as help's flag forms say to repeat it once per item.
@@ -960,7 +993,7 @@ its field's description built from the task query's own cap and default,
 since sessions shown `<limit>` sent 1,200 and 200,000 and were refused.
 A verb's entry may also name sentences of its tool's own text that sit under its template (`rulesUnder`),
 each found by its opening words in the tool's description or in a field's,
-so the rule keeps its one home in the tool and both modes read the same words;
+so the rule keeps its one home in the tool;
 a tool whose version lacks the sentence shows none.
 Emit shows two:
 the card mechanics' sentence that a decision gives 2 or 3 actions and marks exactly one default,
@@ -974,7 +1007,7 @@ to read `<command> <verb> --help` for a flag the template does not show and `<co
 naming `--full` beside `--help` since a session told only to add it added it to its calls,
 and another says several of these commands may share one shell line joined by `;` (`appCommandsNote`).
 The prompt orders no help read before a command's first use, as axi.md's principles 7 and 9 ask: a session acts from compact context and reads the rest when it needs it.
-A Claude crewmate served commands is also told,
+A Claude crewmate is also told,
 in its runtime's note (`crewmateBackendNote`),
 that a bash call running only commands listed as the app's tools needs no description (`CLAUDE_TASK_COMMAND_DESCRIPTION_LINE`):
 its client's Bash tool takes an optional one,
@@ -986,19 +1019,14 @@ showing a written description as the line's reading,
 so a load run or a browser line keeps the description that names what it ran.
 The action gate leaves that description out of its pass and key (`docs/action-gate.md`, "The captain's yes").
 Antigravity's field guide and tool budget are read from the served tools, so they shrink to what stays.
-Its Automatic summary point is read from the served tools too:
-lower by the tool text it is no longer served,
-less its command lines,
-so it summarizes after the same work as a session served tools (`docs/firstmate-runaway-hardening.md`,
+Its Automatic summary point is read from the served session too:
+lower by the text its tools would take if they were served by name,
+less its command lines (`docs/firstmate-runaway-hardening.md`,
 "Conversation length").
-The task's turns, wakes, steers and lane sweeps render in the task's words mode (`inTaskWords`), and so does its brief (`CrewBrief.mintBrief`): a brief one task files for another, such as a review's, a repair assessment's or an escalation's, is kept with its mentions as placeholders (`keepAppToolMentions`) and rendered in its reader's words when its start mints it or a restarted review serves it again (`renderKeptAppToolMentions`); where a person or the first mate reads that kept brief on the task's record, it reads in tools words.
-A bridged call,
-its answers and its refusals,
-a page notice drained into its answer included,
-run in its grant's mode,
-and the home answers a computer's call for that task in it too (`answerCall`);
-the first mate's turns and inbox read in its own words,
-whatever the crewmate's mode.
+A brief is kept with its commands written out,
+for whichever reader its start mints it for;
+one saved by a version that also served tools by name holds placeholders,
+which its next mint renders (`renderSavedAppToolMentions`).
 
 ### Under a sandbox policy
 
@@ -1083,13 +1111,8 @@ Every other way a Claude crewmate holds to start a program refuses alike under s
 the command tool of a crewmate with no task channel ("With no task channel") refuses a line holding `infinitary-task-axi program` in this tool's words,
 at the same command this tool would refuse the line at,
 and runs nothing on it,
-while any other line runs as it does without the policy;
-a typed `start_program`,
-which a crewmate on tools holds,
-refuses every call,
-a start or a change to a program,
-saying the same of `start_program`.
-The brief still lists the command or the tool, as above.
+while any other line runs as it does without the policy.
+The brief still lists the command, as above.
 
 The action gate passes a line through the tool exactly as it would through the shell (`claudePass`, `docs/action-gate.md`).
 In auto mode the client's allow rule runs the app's tools without its own reviewer,
@@ -1104,8 +1127,7 @@ and a hook sees the call as `mcp__mikocrew__app_command` with the line in its `c
 ### With no task channel
 
 A seat whose commands no task channel carries is served them through one command tool over the tools it holds (`heldCommandTool`,
-`src/core/axi/crewCommandTool.ts`),
-when its runtime's switch is on:
+`src/core/axi/crewCommandTool.ts`):
 an unsafe data reader,
 which has no shell,
 and a crewmate whose computer opened no task channel,
@@ -1116,7 +1138,7 @@ It carries the same carrier as "Under a sandbox policy" above,
 `shellCommands` reading and answers,
 and differs only in where each command goes:
 no channel is asked,
-and each verb runs its typed tool in the app's own process through the command process's own code over the held tools' specs (`appToolAxi`,
+and each verb runs its tool in the app's own process through the command process's own code over the held tools' specs (`appToolAxi`,
 `answerTaskAxiLine`) and the channel's dispatch (`answerAppToolOp`),
 so help,
 flags,
@@ -1133,7 +1155,6 @@ under a Claude Code policy whose sandbox lets no command out,
 a line holding `infinitary-task-axi program` is refused as "Under a sandbox policy" says,
 since a program's script runs outside that sandbox.
 Its session is served the tools that are not bridged and the command tool,
-never the bridged tools as tools,
 and no channel is granted any of them (`SessionSpec.appCommandTool`):
 `homeShell` skips its grant here,
 and `SessionHost` grants none on a computer that runs work.
@@ -1142,11 +1163,12 @@ never a shell,
 and a Claude or Antigravity crewmate's runtime note says its outputs run with it (`appCommandsNote`,
 `crewmateBackendNote`).
 A bare command shows the task's state as the channel's would (`appCommandHome` here, `miko:work:task-command-facts` there).
+When the client gives up on a line, the verb still running withdraws what it asked, such as a request waiting on the captain; a line run in a shell is not withdrawn when its shell ends.
 A crewmate's long answers are saved in its temporary folder, as its other tools' are; a reader's reach it whole, since its fence refuses that folder.
 
-A reader's command tool reaches nothing its typed tools cannot (docs/agents-reach.md,
+A reader's command tool reaches nothing its fence keeps out (docs/agents-reach.md,
 "An unsafe data reader"):
-it holds exactly the tools the reader is served typed,
+it holds exactly the reader's tools,
 its three own among them as `infinitary-app-axi integrations`,
 `use-integration` and `web-read`,
 and it reads no file,
@@ -1168,7 +1190,29 @@ The home sends the field `appCommandTool` only to a computer that lists the `app
 `channel.test.ts` runs the real launcher with `sh` and the system's curl against the real channel and the bundled command process: only the browser the key names is reached, the key file is 0600 in a 0700 folder and never in the environment, a forged, missing or revoked key reaches nothing, a request naming another host or carrying an origin is refused even with the task's key, the keys' folder is emptied when a channel opens and closes, refusals and malformed asks keep their exit codes, help and `-v` need no task, and a command past its shell's limit, counted from when the shell started while it can still answer, answers `running`, the next command `BUSY`, and the next look the kept answer, the action sent once.
 A click that finishes after that start-counted deadline and before the receipt-counted one answers `running`, a finished kept answer is given even when the later command's deadline has passed, a request that arrives after the limit has run out counts from receipt, and a start after receipt does not extend the limit.
 A command whose app is held up from before the channel's deadline until after Pi's limit still answers `running` through Pi's own shell, not as a background job.
-`captainCommands.test.ts` runs `infinitary-axi` through the real launcher by `sh` with the system's curl, the local door's pinned TLS, the bundled command process and the whole core: the home view, cards, a task and the contract read as the captain, a card's button pressed by `card act` and by `api` and recorded `through: "command"` with the record's line saying so while a window click is not, a thread reply, a card's choice and a message from the command marked while the window's are not, a missing button exiting 2, a closed card closed again answering `already`, `say` reaching the first mate's last turn, `watch` printing a change after its cursor and answering an old one `reloaded`, a malformed ask exiting 2, `setup` writing and checking its skill, only the door's key admitted and a task's shell refused, a crewmate's shell refused at the door with its task's key cleared and nothing pressed while the person's own shell presses the same button, a program a crewmate's job shell left running with `&` or nohup refused after the shell ended until its task closes, the same from a shell started the way the Claude client starts one with the client's settings a Claude crewmate's session gives it, the switch turning it off, and the old name answering with its notice and keeping `note`.
+`captainCommands.test.ts` runs `infinitary-axi` through the real launcher by `sh` with the system's curl,
+the local door's pinned TLS,
+the bundled command process and the whole core:
+the home view,
+cards,
+a task and the contract read as the captain,
+a card's button pressed by `card act` and by `api` and recorded `through: "command"` with the record's line saying so while a window click is not,
+a thread reply,
+a card's choice and a message from the command marked while the window's are not,
+a missing button exiting 2,
+a closed card closed again answering `already`,
+`say` reaching the first mate's last turn,
+`watch` printing a change after its cursor and answering an old one `reloaded`,
+a malformed ask exiting 2,
+`setup` writing and checking its skill,
+only the door's key admitted and a task's shell refused,
+a request whose caller the door could not read in time refused with nothing sent,
+its read limits counted on the test's load clock,
+a crewmate's shell refused at the door with its task's key cleared and nothing pressed while the person's own shell presses the same button,
+a program a crewmate's job shell left running with `&` or nohup refused after the shell ended until its task closes,
+the same from a shell started the way the Claude client starts one with the client's settings a Claude crewmate's session gives it,
+the switch turning it off,
+and the old name answering with its notice and keeping `note`.
 `shellGroups.test.ts` holds a shell's group as the crew's after the shell ended until its task closes,
 a group number reused after the shell ended as another group's,
 and a reused group number as its new shell's alone;
@@ -1195,11 +1239,15 @@ When the shell itself becomes a background job, the helper ends the turn until t
 `channel.test.ts` also runs `infinitary-integrations-axi`: list, show and call reach only the integrations the task was granted, a refusal exits 1, a malformed input exits 2 before reaching them, and a task without the command is answered `NO_TOOL`.
 `placedOutside.test.ts` runs it from a Pi crewmate's shell on a computer that runs work, across the connection to this Mac's integrations (`docs/integrations.md`, "Tests").
 `channel.test.ts` also runs `infinitary-files-axi`: the computers, a listing and a copy reach only the task's own files, and a copy past the shell's limit answers `running` and is read with the next look; `placedOutside.test.ts` runs it across the connection in both directions (`docs/files.md`, "Tests").
-`tests/release-contract.test.ts` holds the launcher, its identical POSIX copies, `infinitary-win-launch`, the thirteen crew `.cmd` launchers and the absence of `.cmd` launchers for `infinitary-axi` and `infinitary-inbox-axi` shipped outside the archive.
+`tests/release-contract.test.ts` holds the launcher,
+its identical POSIX copies,
+`infinitary-win-launch`,
+the crew `.cmd` launchers and the absence of `.cmd` launchers for `infinitary-axi` and `infinitary-inbox-axi` shipped outside the archive.
 `windowsLauncher.integration.test.ts` checks the `.cmd` launchers' allowlist,
 argument round-tripping across PowerShell 5.1 and PowerShell 7 command-line shapes,
 and `infinitary-crew-shell --exec` without shell interpolation,
 on every system and on Windows in Git Bash,
+and, on Windows, that the launcher sends a non-ASCII argument whole,
 in the Windows check's tests job;
 `windowsProcesses.integration.test.ts` runs the real `.cmd` launchers from PowerShell on Windows against `AxiChannel`,
 `LoadLine` and `ShellGroups`,
@@ -1210,7 +1258,7 @@ in its run's own job,
 as the crew's to the caller check,
 with the door's own inputs and with no app above it.
 `appToolCommands.integration.test.ts` holds the bridged app-tool command table:
-fixed-seed property round-trips over all 27 schemas written as flags (each boolean in every form),
+fixed-seed property round-trips over all 28 schemas written as flags (each boolean in every form),
 as one inline `--input` object and split between the two,
 and with each small object written as a flag per field,
 through bash and PowerShell quoting for each command a launcher runs,
@@ -1228,7 +1276,7 @@ the prompt's `;` line,
 and a small object's fields given a flag each,
 refused beside its JSON or with a value of the wrong kind and named in the refusal's flag list and help,
 and a `--<flag>-json` value written `@<file>` read from that file;
-`appToolHelp.test.ts` reads every flag's help back for all 27 tools as a crewmate on commands is served them,
+`appToolHelp.test.ts` reads every flag's help back for all 28 tools as a crewmate is served them,
 at every depth,
 concise and `--full`,
 and holds that it gives each field,
@@ -1242,7 +1290,7 @@ that concise help cuts each description at its first sentence,
 never at the stop of `e.g.` or `i.e.`,
 and names `--full` only when it cut one,
 that each verb's examples are calls its tool's schema check accepts,
-and that the 27 verbs' concise help stays within 0.6 times the typed tools' text;
+and that the 28 verbs' concise help stays within 0.6 times their tools' own text;
 `appToolAnswers.test.ts` holds AXI output shaping for `tasks`,
 `read_workflow`,
 `check_change`,
@@ -1259,7 +1307,7 @@ and unchanged direct tool output;
 including forged-key refusal,
 `validateToolArgs` enforcement,
 slow-verb parking and home-only panel refusal;
-`appToolWords.test.ts` and `tests/served-app-tool-words.test.ts` hold the words helper in both modes and refuse bare bridged tool names in served crewmate text when commands mode is active,
+`appToolWords.test.ts` and `tests/served-app-tool-words.test.ts` hold the words helper and refuse bare bridged tool names in served crewmate text,
 the Already allowed list,
 the standing override and the kept write's hold among it.
 `projectReads.test.ts` holds the reads:
@@ -1290,10 +1338,9 @@ each example sends only required fields wherever its verb has one,
 generated calls written four ways reach the same tool with the same arguments,
 and every line of up to three commands of thirteen kinds runs nothing when any part is bad and otherwise what a shell would;
 `commandLine.integration.test.ts` compares generated lines with the computer's own bash.
-`firstmateAgent.appToolWords.test.ts` holds the first mate served commands exactly where its runtime's switch is on, its wakes and context naming them, and a crewmate's brief the same either way.
+`firstmateAgent.appToolWords.test.ts` holds the first mate served its commands, and its wakes and context naming them.
 `firstmateAgent.summaryPoint.test.ts` holds the first mate's Automatic point on Claude and on Pi:
-on commands it comes sooner by the start a seat served typed tools is sent more,
-on typed tools it opens at 300,000,
+it comes sooner by the tool text the seat is not served, less what stands in for it,
 and a point the person chose stays as set.
 `crewCommandTool.integration.test.ts` holds a Claude crewmate's command tool under a sandbox policy against the real channel and command process:
 each of six lines,
@@ -1333,21 +1380,19 @@ and `claudeBypassPolicy.integration.test.ts` on the real client.
 fixed-seed calls in three forms each,
 every verb it does not hold,
 a file named four ways for each verb and seven lines of shell syntax:
-it runs a reader's tool exactly when its typed call would run,
+it runs a reader's tool exactly when the tool itself would run the call,
 with that call's arguments,
 and runs nothing else and reads no file.
 `crewSessions.appCommands.test.ts` holds a reader and a crewmate whose computer opened no channel,
 on Pi and on Claude,
 served the command tool and no bridged tool,
 granted nothing and told where their commands run,
-a line through it running the tool it names,
-and both keeping their tools while the switch is off;
+and a line through it running the tool it names;
 `crewAppCommands.test.ts` holds where each crewmate is served commands,
 in its shell or through the tool,
 over every runtime,
-reader state,
-build,
-setting and place,
+reader state and place,
+and that a computer that can serve neither is refused as behind,
 and `tests/e2e/claude-crew-commands.spec.ts` opens a Claude crewmate at a release version with its task channel refused (the stand-in `INFINITARY_TASK_CHANNEL_REFUSED=1`,
 `src/core/standIns.ts`) and has it report through the tool.
 `claudePermissionMode.bounded.test.ts` reads a policy as sandboxing every command exactly when its sandbox is on and lets no command out,
@@ -1365,16 +1410,8 @@ which runs it where the policy lets a command out.
 `tests/e2e/firstmate-commands.spec.ts` runs a first mate on Pi and on the Claude client through cards,
 the record,
 a refused argument and lines that must run nothing;
-`tests/replay-firstmate-commands.test.ts` plays recorded sessions both ways ("The gate" in `docs/replay-harness.md`).
-`appToolSwitch.test.ts` holds the switch:
-an alpha build reads the alpha setting,
-any other the release setting,
-every runtime is on in an alpha build and in a release build every crewmate is and a first mate on Claude or Pi,
-the environment setting turns the runtimes it names on and `none` turns them all off,
-and a bounded check of the shipped table over every seat,
-runtime,
-build and setting,
-and holds the prompt lines:
+the replay gate plays recorded sessions through the command tool ("The gate" in `docs/replay-harness.md`).
+`servedAppCommands.test.ts` holds the prompt lines:
 what the held verbs do,
 each held verb's call template worked out from the crewmate's own tool schemas,
 progress's with its plan and its description under it,
@@ -1388,42 +1425,36 @@ a switch bare and a shape past 200 characters as `<json|@file>`,
 a placeholder that is its field's description up to 64 characters, its title past them, and the field's name where neither fits or the shell would change it,
 `--full` named with `--help`,
 and no help read ordered before first use;
-`crewSessions.appCommands.test.ts` opens a crewmate on each runtime with the switch off and on,
-and through the shipped switch at an alpha and a release version,
+`crewSessions.appCommands.test.ts` opens a crewmate on each runtime,
 holding the served tools,
 the shell's grant,
 the command lines,
 the brief's words,
 Antigravity's field guide and budget,
 an unsafe data reader served its command tool,
-a later wake to a crewmate whose switch is on naming commands,
+a later wake naming commands,
 and the write named as its command in what the captain already allowed,
 on the next turn and in a stronger-model retry's brief;
-`firstmateAgent.appToolWords.test.ts` holds the first mate served commands in every build unless the environment setting is `none`,
-and naming its tools in a wake sent from a crewmate's command words;
-`tests/e2e/claude-crew-commands.spec.ts` runs the app at a release version on the shipped switch,
+`firstmateAgent.appToolWords.test.ts` holds that the first mate reads commands in its instructions, helps, refusals, wakes and context, and reads a project's folder and the record through them;
+`tests/e2e/claude-crew-commands.spec.ts` runs the app at a release version,
 where a Claude crewmate reports through `infinitary-task-axi report` in its client's shell beside a Pi first mate served its command tool,
-and a Claude first mate is served its command tool in place of its tools and shows its answer card through `infinitary-card-axi emit`,
+and a Claude first mate shows its answer card through `infinitary-card-axi emit`,
 and `tests/e2e/pi-crew-commands.spec.ts` the same for a Pi crewmate in Pi's own shell,
 commissioned by a Pi first mate through its command tool;
-`channel.test.ts` holds a browser command's answer naming the app's tools in its grant's words,
-`pageNotices.test.ts` a kept refusal read out in the reading call's words while a page's own dialogs and errors pass on as the page said them,
-and `placedCallbacks.words.test.ts` the home answering a call from a computer that runs work in its task's words;
+`channel.test.ts` holds a browser command's answer naming the app's commands,
+and `pageNotices.test.ts` a page's own dialogs and errors passing on as the page said them;
 `sessionHostAppCommands.test.ts` and `placedSpecs.test.ts` hold the same on a computer that runs work;
 `briefWords.bounded.test.ts` files a review,
-a repair assessment and an escalation in tools words and in commands words,
-for a reader whose switch is off and on,
-and holds that each reader's brief names the app's tools in its own words with no placeholder left,
-and `reviews.version.test.ts` that a restarted reviewer served commands reads its review section once;
+a repair assessment and an escalation for a reader and for a crewmate,
+and holds that each brief names the app's tools by command with no placeholder left,
+and `reviews.version.test.ts` that a restarted reviewer reads its review section once;
 `crewAppCommands.test.ts` runs every case of runtime,
-reader,
-build,
-environment setting and place through the real switch and open,
-holding that with no environment setting a crewmate on every runtime is switched to commands in every build and with `none` keeps its tools,
-a reader only through its command tool,
-and a computer that runs work is asked for shell commands only when it lists the change and supports task commands,
+reader and place through the real open,
+holding a reader served only through its command tool,
+a computer that runs work asked for shell commands only when it lists the change and supports task commands,
 whether or not it keeps task browsers,
-and for the command tool when it lists `app-command-tool`.
+for the command tool when it lists `app-command-tool`,
+and refused as behind when it lists neither.
 
 ## The stops command
 

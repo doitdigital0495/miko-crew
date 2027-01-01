@@ -623,7 +623,7 @@ describe("CrewSupervisor", () => {
       finished.finishPrompt();
       await tick();
       await h.supervisor.disposeAll();
-      h.inbox.resetInFlight();
+      h.inbox.holds.resetInFlight();
       const events: FmEvent[] = [];
       const fresh = reboot(
         h,
@@ -680,7 +680,7 @@ describe("CrewSupervisor", () => {
         });
         await tick();
         await h.supervisor.disposeAll();
-        h.inbox.resetInFlight();
+        h.inbox.holds.resetInFlight();
         const recoveredTasks = new TaskService({
           db: h.db,
           repos: h.repos,
@@ -728,7 +728,7 @@ describe("CrewSupervisor", () => {
           expect(resumed.promptCalls).toHaveLength(1);
           resumed.emit({
             type: "input_read",
-            textSha256: createHash("sha256").update(resumed.promptCalls[0]!).digest("hex"),
+            textSha256: createHash("sha256").update(resumed.servedPrompts[0]!).digest("hex"),
           });
           resumed.emit({ type: "request_started" });
           expect(fresh.facts.crewStatus(taskId)[0]?.restart).toEqual({
@@ -1180,14 +1180,17 @@ describe("CrewSupervisor", () => {
     // The app quits before that turn ends clean. A fresh supervisor over the
     // same database is the next boot, and its session reports no renewal.
     supervisor.disposeAll();
-    const bootCrewmate = fakeCrewmate();
+    const bootCrewmate = fakeCrewmate({
+      sessionId: "s-new",
+      resume: { backend: "pi", sessionFile: "/tmp/s-new.jsonl" },
+    });
     const fresh = reboot(
       { paths, db, workspace },
       vi.fn(async () => bootCrewmate),
       { now: clock, cardStore },
     );
     fresh.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
-    expect(new InboxStore(db, { now: clock }).resetInFlight()).toBe(2);
+    expect(new InboxStore(db, { now: clock }).holds.resetInFlight()).toBe(2);
     now += 120_000;
     await fresh.watch.sweepInbox(now);
     await tick();

@@ -1,4 +1,5 @@
 import type {
+  PanelFoundTask,
   PanelProject,
   PanelSummaryPart,
   PanelTaskBoard,
@@ -12,6 +13,7 @@ import {
   type NowGroup,
   nowGroupOf,
   nowGroupsOf,
+  REOPEN_PLAN_WORDS,
   TASK_PRIORITY_GROUPS,
   type TaskPriorityGroup,
   taskPriorityGroupOf,
@@ -82,7 +84,8 @@ export const OPEN_BY_DEFAULT: ReadonlySet<PanelGroup> = new Set([
 export const MAX_DEPTH = 3;
 
 export type NowRow = {
-  task: PanelTaskRow;
+  /** Under `earlier`, with where the typed words matched it. */
+  task: PanelFoundTask;
   group: PanelGroup;
   depth: number;
   /** Where a row in Pinned would list otherwise (INF-3127): its Start and wait line follow it. */
@@ -207,7 +210,11 @@ export function rowStartOf(task: PanelTaskRow): RowStart | null {
   const allowance = task.moves?.["start-task"];
   if (!allowance) return null;
   return {
-    label: startMarks(task).startNotice ? m.nowPanelRowTryAgain() : m.nowPanelRowStart(),
+    label: startMarks(task).startNotice
+      ? m.nowPanelRowTryAgain()
+      : task.savedPlan
+        ? REOPEN_PLAN_WORDS.label
+        : m.nowPanelRowStart(),
     reason: allowance.ok ? null : allowance.text,
   };
 }
@@ -276,7 +283,7 @@ const groupsByBoard = new WeakMap<PanelTaskBoard, ReadonlyMap<string, NowGroup |
 function groupsOf(board: PanelTaskBoard): ReadonlyMap<string, NowGroup | null> {
   let groups = groupsByBoard.get(board);
   if (!groups) {
-    // Work closed before the board's week lists in no done · 7d group, such
+    // Work closed before the board's week lists in no done group, such
     // as a plan the board holds as the parent of open parts (`closedPastWeek`).
     const grouped = nowGroupsOf(board);
     for (const task of board.tasks)
@@ -295,12 +302,18 @@ export function carriesTag(task: PanelTaskRow, tag: TagFilter | undefined): bool
   return (task.tags ?? []).some((carried) => carried.id === tag);
 }
 
+/** Whether Find's words are in a task's key, title or short name; no words match every task. */
+export function wordsMatch(task: PanelTaskRow, query: string): boolean {
+  const q = foldForSearch(query.trim());
+  if (!q) return true;
+  return [task.key, task.title, task.shortTitle ?? ""].some((text) =>
+    foldForSearch(text).includes(q),
+  );
+}
+
 function matches(task: PanelTaskRow, filter: NowFilter): boolean {
   if (filter.projectId && task.projectId !== filter.projectId) return false;
-  if (!carriesTag(task, filter.tag)) return false;
-  const q = foldForSearch(filter.query.trim());
-  if (!q) return true;
-  return foldForSearch(task.title).includes(q) || foldForSearch(task.key).includes(q);
+  return carriesTag(task, filter.tag) && wordsMatch(task, filter.query);
 }
 
 export function isPinned(task: PanelTaskRow): boolean {
@@ -487,10 +500,11 @@ function pinnedRowsOf(
 /**
  * The `earlier` rows for typed words: what the app found (closed beyond the
  * board's window, or dropped), minus any row the panel already lists,
- * narrowed by the project chip, newest closed first. Nothing without words.
+ * narrowed by the project chip, in the search's own order, best first.
+ * Nothing without words.
  */
 export function earlierRowsOf(
-  found: readonly PanelTaskRow[],
+  found: readonly PanelFoundTask[],
   listed: ReadonlyMap<PanelGroup, NowRow[]>,
   filter: NowFilter,
 ): NowRow[] {
@@ -503,7 +517,6 @@ export function earlierRowsOf(
         (!filter.projectId || task.projectId === filter.projectId) &&
         carriesTag(task, filter.tag),
     )
-    .sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0))
     .map((task) => ({ task, group: "earlier" as const, depth: 0 }));
 }
 

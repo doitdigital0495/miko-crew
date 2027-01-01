@@ -1,5 +1,14 @@
-import type { Card } from "@shared/cards";
-import type { KeptCardDraft, KeptPutOff, PutOffUntil } from "@shared/putOff";
+import { questionForms, untouchedAnswers } from "@shared/cardQuestions";
+import { type Card, type CardAnswer, questionAnswers } from "@shared/cards";
+import {
+  type KeptCardDraft,
+  type KeptPutOff,
+  keptDraftOfAnswers,
+  type PutOffUntil,
+  savedPlanTasks,
+  savesToBacklog,
+} from "@shared/putOff";
+import { SAVED_PLAN_ACTIVITY } from "@shared/taskQueue";
 import { cutText } from "@shared/textCut";
 import { appEventSource } from "../integrations/appEvents";
 import type { CardStore, PutOffRef } from "../storage/cardStore";
@@ -8,15 +17,11 @@ import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { closedIn } from "../tasks/taskCloses";
 import type { TaskService } from "../tasks/taskService";
-import { leavesTaskAsItWas } from "./crewFacts";
+import { carriesWorkOn, leavesTaskAsItWas } from "./crewFacts";
 import { lookOnClose, TASK_CLOSED_EVENT, TASK_EVENTS_ID } from "./taskEvents";
 
-/** Lane rows that carry on an earlier turn or conversation rather than start new work. */
-const CARRIES_ON_KINDS: ReadonlySet<string> = new Set([
-  "conversation-restart",
-  "turn-resumed",
-  "repair-returned",
-]);
+/** Lane rows that carry on an earlier turn rather than start new work. */
+const CARRIES_ON_KINDS: ReadonlySet<string> = new Set(["turn-resumed", "repair-returned"]);
 
 /** The card a captain's choice or thread reply row answers. */
 function rowCardId(row: InboxRow): string | undefined {
@@ -51,6 +56,8 @@ type PutOffsHost = {
    * opening's draft.
    */
   raise(card: Card, draft: KeptCardDraft | undefined): void;
+  /** The task these put-offs belong to closed, so nothing brings their cards back (`putOffsEndedWith`). */
+  ended?(taskId: string, entries: readonly { card: Card; putOff: KeptPutOff }[]): void;
 };
 
 /**
@@ -131,8 +138,16 @@ export class PutOffs {
    * transaction that records the choice, with the rule that brings the card
    * back and what the captain left on the card, which comes back with it.
    */
-  keep(card: Card, action: string, until: PutOffUntil, draft?: KeptCardDraft): void {
+  keep(
+    card: Card,
+    action: string,
+    until: PutOffUntil,
+    draft?: KeptCardDraft,
+    stood?: KeptPutOff["stood"],
+  ): void {
     const now = this.host.now();
+    const saves = savesToBacklog(until);
+    const left = saves ? this.withoutYeses(card, draft) : draft;
     const spec = putOffRule(until, now);
     const rule = spec && this.rules ? this.rules.create(spec, ruleWords(card), card.id) : undefined;
     // The task it belongs to, read now while the click's row is still open:
@@ -144,9 +159,17 @@ export class PutOffs {
       at: now,
       ...(rule ? { rule: rule.id } : {}),
       ...(task ? { task } : {}),
-      ...(draft ? { draft } : {}),
+      ...(left ? { draft: left, ...(stood ? { stood } : {}) } : {}),
     };
     this.host.cardStore.keepPutOff(card.id, putOff);
+    // Written with the put-off, so a stop between the two never leaves a
+    // saved plan underway or a parked task whose start brings no card back.
+    // The line is the captain's: only their click or words save a plan.
+    if (task && saves)
+      this.host.tasks.starts.setQueued(task, "unqueue-task", {
+        actor: "captain",
+        line: SAVED_PLAN_ACTIVITY,
+      });
     // The click cannot wait for an event rule's first look, which may cross
     // the network; a rule that cannot take its place in its event would never
     // run, so its card comes back now rather than waiting on nothing.
@@ -157,8 +180,79 @@ export class PutOffs {
       });
   }
 
+  /**
+   * A saved plan's draft without the answers its card reads as consent
+   * (`AllowanceOffer.when`): a plan may wait for weeks, so a yes to
+   * something sensitive is given again, never carried by an old pick.
+   */
+  private withoutYeses(card: Card, draft: KeptCardDraft | undefined): KeptCardDraft | undefined {
+    if (!draft) return draft;
+    const yeses = new Set(this.yesesOf(card).map((when) => when.question));
+    if (yeses.size === 0) return draft;
+    return { ...draft, answers: draft.answers.filter((answer) => !yeses.has(answer.name)) };
+  }
+
+  /** The answers this card reads as consent, each by its question and the values that give it. */
+  private yesesOf(card: Card) {
+    const offers = card.taskId
+      ? (this.host.tasks.get(card.taskId)?.delivery?.allowanceOffers ?? [])
+      : [];
+    return offers
+      .filter((offer) => offer.card === card.id && offer.offer === card.offerId)
+      .flatMap((offer) => offer.when ?? []);
+  }
+
+  /**
+   * The answers a saved plan is built with on the captain's words, no button
+   * pressed: their kept picks, and for each question they left, what Approve
+   * and build would send (`untouchedAnswers`), never an answer the card reads
+   * as consent. Undefined for a card that is no saved plan's.
+   */
+  savedAnswers(taskId: string, cardId: string): CardAnswer[] | undefined {
+    const card = this.savedOn(taskId).find((saved) => saved.id === cardId);
+    if (!card) return undefined;
+    const picks = questionAnswers(this.kept(cardId)?.draft?.answers ?? []);
+    const yeses = this.yesesOf(card);
+    const consents = ({ name, values }: CardAnswer) =>
+      yeses.some(
+        (yes) => yes.question === name && yes.values.some((value) => values.includes(value)),
+      );
+    return [...picks, ...untouchedAnswers(questionForms(card.body), picks)].filter(
+      (answer) => !consents(answer),
+    );
+  }
+
   kept(cardId: string): KeptPutOff | undefined {
     return this.host.cardStore.putOffOf(cardId);
+  }
+
+  /**
+   * A reply left the ended card of a put-off, still up: the put-off holds what
+   * was sent in place of what it held, so neither its return nor its task's
+   * close reads the older entries as unsent. `field` says the reply took the
+   * card's field whole. A question the put-off never held is not added, so
+   * what it holds stays within what a card may keep.
+   */
+  sent(cardId: string, answers: readonly CardAnswer[], field: boolean): void {
+    const putOff = this.kept(cardId);
+    if (!putOff?.draft) return;
+    const { words, notes, answers: held } = putOff.draft;
+    const newer = new Map(answers.map((answer) => [answer.name, answer]));
+    const left = keptDraftOfAnswers(
+      held.map((answer) => newer.get(answer.name) ?? answer),
+      putOff.draft,
+    );
+    const draft: KeptCardDraft = {
+      ...(left ?? { answers: [] }),
+      ...(words && !field ? { words } : {}),
+      ...(notes && !field ? { notes } : {}),
+    };
+    this.host.cardStore.keepPutOff(cardId, { ...putOff, draft });
+  }
+
+  /** Every card put off now. */
+  cards(): Card[] {
+    return this.host.cardStore.listPutOff().map(({ card }) => card);
   }
 
   /**
@@ -201,6 +295,24 @@ export class PutOffs {
   }
 
   /**
+   * The cards of a plan the captain saved, while its task waits in the
+   * backlog for them (docs/card-authoring.md, "The handoff"). The put-off is
+   * the one record of the save: the task's start raises these and ends it.
+   */
+  savedOn(taskId: string): Card[] {
+    const record = this.host.tasks.get(taskId);
+    if (record?.status !== "active" || record.backlogSince == null) return [];
+    return this.forTask(taskId)
+      .filter(({ putOff }) => savesToBacklog(putOff.until))
+      .map(({ card }) => card);
+  }
+
+  /** Every task holding a saved plan's card, as `savedOn` reads one. */
+  savedTasks(): ReadonlySet<string> {
+    return savedPlanTasks(this.host.cardStore.listPutOff());
+  }
+
+  /**
    * Every put-off that belongs to a task, in one read, as the next-move
    * check reads them once a pass: which tasks the captain holds this way,
    * and which tasks their close put-offs wait for.
@@ -217,7 +329,7 @@ export class PutOffs {
    * reply that put it off. A move of its own is a check-back its crewmate
    * reported, a steer that carried no put-off card's choice or reply (the
    * first mate's, the captain's on a card not put off, a check-back's time
-   * coming, a turn that ended with its job still running), or another lane
+   * coming), a turn that ended with its job still running, or another lane
    * row that reached the task since (`moved`). The turns that hear the put-off choices themselves move
    * nothing, so a crewmate that only answers them leaves the put-offs
    * holding. A put-off that stops holding is still kept: its card comes
@@ -245,23 +357,28 @@ export class PutOffs {
 
   /**
    * Lane rows go out to the task (`CrewTurns.deliverRows`): any but a put-off
-   * card's own choice or a thread reply under one, a standing or priority
-   * notice, or a row carrying on an earlier turn or conversation - so a job's end, a
+   * card's own choice or a thread reply under one, a row that leaves the task
+   * as it was, or a row carrying an earlier turn's work on - so a job's end, a
    * batch's or a pull request's news, another's steer - is a move of the
    * task's own, kept on each of the task's put-offs made before now,
    * since a row no steer sent leaves nothing else on the record.
    */
   noteRowsOut(taskId: string, rows: readonly InboxRow[]): void {
-    const now = this.host.now();
     const entries = this.refsForTask(taskId);
     if (entries.length === 0) return;
     const cards = new Set(entries.map(({ cardId }) => cardId));
     const moves = (row: InboxRow) =>
       !cards.has(rowCardId(row) ?? "") &&
       !leavesTaskAsItWas(row) &&
+      !carriesWorkOn(row) &&
       !CARRIES_ON_KINDS.has(row.facts?.kind ?? "");
-    if (!rows.some(moves)) return;
-    for (const { cardId, putOff } of entries)
+    if (rows.some(moves)) this.noteOwnMove(taskId);
+  }
+
+  /** The task moved on its own just now: no put-off made before holds it any longer. */
+  noteOwnMove(taskId: string): void {
+    const now = this.host.now();
+    for (const { cardId, putOff } of this.refsForTask(taskId))
       if (putOff.moved === undefined && now > putOff.at)
         this.host.cardStore.keepPutOff(cardId, { ...putOff, moved: now });
   }
@@ -343,7 +460,9 @@ export class PutOffs {
   }
 
   private letGo(taskId: string): void {
+    const entries = this.forTask(taskId);
     for (const { cardId, putOff } of this.refsForTask(taskId)) this.drop(cardId, putOff);
+    if (entries.length > 0) this.host.ended?.(taskId, entries);
   }
 
   private drop(cardId: string, putOff: KeptPutOff): void {

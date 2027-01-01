@@ -67,6 +67,20 @@ const EXCEPTIONS: readonly Exception[] = [
   [".github/workflows/release.yml", "kunchenguid/homebrew-tap", "disabled-upstream-tooling"],
   [".github/workflows/republish-casks.yml", "infinitary-labs/homebrew-tap", "disabled-upstream-tooling"],
   [".github/workflows/republish-casks.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  ["scripts/android-soak-check.ts", "diagnostics.getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/android-soak-check.ts", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  ["scripts/evals/discordFeedback.ts", "docs.getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/evals/discordFeedbackCases.ts", "getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/evals/discordFeedbackCases.ts", "docs.getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/evals/outside-review-live.ts", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  ["scripts/intake/feedback-check.mjs", "getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/intake/public-release.mjs", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  ["scripts/intake/rule-text.mjs", "getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/intake/rule-text.mjs", "docs.getinfinitary.com", "disabled-upstream-tooling"],
+  ["scripts/registry/adds.mjs", "share.getinfinitary.com", "disabled-upstream-tooling"],
+  [".github/workflows/android-soak.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  [".github/workflows/intake-closing.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  [".github/workflows/intake-thank-yous.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
 ];
 const allowed = new Set(EXCEPTIONS.map(([path, address]) => `${path}:${address}`));
 const scope = /^(?:src\/|scripts\/|infra\/|packaging\/|android\/|ios\/|\.github\/(?:workflows|actions)\/|\.infinitary\/|electron(?:-builder|\.vite)|package\.json$)/;

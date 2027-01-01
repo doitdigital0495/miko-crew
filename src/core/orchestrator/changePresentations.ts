@@ -59,6 +59,7 @@ import type { StagedChangePresentation } from "../pi/changePresentation";
 import { type StoryRequest, storyLedgers, storyNumberOf } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
+import { readAgain } from "../workspace/copyReadings";
 import { releaseClosedStoryPull } from "./closedStoryPull";
 import type { PublicationOpening } from "./publicationOpening";
 import { nativeAssets, receiptMatches, StoryAttachments } from "./storyAttachments";
@@ -119,6 +120,8 @@ export class ChangePresentations {
   private readonly attachments: StoryAttachments;
   private readonly reconciliation: StoryReconciliation;
   private readonly active = new Map<string, ReadonlySet<string>>();
+  /** The end of each task's sends for a batch, the one asked last. */
+  private readonly forBatch = new Map<string, Promise<unknown>>();
 
   constructor(
     private readonly options: {
@@ -232,6 +235,7 @@ export class ChangePresentations {
             throw new Error("Reconcile the uncertain story write before preparing a replacement.");
           const prior = current?.revisions.at(-1);
           const task = this.options.tasks.get(taskId);
+          const ownProject = task?.repoId ?? task?.repoDir;
           // A story kept for the task's own local merge never left this computer,
           // so once the task's delivery reaches where that project lives, the next
           // revision is prepared there; from then on that host's project holds.
@@ -239,11 +243,25 @@ export class ChangePresentations {
             prior !== undefined &&
             localPresentation(prior.destination) &&
             !localPresentation(destination) &&
-            prior.destination.project === (task?.repoId ?? task?.repoDir);
+            prior.destination.project === ownProject;
+          // The reverse move: once the task's delivery is local-only, the next
+          // revision is kept for its own local merge. The hosted revisions and
+          // their publication stay as they were; the local merge closes the
+          // pull request they were published on.
+          const entersLocal =
+            prior !== undefined &&
+            !localPresentation(prior.destination) &&
+            localPresentation(destination) &&
+            destination.project === ownProject;
           // The same project at a new visibility starts the next revision at the
           // audience read now; its identity and Before base still hold, and every
           // publication check compares the audience again.
-          if (prior && !leavesLocal && !sameProjectAnyAudience(prior.destination, destination))
+          if (
+            prior &&
+            !leavesLocal &&
+            !entersLocal &&
+            !sameProjectAnyAudience(prior.destination, destination)
+          )
             throw new Error(
               "Keep the story's original project; reconcile a changed project identity before publishing.",
             );
@@ -271,7 +289,7 @@ export class ChangePresentations {
           // The home names the computer holding each kept file: the one this
           // task runs on, never what the staged story claimed.
           const deviceId = this.options.tasks.get(taskId)?.deviceId;
-          const { sections: given, ...rest } = staged;
+          const { sections: given, baseMeasured: _measured, ...rest } = staged;
           const cardSections =
             staged.version === 2 && given
               ? filledSections(given, (id) => this.options.cardSection?.(taskId, id))
@@ -821,6 +839,8 @@ export class ChangePresentations {
   ) {
     return this.serial(taskId, async () => {
       const story = this.publishedStory(taskId, branch, head, revision, number);
+      // The crewmate may have committed since the call's first reading: the card speaks for the copy now.
+      readAgain(taskId);
       const committed = await this.options.head(taskId);
       if (committed !== head)
         throw new Error(
@@ -989,6 +1009,19 @@ export class ChangePresentations {
   }
 
   /**
+   * The change as `confirmBranch` last confirmed it on `branch`, with the words its batch's
+   * commit takes. Undefined while its newest story is not confirmed there, or went to a pull
+   * request of its own.
+   */
+  confirmedOnBranch(taskId: string, branch: string) {
+    const record = this.options.tasks.delivery.changePresentation(taskId, branch);
+    const head = record?.completion?.head;
+    if (!record || !head || record.published || record.publication) return undefined;
+    if (readyPresentation(record)?.head !== head) return undefined;
+    return { taskId, branch, head, ...this.batchCommit(taskId, branch, head) };
+  }
+
+  /**
    * The subject a batch gives, or gave, the commit of the change at `head`.
    * Undefined when that version has no story of its own to read it from.
    */
@@ -1004,7 +1037,9 @@ export class ChangePresentations {
   /**
    * A change's story as its batch's pull request shows it: its selected
    * files sent by their receipts, then the same words its own pull request
-   * would carry, between the task's own markers.
+   * would carry, between the task's own markers. The app asks it at times
+   * no crewmate sees, so any other story operation of the task waits for it
+   * (`serial`) and is not refused over it.
    */
   async batchRegion(
     taskId: string,
@@ -1013,7 +1048,8 @@ export class ChangePresentations {
     forge: Forge,
     number?: number,
   ): Promise<{ story: ChangePresentation; region: string }> {
-    return this.serial(taskId, async () => {
+    const under = this.forBatch.get(taskId);
+    const read = async () => {
       const story = await this.atWidenedAudience(
         this.publishedStory(taskId, branch, head, undefined, number),
         forge,
@@ -1023,7 +1059,18 @@ export class ChangePresentations {
       await this.validatePrepared(story, forge, true);
       const urls = await this.attachments.upload(story, branch, forge, story.destination);
       return { story, region: presentationMarkdown(story, urls, "pending", this.records(taskId)) };
-    });
+    };
+    const sending = under ? under.then(() => this.alone(taskId, read)) : this.alone(taskId, read);
+    const ended = sending.then(
+      () => {},
+      () => {},
+    );
+    this.forBatch.set(taskId, ended);
+    try {
+      return await sending;
+    } finally {
+      if (this.forBatch.get(taskId) === ended) this.forBatch.delete(taskId);
+    }
   }
 
   /** prepare_change's words when a saved revision's record falls back (`recordFallbackWords`). */
@@ -1541,6 +1588,15 @@ export class ChangePresentations {
     await checkRetained(this.options.mediaDir, story);
   }
   private async serial<T>(
+    taskId: string,
+    run: () => Promise<T>,
+    staged: PresentationAsset[] = [],
+  ): Promise<T> {
+    for (let under = this.forBatch.get(taskId); under; under = this.forBatch.get(taskId))
+      await under;
+    return this.alone(taskId, run, staged);
+  }
+  private async alone<T>(
     taskId: string,
     run: () => Promise<T>,
     staged: PresentationAsset[] = [],

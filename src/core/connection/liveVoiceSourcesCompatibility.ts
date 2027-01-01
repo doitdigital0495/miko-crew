@@ -14,6 +14,8 @@ export const LIVE_VOICE_VIEWS = new Set([
   "miko:settings:live-voice:style",
   "miko:live-voice:key:set",
   "miko:live-voice:key:remove",
+  "miko:live-voice:openai-key:set",
+  "miko:live-voice:openai-key:remove",
 ]);
 
 /**

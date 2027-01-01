@@ -11,6 +11,7 @@ import { cloneEntry } from "../workspace/macFiles";
 import { appliedMigrations, DATABASE_VERSION } from "./db";
 import { KNOWLEDGE_DB_FILE, KNOWLEDGE_SCHEMA_VERSION } from "./knowledgeStore";
 import { isNoRoom, PERSISTED_FORMAT_REVISION, RecordCopyError } from "./savedDataCompatibility";
+import { SavedDataCopyError } from "./temporaryFolder";
 
 /**
  * The copy of the saved record kept before something changes how it is saved
@@ -100,13 +101,19 @@ async function formatRevision(dataDir: string): Promise<number> {
   }
 }
 
-/** How many migrations a database has had; null when it is absent or cannot be read. */
+/**
+ * How many migrations a database has had; null when it is absent or its data
+ * cannot be read. Throws when this computer could not make the copy the check
+ * reads, which says nothing of the data.
+ */
 async function migrationsHad(path: string): Promise<number | null> {
   if (!(await exists(path))) return null;
   try {
     return appliedMigrations(path).size;
   } catch (error) {
     if (isNoRoom(error)) throw noRoom(dirname(path), await sizeOf(path));
+    // Not read is not "nothing due": the record would be migrated with no copy kept.
+    if (error instanceof SavedDataCopyError) throw error;
     return null;
   }
 }

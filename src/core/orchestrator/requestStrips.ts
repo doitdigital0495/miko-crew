@@ -1,6 +1,9 @@
+import { allowWhySaid } from "@shared/allowMenu";
+import { FACT_GAP } from "@shared/factGap";
 import type { ChangeRequestKind } from "@shared/forgeKinds";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { saidMark } from "@shared/i18n/said";
 import { type MergeReview, skippedRuleWords } from "@shared/mergeReview";
 import type { FeedbackAskFacts, ForgeWriteAsk, IntegrationAsk, WriteAsk } from "@shared/writeAsk";
 import { gitlabReleaseFileCalls } from "../forge";
@@ -30,12 +33,13 @@ const RELEASE_FILE_CALLS: Record<
   bitbucket: undefined,
 };
 
-/** What the captain's yes on the marked action is kept as, drawn by the host after the lint. */
-export function allowsStrip(label: string, covers: string): string {
+/** What the captain's yes on the marked action is kept as, drawn by the host after the lint; `onlyIf` is the markup naming the answers it waits on. */
+export function allowsStrip(label: string, covers: string, onlyIf = ""): string {
   return [
     '<section class="miko-call" data-miko-call="allows">',
     `<div class="miko-call-k">${escapeCardText(label)} is kept as your yes to</div>`,
     `<div class="miko-call-line" data-miko-call-line>${escapeCardText(covers.trim())}</div>`,
+    onlyIf,
     '<p class="miko-muted">It holds for the rest of this task, its review, a retry on a stronger model and any task that takes over its work. Tell the first mate to take it back.</p>',
     "</section>",
   ].join("");
@@ -47,7 +51,11 @@ export function allowsStrip(label: string, covers: string): string {
  * as the gate stopped it, from the task's own record, never the crewmate's
  * words for it.
  */
-export function gateStrip(label: string, call: { tool: string; input: string }): string {
+export function gateStrip(
+  label: string,
+  call: { tool: string; input: string },
+  onlyIf = "",
+): string {
   let input = call.input;
   try {
     input = JSON.stringify(JSON.parse(input), null, 2);
@@ -59,6 +67,7 @@ export function gateStrip(label: string, call: { tool: string; input: string }):
     `<div class="miko-call-k">${escapeCardText(m.cardGateStripHeading({ label }))}</div>`,
     `<div class="miko-call-line" data-miko-call-line>${escapeCardText(call.tool)}</div>`,
     `<pre data-miko-call-body>${escapeCardText(input)}</pre>`,
+    onlyIf,
     `<p class="miko-muted">${escapeCardText(m.cardGateStripNote())}</p>`,
     "</section>",
   ].join("");
@@ -75,7 +84,7 @@ export function skipRulesStrip(review: MergeReview, place: string): string {
   const rows = [
     ...skips.rules.map(
       (rule) =>
-        `<li data-miko-skip="rule">${escapeCardText(skippedRuleWords(rule))} <span class="miko-muted">· ${escapeCardText(m.cardSkipStripRuleSet({ name: rule.ruleset }))}</span></li>`,
+        `<li data-miko-skip="rule">${escapeCardText(skippedRuleWords(rule))}${FACT_GAP}<span class="miko-muted">${escapeCardText(m.cardSkipStripRuleSet({ name: rule.ruleset }))}</span></li>`,
     ),
     ...skips.failedChecks.map(
       (name) =>
@@ -137,6 +146,9 @@ export function writeAskStrip(ask: WriteAsk): string {
   return [
     '<div class="miko-call" data-miko-call="write">',
     `<div class="miko-call-k">Your click sends this to ${escapeCardText(ask.place)}, once</div>`,
+    ask.onlyAnswers
+      ? saidMark(allowWhySaid({ reason: "only-answers" }), "p", "data-miko-ask-asks")
+      : "",
     callLine,
     body !== undefined ? `<pre data-miko-call-body>${escapeCardText(body)}</pre>` : file,
     `<p class="miko-muted">Nothing is sent before your click.${through ? ` ${through}` : ""}</p>`,

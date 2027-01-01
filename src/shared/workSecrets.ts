@@ -49,6 +49,14 @@ export const secretRecipientFactsSchema = z.strictObject({
   cwd: z.string().min(1),
   env: z.record(z.string(), z.string()),
   delivery: z.literal("environment"),
+  /** The task's own environment there (`secret-runs-inside.md`), whether it is a virtual machine (`tart-guests.md`), and who keeps its machine when it is not the person's. */
+  environment: z
+    .strictObject({
+      name: z.string().min(1),
+      guest: z.literal(true).optional(),
+      provider: z.string().min(1).optional(),
+    })
+    .optional(),
 });
 
 /**
@@ -85,6 +93,8 @@ export const placedSecretReceiptSchema = z.strictObject({
   where: z.string().min(1).optional(),
   /** Why the run failed, from the closed list, to a computer listing `secret-use-failure`. */
   failure: secretUseFailureSchema.optional(),
+  /** The system's loader reported a library it could not load, to a computer listing `secret-library-not-loaded`. */
+  libraryNotLoaded: z.literal(true).optional(),
 });
 
 /**
@@ -117,7 +127,8 @@ export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
     request: z.string().min(1),
     result: z.union([
       // `filesRemoved` only to a home listing `secret-run-files`; `failure`
-      // and `notStarted` only to one listing `secret-use-failure`.
+      // and `notStarted` only to one listing `secret-use-failure`; `libraryNotLoaded`
+      // only to one listing `secret-library-not-loaded`.
       z.strictObject({
         exitCode: z.number().int(),
         filesRemoved: z.number().int().positive().optional(),
@@ -127,6 +138,7 @@ export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
         signal: z.string(),
         filesRemoved: z.number().int().positive().optional(),
         failure: secretUseFailureSchema.optional(),
+        libraryNotLoaded: z.literal(true).optional(),
       }),
       z.strictObject({ notStarted: z.enum(["ENOENT", "EACCES", "ENOEXEC", "other"]) }),
       z.strictObject({ outcome: z.enum(["changed", "undeliverable", "failed", "lost"]) }),
@@ -190,25 +202,27 @@ export const placedSecretUseAnswerSchema = z.union([
          * Every secret it names is set to Always allowed, so it runs with no
          * card, only to a computer listing `secret-always-allowed`; or the
          * asking task's allowance covers it, `task`, only to a computer that
-         * also lists `secret-task-any-program`.
+         * also lists `secret-task-any-program`; or its project's yes,
+         * `project`, only to one that also lists `secret-project-yes`.
          */
-        allowedBy: z.enum(["setting", "task"]).optional(),
+        allowedBy: z.enum(["setting", "task", "project"]).optional(),
       }),
     ]),
   }),
   z.strictObject({
     receipt: placedSecretReceiptSchema.nullable(),
     /**
-     * The asking task's allowance covers this run: bind it again in place and
+     * The asking task's or its project's yes covers this run: bind it again in place and
      * start the script where it is (docs/secrets.md, "Allow for this task"),
      * only to a computer listing `secret-task-yes-elsewhere`.
      */
     inPlace: z.literal(true).optional(),
     /**
      * Every secret it names is set to Always allowed, so it runs with no
-     * card, only to a computer listing `secret-always-allowed`.
+     * card, only to a computer listing `secret-always-allowed`; or its
+     * project's yes covers it, only to one that also lists `secret-project-yes`.
      */
-    allowedBy: z.literal("setting").optional(),
+    allowedBy: z.enum(["setting", "project"]).optional(),
   }),
   z.strictObject({ ok: z.literal(true) }),
 ]);
@@ -273,18 +287,27 @@ export const placedSecretAskInputSchema = z.discriminatedUnion("op", [
    * Hands a kept secret to one of the home's connections (docs/secrets.md,
    * "Handing a kept secret to a connection"), by references and names, its
    * status read and its withdrawal, from a computer whose home lists
-   * `secret-gives-elsewhere`.
+   * `secret-gives-elsewhere`; to a key field by its place, only while the
+   * home lists `secret-give-places`.
    */
   z.strictObject({
     op: z.literal("give"),
     id: z.string().min(1),
     reason: z.string().min(1),
     secret: z.string().min(1),
-    to: z.strictObject({
-      connection: z.string().min(1),
-      variable: z.string().min(1),
-      runs: z.string().min(1).optional(),
-    }),
+    to: z.union([
+      z.strictObject({
+        connection: z.string().min(1),
+        variable: z.string().min(1),
+        runs: z.string().min(1).optional(),
+      }),
+      z.strictObject({
+        place: z.string().min(1),
+        name: z.string().min(1).optional(),
+        field: z.string().min(1).optional(),
+        with: z.record(z.string(), z.string()).optional(),
+      }),
+    ]),
   }),
   z.strictObject({ op: z.literal("give-status"), id: z.string().min(1) }),
   z.strictObject({ op: z.literal("give-cancel"), id: z.string().min(1) }),
@@ -294,6 +317,7 @@ const placedSecretGiveStatusSchema = z.strictObject({
   give: z.string(),
   state: z.enum(["waiting", "given", "not-given", "failed", "changed", "withdrawn", "unknown"]),
   secret: z.string().optional(),
+  place: z.string().optional(),
   connection: z.string().optional(),
   variable: z.string().optional(),
 });

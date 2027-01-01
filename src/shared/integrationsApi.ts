@@ -8,6 +8,7 @@ import type {
   BankLinkStartResponse,
 } from "./bank";
 import type { ClickUpConnectInput } from "./clickup";
+import type { IntegrationCloudRequest } from "./cloudSandboxes";
 import type { EboekhoudenConnectInput } from "./eboekhouden";
 import type {
   IntegrationAddHow,
@@ -101,12 +102,16 @@ export type IntegrationsApi = {
   secret: (id: string, slot: string, value: string | null) => Promise<IntegrationsView>;
   /** A Discord bot from its token, a new token for its row, or which team member is the person; nothing hands the token back. */
   discord: (request: IntegrationDiscordRequest) => Promise<{ id?: string; view: IntegrationsView }>;
+  /** An account at a cloud sandbox provider: its key, its limits, its place in the order, and the yes to a project's code going there; nothing hands the key back. */
+  cloud: (request: IntegrationCloudRequest) => Promise<{ id?: string; view: IntegrationsView }>;
   /** Keep the person's own client from the file they dropped or pasted (Google's). */
   keepClient: (
     kind: IntegrationKind,
     file: string,
     target?: IntegrationSignInTarget,
   ) => Promise<IntegrationsView>;
+  /** Forget the client kept for the next account, which has not signed in yet. */
+  forgetClient: (kind: IntegrationKind) => Promise<IntegrationsView>;
   /** e-Boekhouden's API token, kept as a hidden Secrets entry (docs/integrations.md, "e-Boekhouden"). */
   eboekhouden: {
     connect: (input: EboekhoudenConnectInput) => Promise<IntegrationsView>;

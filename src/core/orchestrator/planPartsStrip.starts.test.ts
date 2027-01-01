@@ -493,8 +493,13 @@ describe("the plan card's strip of when each part and step starts", () => {
       title: "List the Gemini models once the sign-in is verified",
       body: "<p>One part, after your request to Google.</p>",
       actions: [
-        { id: "abandon", label: "Abandon" },
-        { id: "build", label: "Approve and build", default: true },
+        { id: "abandon", label: "Abandon", follows: "Its author takes it from here." },
+        {
+          id: "build",
+          label: "Approve and build",
+          follows: "Its author takes it from here.",
+          default: true,
+        },
       ],
       parts: [
         {
@@ -568,9 +573,11 @@ describe("the plan card's strip of when each part and step starts", () => {
       "Only if you choose “Yes, the phone draws it”",
       "Asks you when you approve this plan",
     ]);
-    expect(listed).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended>',
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+    );
+    expect(listed).toContain(
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-plan-careful-rest-2">',
     );
     expect(listed).toContain(`<p class="miko-plan-careful-why">${PHONE.review}</p>`);
 

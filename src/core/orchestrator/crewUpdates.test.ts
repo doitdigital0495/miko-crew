@@ -202,7 +202,7 @@ describe("CrewSupervisor", () => {
       expect(crewmate.stops).toHaveLength(1);
 
       await h.supervisor.disposeAll();
-      h.inbox.resetInFlight();
+      h.inbox.holds.resetInFlight();
       const resumed = fakeCrewmate();
       const fresh = reboot(
         h,

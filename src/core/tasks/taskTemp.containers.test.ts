@@ -3,7 +3,8 @@ import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { holdsMount, takeBackFolders } from "./containerFiles";
+import { folderMounts } from "../folderMounts";
+import { takeBackFolders } from "./containerFiles";
 import {
   ownedTempUnsafe,
   provisionTaskTemp,
@@ -11,7 +12,11 @@ import {
   TEMP_DIR_NAME,
 } from "./taskTemp";
 
-vi.mock("./containerFiles", () => ({ holdsMount: vi.fn(), takeBackFolders: vi.fn() }));
+vi.mock("../folderMounts", async (original) => ({
+  ...(await original<typeof import("../folderMounts")>()),
+  folderMounts: vi.fn(),
+}));
+vi.mock("./containerFiles", () => ({ takeBackFolders: vi.fn() }));
 
 /**
  * A finished task kept about 36 GB of rootless Docker storage, whose folders
@@ -42,7 +47,7 @@ describe.runIf(process.platform !== "win32" && process.geteuid?.() !== 0)(
       closed.push(data);
       const own = process.geteuid?.() ?? 0;
       vi.spyOn(process as { geteuid: () => number }, "geteuid").mockReturnValue(own + 1);
-      vi.mocked(holdsMount).mockResolvedValue(mounted);
+      vi.mocked(folderMounts).mockResolvedValue(mounted ? "mounted" : "none");
       const trash = join(root, "trash");
       const deletes: Promise<void>[] = [];
       const remove = () =>
@@ -92,7 +97,7 @@ describe.runIf(process.platform !== "win32" && process.geteuid?.() !== 0)(
       writeFileSync(join(volume, "backup"), "rows");
       chmodSync(volume, 0o500);
       closed.push(volume);
-      vi.mocked(holdsMount).mockResolvedValue(true);
+      vi.mocked(folderMounts).mockResolvedValue("mounted");
       const trash = join(root, "trash");
       expect(await ownedTempUnsafe(folder)).toBe(true);
       expect(await removeOwnedTempFolder(folder, trash, "task", () => {})).toMatchObject({

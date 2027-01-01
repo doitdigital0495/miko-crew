@@ -2,13 +2,14 @@ import { deviceJoinedLine } from "@shared/deviceJoined";
 import { HERE } from "@shared/deviceNames";
 import { feedLineFrom } from "@shared/feed";
 import { inLanguage, setCurrentLanguage } from "@shared/i18n/current";
-import { said, saidLine, wordedLine, wordSaid } from "@shared/i18n/said";
+import { said, saidLine, saidPart, wordedLine, wordSaid } from "@shared/i18n/said";
 import { runsOnLine } from "@shared/repos";
 import { afterEach, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { effortChangedLine } from "../orchestrator/effortSwitches";
 import { ActivityStore } from "../storage/activityStore";
 import type { TaskEvent } from "../storage/taskEventStore";
+import { fieldEditSaid } from "./fieldChanges";
 import { seedTask } from "./seedTask";
 import { type FeedSubject, recentFeed, taskFeedLine } from "./taskFeed";
 import { TaskService } from "./taskService";
@@ -37,8 +38,8 @@ function event(kind: TaskEvent["kind"], data: TaskEvent["data"] = null): TaskEve
 describe("task feed updates", () => {
   it.each<[TaskEvent["kind"], TaskEvent["data"], string]>([
     ["dispatched", null, "Started"],
-    ["report", null, "Reported: The update itself."],
-    ["report", { summary: "The chosen headline." }, "Reported: The chosen headline."],
+    ["report", null, "The update itself."],
+    ["report", { summary: "The chosen headline." }, "The chosen headline."],
     // INF-14703: a crewmate's task that fails closes, so nobody is told to try again.
     ["failed", null, "Failed: something went wrong - your first mate is told"],
     // INF-14709: a failure on a task that lives on, which the honest retry did not
@@ -133,14 +134,12 @@ describe("task feed updates", () => {
       text: words,
     });
     expect(line?.text).toBe(words);
-    expect(taskFeedLine(record, event("report", { summary: words }))?.text).toBe(
-      `Reported: ${words}`,
-    );
+    expect(taskFeedLine(record, event("report", { summary: words }))?.text).toBe(`${words}`);
   });
 
   it("keeps the update's own words, even when they name the task", () => {
     expect(taskFeedLine(record, event("report", { summary: record.title }))?.text).toBe(
-      `Reported: ${record.title}`,
+      `${record.title}`,
     );
   });
 
@@ -180,9 +179,7 @@ describe("task feed updates", () => {
     expect(
       taskFeedLine(record, event("report", { summary: "All done.", finished: true })),
     ).toBeNull();
-    expect(taskFeedLine(record, event("report", { summary: "All done." }))?.text).toBe(
-      "Reported: All done.",
-    );
+    expect(taskFeedLine(record, event("report", { summary: "All done." }))?.text).toBe("All done.");
   });
 
   // INF-1845: a merge that left the project's folder behind still says so, as a warning.
@@ -216,7 +213,7 @@ describe("a refused turn's server reason on the feed", () => {
 
   it("closes the failure's line with the server's reason", () => {
     expect(taskFeedLine(record, event("failed", refused))?.text).toBe(
-      "Problem: the provider refused the crewmate's request · The server said: The block is bound to a different conversation.",
+      "Problem: the provider refused the crewmate's request\u2003The server said: The block is bound to a different conversation.",
     );
   });
 
@@ -225,7 +222,7 @@ describe("a refused turn's server reason on the feed", () => {
     if (!fact) throw new Error("the line saved no fact");
     setCurrentLanguage("de");
     expect(wordSaid(fact)).toBe(
-      "Problem: the provider refused the crewmate's request · Der Server meldete: The block is bound to a different conversation.",
+      "Problem: the provider refused the crewmate's request\u2003Der Server meldete: The block is bound to a different conversation.",
     );
   });
 });
@@ -317,7 +314,7 @@ describe("the first mate's own words on the feed", () => {
           { text: joined, event: undefined, saidHere: true },
           { text: captain.text, event: undefined, saidHere: undefined },
           {
-            text: `Reported: The form is filled in on ${HERE.this} and waits for the captain's sign-in.`,
+            text: `The form is filled in on ${HERE.this} and waits for the captain's sign-in.`,
             event: "report",
             saidHere: undefined,
           },
@@ -328,5 +325,57 @@ describe("the first mate's own words on the feed", () => {
     } finally {
       db.close();
     }
+  });
+});
+
+// The ask (INF-17735): the lines the app writes itself into Activity read in
+// the reader's language, including the ones that saved only English words.
+describe("a line that read only its English words", () => {
+  const read = (data: TaskEvent["data"], kind: TaskEvent["kind"] = "note") => {
+    const line = taskFeedLine(record, event(kind, data));
+    if (!line) throw new Error("the event shows no line");
+    return {
+      en: inLanguage("en", () => wordedLine(line)),
+      de: inLanguage("de", () => wordedLine(line)),
+    };
+  };
+
+  it("words an undelivered message's reason from the fact its note saved", () => {
+    const why = saidPart("recordNoteCrewWhyTaskCancelled");
+    expect(
+      read({
+        undelivered: 1,
+        why: "the task cancelled first",
+        said: said("recordNoteCrewGuidanceNeverDelivered", { why, guidance: "Keep the old name." }),
+      }),
+    ).toEqual({
+      en: "Message undelivered: the task cancelled first",
+      de: "Nachricht nicht zugestellt: die Aufgabe wurde vorher abgebrochen",
+    });
+    expect(read({ undelivered: 1, why: "the task cancelled first" }).de).toBe(
+      "Nachricht nicht zugestellt: the task cancelled first",
+    );
+  });
+
+  it("words a status line from the fact it saved, and keeps the words of one it cannot", () => {
+    expect(read({ said: said("recordStatusStarting") }, "status")).toEqual({
+      en: "Updated: starting",
+      de: "Aktualisiert: startet",
+    });
+    expect(read({ said: { m: "recordNoteFromALaterVersion" } }, "status").de).toBe(
+      "Aktualisiert: The update itself.",
+    );
+  });
+
+  it("words a task's field edits as one list, each change in the reader's language", () => {
+    const fact = fieldEditSaid(
+      [saidPart("recordChangeTitle", { title: "Renamed" }), saidPart("recordChangeReasoningHigh")],
+      undefined,
+    );
+    if (!fact) throw new Error("the edits saved no fact");
+    expect(read({ said: fact })).toEqual({
+      en: 'Noted: updated: title "Renamed" and reasoning high',
+      de: "Notiert: aktualisiert: Titel „Renamed“ und Denkaufwand: Hoch",
+    });
   });
 });

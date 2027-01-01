@@ -13,11 +13,13 @@ import {
   OutsideReads,
   SavedOutsideData,
 } from "../../src/core/integrations";
+import { homeOutsidePlaces } from "../../src/core/integrations/homeOutsidePlaces";
 import type {
   OutsideDue,
   OutsideLater,
   PlacedOutsideVisit,
 } from "../../src/core/integrations/savedOutsideData";
+import type { RunningOutput } from "../../src/core/jobs/jobManager";
 import { Scheduler } from "../../src/core/orchestrator/scheduler";
 import { appPathsFor, crewmateSessionsDir, crewmateTempDir } from "../../src/core/paths";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
@@ -55,7 +57,7 @@ export const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
 
 export const cleanup: (() => void | Promise<void>)[] = [];
 
-export async function world(options: { logins?: number } = {}) {
+export async function world(options: { logins?: number; settledBefore?: true } = {}) {
   const google: GoogleStandIn = await startGoogleStandIn();
   cleanup.push(() => google.close());
   const root = scratchDir("fm-outside-");
@@ -72,6 +74,8 @@ export async function world(options: { logins?: number } = {}) {
   /** The Pi session file the first mate's seat resumes from, once a test names one. */
   const firstmate: { sessionFile?: string } = {};
   const logged: string[] = [];
+  /** What commands running now have printed, and the file each writes (`JobManager.runningOutputs`). */
+  const running: RunningOutput[] = [];
   /** How many times a pass asked where the Claude client's files are, to list them. */
   const listings = { count: 0 };
   const db = openInMemoryDatabase();
@@ -194,6 +198,7 @@ export async function world(options: { logins?: number } = {}) {
     reads,
     task: (id) => tasks.get(id),
     tasks: () => tasks.list(),
+    openTasks: () => tasks.liveOrClosedSinceIds(Number.POSITIVE_INFINITY),
     // X's kind beside Google's, as the MCP binding declares it, so one kind's delete can be told from another's.
     kept: () => [
       ...service.kept(),
@@ -223,8 +228,21 @@ export async function world(options: { logins?: number } = {}) {
       return left.waits.get(computer);
     },
     computers: () => [...computers],
-    runs: { rewrite: (scrub) => store.rewriteRuns(scrub) },
-    inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
+    places: homeOutsidePlaces({
+      paths,
+      outsideReads: reads,
+      panelOutside: { sweep: async () => {}, deleteAll: async () => {} },
+      tasks,
+      scheduleStore: store,
+      inbox,
+      jobs: { runningOutputs: () => running },
+      asksChanged: () => {},
+      now: () => clock.now,
+      log: (line) => logged.push(line),
+    }),
+    running: () => running,
+    // The computers whose saved outputs the passes before this one never read.
+    outputs: { computers: () => (options.settledBefore ? [""] : []), tasks: () => tasks.list() },
     now: () => clock.now,
     log: (line) => logged.push(line),
   });
@@ -325,6 +343,7 @@ export async function world(options: { logins?: number } = {}) {
     holding,
     released,
     lettingGo,
+    running,
     saved,
     /** The delete a removed row started, if one did. */
     deleting: () => deleting,

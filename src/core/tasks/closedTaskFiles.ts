@@ -1,16 +1,19 @@
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import type { UnremovedMounts } from "@shared/folderMounts";
 import type { KeptFilesKeep } from "@shared/keptFiles";
 import { removeStaging } from "../session/stagingFolders";
 import type { KeptWorkingFiles } from "./keptWorkingFiles";
 import { keptLeftoversNote } from "./keptWorkingFiles";
+import { noteMounts } from "./mountNotes";
 import { APP_KEPT_PARTS, leftoverNames, removedSaid, removeTaskLeftovers } from "./taskLeftovers";
 
 export { APP_KEPT_PARTS } from "./taskLeftovers";
 
 import { type AppPaths, crewmateSessionsDir } from "../paths";
+import type { RetentionHold } from "../storage/retentionHolds";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import { TaskService } from "./taskService";
-import { holdsTemp, TEMP_DIR_NAME } from "./taskTemp";
 
 /**
  * A closed task's leftover files (docs/task-retention.md, "A closed task's
@@ -31,6 +34,7 @@ type TasksReader = Pick<
   | "retentionHolds"
   | "listClosedRetentionFields"
   | "retentionFields"
+  | "hasNoteWith"
   | "note"
   | "onChange"
   | "timeline"
@@ -42,6 +46,13 @@ export type ClosedTaskFilesOptions = {
   /** Deletes a folder already moved into the trash, below the UI (`WorkspaceService`). */
   deleteInBackground: (dir: string) => void;
   now: () => number;
+  /**
+   * Reads `tasks.retentionHolds` off the main thread, in the record
+   * process: the walk from every live task took 32 to 51 ms on a person's
+   * record of 25,000 tasks at each close (INF-18707). Without it, or when
+   * it fails, the pass reads them on its own thread.
+   */
+  holds?: (candidates: readonly string[]) => Promise<RetentionHold[]>;
   /**
    * A task on another computer: whether that computer is in reach now, and
    * the removal there. Only an acknowledged removal clears the task; one
@@ -59,6 +70,7 @@ export type ClosedTaskFilesOptions = {
       bytes: number;
       keptFiles?: string[];
       keptBytes?: number;
+      mounts?: UnremovedMounts;
     }>;
   };
   /**
@@ -70,7 +82,7 @@ export type ClosedTaskFilesOptions = {
    */
   keep?: Pick<
     KeptWorkingFiles,
-    "keptUntil" | "holdsElsewhere" | "keepApart" | "keepThere" | "outsideGone"
+    "keptUntil" | "holdsElsewhere" | "keepApart" | "keepThere" | "keptThere" | "homeTempWent"
   >;
 };
 
@@ -95,6 +107,8 @@ export class ClosedTaskFiles {
   private readonly roots = new Set<string>();
   private readonly edges = new Map<string, Set<string>>();
   private holdsDirty = false;
+  /** Counts the writes that broke a witness, so a read they overtook keeps none of its own. */
+  private broken = 0;
   /** Tasks a pass found due but could not clear yet, tried again at the next. */
   private retry = new Set<string>();
   /**
@@ -123,8 +137,8 @@ export class ClosedTaskFiles {
       if (reset || removed.length) this.forgetHolds();
       else if (!republish) {
         for (const id of taskIds) {
-          if (this.roots.delete(id)) this.holdsDirty = true;
-          if (this.edges.delete(id)) this.holdsDirty = true;
+          if (this.roots.delete(id)) this.brokeWitness();
+          if (this.edges.delete(id)) this.brokeWitness();
         }
       }
       const closedSince = taskIds.some((id) => {
@@ -151,7 +165,23 @@ export class ClosedTaskFiles {
   private forgetHolds(): void {
     this.roots.clear();
     this.edges.clear();
+    this.brokeWitness();
+  }
+
+  private brokeWitness(): void {
     this.holdsDirty = true;
+    this.broken += 1;
+  }
+
+  private async readHolds(candidates: readonly string[]): Promise<RetentionHold[]> {
+    if (this.options.holds) {
+      try {
+        return await this.options.holds(candidates);
+      } catch (caught) {
+        console.warn("[tasks] the record process could not read what holds closed tasks:", caught);
+      }
+    }
+    return this.options.tasks.retentionHolds(candidates);
   }
 
   /** Discard unreachable cycles as well as direct holds a close broke. */
@@ -229,7 +259,8 @@ export class ClosedTaskFiles {
     const checking = new Set([...candidates, ...agedIds]);
     // A lost witness is never permission to delete. A second holder may
     // have appeared since the previous pass without changing the first.
-    const paths = checking.size ? tasks.retentionHolds([...checking]) : [];
+    const broken = this.broken;
+    const paths = checking.size ? await this.readHolds([...checking]) : [];
     const protectedIds = new Set(paths.map(({ id }) => id));
     const left = tasks.retentionFields(
       [...candidates].filter((id) => !protectedIds.has(id) && !agedIds.has(id)),
@@ -252,7 +283,9 @@ export class ClosedTaskFiles {
       if (protectedIds.has(id)) this.held.add(id);
       else this.held.delete(id);
     }
-    this.holdsDirty = false;
+    // A write during the read may have broken a witness it just gave back.
+    if (this.broken === broken) this.holdsDirty = false;
+    else this.forgetHolds();
     this.retry = new Set();
     for (const [deviceId] of back) this.waiting.delete(deviceId);
     const read = new Set<string>();
@@ -285,7 +318,7 @@ export class ClosedTaskFiles {
       }
       this.retry.add(record.id);
       try {
-        let tempGone = true;
+        let mounts: UnremovedMounts | undefined;
         if (record.deviceId) {
           if (!placed) continue;
           const keep =
@@ -295,6 +328,7 @@ export class ClosedTaskFiles {
           const result = await placed.remove(record, keep);
           const there = { deviceId: record.deviceId, closedAt: record.closedAt };
           if (keep) {
+            await this.options.keep?.keptThere(record.id, keep, result.keptFiles ?? []);
             this.noteKeptThere(
               record.id,
               keep,
@@ -304,12 +338,14 @@ export class ClosedTaskFiles {
             );
           }
           this.noteRemoved(record.id, result.removedFiles, result.bytes, there);
-          // Not named in the answer, the temporary folder there may still wait, such as one that holds a volume.
-          tempGone = [...result.removedFiles, ...(result.keptFiles ?? [])].includes(TEMP_DIR_NAME);
+          mounts = result.mounts;
         }
-        await this.remove(record);
-        if (tempGone && !(await holdsTemp(join(this.options.paths.crewmatesDir, record.id))))
-          this.options.keep?.outsideGone(record.id);
+        mounts = (await this.remove(record)) ?? mounts;
+        if (mounts) {
+          noteMounts(this.options.tasks, record.id, "leftoverMounts", mounts);
+          continue;
+        }
+        await this.options.keep?.homeTempWent(record.id);
         this.cleared.add(key);
         this.retry.delete(record.id);
       } catch (caught) {
@@ -331,14 +367,15 @@ export class ClosedTaskFiles {
    * delete a quit cut short. A link is moved or removed as a link, never
    * followed, and a task folder that is itself a link is left alone. While
    * the person keeps working files longer and the time has not ended, the
-   * parts move apart into the Kept working files folder instead.
+   * parts move apart into the Kept working files folder instead. The answer
+   * is why some of them stay, when any do.
    */
-  private async remove(record: TaskRetentionFields): Promise<void> {
+  private async remove(record: TaskRetentionFields): Promise<UnremovedMounts | undefined> {
     const folder = join(this.options.paths.crewmatesDir, record.id);
     const until =
       record.closedAt === null ? null : (this.options.keep?.keptUntil(record.closedAt) ?? null);
     if (until === null || record.closedAt === null || !this.options.keep) {
-      const { removedFiles, bytes } = await removeTaskLeftovers(
+      const { removedFiles, bytes, mounts } = await removeTaskLeftovers(
         folder,
         this.options.paths.worktreeTrashDir,
         record.id,
@@ -346,10 +383,10 @@ export class ClosedTaskFiles {
         this.options.deleteInBackground,
       );
       this.noteRemoved(record.id, removedFiles, bytes);
-      return;
+      return mounts;
     }
-    const names = await leftoverNames(folder, APP_KEPT_PARTS);
-    if (names.length === 0) return;
+    const { names, mounts } = await leftoverNames(folder, APP_KEPT_PARTS);
+    if (names.length === 0) return mounts;
     const kept = await this.options.keep.keepApart(record.id, record.closedAt, folder, names);
     if (kept.keptFiles.length > 0) {
       const line = keptLeftoversNote(until, kept.keptFiles, kept.bytes);
@@ -364,6 +401,7 @@ export class ClosedTaskFiles {
       });
     }
     this.noteRemoved(record.id, kept.removedFiles, kept.removedBytes);
+    return mounts;
   }
 
   /** Leftovers a computer that runs work kept apart there, noted once per close. */
@@ -375,15 +413,16 @@ export class ClosedTaskFiles {
     there: { deviceId: string; closedAt: number | null },
   ): void {
     if (names.length === 0) return;
-    // The computer replays its acknowledged answer after a home restart.
+    // The computer replays its acknowledged answer after a home restart; what a
+    // mount held back goes under another list of names later.
     if (
       this.options.tasks
         .timeline(taskId)
         .some(
           (event) =>
-            event.data?.keptFiles !== undefined &&
-            event.data.deviceId === there.deviceId &&
-            event.data.closedAt === there.closedAt,
+            isDeepStrictEqual(event.data?.keptFiles, names) &&
+            event.data?.deviceId === there.deviceId &&
+            event.data?.closedAt === there.closedAt,
         )
     )
       return;
@@ -402,16 +441,17 @@ export class ClosedTaskFiles {
     placed?: { deviceId: string; closedAt: number | null },
   ): void {
     if (names.length === 0) return;
-    // The computer replays its acknowledged answer after a home restart.
+    // The computer replays its acknowledged answer after a home restart; what a
+    // mount held back goes under another list of names later.
     if (
       placed &&
       this.options.tasks
         .timeline(taskId)
         .some(
           (event) =>
-            event.data?.removedFiles !== undefined &&
-            event.data.deviceId === placed.deviceId &&
-            event.data.closedAt === placed.closedAt,
+            isDeepStrictEqual(event.data?.removedFiles, names) &&
+            event.data?.deviceId === placed.deviceId &&
+            event.data?.closedAt === placed.closedAt,
         )
     )
       return;

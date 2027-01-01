@@ -26,6 +26,16 @@
  * return to the inbox, an update to a draft keeps each field it leaves out
  * or empty, and search_events reads the primary calendar alone; Google's
  * semantic ranking is stood in for by any of the query's words.
+ *
+ * A draft and a send store the mail as Google's server writes it, from what
+ * its users published (google/mcp#69, google/mcp#70,
+ * anthropics/claude-code#66010, #94247 and #119768) and an email sent to
+ * oneself and read back, whose links it stored in this same shape: the body it is handed
+ * becomes a plain part and an HTML part it adds, each website's name in both
+ * is a Google redirect link that ends a day later, an email address stays,
+ * and on some accounts a reply carries a quote of the mail it answers under
+ * the text. A send that names a draft sends it as it is stored, and the
+ * draft is gone.
  */
 
 import { randomBytes, randomUUID } from "node:crypto";
@@ -62,12 +72,33 @@ export type Outgoing = {
   cc?: string[];
   subject?: string;
   body: string;
+  /** The HTML it was handed beside the plain body; of a mail that went out, the one Gmail stored. */
+  htmlBody?: string;
   replyToMessageId?: string;
   threadId: string;
 };
 
-/** A draft in the mailbox: its message's id, the words it holds and the files a person attached. */
-export type SavedDraft = { messageId: string; draft: Outgoing; attachments?: string[] };
+/** A draft as Gmail holds it: the mail its server wrote from what it was handed. */
+export type StoredDraft = Outgoing & {
+  id: string;
+  messageId: string;
+  /** The HTML part Google's server stores beside the plain body. */
+  html: string;
+  /** The files a person attached in Gmail. */
+  attachments?: string[];
+};
+
+/** The mail a held draft goes out as, without the ids, the attachments and any HTML part Gmail's server made itself. */
+export function mailOf({
+  id: _id,
+  messageId: _messageId,
+  html,
+  htmlBody,
+  attachments: _attachments,
+  ...mail
+}: StoredDraft): Outgoing {
+  return { ...mail, ...(htmlBody === undefined ? {} : { htmlBody: html }) };
+}
 
 export type CalendarEvent = {
   id: string;
@@ -335,15 +366,128 @@ function term(mail: StandInMail, term: string, labels: readonly StandInLabel[]):
   return words.includes(term);
 }
 
+/**
+ * A website's address or bare name in running text, as Google's server finds
+ * it to rewrite: a real account kept the brackets an address opens itself in
+ * its link and left out the sentence's own.
+ */
+const PAGE = String.raw`(?:[^\s<>"()]|\([^\s<>"()]*\))*(?:[^\s<>"().,;:!?]|\([^\s<>"()]*\))`;
+const SITE = new RegExp(
+  String.raw`https?:\/\/${PAGE}|(?<![\w@.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w@+-])(?:\/${PAGE})?`,
+  "gi",
+);
+const MAILBOX = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+const escaped = (words: string) =>
+  words.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const schemed = (site: string) => (/^https?:/i.test(site) ? site : `http://${site}`);
+
+/**
+ * The redirect Google's server stores in place of a link: `ust` is a day
+ * after, in microseconds, and the link's own `=` and `&` are escaped.
+ */
+const redirectOf = (site: string, now: number) =>
+  `https://www.google.com/url?q=${schemed(site).replace(/[=&]/g, encodeURIComponent)}&source=gmail&ust=${(now + DAY_MS) * 1000}&sa=E`;
+
+/** What Google's server does to a mail it stores, which differs by account. */
+export type GmailStores = {
+  now: number;
+  /** A link stays as it was written. */
+  keepsLinks: boolean;
+  /** The HTML it is handed beside the plain body. */
+  handed?: string;
+  /** The mail answered, quoted under the text. */
+  quotes?: Pick<StandInMail, "from" | "internalDate" | "text" | "html">;
+};
+
+/**
+ * Running text as Google's server marks it up: each website's name and
+ * mailbox a hyperlink, a name shown as `shows` has it.
+ */
+function markedUp(
+  words: string,
+  { opens, shows }: Record<"opens" | "shows", (site: string) => string>,
+): string {
+  const links = [
+    ...[...words.matchAll(SITE)].map(({ 0: site, index }) => ({
+      index,
+      length: site.length,
+      to: opens(site),
+      words: shows(site),
+    })),
+    ...[...words.matchAll(MAILBOX)].map(({ 0: box, index }) => ({
+      index,
+      length: box.length,
+      to: `mailto:${box}`,
+      words: box,
+    })),
+  ].sort((a, b) => a.index - b.index);
+  let marked = "";
+  let at = 0;
+  for (const link of links) {
+    marked += `${escaped(words.slice(at, link.index))}<a href="${escaped(link.to)}">${escaped(link.words)}</a>`;
+    at = link.index + link.length;
+  }
+  return marked + escaped(words.slice(at));
+}
+
+const unescaped = (html: string) =>
+  html
+    .replace(/&nbsp;/g, "\u00a0")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+
+/**
+ * The HTML Google's server stores for the HTML it is handed, as its users
+ * published theirs (anthropics/claude-code#94247 and #104853): a hyperlink
+ * keeps its words and opens the redirect, and a website's name outside one
+ * becomes a hyperlink of its own words.
+ */
+function restoredHtml(handed: string, opens: (site: string) => string): string {
+  return handed.replace(
+    /<a href="([^"]*)">(.*?)<\/a>|<[^>]*>|[^<]+/gs,
+    (part, to: string | undefined, words: string) => {
+      if (to !== undefined)
+        return /^https?:/i.test(unescaped(to))
+          ? `<a href="${escaped(opens(unescaped(to)))}">${words}</a>`
+          : part;
+      if (part.startsWith("<")) return part;
+      return markedUp(unescaped(part), { opens, shows: (site) => site }).replace(
+        /\u00a0/g,
+        "&nbsp;",
+      );
+    },
+  );
+}
+
+/** The plain and HTML parts Google's server stores for the plain body, and any HTML, it is handed. */
+export function gmailStores(body: string, { now, keepsLinks, quotes, handed }: GmailStores) {
+  const linked = (site: string) => (keepsLinks ? site : redirectOf(site, now));
+  const opens = (site: string) => (keepsLinks ? schemed(site) : redirectOf(site, now));
+  const text = body.replace(SITE, linked);
+  const html =
+    handed === undefined
+      ? `<div dir="auto">${markedUp(body, { opens, shows: linked }).replace(/\r?\n/g, "<br>")}</div>`
+      : restoredHtml(handed, opens);
+  if (!quotes) return { text, html };
+  const said = `On ${new Date(quotes.internalDate).toUTCString()}, ${quotes.from} wrote:`;
+  const answered = quotes.text ?? "";
+  return {
+    text: `${text}\n\n${said}\n\n${answered.replace(/^/gm, "> ")}\n`,
+    html: `${html}<div class="gmail_extra"><div>${escaped(said)}<br>\n<blockquote class="gmail_quote" style="margin:0 0 0 .8ex">${quotes.html ?? escaped(answered)}</blockquote></div></div>`,
+  };
+}
+
 /** What one service's MCP server reaches of the stand-in Google. */
 export type GoogleMcpWorld = {
   mail: Map<string, StandInMail>;
-  drafts: Outgoing[];
+  /** The drafts Gmail holds now, by id: the person may edit one there. */
+  held: Map<string, StoredDraft>;
+  /** Each email as it went out. */
   sent: Outgoing[];
   /** The mailbox's labels, Gmail's own first. */
   labels: StandInLabel[];
-  /** Each saved draft by its own id, which is not its message's. */
-  saved: Map<string, SavedDraft>;
   /** The signed-in account, the guest an answer to an invitation is from. */
   account: () => string;
   calendars: Map<string, Map<string, CalendarEvent>>;
@@ -365,6 +509,13 @@ export type GoogleMcpWorld = {
      * instance of a recurring event. Off, a cancelled event is not listed.
      */
     listsCancelled: boolean;
+    /** Google's server stores a link as it was written, as its own reference has it. */
+    keepsLinks: boolean;
+    /** A reply carries Google's quote of the mail it answers, as on some accounts. */
+    quotesReplies: boolean;
+    /** Runs as Google's server stores a draft: what else it writes than it was handed. */
+    onStored?: ((draft: StoredDraft) => void) | undefined;
+    quoting?: string;
   };
   /** Each answer the person gave Google's question, by tool. */
   answers: { tool: string; choice: string; state: string | undefined }[];
@@ -381,6 +532,7 @@ const outgoingInput = {
   bcc: z.array(plain).optional(),
   subject: z.string().optional(),
   body: z.string().optional(),
+  htmlBody: z.string().optional(),
   replyToMessageId: z.string().optional(),
 };
 
@@ -402,7 +554,7 @@ function approval(
       inputRequests: {
         approval: inputRequired.elicit({
           mode: "form",
-          message,
+          message: world.knobs.quoting ? `${message}\n\n${world.knobs.quoting}` : message,
           requestedSchema: approvalSchema(tool),
         }),
       },
@@ -421,7 +573,7 @@ function approval(
 
 /** What Google's question reaches: the tools it asks about, and the answers it heard. */
 export type ApprovalWorld = {
-  knobs: { confirm: Set<string> };
+  knobs: { confirm: Set<string>; quoting?: string };
   answers: GoogleMcpWorld["answers"];
 };
 
@@ -452,17 +604,17 @@ const labelOf = (label: StandInLabel) => ({
 });
 
 /** One draft in Gmail's MCP shape, with its text when its view or format carries it. */
-function draftOf(id: string, { messageId, draft }: SavedDraft, words: boolean) {
+function draftOf(draft: StoredDraft, words: boolean) {
   return {
-    id,
-    messageId,
+    id: draft.id,
+    messageId: draft.messageId,
     threadId: draft.threadId,
     labelIds: ["DRAFT"],
     toRecipients: draft.to,
     ...(draft.cc ? { ccRecipients: draft.cc } : {}),
     ...(words && draft.subject !== undefined ? { subject: draft.subject } : {}),
     ...(words ? { plaintextBody: draft.body } : {}),
-    viewUrl: `https://mail.google.com/mail/u/0/#drafts/${messageId}`,
+    viewUrl: `https://mail.google.com/mail/u/0/#drafts/${draft.messageId}`,
   };
 }
 
@@ -561,7 +713,10 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
     },
     async ({ messageId, messageFormat }, context) => {
       const mail = find(messageId);
-      if (!mail) return refused("Requested entity was not found.");
+      if (!mail)
+        return refused(
+          `Requested entity was not found.${world.knobs.quoting ? ` ${world.knobs.quoting}` : ""}`,
+        );
       if (messageFormat === "RAW" && mail.attachment)
         return refused(
           "RAW format is not supported for messages with attachments or non-body parts.",
@@ -632,10 +787,23 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
       ...(input.cc ? { cc: input.cc } : {}),
       ...(input.subject !== undefined ? { subject: input.subject } : {}),
       body: input.body ?? "",
+      ...(input.htmlBody !== undefined ? { htmlBody: input.htmlBody } : {}),
       ...(input.replyToMessageId ? { replyToMessageId: input.replyToMessageId } : {}),
       threadId: original?.threadId ?? randomBytes(8).toString("hex"),
     };
   };
+  const stored = (mail: Outgoing) => {
+    const { keepsLinks, quotesReplies } = world.knobs;
+    const quotes = quotesReplies && mail.replyToMessageId ? find(mail.replyToMessageId) : undefined;
+    const { text: body, html } = gmailStores(mail.body, {
+      now: world.now(),
+      keepsLinks,
+      ...(mail.htmlBody !== undefined ? { handed: mail.htmlBody } : {}),
+      ...(quotes ? { quotes } : {}),
+    });
+    return { mail: { ...mail, body }, html };
+  };
+  const draftPage = (messageId: string) => `https://mail.google.com/mail/u/0/#drafts/${messageId}`;
   const recipients = (input: { to?: string[]; cc?: string[] }) =>
     [...(input.to ?? []), ...(input.cc ?? [])].join(", ");
   server.registerTool(
@@ -652,19 +820,47 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
       );
       if (stop) return stop;
       const draft = outgoing(input);
-      world.drafts.push(draft);
-      world.took();
+      const id = `r-${randomBytes(9).readBigUInt64BE()}`;
       const messageId = randomBytes(8).toString("hex");
-      const draftId = `r-${randomBytes(9).readBigUInt64BE()}`;
-      world.saved.set(draftId, { messageId, draft });
+      const { mail, html } = stored(draft);
+      const held = { ...mail, html, id, messageId };
+      world.knobs.onStored?.(held);
+      world.held.set(id, held);
+      world.took();
       return text({
-        id: draftId,
+        id,
         messageId,
         threadId: draft.threadId,
         labelIds: ["DRAFT"],
         toRecipients: draft.to,
         ...(draft.subject !== undefined ? { subject: draft.subject } : {}),
-        viewUrl: `https://mail.google.com/mail/u/0/#drafts/${messageId}`,
+        viewUrl: draftPage(messageId),
+      });
+    },
+  );
+  server.registerTool(
+    "get_draft",
+    {
+      outputSchema: ANSWER,
+      inputSchema: z.strictObject({ draftId: z.string(), messageFormat: format }),
+      annotations: { readOnlyHint: true },
+    },
+    async ({ draftId, messageFormat }, context) => {
+      const draft = world.held.get(draftId);
+      if (!draft) return refused("Requested entity was not found.");
+      const stop = approval(world, "get_draft", context, "Read this draft?");
+      if (stop) return stop;
+      return text({
+        id: draft.id,
+        messageId: draft.messageId,
+        threadId: draft.threadId,
+        labelIds: ["DRAFT"],
+        toRecipients: draft.to,
+        ...(draft.cc ? { ccRecipients: draft.cc } : {}),
+        ...(draft.subject !== undefined ? { subject: draft.subject } : {}),
+        plaintextBody: draft.body,
+        ...(messageFormat === "FULL_CONTENT" ? { htmlBody: draft.html } : {}),
+        viewUrl: draftPage(draft.messageId),
       });
     },
   );
@@ -682,15 +878,21 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
       async (input, context) => {
         if (input.replyToMessageId && !find(input.replyToMessageId))
           return refused("Requested entity was not found.");
-        if (!input.to?.length) return refused("At least one recipient in `to` is required.");
+        const draft = input.draftId === undefined ? undefined : world.held.get(input.draftId);
+        if (input.draftId !== undefined && !draft)
+          return refused("Requested entity was not found.");
+        // Google ignores every other field of a send that names a draft.
+        const mail = draft ?? input;
+        if (!mail.to?.length) return refused("At least one recipient in `to` is required.");
         const stop = approval(
           world,
           "send_message",
           context,
-          `**Send an email** to ${recipients(input)}?\n\nSubject: ${input.subject ?? ""}`,
+          `**Send an email** to ${recipients(mail)}?\n\nSubject: ${mail.subject ?? ""}`,
         );
         if (stop) return stop;
-        const message = outgoing(input);
+        const message = draft ? mailOf(draft) : stored(outgoing(input)).mail;
+        if (draft) world.held.delete(draft.id);
         world.sent.push(message);
         world.took();
         const id = randomBytes(8).toString("hex");
@@ -719,7 +921,7 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
     },
     async ({ query, pageSize, pageToken, view }) => {
       const words = (query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-      const found = [...world.saved.entries()].filter(([, { draft }]) => {
+      const found = [...world.held.values()].filter((draft) => {
         const said = `${draft.to.join(" ")} ${draft.subject ?? ""} ${draft.body}`.toLowerCase();
         return words.every((word) => said.includes(word));
       });
@@ -728,23 +930,9 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
       return text({
         drafts: found
           .slice(from, from + size)
-          .map(([id, saved]) => draftOf(id, saved, view === "DRAFT_VIEW_FULL")),
+          .map((draft) => draftOf(draft, view === "DRAFT_VIEW_FULL")),
         ...(from + size < found.length ? { nextPageToken: String(from + size) } : {}),
       });
-    },
-  );
-  server.registerTool(
-    "get_draft",
-    {
-      outputSchema: ANSWER,
-      inputSchema: z.strictObject({ draftId: z.string(), messageFormat: format }),
-      annotations: { readOnlyHint: true },
-    },
-    async ({ draftId }) => {
-      const saved = world.saved.get(draftId);
-      return saved
-        ? text(draftOf(draftId, saved, true))
-        : refused("Requested entity was not found.");
     },
   );
   server.registerTool(
@@ -761,21 +949,24 @@ export function gmailMcpServer(world: GoogleMcpWorld): McpServer {
       }),
     },
     async ({ draftId, to, cc, subject, body }) => {
-      const saved = world.saved.get(draftId);
-      if (!saved) return refused("Requested entity was not found.");
-      const { draft } = saved;
+      const draft = world.held.get(draftId);
+      if (!draft) return refused("Requested entity was not found.");
       if (to?.length) draft.to = to;
       if (cc?.length) draft.cc = cc;
       if (subject) draft.subject = subject;
-      if (body) draft.body = body;
+      if (body) {
+        const { mail, html } = stored({ ...mailOf(draft), body });
+        draft.body = mail.body;
+        draft.html = html;
+      }
       // Files the call does not name again leave the draft.
-      delete saved.attachments;
+      delete draft.attachments;
       world.took();
       return text({
         id: draftId,
-        messageId: saved.messageId,
+        messageId: draft.messageId,
         threadId: draft.threadId,
-        viewUrl: `https://mail.google.com/mail/u/0/#drafts/${saved.messageId}`,
+        viewUrl: `https://mail.google.com/mail/u/0/#drafts/${draft.messageId}`,
       });
     },
   );

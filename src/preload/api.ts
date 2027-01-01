@@ -10,10 +10,10 @@ import {
   pushContract,
 } from "@shared/ipc";
 import { readKeepingUnknown } from "@shared/openLists";
+import type { ReadGrant } from "@shared/plugins/frameReads";
 import {
   type ReadArgs,
   type ReadEntry,
-  type ReadGrant,
   type ReadName,
   type ReadResult,
   readCatalog,
@@ -21,6 +21,7 @@ import {
 import { RESOURCE_TASK_USE_DEMAND } from "@shared/resources";
 import type { FirstmateApi } from "@shared/windowApi";
 import type { z } from "zod";
+import { createChangeDoor } from "./changeDoor";
 import { createPushHub } from "./pushHub";
 import { readableRequest } from "./readableRequest";
 
@@ -40,8 +41,13 @@ export type BridgeIpc = {
   off(channel: string, handler: (event: unknown, raw: unknown) => void): void;
 };
 
-/** A dropped file's path on disk, which only Electron's `webUtils` can read. */
-export type BridgeFiles = { pathForFile(file: File): string };
+/** What only Electron's own preload modules can do for the window's page. */
+export type BridgeElectron = {
+  /** A dropped file's path on disk (`webUtils`). */
+  pathForFile(file: File): string;
+  /** `plugins.pressForSound` (`webFrame`). */
+  pressForSound(): void;
+};
 
 /**
  * An answer read against its schema. When this app views a newer home, a
@@ -75,13 +81,16 @@ function serializedBoard(board: PushPayload<"miko:tasks">): string {
  * The one window API (docs/architecture.md section 4) over an IPC. The
  * preload freezes it and exposes it as `window.mikocrew`.
  */
-export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
+export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateApi {
   const windowId = crypto.randomUUID();
+  /** Every change this page asks for is told to it as it leaves and as it settles (./changeDoor.ts). */
+  const changes = createChangeDoor();
+
   async function invoke<C extends InvokeChannel>(
     channel: C,
     ...args: InvokeRequest<C>
   ): Promise<InvokeResponse<C>> {
-    const raw = await ipc.invoke(channel, ...args);
+    const raw = await changes.send(channel, args, () => ipc.invoke(channel, ...args));
     return readAnswer(invokeContract[channel].response, raw) as InvokeResponse<C>;
   }
 
@@ -126,6 +135,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
   let fences = 0;
 
   return {
+    changes: { follow: (listener) => changes.follow(listener) },
     files: {
       // The path comes from Electron's own `webUtils.getPathForFile` on the
       // File itself (the old `File.path` is gone); a generated File - pasted
@@ -133,7 +143,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       dropped: async (file) => {
         let path = "";
         try {
-          path = files.pathForFile(file);
+          path = electron.pathForFile(file);
         } catch {
           path = "";
         }
@@ -158,15 +168,20 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       startHere: () => invoke("miko:app:start-here"),
       startDetails: (action) => invoke("miko:app:start-details", action),
       restartCommand: () => invoke("miko:app:restart-command"),
-      stopCommand: () => invoke("miko:app:stop-command"),
+      stopCommand: () =>
+        readableRequest("miko:app:stop-command", () => invoke("miko:app:stop-command")),
       quit: () => invoke("miko:app:quit"),
       resetScope: () => invoke("miko:app:reset-scope"),
-      reset: () => invoke("miko:app:reset"),
+      reset: () => readableRequest("miko:app:reset", () => invoke("miko:app:reset")),
       controlWindow: (control) => invoke("miko:window:control", control),
       windowState: () => invoke("miko:window:state"),
+      solidWindow: (solid) => invoke("miko:window:solid", solid),
       browserMenu: () => invoke("miko:window:browser-menu"),
       copy: () => invoke("miko:window:copy"),
       onWindowState: (listener) => subscribe("miko:window:state", listener),
+      windowParked: () => invoke("miko:window:parked"),
+      onWindowParked: (listener) => subscribe("miko:window:parked", listener),
+      onSaveUnconfirmed: (listener) => subscribe("miko:save:unconfirmed", () => listener()),
       presence: () => invoke("miko:window:presence"),
       onPresence: (listener) => subscribe("miko:window:presence", listener),
       idle: () => invoke("miko:window:idle"),
@@ -193,6 +208,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       state: () => invoke("miko:conversation:state"),
       thread: (request) => invoke("miko:conversation:thread", request),
       takeBack: (askId) => invoke("miko:conversation:take-back", { askId }),
+      onTurn: (listener) => subscribe("miko:firstmate:turn", ({ turn }) => listener(turn)),
+      interrupt: (turnId) => invoke("miko:firstmate:interrupt", { turnId }),
+      tryAgain: (askId) => invoke("miko:firstmate:try-again", { askId }),
       sentPicture: (owner, number) => invoke("miko:pictures:sent", owner, number),
     },
     task: {
@@ -253,9 +271,18 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       pauseAll: () => invoke("miko:automation:pause-all"),
       delete: (id) => invoke("miko:automation:delete", id),
       kept: () => invoke("miko:automation:kept"),
-      checkKept: (id) => invoke("miko:automation:kept-check", id),
-      removeKept: (id) => invoke("miko:automation:kept-remove", id),
-      forgetKept: (id) => invoke("miko:automation:kept-forget", id),
+      checkKept: (id) =>
+        readableRequest("miko:automation:kept-check", () =>
+          invoke("miko:automation:kept-check", id),
+        ),
+      removeKept: (id) =>
+        readableRequest("miko:automation:kept-remove", () =>
+          invoke("miko:automation:kept-remove", id),
+        ),
+      forgetKept: (id) =>
+        readableRequest("miko:automation:kept-forget", () =>
+          invoke("miko:automation:kept-forget", id),
+        ),
     },
     repos: {
       setup: (spec, accounts) =>
@@ -274,6 +301,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       configure: (repoId, changes) =>
         readableRequest("miko:repos:configure", () =>
           invoke("miko:repos:configure", repoId, changes),
+        ),
+      batchNameFiles: (repoId, name) =>
+        readableRequest("miko:repos:batch-name-files", () =>
+          invoke("miko:repos:batch-name-files", repoId, name),
         ),
       applyFileSettings: (repoId, commit) =>
         readableRequest("miko:repos:apply-file-settings", () =>
@@ -361,17 +392,27 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       rename: (target, name) =>
         readableRequest("miko:devices:rename", () => invoke("miko:devices:rename", target, name)),
       setAbility: (deviceId, ability, on) =>
-        invoke("miko:devices:set-ability", deviceId, ability, on),
+        readableRequest("miko:devices:set-ability", () =>
+          invoke("miko:devices:set-ability", deviceId, ability, on),
+        ),
       setScheduler: (computerId, on, startWaiting) =>
-        invoke("miko:devices:set-scheduler", computerId, on, startWaiting),
+        readableRequest("miko:devices:set-scheduler", () =>
+          invoke("miko:devices:set-scheduler", computerId, on, startWaiting),
+        ),
       setHours: (target, hours) =>
         readableRequest("miko:devices:set-hours", () =>
           invoke("miko:devices:set-hours", target, hours),
         ),
-      keep: (deviceId) => invoke("miko:devices:keep", deviceId),
-      updateLater: (deviceId) => invoke("miko:devices:update-later", deviceId),
-      restart: (deviceId) => invoke("miko:devices:restart", deviceId),
-      carryOn: (from, to) => invoke("miko:devices:carry-on", from, to),
+      keep: (deviceId) =>
+        readableRequest("miko:devices:keep", () => invoke("miko:devices:keep", deviceId)),
+      updateLater: (deviceId) =>
+        readableRequest("miko:devices:update-later", () =>
+          invoke("miko:devices:update-later", deviceId),
+        ),
+      restart: (deviceId) =>
+        readableRequest("miko:devices:restart", () => invoke("miko:devices:restart", deviceId)),
+      carryOn: (from, to) =>
+        readableRequest("miko:devices:carry-on", () => invoke("miko:devices:carry-on", from, to)),
       homeMove: {
         ready: (deviceId, leave, address) =>
           address
@@ -402,7 +443,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       standby: {
         list: () => invoke("miko:standby:list"),
         savedAddresses: (deviceId) => invoke("miko:standby:saved-addresses", deviceId),
-        name: (deviceId, on) => invoke("miko:standby:name", deviceId, on),
+        name: (deviceId, on) =>
+          readableRequest("miko:standby:name", () => invoke("miko:standby:name", deviceId, on)),
         keepSecrets: (deviceId) => invoke("miko:standby:keep-secrets", deviceId),
         ready: (deviceId) => invoke("miko:standby:ready", deviceId),
         keepHome: (choice) => invoke("miko:standby:keep-home", choice),
@@ -414,26 +456,51 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("miko:devices:change-address", () =>
           invoke("miko:devices:change-address", deviceId, address),
         ),
+      browsers: {
+        list: () => invoke("miko:browsers:list"),
+        invite: () => invoke("miko:browsers:invite"),
+        stop: (handle) => invoke("miko:browsers:stop", handle),
+        remove: (browserId) => invoke("miko:browsers:remove", browserId),
+        tailscaleCertificate: () => invoke("miko:browsers:tailscale-certificate"),
+        tailscalePermission: () => invoke("miko:browsers:tailscale-permission"),
+        anyDevice: (asked) => invoke("miko:browsers:any-device", asked),
+        onBrowsers: (listener) => subscribe("miko:browsers", listener),
+        notificationsHere: () => invoke("miko:browsers:notifications-here"),
+        notifyHere: () => invoke("miko:browsers:notify-here"),
+      },
       onDevices: (listener) => subscribe("miko:devices", listener),
       onResources: (listener) => subscribe("miko:computers:resources", listener),
       resourcesForUse: () => invoke("miko:computers:resources", RESOURCE_TASK_USE_DEMAND),
       directions: () => invoke("miko:computers:directions"),
+      containerApps: (deviceId, guests) =>
+        invoke("miko:computers:container-apps", deviceId, ...(guests ? [guests] : [])),
       nearby: (watching) => invoke("miko:devices:nearby", watching),
       onNearby: (listener) => subscribe("miko:devices:nearby", listener),
       addresses: () => invoke("miko:devices:addresses"),
       macPrompt: (taskId) =>
         taskId ? invoke("miko:devices:mac-prompt", taskId) : invoke("miko:devices:mac-prompt"),
       stopCommand: (taskId, token) => invoke("miko:devices:stop-command", taskId, token),
-      screenSharing: () => invoke("miko:devices:screen-sharing"),
+      macQuestions: () => invoke("miko:devices:mac-questions"),
+      screenSharing: (computerId) =>
+        computerId
+          ? invoke("miko:devices:screen-sharing", computerId)
+          : invoke("miko:devices:screen-sharing"),
       onAddresses: (listener) => subscribe("miko:devices:addresses", listener),
       tailscale: () => invoke("miko:devices:tailscale:get"),
       tailscaleDevices: () => invoke("miko:devices:tailscale:devices"),
       setTailscale: (enabled: boolean, target?: string) =>
-        invoke("miko:devices:tailscale:set", target ? { enabled, deviceId: target } : { enabled }),
+        readableRequest("miko:devices:tailscale:set", () =>
+          invoke(
+            "miko:devices:tailscale:set",
+            target ? { enabled, deviceId: target } : { enabled },
+          ),
+        ),
       logoutTailscale: (target?: string) =>
-        target
-          ? invoke("miko:devices:tailscale:logout", { deviceId: target })
-          : invoke("miko:devices:tailscale:logout"),
+        readableRequest("miko:devices:tailscale:logout", () =>
+          target
+            ? invoke("miko:devices:tailscale:logout", { deviceId: target })
+            : invoke("miko:devices:tailscale:logout"),
+        ),
       onTailscale: (listener) => subscribe("miko:devices:tailscale", listener),
       onTailscaleDevices: (listener) => subscribe("miko:devices:tailscale:devices", listener),
       localTailscale: () => invoke("miko:devices:local-tailscale:get"),
@@ -472,8 +539,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       openSharing: () => invoke("miko:devices:open-sharing"),
       followAdded: () => invoke("miko:devices:follow-added"),
       controlFromHere: () => invoke("miko:devices:control-from-here"),
-      fixWork: (deviceId) => invoke("miko:devices:fix-work", deviceId),
-      updateApp: (deviceId) => invoke("miko:devices:update-app", deviceId),
+      fixWork: (deviceId) =>
+        readableRequest("miko:devices:fix-work", () => invoke("miko:devices:fix-work", deviceId)),
+      updateApp: (deviceId) =>
+        readableRequest("miko:devices:update-app", () =>
+          invoke("miko:devices:update-app", deviceId),
+        ),
       signIns: () => invoke("miko:devices:sign-ins"),
       onSignIns: (listener) => subscribe("miko:devices:sign-ins", listener),
       onSignIn: (listener) => subscribe("miko:devices:sign-in", listener),
@@ -486,16 +557,23 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("miko:cards:act", cardId, actionId, source, value, submission),
         ),
       minimize: (cardId, minimized) =>
-        minimized
-          ? invoke("miko:cards:minimize", cardId, true, windowId)
-          : invoke("miko:cards:minimize", cardId, false),
+        readableRequest("miko:cards:minimize", () =>
+          minimized
+            ? invoke("miko:cards:minimize", cardId, true, windowId)
+            : invoke("miko:cards:minimize", cardId, false),
+        ),
       show: (cardId) => invoke("miko:cards:show", cardId),
       places: () => invoke("miko:cards:places"),
-      close: (cardId, submission) => invoke("miko:cards:close", cardId, submission, windowId),
+      close: (cardId, submission) =>
+        readableRequest("miko:cards:close", () =>
+          invoke("miko:cards:close", cardId, submission, windowId),
+        ),
       noteDone: (cardId, submission, value) =>
-        value
-          ? invoke("miko:cards:note-done", cardId, submission, value)
-          : invoke("miko:cards:note-done", cardId, submission),
+        readableRequest("miko:cards:note-done", () =>
+          value
+            ? invoke("miko:cards:note-done", cardId, submission, value)
+            : invoke("miko:cards:note-done", cardId, submission),
+        ),
       onCards: (listener) => subscribe("miko:cards", listener),
       seen: (cardId, offerId) => invoke("miko:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
@@ -503,6 +581,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       thread: (cardId) => invoke("miko:cards:thread", cardId),
       drafts: () => invoke("miko:cards:drafts"),
       reviewModels: (cardId, actionId) => invoke("miko:cards:review-models", cardId, actionId),
+      buildMenu: (cardId, actionId, computer) =>
+        invoke("miko:cards:build-menu", cardId, actionId, computer),
       draft: (cardId, change) => invoke("miko:cards:draft", cardId, change),
       past: (cardId) => invoke("miko:cards:past", cardId),
       showPast: (cardId) => invoke("miko:cards:show-past", cardId),
@@ -574,6 +654,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       opened: (taskId) => invoke("miko:tasks:opened", taskId),
       crewmateResult: (taskId, ref) => invoke("miko:tasks:crewmate:result", taskId, ref),
       crewmatePicture: (taskId, ref) => invoke("miko:tasks:crewmate:picture", taskId, ref),
+      secret: (taskId, ask) => invoke("miko:tasks:secret", taskId, ask),
       onBoard: (listener) => subscribe("miko:tasks", listener),
       onBoardJson: (listener) =>
         subscribe("miko:tasks", (board) => listener(serializedBoard(board))),
@@ -594,22 +675,29 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           : invoke("miko:browser:return", taskId, handle),
       signIns: () => invoke("miko:browser:sign-ins"),
       allowAutomaticSignIn: (site, id, automatic, deviceId) =>
-        deviceId
-          ? invoke("miko:browser:sign-ins:automatic", site, id, automatic, deviceId)
-          : invoke("miko:browser:sign-ins:automatic", site, id, automatic),
+        readableRequest("miko:browser:sign-ins:automatic", () =>
+          deviceId
+            ? invoke("miko:browser:sign-ins:automatic", site, id, automatic, deviceId)
+            : invoke("miko:browser:sign-ins:automatic", site, id, automatic),
+        ),
       addLogin: (site, username, password, automatic) =>
         invoke("miko:browser:sign-ins:add-login", site, username, password, automatic),
       removeSignIn: (site, deviceId) =>
-        deviceId
-          ? invoke("miko:browser:sign-ins:remove", site, deviceId)
-          : invoke("miko:browser:sign-ins:remove", site),
+        readableRequest("miko:browser:sign-ins:remove", () =>
+          deviceId
+            ? invoke("miko:browser:sign-ins:remove", site, deviceId)
+            : invoke("miko:browser:sign-ins:remove", site),
+        ),
       removeAllSignIns: (deviceId) =>
-        deviceId
-          ? invoke("miko:browser:sign-ins:remove-all", deviceId)
-          : invoke("miko:browser:sign-ins:remove-all"),
+        readableRequest("miko:browser:sign-ins:remove-all", () =>
+          deviceId
+            ? invoke("miko:browser:sign-ins:remove-all", deviceId)
+            : invoke("miko:browser:sign-ins:remove-all"),
+        ),
       privateSites: () => invoke("miko:browser:private-sites"),
       addPrivateSite: (site) => invoke("miko:browser:private-sites:add", site),
       removePrivateSite: (site) => invoke("miko:browser:private-sites:remove", site),
+      onPrivateSites: (listener) => subscribe("miko:browser:private-sites", listener),
       input: (taskId, input) =>
         readableRequest("miko:browser:input", () => invoke("miko:browser:input", taskId, input)),
       size: (taskId, size) => invoke("miko:browser:size", taskId, size),
@@ -624,7 +712,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("miko:projects:tags", () => invoke("miko:projects:tags", change)),
       tagChecks: (read) =>
         read ? invoke("miko:projects:tag-checks", read) : invoke("miko:projects:tag-checks"),
-      tagCheck: (change) => invoke("miko:projects:tag-check", change),
+      tagCheck: (change) =>
+        readableRequest("miko:projects:tag-check", () => invoke("miko:projects:tag-check", change)),
       suggestTags: (request) => invoke("miko:projects:suggest-tags", request),
     },
     quota: {
@@ -651,7 +740,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("miko:settings:firstmate-account:set", accountId),
         ),
       getLocalOrchestrator: () => invoke("miko:settings:local-orchestrator:get"),
-      setLocalOrchestrator: (setting) => invoke("miko:settings:local-orchestrator:set", setting),
+      setLocalOrchestrator: (setting) =>
+        readableRequest("miko:settings:local-orchestrator:set", () =>
+          invoke("miko:settings:local-orchestrator:set", setting),
+        ),
       onDictation: (listener) => subscribe("miko:settings:dictation", listener),
       getDictation: () => invoke("miko:settings:dictation:get"),
       setDictation: (setting) =>
@@ -694,21 +786,45 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("miko:settings:runbooks:remove", () =>
           invoke("miko:settings:runbooks:remove", id),
         ),
+      share: (item) =>
+        readableRequest("miko:settings:share", () => invoke("miko:settings:share", item)),
+      onAddedChange: (listener) => subscribe("miko:settings:added:changed", listener),
+      getAddedPanels: () => invoke("miko:settings:added-panels:get"),
+      removeAddedPanel: (id) =>
+        readableRequest("miko:settings:added-panels:remove", () =>
+          invoke("miko:settings:added-panels:remove", id),
+        ),
+      updateAdded: (id) =>
+        readableRequest("miko:settings:added:update", () =>
+          invoke("miko:settings:added:update", id),
+        ),
+      turnAddedOn: (id) =>
+        readableRequest("miko:settings:added:turn-on", () =>
+          invoke("miko:settings:added:turn-on", id),
+        ),
       getPersonalResources: () => invoke("miko:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
         readableRequest("miko:settings:personal-resources:set", () =>
           invoke("miko:settings:personal-resources:set", enabled),
         ),
       getCrewActions: () => invoke("miko:settings:crew-actions:get"),
-      setCrewActions: (pick) => invoke("miko:settings:crew-actions:set", pick),
+      setCrewActions: (pick) =>
+        readableRequest("miko:settings:crew-actions:set", () =>
+          invoke("miko:settings:crew-actions:set", pick),
+        ),
       getHooks: () => invoke("miko:settings:hooks:get"),
-      changeHooks: (change) => invoke("miko:settings:hooks:change", change),
+      changeHooks: (change) =>
+        readableRequest("miko:settings:hooks:change", () =>
+          invoke("miko:settings:hooks:change", change),
+        ),
       readHookFile: (id, sha256) => invoke("miko:settings:hooks:file", id, sha256),
       getSummaryPoint: () => invoke("miko:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("miko:settings:summary-point:set", point),
       getImageGeneration: () => invoke("miko:settings:image-generation:get"),
       setImageGeneration: (row, allowed) =>
         invoke("miko:settings:image-generation:set", row, allowed),
+      getVideoGeneration: () => invoke("miko:settings:video-generation:get"),
+      setVideoGeneration: (change) => invoke("miko:settings:video-generation:set", change),
       getWebSearch: () => invoke("miko:settings:web-search:get"),
       setWebSearch: (row, allowed) => invoke("miko:settings:web-search:set", row, allowed),
       addWebSearchService: (service, key) => invoke("miko:settings:web-search:add", service, key),
@@ -720,7 +836,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       getUsageConnection: () => invoke("miko:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("miko:settings:usage-connection:save", input),
-      removeUsageConnection: () => invoke("miko:settings:usage-connection:remove"),
+      removeUsageConnection: () =>
+        readableRequest("miko:settings:usage-connection:remove", () =>
+          invoke("miko:settings:usage-connection:remove"),
+        ),
+      getUsageWrappedRefusal: (query) => invoke("miko:usage:wrapped-refusal", query),
       getNotifications: () => invoke("miko:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("miko:settings:notifications:set", () =>
@@ -803,11 +923,23 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       setDecisionUse: (request) =>
         readableRequest("miko:decisions:use:set", () => invoke("miko:decisions:use:set", request)),
       liveVoice: () => invoke("miko:settings:live-voice"),
-      setLiveVoice: (sent) => invoke("miko:settings:live-voice:set", sent),
-      setLiveVoiceStyle: (sent) => invoke("miko:settings:live-voice:style", sent),
+      setLiveVoice: (sent) =>
+        readableRequest("miko:settings:live-voice:set", () =>
+          invoke("miko:settings:live-voice:set", sent),
+        ),
+      setLiveVoiceStyle: (sent) =>
+        readableRequest("miko:settings:live-voice:style", () =>
+          invoke("miko:settings:live-voice:style", sent),
+        ),
       hearLiveVoice: (pick) => invoke("miko:live-voice:sample", pick),
       setLiveVoiceKey: (key) => invoke("miko:live-voice:key:set", key),
-      removeLiveVoiceKey: () => invoke("miko:live-voice:key:remove"),
+      removeLiveVoiceKey: () =>
+        readableRequest("miko:live-voice:key:remove", () => invoke("miko:live-voice:key:remove")),
+      setLiveVoiceOpenAiKey: (key) => invoke("miko:live-voice:openai-key:set", key),
+      removeLiveVoiceOpenAiKey: () =>
+        readableRequest("miko:live-voice:openai-key:remove", () =>
+          invoke("miko:live-voice:openai-key:remove"),
+        ),
     },
     update: {
       status: () => invoke("miko:update:status"),
@@ -824,10 +956,13 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         status: () => invoke("miko:home-update:status"),
         // Bare when not Update now, as every major's home reads it (`READ_ONLY_ASKS`).
         install: (options) =>
-          options
-            ? invoke("miko:home-update:install", options)
-            : invoke("miko:home-update:install"),
-        later: () => invoke("miko:home-update:later"),
+          readableRequest("miko:home-update:install", () =>
+            options
+              ? invoke("miko:home-update:install", options)
+              : invoke("miko:home-update:install"),
+          ),
+        later: () =>
+          readableRequest("miko:home-update:later", () => invoke("miko:home-update:later")),
         check: () => invoke("miko:home-update:check"),
         setChannel: (channel) =>
           readableRequest("miko:home-update:channel", () =>
@@ -842,6 +977,13 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     listings: {
       get: (fresh = false) => invoke("miko:settings:listings:get", fresh),
+      find: (ask) => invoke("miko:settings:listings:find", ask),
+      mine: () => invoke("miko:settings:listings:mine"),
+      copies: (fresh = false) => invoke("miko:settings:listings:copies", fresh),
+      link: (request) => invoke("miko:settings:listings:link", request),
+      look: (id) => invoke("miko:settings:listings:look", id),
+      picture: (ask) => invoke("miko:settings:listings:picture", ask),
+      add: (id) => invoke("miko:settings:listings:add", id),
     },
     star: {
       get: () => invoke("miko:star:get"),
@@ -850,6 +992,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       get: () => invoke("miko:card-links:get"),
       card: (cardId) => invoke("miko:card-links:card", cardId),
       preview: (cardId, choices, look) => invoke("miko:card-links:preview", cardId, choices, look),
+      post: (cardId, choices, look) => invoke("miko:card-links:post", cardId, choices, look),
+      postSwitch: (on) => invoke("miko:card-links:post-switch", on),
       create: (cardId, choices, look) => invoke("miko:card-links:create", cardId, choices, look),
       update: (linkId, choices, look) => invoke("miko:card-links:update", linkId, choices, look),
       end: (linkId) => invoke("miko:card-links:end", linkId),
@@ -906,11 +1050,21 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("miko:retention:kept-files:remove", () =>
           invoke("miko:retention:kept-files:remove"),
         ),
+      setAside: () => invoke("miko:retention:set-aside:get"),
+      removeSetAside: (folder) =>
+        readableRequest("miko:retention:set-aside:remove", () =>
+          invoke("miko:retention:set-aside:remove", folder),
+        ),
       openKeptFiles: () =>
         readableRequest("miko:app:open-kept-files", () => invoke("miko:app:open-kept-files")),
     },
     knowledge: {
       enabled: () => invoke("miko:knowledge:enabled"),
+    },
+    capture: {
+      begin: (kinds) => invoke("miko:capture:begin", kinds),
+      end: () => invoke("miko:capture:end"),
+      onEnded: (listener) => subscribe("miko:capture:ended", listener),
     },
     voice: {
       status: () => invoke("miko:voice:status"),
@@ -929,6 +1083,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       callCard: (callId, cardId) => invoke("miko:call:card", callId, cardId),
       callMoved: (callId, moveId, moved) => invoke("miko:call:moved", callId, moveId, moved),
       callEnd: (callId) => invoke("miko:call:end", callId),
+      callNow: () => invoke("miko:call:now"),
+      onCallNow: (listener) => subscribe("miko:call:now", listener),
       onCall: (listener) => subscribe("miko:call:live", listener),
       sharedCall: () => invoke("miko:call:shared"),
       onSharedCall: (listener) => subscribe("miko:call:shared", listener),
@@ -1034,6 +1190,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             ? invoke("miko:accounts:sign-in", accountId, options)
             : invoke("miko:accounts:sign-in", accountId),
         )) as FirstmateApi["accounts"]["signIn"],
+      tryAgain: (accountId, deviceId) =>
+        readableRequest("miko:accounts:try-again", () =>
+          deviceId
+            ? invoke("miko:accounts:try-again", accountId, deviceId)
+            : invoke("miko:accounts:try-again", accountId),
+        ),
       remove: (accountId, deviceId) =>
         readableRequest("miko:accounts:remove", () =>
           deviceId
@@ -1107,9 +1269,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       list: () => invoke("miko:forges:list"),
       signIn: ((host: string, deviceId?: string) =>
-        deviceId
-          ? invoke("miko:forges:sign-in", host, deviceId)
-          : invoke("miko:forges:sign-in", host)) as FirstmateApi["forges"]["signIn"],
+        readableRequest("miko:forges:sign-in", () =>
+          deviceId
+            ? invoke("miko:forges:sign-in", host, deviceId)
+            : invoke("miko:forges:sign-in", host),
+        )) as FirstmateApi["forges"]["signIn"],
       signInWithBrowser: ((
         input: InvokeRequest<"miko:forges:sign-in-browser">[0],
         deviceId?: string,
@@ -1134,9 +1298,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           ? invoke("miko:forges:commit-identity", host, identity, revision, deviceId)
           : invoke("miko:forges:commit-identity", host, identity, revision),
       signOut: (host, deviceId) =>
-        deviceId
-          ? invoke("miko:forges:sign-out", host, deviceId)
-          : invoke("miko:forges:sign-out", host),
+        readableRequest("miko:forges:sign-out", () =>
+          deviceId
+            ? invoke("miko:forges:sign-out", host, deviceId)
+            : invoke("miko:forges:sign-out", host),
+        ),
       changes: () => invoke("miko:forges:changes"),
       onChange: (listener) => subscribe("miko:forges", listener),
     },
@@ -1165,9 +1331,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("miko:integrations:sign-in-again", id),
         ),
       openSignInPage: (only) =>
-        only
-          ? invoke("miko:integrations:sign-in-page", only)
-          : invoke("miko:integrations:sign-in-page"),
+        readableRequest("miko:integrations:sign-in-page", () =>
+          only
+            ? invoke("miko:integrations:sign-in-page", only)
+            : invoke("miko:integrations:sign-in-page"),
+        ),
       // A target rides only beside a notice's accept: Google, the one kind that takes it, always has one.
       signIn: (kind, consent, target) =>
         readableRequest("miko:integrations:sign-in", () =>
@@ -1180,38 +1348,62 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("miko:integrations:other-account", kind, { add }),
         ),
       cancelSignIn: (only) =>
-        only
-          ? invoke("miko:integrations:sign-in-cancel", only)
-          : invoke("miko:integrations:sign-in-cancel"),
-      signInReturn: (id, address) => invoke("miko:integrations:sign-in-return", { id, address }),
-      linkInbox: () => invoke("miko:integrations:inbox-link"),
+        readableRequest("miko:integrations:sign-in-cancel", () =>
+          only
+            ? invoke("miko:integrations:sign-in-cancel", only)
+            : invoke("miko:integrations:sign-in-cancel"),
+        ),
+      signInReturn: (id, address) =>
+        readableRequest("miko:integrations:sign-in-return", () =>
+          invoke("miko:integrations:sign-in-return", { id, address }),
+        ),
+      linkInbox: () =>
+        readableRequest("miko:integrations:inbox-link", () =>
+          invoke("miko:integrations:inbox-link"),
+        ),
       configure: (id, patch) =>
         readableRequest("miko:integrations:configure", () =>
           invoke("miko:integrations:configure", id, patch),
         ),
       rule: (id, action, allowed, expected) =>
-        expected === undefined
-          ? invoke("miko:integrations:rule", id, action, allowed)
-          : invoke("miko:integrations:rule", id, action, allowed, expected),
+        readableRequest("miko:integrations:rule", () =>
+          expected === undefined
+            ? invoke("miko:integrations:rule", id, action, allowed)
+            : invoke("miko:integrations:rule", id, action, allowed, expected),
+        ),
       rules: (id, choice) => invoke("miko:integrations:rules", id, choice),
       groupRule: (id, effect, allowed, expected) =>
-        expected === undefined
-          ? invoke("miko:integrations:group-rule", id, effect, allowed)
-          : invoke("miko:integrations:group-rule", id, effect, allowed, expected),
+        readableRequest("miko:integrations:group-rule", () =>
+          expected === undefined
+            ? invoke("miko:integrations:group-rule", id, effect, allowed)
+            : invoke("miko:integrations:group-rule", id, effect, allowed, expected),
+        ),
       places: () => invoke("miko:integrations:places"),
       forgetPlace: (id, action, scope) =>
-        invoke("miko:integrations:forget-place", id, action, scope),
-      remove: (id) => invoke("miko:integrations:remove", id),
-      check: (id) => invoke("miko:integrations:check", id),
-      secret: (id, slot, value) => invoke("miko:integrations:secret", id, slot, value),
+        readableRequest("miko:integrations:forget-place", () =>
+          invoke("miko:integrations:forget-place", id, action, scope),
+        ),
+      remove: (id) =>
+        readableRequest("miko:integrations:remove", () => invoke("miko:integrations:remove", id)),
+      check: (id) =>
+        readableRequest("miko:integrations:check", () => invoke("miko:integrations:check", id)),
+      secret: (id, slot, value) =>
+        readableRequest("miko:integrations:secret", () =>
+          invoke("miko:integrations:secret", id, slot, value),
+        ),
       discord: (request) =>
         readableRequest("miko:integrations:discord", () =>
           invoke("miko:integrations:discord", request),
+        ),
+      cloud: (request) =>
+        readableRequest("miko:integrations:cloud", () =>
+          invoke("miko:integrations:cloud", request),
         ),
       keepClient: (kind, file, target) =>
         target
           ? invoke("miko:integrations:client", kind, file, target)
           : invoke("miko:integrations:client", kind, file),
+      forgetClient: (kind) => invoke("miko:integrations:forget-client", kind),
       eboekhouden: {
         connect: (input) =>
           readableRequest("miko:integrations:eboekhouden:connect", () =>
@@ -1253,6 +1445,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       unmountFrame: (mountId) => invoke("miko:frames:unmount", mountId),
       mainAlive: () => invoke("miko:frames:alive"),
       focusedFrame: () => invoke("miko:frames:focused"),
+      pressForSound: () => electron.pressForSound(),
       read: <N extends ReadName>(name: N, args: ReadArgs<N>, grant?: ReadGrant, held?: string) =>
         invokeRead(name, args, grant, held) as Promise<ReadResult<N>>,
       fetch: (call) => invoke("miko:plugins:fetch", call),

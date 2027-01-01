@@ -41,7 +41,7 @@ function drawn(language: string): { tags: string[]; switches: string[] } {
   );
   const rows = html.match(/<li data-integration-(?:action|event)=.*?<\/li>/gs) ?? [];
   return {
-    tags: rows.map((row) => /text-transform:uppercase[^>]*>([^<]*)</.exec(row)?.[1] ?? ""),
+    tags: rows.map((row) => /border-radius:var\(--radius-s\)[^>]*>([^<]*)</.exec(row)?.[1] ?? ""),
     switches: rows.flatMap(
       (row) => /<button[^>]*role="switch"[^>]*aria-label="([^"]*)"/.exec(row)?.[1] ?? [],
     ),
@@ -51,11 +51,11 @@ function drawn(language: string): { tags: string[]; switches: string[] } {
 describe("an integration action's tag and switch in Settings", () => {
   it("reads in English and in German, in the words each language's help page prints", () => {
     expect(drawn("en")).toEqual({
-      tags: ["reads", "changes", "sends", "tells"],
+      tags: ["Reads", "Changes", "Sends", "Tells"],
       switches: ["Gmail on", "Archive on", "Send on"],
     });
     expect(drawn("de")).toEqual({
-      tags: ["liest", "ändert", "sendet", "meldet"],
+      tags: ["Liest", "Ändert", "Sendet", "Meldet"],
       switches: ["„Gmail“ einschalten", "„Archive“ einschalten", "„Send“ einschalten"],
     });
   });
@@ -65,7 +65,7 @@ describe("an integration action's tag and switch in Settings", () => {
     (language) => {
       const { tags, switches } = drawn(language);
       expect(tags).toHaveLength(4);
-      for (const english of ["reads", "changes", "sends", "tells", ""])
+      for (const english of ["Reads", "Changes", "Sends", "Tells", ""])
         expect(tags).not.toContain(english);
       expect(switches).toHaveLength(3);
       for (const [at, label] of ["Gmail", "Archive", "Send"].entries()) {

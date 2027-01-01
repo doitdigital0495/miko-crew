@@ -38,6 +38,8 @@ Una cuenta de Claude añadida antes de esto sigue usando el inicio de sesión de
 Tu propia configuración de Claude Code, como tus instrucciones, habilidades y plugins, sigue saliendo de tu carpeta de Claude Code.
 
 Cuando una cuenta de Claude agota su cuota, las tareas que tiene pasan solas, entre turnos, a la cuenta de Claude con más cuota restante que su proyecto puede usar, y cada conversación sigue allí.
+Una tarea que aún ejecuta un comando en segundo plano se queda en la cuenta hasta que el comando termina o algo espera a la tarea, como un mensaje tuyo, así que puede seguir un tiempo en una cuenta agotada.
+Cuando un cambio sí detiene un comando, la cronología de la tarea lo nombra y el tripulante sabe dónde está su salida.
 Tu primer oficial pasa del mismo modo, solo a una cuenta en **Todos los proyectos**, y Actividad lo indica cada vez; nada vuelve atrás cuando la primera cuenta se restablece.
 Si mueves a tu primer oficial a otro proveedor desde una tarjeta de pausa, una tarjeta ofrece volver cuando la cuenta original vuelve a servir; pulsa **Seguir en** para mantener el proveedor actual y que no vuelva a preguntar en recuperaciones posteriores.
 Si ninguna cuenta que el proyecto puede usar tiene cuota, el trabajo espera al restablecimiento.
@@ -52,6 +54,7 @@ En la pestaña de esa computadora en **Configuración → Inteligencia**, pulsa 
 Cada cuenta guarda su inicio de sesión en una carpeta propia ahí, así el inicio de sesión de Claude que usa una terminal ahí se queda como está.
 Para agregar otra suscripción de Claude ahí, pulsa **Agregar otra cuenta de Claude** e inicia sesión de la misma manera.
 El trabajo que se ejecuta en esa computadora usa sus propias cuentas de Claude: primero la cuenta marcada con **Preferir para el trabajo de la tripulación**, luego la que tenga más asignación por gastar.
+También allí, una cuenta preferida a la que le queda un 10 % o menos cede el paso a otra con más.
 El trabajo allí usa solo las cuentas de allí cuyo **Usar en** incluye su proyecto.
 Cuando una cuenta de allí se queda sin cuota a mitad de una tarea, las tareas que tiene pasan solas, entre turnos, a otra cuenta de Claude de allí con cuota restante que su proyecto puede usar, y el trabajo sigue en ese ordenador.
 **Desconectar** cierra la sesión de la carpeta de esa cuenta ahí.
@@ -142,6 +145,13 @@ Cada ventana necesita un `id` y un `left_percent` de 0 a 100; `resets_at`, `wind
 Los id `five_hour`, `seven_day`, `seven_day_opus`, `seven_day_sonnet` y `monthly` conservan su significado habitual, y cualquier otro id cuenta para toda la cuenta.
 Cuando el comando falla o imprime otra cosa, la fila conserva su última lectura con su antigüedad, nunca un cero.
 
+### Claude Code detrás de un proxy de empresa {#claude-code-behind-a-company-proxy}
+
+Cuando tu propio archivo de configuración de Claude Code, `~/.claude/settings.json`, define un proxy o una autoridad de certificación en `env`, el trabajo que Miko Crew ejecuta con Claude también los usa.
+Miko Crew lee `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` y `NODE_EXTRA_CA_CERTS`, y un cambio se aplica la próxima vez que se inicia Claude.
+Cada computadora que ejecuta trabajo usa el archivo de configuración de esa computadora.
+Las solicitudes propias de Miko Crew, como algunas lecturas de la asignación, no pasan por este proxy.
+
 ## Amazon Bedrock a través de tu organización {#amazon-bedrock-through-your-organization}
 
 Cuando agregas Amazon Bedrock, Miko Crew pregunta adónde deben ir sus solicitudes: **Directo a AWS** o **La dirección de mi organización**.
@@ -159,8 +169,11 @@ Abre el menú de una cuenta, los tres puntos de su fila, para estas opciones.
 Sus ajustes van primero, cada uno con un interruptor que muestra si está activado; al elegir uno se activa o desactiva y el menú sigue abierto.
 
 - **Preferir para el trabajo de la tripulación** hace que tu tripulación use primero esta cuenta.
+  Cuando le queda un 10 % o menos y otra de las cuentas de tu tripulación con ese proveedor tiene más, el trabajo nuevo de la tripulación usa la otra, y Actividad lo dice una vez.
   Un ✱ la marca.
-- **En pausa** detiene todo el trabajo en esta cuenta mientras su interruptor está activado.
+- **En pausa** impide que esta cuenta reciba trabajo nuevo mientras su interruptor está activado.
+  Un tripulante que ya trabaja en ella se detiene en su siguiente punto seguro y sigue cuando desactivas el interruptor.
+  Tu primer oficial termina la respuesta que está dando y no empieza otra en ella.
 - **Usar en** fija qué proyectos pueden usar esta cuenta: **Todos los proyectos**, la opción predeterminada, o **Proyectos elegidos**, que marcas en una lista que se abre bajo la fila.
   Una cuenta limitada muestra cuántos son, por ejemplo **2 proyectos**.
   Busca por el nombre o la clave de un proyecto, o usa **Elegir todos los mostrados**.
@@ -172,6 +185,8 @@ Cuando ninguna cuenta puede ejecutar un proyecto, su trabajo espera, y una líne
 
 Cuando tienes dos o más cuentas del proveedor que usa tu primer oficial, Configuración te deja elegir en cuál responde tu primer oficial.
 Una etiqueta **primer oficial** marca esa cuenta.
+El trabajo de la tripulación usa esa cuenta en último lugar.
+El trabajo nuevo de la tripulación solo la toma cuando ninguna otra cuenta de ese proveedor puede hacerlo, o mientras a todas las demás que pueden les queda un 10 % o menos y a ella más de un 15 %.
 
 ## Modelos nuevos {#new-models}
 
@@ -188,6 +203,10 @@ En una cuenta de Claude, dice la versión de Claude Code que respondió.
 En cualquier cuenta, nombra cada modelo nuevo en el tablero de modelos y dónde está, o dice que no hay modelos nuevos.
 Una cuenta con sesión iniciada en otra de tus computadoras que ejecuta trabajo ofrece la misma opción bajo el nombre de esa computadora, y la comprobación se hace en esa computadora.
 Si el Miko Crew de esa computadora es más antiguo, la opción dice que primero actualices Miko Crew allí.
+
+En cuanto cambias tú mismo el nivel de un modelo en **Modelos**, un modelo en **Sin usar** nunca se elige por sí solo.
+Cuando no hay ningún modelo de tus niveles disponible, porque sus cuentas están en pausa, desconectadas o con la sesión cerrada, el trabajo de la tripulación y las revisiones esperan e indican el motivo hasta que uno vuelva, y las preguntas de decisión de Miko Crew quedan sin respuesta.
+Un modelo que nombras para una tarea sigue funcionando.
 
 ## Velocidad de la tripulación {#crew-speed}
 
@@ -243,15 +262,19 @@ En la tarjeta puedes elegir **Volver a consultar la asignación**, pasar a tu pr
 Si la consulta no encuentra ningún cambio, la tarjeta también ofrece intentarlo de nuevo con tu proveedor, como **Try Claude again**, para cuando tu primer oficial llegue a él con otro inicio de sesión; si la asignación sigue agotada, se vuelve a pausar.
 
 Algunos proveedores pueden seguir respondiendo con créditos que configuras con ellos.
-Para una cuenta de Claude o de Codex, el menú tiene **Seguir con créditos**.
+Para una cuenta de Claude, Codex u OpenCode Go, el menú tiene **Seguir con créditos**.
 Tu tripulación solo gasta créditos después de toda asignación incluida.
+Mientras está desactivado, un tripulante en una cuenta con la asignación agotada se detiene en su siguiente punto seguro en lugar de gastar créditos.
 Miko Crew nunca compra créditos ni fija su límite; lo hace el propio sitio del proveedor.
+OpenCode Go gasta tu saldo de OpenCode, una vez que **Use balance** está activado en opencode.ai.
+OpenCode no indica si está activado, así que Miko Crew lo averigua por su respuesta: si está desactivado, o tu saldo o presupuesto se ha agotado, OpenCode rechaza la solicitud y tu tripulación deja de usar esa cuenta hasta que se restablezca su asignación.
+Cuando lo hayas cambiado en opencode.ai, pulsa **Actualizar** en Ajustes → **Inteligencia** para volver a intentarlo.
 
 ### Restablecimientos guardados de Codex {#saved-codex-resets}
 
 ChatGPT puede dar restablecimientos guardados a una cuenta de Codex.
 Cada uno renueva una asignación antes de que se renueve por sí sola.
-La fila de la cuenta dice cuántos tiene y dónde usar uno, como «1 restablecimiento guardado · úsalo en chatgpt.com».
+La fila de la cuenta dice cuántos tiene y dónde usar uno, como «1 restablecimiento guardado úsalo en chatgpt.com».
 
 Mientras se puede usar uno ahora, el menú de la cuenta tiene **Usar un restablecimiento guardado**.
 La tarjeta que dice que una asignación se agotó también lo dice, con el mismo botón y un enlace a la página de uso en chatgpt.com.
@@ -298,8 +321,8 @@ Si no encaja ningún **Perfil de razonamiento**, deja **Detectar al comprobar** 
 Guardar conserva un ajuste tras observar un cambio en el razonamiento y comprobar los niveles disponibles o, para los niveles que indica tu servidor, cuando el servidor los acepta, como se explica abajo. Puede enviar hasta cuatro solicitudes breves de detección por modelo, que un servidor de pago puede cobrar.
 Si encuentra un ajuste, la línea muestra **Sigue tu nivel de razonamiento** o **Razonamiento activo en todos los niveles** si el servidor solo tiene un interruptor.
 Si la lista de modelos de tu servidor indica los niveles de razonamiento de un modelo, su línea muestra **El servidor indica** y esos niveles, y Guardar prueba exactamente esos, **Muy alto** y **Máximo** incluidos, con dos solicitudes breves cada uno. El modelo ofrece después solo los niveles indicados que el servidor aceptó; un nivel rechazado aparece en la línea tras **No se ofrece: el servidor rechazó**.
-Si ninguna respuesta muestra que el ajuste cambia el razonamiento del modelo, como en un servidor que lo oculta, el modelo ofrece igualmente los niveles indicados que el servidor aceptó, y su línea muestra **Nivel enviado · el razonamiento no se muestra**.
-Elige **El del modelo · no se envía nada** para saltar la detección. Si lo eliges o no se encuentra ningún ajuste, Miko Crew no envía ninguno.
+Si ninguna respuesta muestra que el ajuste cambia el razonamiento del modelo, como en un servidor que lo oculta, el modelo ofrece igualmente los niveles indicados que el servidor aceptó, y su línea muestra **Nivel enviado, el razonamiento no se muestra**.
+Elige **El del modelo, no se envía nada** para saltar la detección. Si lo eliges o no se encuentra ningún ajuste, Miko Crew no envía ninguno.
 El tablero **Modelos** muestra entonces su razonamiento como **El del modelo**: el modelo razona, o no, según decida su servidor.
 Si **Guardar** ve que el modelo razona de todos modos, su línea muestra **Razona por su cuenta**.
 Si tu servidor rechaza la configuración que envía el **Perfil de razonamiento** de un modelo pero responde sin ella, **Guardar** lo indica bajo el razonamiento de ese modelo y mantiene el perfil que elegiste.
@@ -327,12 +350,15 @@ Configúralo desde el menú de la cuenta con **Presupuesto de gasto**, desde el 
 Un día empieza a medianoche, una semana el lunes y un mes el día 1, en la hora de la computadora donde vive tu primer oficial.
 Miko Crew cuenta lo que la cuenta gastó en ese periodo a partir del precio de cada modelo, en cualquiera de tus computadoras, y tu tripulación pondera la cuenta como pondera la asignación de una suscripción.
 Mientras el gasto va por detrás de un ritmo parejo hasta el final del periodo, la tripulación usa más la cuenta; cuando va por delante, la tripulación usa antes otras cuentas.
-Cuando el presupuesto se agota, la cuenta se pausa hasta que empieza el siguiente día, semana o mes.
+La respuesta que agota el presupuesto detiene la cuenta: un tripulante que trabaja con ella se detiene en su siguiente punto seguro, y su trabajo espera hasta que empieza el siguiente día, semana o mes, o hasta que subes o quitas el presupuesto.
+Tu primer oficial termina la respuesta que está dando; después, una tarjeta nombra el presupuesto y ofrece subirlo.
 Con dos o más cuentas de OpenRouter o Amazon Bedrock, dale un presupuesto a cada una: hasta que todas tengan uno, todas se ponderan como sin presupuesto.
 Una API personalizada necesita primero un precio o **Gratis** en cada modelo, y una API personalizada cuyos modelos son todos **Gratis** no tiene nada que contar.
 Cuando hubo respuestas sin precio o sin recuento de tokens, la fila dice que su cantidad es al menos la que muestra; sin ninguna respuesta con precio todavía, la cuenta se pondera como sin presupuesto.
 Un lector de asignación, si está configurado, tiene prioridad sobre un presupuesto.
 **Why this model** y la tarjeta de una asignación agotada nombran el presupuesto.
+Un límite que pongas en OpenRouter mismo también funciona: cuando se agota, el trabajo de tu tripulación en esa cuenta se detiene y espera, y tu primer oficial te lo dice.
+El trabajo sigue cuando el límite se restablece o lo aumentas en OpenRouter, sin volver a iniciar sesión.
 
 ### Conexiones desde un archivo {#connections-from-a-file}
 
@@ -403,6 +429,7 @@ Tab llega a cada interruptor, y la barra espaciadora lo activa o desactiva.
 Debajo de la lista, **Agregar servicio de búsqueda** ofrece **Brave Search** y **Exa con tu clave**, para un servicio de búsqueda que pagas con tu propia clave de API.
 Elige uno, pega su clave de API y elige **Agregar**; el campo nunca muestra la clave, y Escape cancela.
 Miko Crew guarda la clave en [Secretos](/es/secrets/) y la envía solo a ese servicio, con cada búsqueda.
+Si la clave ya está en Secretos, pide en cambio a tu primer oficial que [se la dé al servicio](/es/secrets/#when-another-service-needs-one).
 El servicio aparece entonces en la lista después de tus planes y antes de Exa Free, con su propio interruptor.
 Si el servicio rechaza tu clave, su fila lo dice: quita el servicio y vuelve a agregarlo con una clave que funcione.
 Para quitar un servicio, elige **Quitar** en su fila y luego **Quitar servicio**; Miko Crew olvida su clave.
@@ -423,6 +450,21 @@ Los planes Free de Codex no crean imágenes, y cuando se agota la asignación de
 Tu tripulación crea imágenes con Grok solo mientras el medidor de Grok muestre créditos compartidos disponibles.
 Desactiva un interruptor y tu tripulación no crea imágenes con él.
 Tab llega a cada interruptor y Espacio lo activa o desactiva.
+
+## Generación de vídeos {#video-generation}
+
+En **Inteligencia**, después de **Generación de imágenes**, **Generación de vídeos** permite que tu tripulación cree vídeos cortos con Grok Imagine de xAI a través de tu suscripción de Grok.
+Aparece mientras haya una suscripción de Grok conectada, en la computadora donde vive tu primer oficial o en una que ejecuta tu trabajo; una clave de API de Grok nunca crea vídeos.
+
+Empieza activada.
+Un tripulante crea un vídeo solo cuando su trabajo necesita uno, como un clip de lanzamiento o un fondo en movimiento, y lo guarda como un MP4 nuevo en su copia de trabajo o en la carpeta de su tarea, nunca encima de un archivo.
+Un vídeo dura de 1 a 15 segundos: 6 segundos a 720p sin sonido, salvo que el trabajo pida otra cosa.
+**Modelo** elige con qué se crea cada vídeo, y cada opción muestra el precio de xAI por segundo.
+Los vídeos cuentan para tu asignación de Grok y gastan mucho más que las imágenes.
+Tu tripulación empieza un vídeo solo mientras el medidor de Grok muestre al menos un 10 % disponible, y crea uno a la vez en cada suscripción.
+Un tripulante que trabaja en otra de tus computadoras crea sus vídeos allí, con la suscripción de Grok conectada en esa computadora.
+Desactiva el interruptor y tu tripulación no crea vídeos.
+Tab llega al interruptor y al modelo, y Espacio activa o desactiva el interruptor.
 
 ## Conversaciones largas {#long-conversations}
 

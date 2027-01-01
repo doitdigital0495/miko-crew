@@ -994,11 +994,11 @@ export const FORK_RELEASE_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: str
 export const FORK_RELEASE_FRESH_WINDOWS_JOBS: ReadonlyArray<{ check: string; job: string }> = [
   {
     check: "the fresh Windows 11 install check",
-    job: "Manual request · Windows installer / Manual request · Install and run the Windows app (fresh Windows 11)",
+    job: "Manual request · Windows installer / Manual request · Install and run the Windows app (fresh Windows)",
   },
   {
     check: "the fresh Windows 11 card overlay check",
-    job: "Manual request · Windows installer / Manual request · Show the card overlay over a game (fresh Windows 11)",
+    job: "Manual request · Windows installer / Manual request · Show the card overlay over a game (fresh Windows)",
   },
   {
     check: "the fresh Windows 11 update check on Alpha",
@@ -1023,12 +1023,19 @@ export const FORK_RELEASE_NOT_STARTED_JOBS: readonly string[] = [
   "Manual request · Windows update check",
   "Manual request · Android checks / Manual request · Replace an older request of the same Android check",
   "Manual request · Android checks / Manual request · Play listing pictures",
-  "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
-  "Manual request · Windows update check / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
   "Manual request · Linux packages / ${{ ((inputs.trigger || 'Manual request')) }} · Mark the Linux packages passed",
 ];
 
-const FRESH_WINDOWS_MARK = "(fresh Windows 11";
+/**
+ * Skipped jobs windows.yml no longer holds, which a draft built while it did
+ * still lists: that draft publishes from the default branch of a later day.
+ */
+const SAVED_DRAFT_SKIPPED_JOBS: readonly string[] = [
+  "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+  "Manual request · Windows update check / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+];
+
+const FRESH_WINDOWS_MARK = "(fresh Windows";
 
 /** The fields of GitHub's release answer the gate reads. */
 export type ReleaseAnswer = {
@@ -1305,7 +1312,7 @@ export function forkBuildChecksProblems(options: {
   for (const job of jobs) {
     if (job.status !== "completed") {
       problems.push(`${job.name} is still ${job.status}.`);
-    } else if (job.conclusion === "skipped" && !fresh.includes(job) && !FORK_RELEASE_NOT_STARTED_JOBS.includes(job.name)) {
+    } else if (job.conclusion === "skipped" && !fresh.includes(job) && !FORK_RELEASE_NOT_STARTED_JOBS.includes(job.name) && !SAVED_DRAFT_SKIPPED_JOBS.includes(job.name)) {
       problems.push(`${job.name} was skipped, so its check never ran.`);
     } else if (job.conclusion !== "success" && job.conclusion !== "skipped") {
       problems.push(`${job.name} ended ${job.conclusion}.`);

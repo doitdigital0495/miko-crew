@@ -1,4 +1,5 @@
 import {
+  chmodSync,
   copyFileSync,
   existsSync,
   readdirSync,
@@ -16,6 +17,7 @@ import { KnowledgeStore } from "./knowledgeStore";
 import { noteUpdateFinished, readRecordCopy, SOURCE_RUN_COPY_DIR } from "./recordCopy";
 import { recordPersistedFormat } from "./savedDataCompatibility";
 import { formatChangeDue, keepRecordBeforeSourceRun } from "./sourceRunCopy";
+import { SavedDataCopyError } from "./temporaryFolder";
 
 /** A data folder the installed app left: its record with one task in it. */
 function installedFolder(): string {
@@ -134,6 +136,23 @@ describe("the copy a run from source keeps before it opens the person's record",
     expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBe(kept);
     expect((await readRecordCopy(kept))?.from.database).toBe(DATABASE_VERSION - 1);
   });
+
+  // INF-19546 point 2, for outside issue #2897: a record that could not be checked is not one with
+  // nothing due, or the run would migrate it with no copy kept.
+  it.runIf(process.getuid?.() !== 0)(
+    "stops when it cannot tell whether a change is due",
+    async () => {
+      const dir = scratchDir("infinitary-source-copy-unread-");
+      openDatabase(dir, DATABASE_VERSION - 1).close();
+      // With no copy kept yet, the run copies before it asks whether a change is due.
+      await keepRecordBeforeSourceRun(dir, copyFileSync);
+      chmodSync(join(dir, "firstmate.db"), 0o000);
+      await expect(keepRecordBeforeSourceRun(dir, copyFileSync)).rejects.toBeInstanceOf(
+        SavedDataCopyError,
+      );
+      chmodSync(join(dir, "firstmate.db"), 0o600);
+    },
+  );
 
   // The review of the copy-again rule (NEW-A): a record nothing will migrate,
   // because it cannot be read, must not replace the last good copy.

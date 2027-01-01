@@ -269,15 +269,32 @@ Do render:
 - User text, `[fm-op]` context, tool names, assistant text, usage, errors
 - Repo names and task titles (local-dev, already on disk)
 
+A value under a sensitive name (`SENSITIVE_NAMES`, `src/shared/namedValues.ts`, which shared cards read too) is hidden after `:` or `=` together with its name.
+A value that follows its name as a word of its own is hidden and the name stays readable: after a flag such as `--api-key`, as the next entry of a quoted or YAML list, and after `setenv NAME`.
+A connection address's password is hidden the same way.
+Another flag, a stand-in such as `$TOKEN` or `<token>` and a sentence's common words are no value, and `--session`, `--session-id`, `--auth` and `--authentication` hide none after a space.
+Some forms stay readable because hiding them would take ordinary text with them:
+`-p VALUE`,
+a table row,
+a name with no dash before it,
+a value that starts with a dash,
+and a value alone on the next line outside a list.
+
+`hideObserveText` (`src/core/observe/redact.ts`) does the hiding and keeps each hidden piece beside its mark;
+`redactObserveText` returns its text alone,
+the only words Observe,
+logs,
+stored reports and models get.
+The Crewmate tab and a task's saved reports show one value on a person's press (`docs/private-details.md`, "Hidden secrets"); Observe never does.
+
 Redaction runs in main before IPC.
 The renderer must not be handed raw key material "to be careful with".
 
 ## Visual system
 
 Use the design skill.
-Tokens only (`--bg-*`, `--fg-*`, `--accent`, `--danger`, `--font-mono`, `--text-xs` labels with `--tracking-label`).
+Tokens only (`--bg-*`, `--fg-*`, `--accent`, `--danger`, `--font-mono`, `--text-sm` labels in sentence case).
 Sentence case.
-Uppercase micro-labels (`MAIN`, `CREW`, `REVIEW`, `STREAMING`).
 The retired supervision session has no presentation here or in the product UI.
 Mono for ids, models, tokens, clocks.
 No emoji.

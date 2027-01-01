@@ -9,6 +9,7 @@ Chaque problème ci-dessous commence par les mots que Miko Crew vous affiche.
 
 Attendez tant que les étapes avancent. Après 30 secondes à la même étape ou 3 minutes au total, essayez de redémarrer. En cas d’échec, lancez votre second ici.
 Si la fenêtre signale un refus de connexion locale après le démarrage, vérifiez si votre logiciel de sécurité autorise les connexions locales de Miko Crew.
+Sur un Mac, si cette fenêtre indique que votre second n’a pas pu continuer à fonctionner en arrière-plan, appuyez sur Démarrer ici pour le lancer dans cette fenêtre. Ouvrez ensuite Réglages Système › Général › Ouverture et activez Miko Crew s’il est désactivé. Il peut y figurer sous le nom Infinitary Labs, Inc.
 
 Copier les détails inclut jusqu’à 50 lignes de run.log. Signaler ce problème ouvre un brouillon à relire et à envoyer avec un compte GitHub.
 Vérifiez les données privées du journal copié avant de le partager. Le brouillon public sur GitHub ne contient pas le journal.
@@ -40,7 +41,7 @@ Pour reprendre plus tôt :
 - Demandez à votre second de passer le travail sur un autre modèle, ou [changez vous-même le modèle de la tâche](/fr/tasks-and-crewmates/#switch-a-tasks-model).
 
 Réglages → **Intelligence** indique ce qu’il reste de l’allocation de chaque forfait, et quand elle se renouvelle.
-Pour Claude et Codex, **Continuer avec les crédits** permet à un compte de poursuivre avec des crédits configurés chez votre fournisseur.
+Pour Claude, Codex et OpenCode Go, **Continuer avec les crédits** permet à un compte de poursuivre avec des crédits configurés chez votre fournisseur.
 
 ## Votre second ne répond pas {#your-first-mate-is-not-answering}
 
@@ -50,6 +51,10 @@ Appuyez sur **Redemander** pour l’envoyer une nouvelle fois, ou sur **Laisser*
 Si c’est le fournisseur lui-même qui ne répond pas, une carte indique qu’il « ne répond pas à votre second pour le moment ».
 Appuyez sur **Réessayer Claude**, ou sur le même bouton avec le nom de votre fournisseur, ou sur **Ouvrir les Réglages** pour choisir un autre abonnement.
 Quand un fournisseur a un bref problème, Activité le signale, et l’app réessaie d’elle-même.
+
+Si votre fournisseur refuse trois fois de la même façon le modèle de votre second, celui-ci cesse d’essayer et la carte l’indique.
+Appuyez sur **Passer à** avec le nom d’un autre modèle du même compte, ou sur **Ouvrir les Réglages** pour en choisir un vous-même.
+Vos messages sont conservés et reçoivent une réponse après le changement, et le modèle ne change que lorsque vous appuyez.
 
 ## Un équipier attend {#a-crewmate-is-waiting}
 
@@ -62,7 +67,12 @@ D’autres mots sur une tâche disent ce qui la retient :
 - « Nouvel essai chez son fournisseur » : le fournisseur a échoué, et l’app réessaie d’elle-même.
 - « Bloquée chez son fournisseur » : le fournisseur a refusé trois fois la même demande, et votre second choisit quoi faire.
 - « Bloquée par une autre tâche » : elle démarre une fois cette tâche terminée.
+- « En attente pendant qu’une autre tâche travaille » : ce Mac manque de mémoire et démarre une seule tâche à la fois, donc celle-ci démarre d’elle-même une fois que la tâche qui y travaille fait une pause ou se termine.
 - « Attend » suivi de quelque chose hors de l’app, comme la version d’un autre projet : une partie d’un plan approuvé démarre quand cela arrive.
+
+Une tâche en attente seulement parce qu’aucun ordinateur n’a assez de mémoire ou de processeurs libres propose **Démarrer maintenant** dans son menu et dans sa fiche.
+L’app demande une fois confirmation, en nommant l’ordinateur et ce qui lui manque, puis y démarre quand même la tâche.
+Vous pouvez aussi dire à votre second de la démarrer quand même.
 
 ## Les vérifications ont échoué sur une demande de tirage {#the-checks-failed-on-a-pull-request}
 
@@ -133,12 +143,21 @@ Sur un Mac, tapez `/Applications/Infinitary.app/Contents/MacOS/Infinitary` à la
 Votre ordinateur confirme que c’est bien vous, et la commande répond : « Miko Crew est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois. »
 Tant que Miko Crew est ouvert sur cet ordinateur-là, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
 
-## macOS pose une question sur les données d’autres apps {#macos-asks-about-other-apps-data}
+## macOS pose une question sur des fichiers ou des dossiers {#macos-asks-about-files-or-folders}
 
-macOS peut demander « Miko Crew souhaite accéder aux données d’autres apps. »
-Cela arrive quand la recherche d’un équipier atteint des fichiers qu’une autre app garde.
-Le travail de Miko Crew en a rarement besoin, si bien que **Ne pas autoriser** convient en général.
-La fiche de la tâche indique « En attente de macOS » jusqu’à votre réponse, puis la recherche continue.
+macOS peut demander, sur l’écran d’un Mac, si Miko Crew peut ouvrir les données d’autres apps ou un dossier comme Documents.
+Cela arrive quand un programme lancé par un équipier atteint des fichiers que macOS protège.
+Le travail de Miko Crew a rarement besoin des données d’autres apps, si bien que **Ne pas autoriser** convient en général pour cette question.
+
+Le programme attend que quelqu’un réponde devant ce Mac.
+Si personne n’utilise ce Mac, Miko Crew met fin au programme au bout de deux minutes ou un peu plus et dit pourquoi à l’équipier, qui peut alors s’y prendre autrement.
+L’équipier ne vous pose la question sur une carte que si son travail a besoin de ce dossier.
+Sa tâche indique « En attente de macOS », avec le Mac, le programme et ce qu’il veut lire.
+Dans l’onglet **Infos** de la tâche, **Arrêter la commande** met fin à ce programme et n’autorise rien.
+Sur un autre Mac, **Ouvrir Partage d’écran** ouvre l’écran de ce Mac pour que vous répondiez, s’il autorise le partage d’écran.
+Réglages → **Appareils** nomme chaque Mac dont la question attend encore une réponse.
+
+Miko Crew ne voit ces questions que sur un compte administrateur.
 
 ## Claude Code est absent {#claude-code-is-missing}
 
@@ -146,6 +165,16 @@ Pour utiliser un abonnement Claude, installez d’abord Claude Code sur cet ordi
 Sans lui, Miko Crew indique « Claude Code n’est pas installé sur cet ordinateur. Installez-le pour utiliser Claude ici. »
 Si le vôtre est trop ancien, il nomme la version nécessaire et vous dit d’exécuter `claude update`.
 Sur un autre ordinateur, Claude Code s’y connecte lui-même : connectez-vous-y une fois sur place, et Miko Crew utilise cette connexion.
+
+## Les commandes n’atteignent pas le réseau par votre proxy {#commands-cannot-reach-the-network-through-your-proxy}
+
+Miko Crew utilise le proxy avec lequel il est démarré, par exemple quand vous l’ouvrez depuis un terminal où `HTTPS_PROXY` est défini.
+Votre second et les commandes que lancent les équipiers reçoivent alors `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` et `NO_PROXY`, et les adresses du même ordinateur sont atteintes sans le proxy.
+Les requêtes de Miko Crew lui-même n’y passent que si vous définissez aussi `NODE_USE_ENV_PROXY=1`.
+Pour ajouter, changer ou retirer le proxy, appuyez sur **Arrêter** dans Réglages → **Général**, quittez Miko Crew, puis redémarrez-le avec le proxy voulu, ou sans proxy.
+**Ouvrir à la connexion** utilise le proxy de la dernière fois où vous l’avez démarré vous-même, s’il y en avait un.
+Un autre ordinateur qui exécute du travail utilise le proxy qui y était défini quand il a rejoint.
+Les commandes lancées dans un conteneur et le navigateur de l’équipage n’utilisent pas ce proxy.
 
 ## Toujours bloqué {#still-stuck}
 

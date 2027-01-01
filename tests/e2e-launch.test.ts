@@ -1,5 +1,8 @@
+import type { ChildProcess } from "node:child_process";
+import { once } from "node:events";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { PassThrough } from "node:stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { QUOTA_PROVIDERS } from "../src/core/quota/auth";
 import { createQuotaFetcher } from "../src/core/quota/fetchQuota";
@@ -9,7 +12,7 @@ import { copilotUsageUrl } from "../src/core/quota/providers/copilot";
 import { readStandIns } from "../src/core/standIns";
 import { PHONE_PUSH_RELAY } from "../src/shared/phonePush";
 import { CLOSED_ORIGIN, closedProvidersScript } from "./e2e/closedProviders";
-import { builtAppDir, hermeticEnv } from "./e2e/launch";
+import { builtAppDir, finishAfterExit, hermeticEnv } from "./e2e/launch";
 import { scratchDir } from "./helpers/scratchDirs";
 
 const temporaryDirs: string[] = [];
@@ -188,4 +191,64 @@ describe("a packaged launch's entry", () => {
       expect(asked).toEqual([CLOSED_ORIGIN]);
     },
   );
+});
+
+/**
+ * INF-19637, from INF-19035's finding: on a Mac a program the app leaves
+ * running keeps the app's crash handler alive, which holds the app's pipes
+ * and so Playwright's close; the harness then waited two seconds of load time,
+ * about seven on a busy Mac. The pipes here are in-memory streams nothing
+ * ends, and Playwright's close finishes once every one of them has closed, as
+ * a process's `close` event does.
+ */
+describe("closing an app whose pipes another process still holds", () => {
+  const LOAD_CLOCK = Symbol.for("infinitary.loadClock");
+  const scope = globalThis as { [LOAD_CLOCK]?: unknown };
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    delete scope[LOAD_CLOCK];
+  });
+
+  /** The ended app, its pipes still held, and the close that waits for them. */
+  function endedApp() {
+    const stdout = new PassThrough();
+    const stdio = [new PassThrough(), stdout, new PassThrough()];
+    const closed = Promise.all(stdio.map((pipe) => once(pipe, "close"))).then(() => undefined);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    return { child: { stdio } as unknown as ChildProcess, stdout, closed };
+  }
+
+  it("lets go of them on a Mac after a quarter of a second, however little load time passed", async () => {
+    const { child, stdout, closed } = endedApp();
+    // A Mac too busy to give the harness any load time: this clock's timers never fire.
+    scope[LOAD_CLOCK] = {
+      now: () => 0,
+      timer: () => {
+        const stopped = { cancel: () => {}, unref: () => stopped };
+        return stopped;
+      },
+    };
+
+    const finished = finishAfterExit(child, closed, "darwin");
+    await vi.advanceTimersByTimeAsync(249);
+    expect(stdout.destroyed).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(stdout.destroyed).toBe(true);
+    // Its wait past the pipes never times out here, so it ends only because the close did.
+    await finished;
+  });
+
+  it("keeps the two seconds on Linux, where the debugging connection is held too", async () => {
+    const { child, stdout, closed } = endedApp();
+
+    const finished = finishAfterExit(child, closed, "linux");
+    await vi.advanceTimersByTimeAsync(1_999);
+    expect(stdout.destroyed).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(stdout.destroyed).toBe(true);
+    await finished;
+  });
 });

@@ -1,5 +1,5 @@
 import { getShellConfig } from "@earendil-works/pi-coding-agent";
-import { windowsGit } from "../windowsGit";
+import { windowsGit } from "../windowsGitChosen";
 
 type ShellConfig = ReturnType<typeof getShellConfig>;
 

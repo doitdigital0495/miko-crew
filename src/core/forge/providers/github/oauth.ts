@@ -284,7 +284,7 @@ export async function refreshSignIn(
 /**
  * Who a sign-in is, as GitHub answers `GET /user`: the one health read. A
  * 401 is GitHub refusing the sign-in (the proof `needs_reauth` needs); a
- * 403 on a spent allowance, a 5xx, and an unreachable host are
+ * 403 for reaching the rate limit, a 5xx, and an unreachable host are
  * `unavailable` - retried, never a sign-out. `status` is GitHub's HTTP
  * status wherever it answered at all, for the sign-in's health log.
  */
@@ -384,6 +384,7 @@ export function createGitHubServer(options: {
     ...GITHUB_ENTERPRISE,
     kind: "github" as const,
     gitUser: GITHUB_GIT_USER,
+    apiBaseFor: options.apiBaseFor,
     signIn: (host: string) => ({
       host,
       name: serverHostName(host, GITHUB_ENTERPRISE),

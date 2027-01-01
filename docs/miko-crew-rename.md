@@ -48,6 +48,11 @@ These are still Infinitary's, since an installed copy, a system or saved data ho
 
 Names nothing outside one run reads - scratch and socket folder prefixes and log prefixes - are renamed outright.
 The app's git author is `Miko Crew <miko-crew@localhost>`, one constant in `src/core/workspace/git.ts` (`APP_GIT_NAME`, `APP_GIT_EMAIL`) for every commit the app makes for itself and for a batch's scratch commits; the address has no account behind it on any forge, so no one else's profile is linked to those commits.
+A project's empty first commit is the one exception:
+when the person's git signs commits and names them,
+it is theirs and signed (`docs/fleet.md`,
+"A new project's first commit");
+a folder without git copied from another computer keeps its first commit under the app's name.
 A repository the app made before keeps the author it was given.
 Unless its connection has an explicit commit identity,
 a crewmate's commits carry the name the computer's saved git settings give;

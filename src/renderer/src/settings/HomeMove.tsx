@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
 import { MovePanel } from "./MovePanel";
+import { pendingWhile } from "./PressedButton";
 import { ReadyAddress } from "./ReadyAddress";
 import { SignInsThere } from "./SignInsThere";
 
@@ -195,6 +196,7 @@ export function HomeMoveQuestion({
   const [ready, setReady] = useState<HomeMoveReady | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [ending, setEnding] = useState<"cancel" | "start-here" | null>(null);
   // Unticked: a move changes Start at login there only when the person ticks it.
   const [startAtLogin, setStartAtLogin] = useState(false);
   const [sureShown, setSure] = useState(false);
@@ -251,22 +253,29 @@ export function HomeMoveQuestion({
       .finally(() => setStarting(false));
   };
   const cancel = () => {
+    setProblem(null);
+    setEnding("cancel");
     void window.mikocrew.devices.homeMove
       .cancel()
       .then((answer) => {
         if (!answer.ok) setProblem(answer.text);
       })
-      .catch(() => {});
+      .catch(() => setProblem(m.settingsDevicesMoveCouldNot({ device: label })))
+      .finally(() => setEnding(null));
   };
   const startHere = () => {
     setProblem(null);
+    setEnding("start-here");
     void window.mikocrew.devices.homeMove
       .startHere()
       .then((answer) => {
         if (!answer.ok) setProblem(answer.text);
       })
       .catch(() => setProblem(m.settingsDevicesMoveCouldNot({ device: label })))
-      .finally(() => setSure(false));
+      .finally(() => {
+        setEnding(null);
+        setSure(false);
+      });
   };
   const count = ours ? countOf(ours) : null;
   const panel = ours?.move ? ours : null;
@@ -277,7 +286,7 @@ export function HomeMoveQuestion({
       {running && ours.startHere ? (
         sureShown ? (
           <>
-            <Button size="sm" onClick={startHere}>
+            <Button size="sm" {...pendingWhile(ending === "start-here")} onClick={startHere}>
               {source
                 ? m.settingsDevicesMoveStartOn({ device: source })
                 : m.settingsDevicesMoveStartHereConfirm()}
@@ -295,7 +304,7 @@ export function HomeMoveQuestion({
         )
       ) : running ? (
         !PAST_CANCEL.includes(ours.stage) && (
-          <Button variant="ghost" size="sm" onClick={cancel}>
+          <Button variant="ghost" size="sm" {...pendingWhile(ending === "cancel")} onClick={cancel}>
             {m.settingsDevicesMoveCancel()}
           </Button>
         )

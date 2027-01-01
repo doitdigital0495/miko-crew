@@ -280,6 +280,21 @@ import SwiftUI
             Self.queue.async { self.begun = nil; self.player.stop(); if !onCall { self.session.letGo() } }
         }
 
+        /// Playback for a card's recording too, set before it can play. A recording with no sound mixes with other
+        /// apps' sound, so opening it never stops the person's music.
+        static func ready(sounding: Bool) async {
+            await withCheckedContinuation { done in
+                queue.async {
+                    if !standIn {
+                        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: sounding ? [] : .mixWithOthers)
+                    }
+                    done.resume()
+                }
+            }
+        }
+
+        static func endSession() { run((standIn ? Session.untouched : .phone).letGo) }
+
         static func run(_ work: @escaping @Sendable () -> Void) { queue.async(execute: work) }
     }
 }
@@ -294,7 +309,7 @@ struct CardSoundStrip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             HStack(spacing: PhoneTheme.space3) {
-                Text(PhoneMessages.cardSoundWord()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking)
+                Text(PhoneMessages.cardSoundWord()).font(PhoneFont.caption)
                     .foregroundStyle(PhoneTheme.secondary).fixedSize()
                 Text(sound.clip?.caption ?? "").font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
                     .accessibilityIdentifier("card-sound-caption")

@@ -18,6 +18,8 @@ export type PriorityNoticeFacts = {
    * turn: the notice may go again, but its words are never rewritten.
    */
   read?: true;
+  /** The turn that reads this may go on with work an earlier one was cut in (`carriesWorkOn`). */
+  carriesOn?: true;
 };
 
 // i18n-exempt: served to the crewmate's model, never shown to a person
@@ -37,7 +39,15 @@ export function isPriorityNotice(row: Pick<InboxRow, "facts">): row is NoticeRow
 
 type NoticeLane = Pick<
   InboxStore,
-  "allFor" | "enqueue" | "get" | "noteRead" | "putBack" | "revise" | "transaction" | "withdraw"
+  | "allFor"
+  | "allForOfKinds"
+  | "enqueue"
+  | "get"
+  | "noteRead"
+  | "putBack"
+  | "revise"
+  | "transaction"
+  | "withdraw"
 >;
 
 const isUnread = (row: NoticeRow) => row.facts.read === undefined;
@@ -81,7 +91,7 @@ export function markNoticesRead(inbox: NoticeLane, ids: readonly number[]): void
  */
 export function foldPriorityNotices(inbox: NoticeLane, taskId: string, now: number): void {
   const unread = inbox
-    .allFor(taskId)
+    .allForOfKinds(taskId, ["task-priority-changed"])
     .filter(isPriorityNotice)
     .filter((row) => row.escalatedAt === null && isUnread(row));
   if (unread.length > 0) inbox.transaction(() => fold(inbox, unread, now));
@@ -131,10 +141,17 @@ export function dropOlderNotices(
 function fold(inbox: NoticeLane, unread: readonly NoticeRow[], now: number): boolean {
   const [first, ...later] = unread;
   if (!first) return false;
-  const { from, to } = first.facts;
-  const body = { facts: { kind: "task-priority-changed" as const, from, to: now } };
+  const { from, to, carriesOn } = first.facts;
+  const body = {
+    facts: {
+      kind: "task-priority-changed" as const,
+      from,
+      to: now,
+      ...(carriesOn ? { carriesOn } : {}),
+    },
+  };
   if (from === now) {
-    // A held lane's rows carry its hold (`InboxStore.holdStuck`): one that
+    // A held lane's rows carry its hold (`LaneHolds.holdStuck`): one that
     // went would end the hold unanswered, so it stays until the lane goes on.
     const holds = first.stuckAt !== null;
     inbox.withdraw((holds ? later : unread).map((row) => row.id));

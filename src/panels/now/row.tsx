@@ -1,10 +1,12 @@
-import type { PanelTaskRow } from "@mikocrew/contracts";
+import type { PanelFoundTask, PanelTaskRow } from "@mikocrew/contracts";
 import {
+  FACT_GAP,
   PanelExpandChevron,
   PinGlyph,
   pinActionLabel,
   TaskPriorityMark,
   TaskStatusMark,
+  taskMatchLine,
   taskPriorityLabelPart,
   taskStatusLabel,
   taskStatusOf,
@@ -71,7 +73,7 @@ export const Row = memo(function Row({
   group: PanelGroup;
   /** Where a pinned row would list unpinned: a pinned queued task keeps its wait line. */
   home: NowGroup | null;
-  task: PanelTaskRow;
+  task: PanelFoundTask;
   depth: number;
   /** The project's display name, for the row's label; the row itself never shows it. */
   projectName: string;
@@ -120,15 +122,17 @@ export const Row = memo(function Row({
   const word = wordOf(task);
   const trailing = rowTrailing(task);
   const waitLine = rowWaitLine(task, group, home);
-  const place = task.place ? ` · ${task.place.where}` : "";
+  const match = taskMatchLine(task.match);
+  const matchWords = match ? `, ${match.place}: ${match.snippet}` : "";
+  const place = task.place ? `, ${task.place.where}` : "";
   const waiting =
     task.blockedBy.length > 0
-      ? ` · ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.join(", ") })}`
+      ? `, ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.join(", ") })}`
       : "";
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
-  const partsWords = parts ? ` · ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
-  const shutWords = shut ? ` · ${ROW_COLLAPSED_WORDS}` : "";
-  const label = `${task.key} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}`;
+  const partsWords = parts ? `, ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
+  const shutWords = shut ? `, ${ROW_COLLAPSED_WORDS}` : "";
+  const label = `${task.key}, ${task.title}, ${projectName}${place}, ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}${matchWords}`;
   const row = (
     <button
       type="button"
@@ -162,19 +166,25 @@ export const Row = memo(function Row({
       <span data-now-dot="">
         <TaskStatusMark reading={taskStatusOf(task)} nativeTitle={false} />
       </span>
-      <span className="title" data-now-title="">
+      <span className={task.shortTitle ? "title" : "title whole"} data-now-title="">
         <TaskPriorityMark task={task} />
         <span className="title-key" data-now-title-key="">
           {`${task.key} `}
         </span>
-        <span data-now-title-text="">{task.title}</span>
+        <span data-now-title-text="">{task.shortTitle ?? task.title}</span>
         {word && (
           <span className="word" data-now-word={word}>
-            {` · ${word}`}
+            {`${FACT_GAP}${word}`}
           </span>
         )}
       </span>
       {waitLine !== undefined && <span data-now-queue-wait="">{waitLine}</span>}
+      {match && (
+        <span data-now-match="">
+          {`${match.place}${FACT_GAP}`}
+          <bdi>{match.snippet}</bdi>
+        </span>
+      )}
       {bar && <PartsBar segments={segments} restedPart={barRest.restedPart} />}
       {trailing.outOfReach && (
         // The row names neither its project nor its computer; it says only

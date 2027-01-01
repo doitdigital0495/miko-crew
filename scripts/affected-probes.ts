@@ -40,6 +40,7 @@ export const LANE = [
   ".github/workflows/ci.yml",
   "tests/helpers/vitestGlobalSetup.ts",
   "tests/helpers/scratchDirs.ts",
+  "tests/helpers/removeFolder.ts",
   "tests/helpers/scratchDirCleanup.ts",
   "tests/helpers/runTempRoot.ts",
 ] as const;
@@ -75,11 +76,13 @@ export const PROBES = [
       "src/core/helper/connect.test.ts",
       "src/core/helper/fromHome.test.ts",
       "src/core/helper/workingCopies.test.ts",
+      "src/core/terminalStep/sshStepSignIn.integration.test.ts",
       "src/main/shell.signIn.test.ts",
     ],
     paths: [
       "src/core/devices/",
       "src/core/helper/",
+      "src/core/terminalStep/sshStep.ts",
       "src/core/connection/",
       "src/core/placed/workDevices.ts",
       "src/main/shell.ts",
@@ -117,6 +120,7 @@ export const PROBES = [
     paths: [
       ".github/workflows/release.yml",
       "packaging/",
+      "scripts/gh-patience.sh",
       "scripts/publish-release-asset.sh",
       "scripts/publish-tap.sh",
       "scripts/mark-mac-installation.mjs",
@@ -257,7 +261,9 @@ export const PROBES = [
   {
     why: "the installed Google Chrome as the task browser's second engine, which updates itself",
     files: [
+      "src/main/host/chrome/chromeEngine.clientCertificate.integration.test.ts",
       "src/main/host/chrome/chromeEngine.integration.test.ts",
+      "src/main/host/chrome/chromeEngine.linuxDesktop.integration.test.ts",
       "src/main/host/chrome/chromeEngine.pointer.integration.test.ts",
       "src/main/host/chrome/chromeEngine.ownBrowser.integration.test.ts",
       "src/main/host/chrome/chromeEngine.profiles.integration.test.ts",
@@ -266,9 +272,14 @@ export const PROBES = [
     ],
     paths: [
       "src/main/host/chrome/",
+      "src/main/host/pageDocument.ts",
       "src/main/host/pageProtocol.ts",
+      "src/core/browser/certificateAsk.ts",
       "src/core/browser/connectionGuard.ts",
+      "src/core/browser/guardSignIn.ts",
       "tests/helpers/chromeEngineSite.ts",
+      "tests/helpers/clientCertificateSite.ts",
+      "tests/helpers/nssDatabase.ts",
     ],
   },
 ] as const;

@@ -12,8 +12,9 @@ const family = (name: string) => ALL.filter((part) => part.split("-")[0] === nam
 // The parts whose journeys open Settings and read what it draws (scripts/phone-owner-witnesses.ts finds the rest of a
 // page's readers); Settings opens on a press, so its sheet is no part's launch path.
 const SETTINGS = [
-  "join-read", "join-activity", "join-away", "talk-drafts", "cards-swipe", "google", "settings-pages", "languages",
-  "sample", "panels", "fold", "take-over", "move-reach", "push", "homes", "tailscale", "talk-compose", "rest",
+  "join-read", "join-activity", "join-away", "talk-drafts", "cards-swipe", "google", "settings-pages",
+  "settings-community", "settings-items", "languages", "sample", "panels", "fold", "take-over", "move-reach", "push", "homes", "tailscale", "talk-compose", "rest", "big-home",
+  "cards-capture",
 ];
 const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // The launch path: what every part builds, signs, starts and draws from launch through joining to Home's first card,
@@ -34,6 +35,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/PhoneWaitingPhotos.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePictureBudget.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneConversationSheet.swift",
+    // What every part's strip and Conversation draw a round from, a call's turn or not (ReadOnlySession.swift).
+    "ios/MikoCrew/MikoCrewApp/PhoneCallTurnViews.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCallTurns.swift",
     // The rows under the captain's words in the conversation every part's strip opens, and on its cards.
     "ios/MikoCrew/MikoCrewApp/PhoneSentRows.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSent.swift",
@@ -41,6 +45,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneConversation.swift",
     // Which newest message the revert icon and Edit may name on every part's strip (MessageComposer.swift).
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTakeBack.swift",
+    // Interrupt in every part's message box, and the turn it names (MessageComposer.swift).
+    "ios/MikoCrew/MikoCrewApp/PhoneInterrupt.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneFirstmateTurn.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/CLibtailscale/include/tailscale.h",
     "ios/MikoCrew/MikoCrewKit/Sources/CLibtailscale/shim.c",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTailscale.swift",
@@ -76,6 +83,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/PhoneCardSignals.swift",
     // The stage pager's count menu and page chords on Home's first card (PhoneCards.swift).
     "ios/MikoCrew/MikoCrewApp/PhonePagerControls.swift",
+    // The model menu on a card's review buttons, which every card's foot draws (PhoneCardFoot.swift) and every card's
+    // draft keeps (PhoneCardDrafts.swift).
+    "ios/MikoCrew/MikoCrewApp/PhoneReviewSplit.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneReviewModels.swift",
     // Whose pull request a card is about, on the head's first line under the bar, and the question before Review
     // carefully on it (PhoneCardParts.swift, PhoneCardFoot.swift).
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTheirs.swift",
@@ -85,6 +96,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/PhoneCardActions.swift",
     // A bring card's tick rows sit on every card's face beside its buttons (PhoneCardFoot.swift).
     "ios/MikoCrew/MikoCrewApp/PhoneCardBring.swift",
+    // Share new version sits on every card's face beside its buttons too (PhoneCardFoot.swift).
+    "ios/MikoCrew/MikoCrewApp/PhoneCardNewVersions.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneNewVersion.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneFont.swift",
     // The computer's own update under every part's message box and in Settings (MessageComposer.swift).
     "ios/MikoCrew/MikoCrewApp/PhoneHomeUpdateViews.swift",
@@ -97,6 +111,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneChrome.swift",
     // What the workspace tells that rule (PhoneWorkspace.swift).
     "ios/MikoCrew/MikoCrewApp/PhoneChromeSignals.swift",
+    // What the View menu's Report and Share reach on Home (PhoneWorkspace.swift).
+    "ios/MikoCrew/MikoCrewApp/PhoneHomeMenus.swift",
     // The Apple Pencil watch and placement under every part's Home and message box (PhoneWorkspace.swift).
     "ios/MikoCrew/MikoCrewApp/PhonePencilWatch.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePencil.swift",
@@ -123,6 +139,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneFirstRun.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneFormats.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneFrame.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePushHold.swift",
     // What the session every part connects through hears, shows and sends (ReadOnlySession.swift): Activity's lines,
     // a card's in-app notice, the connection's socket and the changes a reading-only phone still sends.
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ActivityLine.swift",
@@ -146,7 +163,12 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOrder.generated.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+CardPresentation.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+CardsMove.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Changes.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+HomeUpdate.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+PageReads.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Record.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Waits.swift",
     // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCardDrafts.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneDraftSync.swift",
@@ -223,10 +245,15 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneTailscaleTests.swift",
     "scripts/build-phone-tailscale.sh",
   ] },
+  // An open question's hold on a card that loses room, at a large text size in the swipe part.
+  { parts: ["cards-swipe"], files: ["ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneQuestionHold.swift"] },
   { parts: family("cards"), files: [
     "ios/MikoCrew/CardRuntime/cardHost.ts",
     "ios/MikoCrew/CardRuntime/sha256.ts",
     "ios/MikoCrew/MikoCrewApp/CardAssets/CardHost.generated.js",
+    // The catalog file both hosts read the catalog and the page's language from, loaded before either.
+    "ios/MikoCrew/CardRuntime/cardCatalog.ts",
+    "ios/MikoCrew/MikoCrewApp/CardAssets/CardCatalog.generated.js",
     "ios/MikoCrew/MikoCrewApp/CardAssets/jetbrainsmono-italic-cyrillic-ext.woff2",
     "ios/MikoCrew/MikoCrewApp/CardAssets/jetbrainsmono-italic-cyrillic.woff2",
     "ios/MikoCrew/MikoCrewApp/CardAssets/jetbrainsmono-italic-greek.woff2",
@@ -247,20 +274,35 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/CardWebView.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneCardCarry.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneCardNotes.swift",
-    "ios/MikoCrew/MikoCrewApp/PhoneCardParts.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/CardValues.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCardDeparture.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneChoiceCarry.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneLinkedWords.swift",
+    // The Private sites list those words and the card bodies open plain http by.
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+PrivateSites.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSecretAsk.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSecretBring.swift",
   ] },
+  // Every card's bottom buttons, its browser button among them.
+  { parts: [...family("cards"), "browser"], files: ["ios/MikoCrew/MikoCrewApp/PhoneCardParts.swift"] },
   // INF-5531 piece 2: the reads a card's page and a panel's page run, and the test home's live card.
   { parts: [...family("cards"), ...family("panels")], files: ["ios/MikoCrew/CardRuntime/phoneReads.ts"] },
   // INF-6926: the reveal that keeps a typing text box in view, in a card's body (the body-field part) and in a panel's
   // card on Home.
   { parts: [...family("cards"), ...family("panels"), "body-field"], files: ["ios/MikoCrew/MikoCrewApp/PhoneTypingWebView.swift"] },
   { parts: ["cards-reads"], files: ["tests/helpers/phoneCardReads.ts"] },
+  // The made-up home of real size and what the big-home part sends to it and reads of the phone.
+  { parts: ["big-home"], files: ["tests/helpers/phoneBigHome.ts"] },
+  // A card's camera and microphone: the row, the chip, the page's own side and the test home's three cards. The call part
+  // takes the microphone, which a card gives up first.
+  { parts: ["cards-capture"], files: [
+    "ios/MikoCrew/CardRuntime/cardCapture.ts",
+    "ios/MikoCrew/MikoCrewApp/CardCaptureViews.swift",
+    "tests/helpers/phoneCapture.ts",
+    "tests/helpers/simulatorMicrophone.ts",
+    "tests/e2e/scenarios/capture-page.html",
+  ] },
+  { parts: ["cards-capture", "call"], files: ["ios/MikoCrew/MikoCrewApp/CardCapture.swift"] },
   // INF-14427's share-phones part: the test home's card to share and the person who votes on its link.
   { parts: ["cards-share"], files: [
     "tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts",
@@ -345,6 +387,16 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneMoveReach.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+MoveReach.swift",
   ] },
+  // The keys of a task's browser, whose words still being composed an app-hosted check reads (PhoneBrowserKeysTests).
+  { parts: ["browser", "rest"], files: ["ios/MikoCrew/MikoCrewApp/PhoneBrowserSurface.swift"] },
+  // Outside request #1382: a task's browser on the phone. Its page and rules are the kit's own tests' too.
+  { parts: ["browser"], files: [
+    "ios/MikoCrew/MikoCrewApp/PhoneBrowserScreen.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneBrowser.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneBrowserPage.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Browser.swift",
+    "tests/helpers/phoneBrowser.ts",
+  ] },
   { parts: family("take"), files: [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTakeOver.swift",
   ] },
@@ -365,30 +417,39 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // where a panel's point.openSettings opens Settings; the status mark by a panel's title. INF-2820 piece 2: the
   // project-filter part reads the phone's focus in a panel. The languages part opens the Batches panel and its card in
   // each language and reads their words, which the panel page takes from the language handed it at mount.
-  { parts: [...family("panels"), "project-filter", "languages"], files: [
+  // The big-home part draws six panels at once and rests under a working crew's updates with them opened.
+  { parts: [...family("panels"), "project-filter", "languages", "big-home"], files: [
     "ios/MikoCrew/CardRuntime/panelActions.ts",
     "ios/MikoCrew/CardRuntime/panelHost.ts",
+    "ios/MikoCrew/CardRuntime/panelSettling.ts",
     "ios/MikoCrew/MikoCrewApp/CardAssets/PanelHost.generated.js",
+    "ios/MikoCrew/CardRuntime/cardCatalog.ts",
+    "ios/MikoCrew/MikoCrewApp/CardAssets/CardCatalog.generated.js",
     "ios/MikoCrew/MikoCrewApp/PanelWebView.swift",
     "ios/MikoCrew/MikoCrewApp/PhonePanelCardPane.swift",
     "ios/MikoCrew/MikoCrewApp/PhonePanelFileStrip.swift",
     "ios/MikoCrew/MikoCrewApp/PhonePanelStatusMark.swift",
     "ios/MikoCrew/MikoCrewApp/PhonePanels.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanelCards.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanelHandover.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanelHold.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanelSaid.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanelStops.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhonePanels.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSettingsPlace.swift",
   ] },
   // INF-3563: the Settings list reads its five computer rows in the join-read part too, so what answers them is
-  // both parts'; each page's own drawing is the settings part's.
+  // both parts'; each page's own drawing is the settings parts'.
   { parts: [...family("settings"), "join-read"], files: [
     "ios/MikoCrew/MikoCrewApp/SettingsWords.generated.js",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCommunity.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSettings.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSettingsWords.swift",
   ] },
   { parts: family("settings"), files: [
     "ios/MikoCrew/MikoCrewApp/PhoneAutomationPage.swift",
+    "ios/MikoCrew/MikoCrewApp/PhoneCommunityItemPage.swift",
+    "ios/MikoCrew/MikoCrewApp/PhoneCommunityPage.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneIntelligencePage.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneProjectsPage.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneRunbooksPage.swift",
@@ -407,10 +468,17 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskFilesList.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskTime.swift",
   ] },
-  { parts: [...family("talk"), "tasks-rest", ...family("task")], files: [
+  // The big-home part times Tasks and a task's record over 1,715 tasks, where the freeze it repeats was.
+  { parts: [...family("talk"), "tasks-rest", ...family("task"), "big-home"], files: [
+    "ios/MikoCrew/MikoCrewApp/PhoneAsks.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneTaskRecord.swift",
+    // A long list's short sentence and the rows it opens to, as the record draws them.
+    "ios/MikoCrew/MikoCrewApp/PhoneNamedLines.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneNamedLine.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneTasks.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneAskList.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneRowMoves.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSessionAsks.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskFacts.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskList.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneWork.swift",
@@ -440,11 +508,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/PhoneCallSound.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneCallViews.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCall.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Call.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCallSoundKeeper.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCallVoice.swift",
     "tests/helpers/phoneCall.ts",
     "tests/helpers/liveVoiceHome.ts",
     "src/core/call/voiceStandIn.ts",
+    "tests/e2e/scenarios/callFinished.ts",
   ] },
   { parts: family("settings"), files: ["scripts/generate-phone-settings.ts"] },
   // Every native gate runs the Swift package tests before its part. One smoke part owns their inputs; the weak-link
@@ -457,12 +527,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // Parts whose journeys press or read another feature's views by their identifiers
   // (scripts/phone-owner-witnesses.ts): a finished recording and a message's removal, a computer's address, a note
   // over the keyboard, the crew scene and its first mate, Settings' computer, Google, push and Tailscale rows, a
-  // task's record, and the Tasks list, its search and a minimized card.
+  // task's record, the Tasks list, its search and a minimized card, and Settings' Close, which goes with the sheet once a
+  // call's voice moves the card under it.
   { parts: ["task-files", "talk-compose"], files: ["ios/MikoCrew/MikoCrewApp/CardMediaView.swift"] },
   { parts: ["move-reach"], files: ["ios/MikoCrew/MikoCrewApp/PhoneAddressSheet.swift"] },
-  { parts: ["join-read", "talk-drafts", "cards-media", "talk-compose"], files: ["ios/MikoCrew/MikoCrewApp/PhoneCallViews.swift"] },
+  { parts: ["join-read", "talk-drafts", "cards-media", "cards-capture", "talk-compose"], files: ["ios/MikoCrew/MikoCrewApp/PhoneCallViews.swift"] },
   { parts: ["keyboard-pinned", "keyboard-scrolling"], files: ["ios/MikoCrew/MikoCrewApp/PhoneCardNotes.swift"] },
-  { parts: ["join-activity", "cards-merge", "scene-drift", "call", "talk-compose"], files: [
+  { parts: ["join-activity", "cards-stack", "scene-drift", "call", "talk-compose"], files: [
     "ios/MikoCrew/MikoCrewApp/PhoneCharacter.swift",
     "ios/MikoCrew/MikoCrewApp/PhoneCrewScene.swift",
   ] },
@@ -470,9 +541,17 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: ["join-read"], files: ["ios/MikoCrew/MikoCrewApp/PhoneGoogleSection.swift"] },
   { parts: ["homes"], files: ["ios/MikoCrew/MikoCrewApp/PhonePushSection.swift"] },
   { parts: ["join-read", "sample"], files: ["ios/MikoCrew/MikoCrewApp/PhoneTailscaleSection.swift"] },
-  { parts: ["join-activity", "cards-merge", "panels", "rest"], files: ["ios/MikoCrew/MikoCrewApp/PhoneTaskRecord.swift"] },
-  { parts: ["join-read", "join-activity", "cards-merge", "cards-media", "project-filter", "sample", "panels", "fold", "sent-rows", "rest"],
-    files: ["ios/MikoCrew/MikoCrewApp/PhoneTasks.swift"] },
+  { parts: ["join-activity", "cards-merge", "panels", "rest", "big-home"], files: ["ios/MikoCrew/MikoCrewApp/PhoneTaskRecord.swift"] },
+  { parts: ["join-read", "join-activity", "cards-merge", "cards-media", "project-filter", "sample", "panels", "fold", "sent-rows", "rest",
+    "big-home", "call"], files: ["ios/MikoCrew/MikoCrewApp/PhoneTasks.swift"] },
+  // The rest part's crew summary checks each fact row against the desktop's words: PhoneTaskFacts words the rows, and
+  // PhoneWork words the lines a task carries as saved facts, such as a waiting task's status. The summary's identifiers
+  // live in PhoneCrewSummary.swift, so the witness check (scripts/phone-owner-witnesses.ts) cannot find these two.
+  { parts: ["rest"], files: [
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskFacts.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneWork.swift",
+  ] },
+  { parts: ["call"], files: ["ios/MikoCrew/MikoCrewApp/PhoneSettingsSheet.swift"] },
 ];
 export const PART_OWNERS: Record<string, readonly string[]> = Object.fromEntries(
   ALL.map((part) => [part, GROUPS.filter((group) => group.parts.includes(part)).flatMap((group) => group.files)]),

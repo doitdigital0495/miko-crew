@@ -146,7 +146,7 @@ export const KEPT: readonly KeptName[] = [
   // --- hidden-names: what an installed copy, a system or saved data holds -----
   { match: /INFINITARY(_[A-Z0-9_]*|\b)/g, why: "settings in the environment, and the constants named after them", until: "hidden-names" },
   {
-    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|git-gate|folder-watch|fseventsd-restart|tailscale)\b(\.exe)?|git-credential-infinitary\b/g,
+    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|graphics-use|keeper|git-gate|folder-watch|fseventsd-restart|tailscale)\b(\.exe)?|git-credential-infinitary\b/g,
     why: "a command or a helper program's file name",
     until: "hidden-names",
   },
@@ -212,7 +212,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /infinitary-(secrets|local-key|signing|local\.keychain|updater|queue|batch|story|feedback|triage|recovered|recovery|app-store|host-key|hand-over|fork|shared-card|task-uses|credentials|glance)\b[A-Za-z0-9:/-]*|infinitary\/queue|_infinitary\._tcp/g,
+    match: /infinitary-(secrets|basics|review|standby-locks|project-uses|browser|opening|look|keymap|field|start|index|merge|review-pass|discord|hand-back|browser-door|studio|local-key|signing|local\.keychain|updater|queue|batch|story|feedback|triage|recovered|recovery|app-store|host-key|hand-over|claude-settings|test-scratch|fork|shared-card|task-uses|credentials|glance)\b[A-Za-z0-9:/-]*|infinitary-\(basics\|hand-back\)|infinitary\/queue|_infinitary\._tcp|\btmp_infinitary_|\\\.infinitarytask\b|\.git\/infinitary-(in|out)\b|starts with infinitary-(?=,)/g,
     why: "a label, marker or salt saved outside the source, which must still match what was written",
     until: "hidden-names",
   },
@@ -264,7 +264,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /infinitary-(crew|task)(-(<[a-z]+>|\$\{[^}]*\}))*(-<n>)?(\.(slice|scope)\b|-(?=["'`$]))/g,
+    match: /infinitary-(crew|task)(-(<[a-z]+>|\$\{[^}]*\}))*(-<n>|-relief)?(\.(slice|scope)\b|-(?=["'`$]))/g,
     why: "the systemd units a computer that runs work groups a crew's programs under",
     until: "hidden-names",
   },
@@ -400,7 +400,7 @@ export const RENAMED: readonly RegExp[] = [
   /infinitary\.(catalog|iosFixtures|designFixtures|checks)\b/g,
   /infinitary(?=[A-Z])/g,
   // Slugs of headings, notes and pages: "remove-infinitary", "the-addresses-of-infinitarys-own-...".
-  /\b(now|app-menu-names|reset|install|remove|get|one|restart|ambient|ambient-default-named|when|the|of|open|close|quit|update|signed-by)-infinitarys?(-[a-z]+)*\b/g,
+  /\b(now|app-menu-names|reset|install|remove|get|one|restart|ambient|ambient-default-named|when|the|of|open|close|quit|update|signed-by|an-organization-that-blocks|how)-infinitarys?(-[a-z]+)*\b/g,
   /\binfinitarys?-(could-not|on-your|is|own|careful|identity|app-icon|sentence-lines|security-headers|language-redirects|sitemap|heading-ids|ui-plugin)(-[a-z]+)*\b/g,
   /(mkdtemp(Sync)?|scratchDir|scratch)\([^\n]*infinitary-/g,
   // A test that looks for the scratch folder one of those calls made.
@@ -512,7 +512,9 @@ const SHORT: readonly RegExp[] = [
   /(?<=^ +)inf(?=: (?:unknown;|\{\n +(?:action\b|\/\/ Activity is its own tab)))/gm,
   // (window as { inf?: Bridge }).inf, (window).inf, /inf\.stage/
   /(?<=\)\.)inf\b|(?<=\{ )inf(?=\??: )|(?<=\bconst )inf(?= = (?:await|\(window) )|(?<![A-Za-z0-9_$/-])inf(?=\\+\.(?:action|stage)\b)/g,
-  /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id|version)\b)/g,
+  /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|bytes|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id|version)\b)/g,
+  // const { inf } = window, page.inf, "inf" in data && data.inf === "swipes"
+  /(?<=\bconst \{ )inf(?= \} = )|(?<=\bpage\.)inf\b|(?<=")inf(?=" in data\b)|(?<=\bdata\.)inf\b/g,
 ];
 
 /** Files whose short names are records of what older versions sent or of a library's own. */

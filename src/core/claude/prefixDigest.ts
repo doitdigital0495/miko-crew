@@ -52,6 +52,9 @@ export class PrefixDigest {
   /** Moves whenever the digest starts over, so a priming pass knows it lost its place. */
   private generation = 0;
 
+  /** `json` gives an entry's JSON, for an owner whose entries stay in a file. */
+  constructor(private readonly json: (entry: object) => string = JSON.stringify) {}
+
   /** The fingerprint of `chain`, reading only what the last chain read lacks. */
   of(chain: readonly object[]): PrefixFingerprint {
     if (!this.continuedBy(chain)) this.reset();
@@ -106,7 +109,7 @@ export class PrefixDigest {
 
   private add(entry: object): void {
     // Serialized first: an entry that reads its line back can throw, and the hash must stay whole.
-    const json = JSON.stringify(entry);
+    const json = this.json(entry);
     if (this.entries.length > 0) this.hash.update(",");
     this.hash.update(json);
     this.entries.push(entry);

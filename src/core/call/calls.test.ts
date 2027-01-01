@@ -13,8 +13,10 @@ import {
   LIVE_VOICE_GROK_PROVIDER,
 } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import * as cardService from "../../../tests/helpers/cardServiceHarness";
 import { throughNow } from "../askedFromTheCommand";
 import { CardDrafts } from "../orchestrator/cardDrafts";
+import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import {
   cardChangedResult,
   cardPressedResult,
@@ -23,14 +25,18 @@ import {
   MOVE_UNANSWERED_RESULT,
   moveRefusedResult,
   NOT_A_MOVE_RESULT,
+  SECTION_REFUSALS,
+  sectionShownResult,
   WORK_FAILED_RESULT,
 } from "../prompts/liveVoiceCall";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
+import { seedTask } from "../tasks/seedTask";
 import type { CallCard } from "./callCards";
 import { type CallFirstMate, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
 import { callTraces } from "./callTrace";
+import { homeCallCardDoors } from "./homeCardActs";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
   LIVE_VOICE_CHECK_PURPOSE,
@@ -363,6 +369,28 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  // INF-19806: the captain chose that an interrupted message "waits, marked Interrupted".
+  it("tells the voice an interrupted request did not finish, and records no answer for it", async () => {
+    const callId = await startCall();
+    const request = standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+    broadcast({ type: "firstmate_reply", text: "Interrupted", interrupted: true, askId: "ask-1" });
+
+    const output = await until(
+      () =>
+        standIn.received.find(
+          (message) =>
+            message.type === "conversation.item.create" &&
+            (message.item as { call_id?: string }).call_id === request,
+        ),
+      "a result for the interrupted request",
+    );
+    expect((output.item as { output: string }).output).toBe(WORK_FAILED_RESULT);
+    expect(spokenAnswers).toEqual([]);
+    calls.end(callId);
+  });
+
   it("says nothing for words the first mate said with no call on", () => {
     expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
   });
@@ -669,17 +697,24 @@ describe("a call", () => {
   );
 
   // docs/live-voice.md, "A call that ends by itself": only a sign-in or key that is gone sends the
-  // person to Settings; a call that could not start for another cause offers Try again.
+  // person to Settings; a call that could not start for another cause offers Try again. INF-16949:
+  // a reached limit is named to a window or phone that lists `call-end-limited`, and an older one
+  // hears the `failed` it heard before.
   it.each([
-    { status: 401, means: "a refused sign-in", reason: "unavailable" },
-    { status: 429, means: "a reached limit", reason: "failed" },
-    { status: 500, means: "a fault at xAI", reason: "failed" },
-  ])("says $reason when xAI answers the call with $status, $means", async ({ status, reason }) => {
-    pickGrok();
-    standIn.refuseWith = status;
-    expect(await calls.start({}, listener)).toEqual({ started: false, reason });
-    expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: reason });
-  });
+    { status: 401, means: "a refused sign-in", limited: true, reason: "unavailable" },
+    { status: 429, means: "a reached limit", limited: true, reason: "limited" },
+    { status: 429, means: "a reached limit", limited: false, reason: "failed" },
+    { status: 500, means: "a fault at xAI", limited: true, reason: "failed" },
+  ])(
+    "says $reason when xAI answers the call with $status, $means, to a listener reading limits: $limited",
+    async ({ status, limited, reason }) => {
+      pickGrok();
+      standIn.refuseWith = status;
+      const who = { ...listener, ...callCapabilities(limited ? ["call-end-limited"] : []) };
+      expect(await calls.start({}, who)).toEqual({ started: false, reason });
+      expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: reason });
+    },
+  );
 });
 
 /** The window holding the call, which runs the voice's moves (`call-voice-moves`). */
@@ -805,8 +840,10 @@ describe("a call's moves on the card stack", () => {
       "card.merge",
       "__proto__",
     ];
-    // Every press names the merge card's handle, which only a go-to reads.
-    const pressed = new Map(names.map((name) => [standIn.press(name, "c1"), name]));
+    // Every press names the merge card's handle and words, which only a go-to reads.
+    const pressed = new Map(
+      names.map((name) => [standIn.press(name, "c1", { asked: "footer fix" }), name]),
+    );
     await until(
       () =>
         [...pressed.keys()].every(
@@ -823,10 +860,76 @@ describe("a call's moves on the card stack", () => {
         expect(resultOf(id), name).toBe(
           name === "cards.view"
             ? moveRefusedResult("This screen has no view switch")
-            : NOT_A_MOVE_RESULT,
+            : name === "cards.show-section"
+              ? moveRefusedResult(SECTION_REFUSALS.noSections)
+              : NOT_A_MOVE_RESULT,
         );
     expect(asked).toEqual([]);
     calls.end(callId);
+  });
+
+  // INF-16689's approved plan, part section-moves-desktop: the voice names a section by its handle
+  // and an exact phrase, "No match goes to the section's top and says so", and only a window or
+  // phone (part section-moves-phones) that brings sections into view is offered the move.
+  it("sends the window or phone the section and phrase the voice named, and tells it whether the phrase was lit", async () => {
+    const card = {
+      ...MERGE_CARD,
+      body: "<p>Read this.</p><details><summary>Storage format</summary><p>One row per marker.</p></details>",
+    };
+    calls = new Calls({ ...callsOptions, card: () => card });
+    for (const holder of [{}, { phone: true }]) {
+      pickGrok();
+      const started = await calls.start(
+        { cardId: card.id },
+        {
+          ...movingListener,
+          ...callCapabilities(["call-voice-moves", "call-voice-sections"]),
+          ...holder,
+        },
+      );
+      if (!started.started) throw new Error(started.reason);
+      await until(
+        () =>
+          standIn
+            .instructions()
+            ?.includes('s1 folded section "Storage format": One row per marker.'),
+        "the section's handle in the note",
+      );
+      const words = { section: "s1", words: " One row per marker " };
+      for (const lit of ["lit", "missing", "unlit"] as const) {
+        heard.length = 0;
+        const press = standIn.press("cards.show-section", undefined, words);
+        const move = await until(() => movesHeard()[0], "the section pushed to the screen");
+        expect(move).toEqual({
+          kind: "move",
+          callId: started.callId,
+          moveId: press,
+          move: "cards.show-section",
+          section: { cardId: card.id, kind: "fold", name: "Storage format", nth: 1, of: 1 },
+          words: "One row per marker",
+        });
+        calls.moved(started.callId, press, { ran: true, cardId: card.id, words: lit });
+        expect(await until(() => resultOf(press), "the section's result")).toBe(
+          sectionShownResult("Storage format", lit),
+        );
+      }
+      calls.end(started.callId);
+    }
+  });
+
+  it("offers no section move and gives the short note to a window or phone that shows no section", async () => {
+    pickGrok();
+    for (const older of [{ sections: false }, { sections: false, phone: true }]) {
+      const started = await calls.start({ cardId: MERGE_CARD.id }, { ...movingListener, ...older });
+      if (!started.started) throw new Error(started.reason);
+      await until(() => standIn.instructions()?.includes(MERGE_CARD.title), "the card's note");
+      expect(standIn.instructions()).not.toContain("cards.show-section");
+      const press = standIn.press("cards.show-section", undefined, { section: "s1" });
+      expect(await until(() => resultOf(press), "the refusal")).toBe(
+        moveRefusedResult(SECTION_REFUSALS.noSections),
+      );
+      calls.end(started.callId);
+    }
   });
 
   it("moves nothing for a window that runs no moves, even when the voice calls press unoffered", async () => {
@@ -854,7 +957,7 @@ describe("a call's moves on the card stack", () => {
 
   it("sends a go-to the named card's id and exact title, and names a card only on a go-to", async () => {
     const callId = await startMovingCall();
-    standIn.press("cards.go-to", "c2");
+    standIn.press("cards.go-to", "c2", { asked: "Release 0.29" });
     standIn.press("cards.next", "c2");
     await until(() => movesHeard()[1], "both moves pushed");
     expect(movesHeard().map(({ move, card, cardId }) => ({ move, card, cardId }))).toEqual([
@@ -868,7 +971,7 @@ describe("a call's moves on the card stack", () => {
     pickGrok();
     const started = await calls.start({}, { ...movingListener, ids: true });
     if (!started.started) throw new Error("call did not start");
-    standIn.press("cards.go-to", " C1 ");
+    standIn.press("cards.go-to", " C1 ", { asked: "footer fix" });
     const move = await until(() => movesHeard()[0], "the go-to pushed");
     expect(move).toMatchObject({ card: MERGE_CARD.title, cardId: MERGE_CARD.id });
     calls.end(started.callId);
@@ -893,7 +996,7 @@ describe("a call's moves on the card stack", () => {
   // INF-15559's approved plan: "the voice names the card's place when a move lands elsewhere".
   it("tells the voice where a card brought forward stood", async () => {
     const callId = await startMovingCall(MERGE_CARD.id);
-    const press = standIn.press("cards.go-to", "c2");
+    const press = standIn.press("cards.go-to", "c2", { asked: "Release 0.29" });
     await until(() => movesHeard()[0], "the move pushed to the window");
     calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id, from: "aside" });
     expect(await until(() => resultOf(press), "the move's result")).toBe(
@@ -1231,6 +1334,82 @@ describe("a call's voice answering the card in front", () => {
   });
 });
 
+/**
+ * What the captain left unsent on a card that ended is theirs alone (docs/card-authoring.md, "What you left on a
+ * card that ended"), and the voice's note goes to its provider. The home's own doors, cards and drafts run.
+ */
+describe("a call with an ended card in front", () => {
+  it("gives the voice the picks and words of the open card, and none once its task closed", async () => {
+    const home = cardService.setup();
+    const drafts = new CardDrafts(home.db, () => calls.cardsChanged());
+    const cards = home.make(undefined, undefined, { endedDrafts: drafts });
+    const task = seedTask(home.tasks, { id: "release", title: "Ship 2.4", status: "idle" });
+    const id = "card-release-day";
+    cards.put({
+      id,
+      taskId: task.id,
+      title: "Pick the release day",
+      body: '<fieldset><legend>Release day</legend><label><input type="radio" name="day" value="tue"> Tuesday</label><label><input type="radio" name="day" value="thu"> Thursday</label></fieldset>',
+      author: "crewmate",
+      meta: "Release",
+      priority: 1,
+      status: "ready",
+      createdAt: 1000,
+      actions: [{ id: "ship", label: "Ship it", default: true }],
+    });
+    const { offerId, lifecycleId } = cards.shown(id) ?? {};
+    if (!offerId || !lifecycleId) throw new Error("the card is not on the stage");
+    cards.seen(id, offerId);
+    calls = new Calls({
+      voices: models,
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      card: (cardId) => home.cardStore.get(cardId),
+      ...homeCallCardDoors({
+        supervisor: { cards } as unknown as CrewSupervisor,
+        drafts,
+        tasks: home.tasks,
+      }),
+      onEvent: () => () => {},
+      recordUsage: () => {},
+    });
+    const callId = await startMovingCall(id);
+    drafts.change(id, {
+      since: 0,
+      lifecycle: lifecycleId,
+      answers: [{ name: "day", values: ["thu"], labels: ["Thursday"], changed: true }],
+      words: "Tell support first",
+    });
+    await until(
+      () => standIn.instructions()?.includes("picked thu") || undefined,
+      "the open card's pick",
+    );
+    expect(standIn.instructions()).toContain("Tell support first");
+
+    home.tasks.close(task.id, { status: "dropped", reason: "discarded", actor: "host" });
+    cards.retireTaskCards(task.id, "discarded");
+    expect(cards.ended.get(id)?.ended).toBeDefined();
+    expect(drafts.of(id)).toMatchObject({ words: "Tell support first", unsentPicks: 1 });
+    calls.cardsChanged();
+    await until(
+      () => !standIn.instructions()?.includes("Tell support first") || undefined,
+      "the note without the draft",
+    );
+    expect(standIn.instructions()).toContain("Pick the release day");
+    expect(standIn.instructions()).not.toContain("picked thu");
+    calls.end(callId);
+
+    // A call opened on the ended card hears none of them either.
+    standIn.received.length = 0;
+    const next = await startMovingCall(id);
+    await until(
+      () => standIn.instructions()?.includes("Pick the release day") || undefined,
+      "the ended card's note",
+    );
+    expect(JSON.stringify(standIn.received)).not.toMatch(/picked thu|Tell support first/);
+    calls.end(next);
+  });
+});
+
 describe("picking a live voice model", () => {
   it("keeps Grok Voice once its test call spoke and called work, counting its tokens as a check", async () => {
     const view = await models.set({
@@ -1400,6 +1579,32 @@ describe("a call's turns", () => {
     calls.audio(started.callId, Buffer.alloc(3_200).toString("base64"));
     await until(() => turnsHeard()[1], "the turn after the captain stopped");
     expect(turnsHeard()[1]).toMatchObject({ key: `${started.callId}.1`, hearing: false });
+    calls.end(started.callId);
+  });
+
+  // The project's call replay, Grok Voice call 7: the voice's two responses read
+  // "Going to card four.No card is titled card four." on every window and phone.
+  it("spaces a second response's words from the first in one reply, in its turn and its words pushes", async () => {
+    pickGrok();
+    const started = await calls.start({}, turnsListener);
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    standIn.say("Going to card four.", 2);
+    standIn.say("No card is titled card four.");
+    await until(
+      () =>
+        turnsHeard().find(
+          (turn) => turn.voice?.text.endsWith("card four.") && turn.voice.text.length > 20,
+        ),
+      "both responses in the turn",
+    );
+    expect(turnsHeard().at(-1)?.voice?.text).toBe(
+      "Going to card four. No card is titled card four.",
+    );
+    expect(
+      heard.flatMap((live) =>
+        live.kind === "words" && live.who === "first-mate" ? [live.text] : [],
+      ),
+    ).toEqual(["Going to card four.", " No card is titled card four."]);
     calls.end(started.callId);
   });
 

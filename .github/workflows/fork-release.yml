@@ -366,6 +366,12 @@ jobs:
 
       - uses: ./.github/actions/android-tailscale
 
+      # Gradle reads the phone's generated files, which git does not hold. No pnpm store is restored
+      # or saved in the job that builds the file a release ships.
+      - uses: ./.github/actions/phone-files
+        with:
+          cache: "false"
+
       - id: code
         name: Work out the version code
         run: echo "version_code=$(node .release-tooling/scripts/fork-release.ts android-version-code --version "$VERSION")" >> "$GITHUB_OUTPUT"
@@ -460,7 +466,9 @@ jobs:
         run: |
           home="$RUNNER_TEMP/android-install-home"
           mkdir -p "$home"
-          HOME="$home" pnpm install --frozen-lockfile --store-dir "$(pnpm store path --silent)"
+          HOME="$home" INFINITARY_PHONE_FILES=skip pnpm install --frozen-lockfile --store-dir "$(pnpm store path --silent)"
+          # Run here, where a generator that fails stops the job; an install only warns.
+          HOME="$home" node scripts/phone-files.ts
 
       # The first file is the debug app with version code 1, which android.yml also keeps.
       - name: Build the first file and its journey tests

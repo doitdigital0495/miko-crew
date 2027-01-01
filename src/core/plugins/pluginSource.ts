@@ -8,7 +8,7 @@ import { hostEnv, hostPath } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { isExecutable, programFiles } from "../userBin";
 import { atUtilityQos } from "../utilityQos";
-import { windowsGit } from "../windowsGit";
+import { windowsGit } from "../windowsGitChosen";
 import { git } from "../workspace/git";
 import type { PluginInstallSource } from "./pluginRecords";
 
@@ -25,7 +25,7 @@ const execFileAsync = promisify(execFile);
  * `--ignore-scripts` (no lifecycle script, not even for a git or folder
  * dependency's `prepare`) and starts the app's git by its full path, never
  * one a package's own .npmrc names or its clone holds (see `hostGit`), git
- * clones with hooks pointed at /dev/null and checks out no submodule, and
+ * clones with hooks off and checks out no submodule, and
  * the folder source only reads. The copy is data until the frame realm
  * draws its panel, contained (Phase A item 4).
  */

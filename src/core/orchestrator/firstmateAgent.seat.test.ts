@@ -30,6 +30,7 @@ import {
   resumeOf,
   setup,
   tick,
+  toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
 import type { ModelRuntime } from "../pi/types";
 import { compactionNow } from "../session/compaction";
@@ -164,6 +165,49 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const kept = keptMessageWords(sentence, "signed_out", "Claude", true);
     expect(notes(t.events)).toContain(kept);
     expect(`${card.title} ${card.body} ${kept}`).not.toMatch(/sign in/i);
+  });
+
+  // Outside issue #2408: an address that refused is named with its own words
+  // and tried again, beside Sign in until a reading shows the sign-in good.
+  it("names an address that refused in the card, the reply and the kept message, and tries it again", async () => {
+    const t = await claudeLoginSeat();
+    await t.agent.converse("hello");
+    const seat = t.sessions[0] as FakeSession;
+    const said = "This gateway takes only its own key.";
+    await cutOffTurn(seat, { class: "signed_out", gateway: { source: "claude-settings", said } });
+
+    const card = t.cards()[0] as Card;
+    expect(card.title).not.toMatch(/sign in/i);
+    expect(card.body).toContain(said);
+    expect(card.actions.map((action) => [action.label, action.effect])).toEqual([
+      ["Try again", { kind: "host", op: "try-again", arg: CLAUDE_ACCOUNT }],
+      ["Sign in", { kind: "host", op: "restore-account", arg: CLAUDE_ACCOUNT }],
+    ]);
+
+    // Refused again after Try again, the kept message backs off: the reading
+    // alone takes Sign in off the open card, with no message due.
+    t.supervisor.cardActions.act(card.id, "try-again");
+    await tick();
+    expect(seat.prompts).toHaveLength(2);
+    await cutOffTurn(seat, { class: "signed_out", gateway: { source: "claude-settings", said } });
+    expect(t.cards()[0]?.actions.map((action) => action.label)).toEqual(["Try again", "Sign in"]);
+    const standing = t.account(CLAUDE_ACCOUNT).cutOff;
+    if (standing?.gateway) standing.gateway = { ...standing.gateway, accepted: true };
+    t.agent.onCutOffChanged();
+    await tick();
+    expect(t.cards().map((shown) => shown.id)).toEqual([card.id]);
+    expect(t.cards()[0]?.actions.map((action) => action.label)).toEqual(["Try again"]);
+    expect(t.cards()[0]?.body).not.toContain("Anthropic");
+    const reply = t.events.find((event) => event.type === "firstmate_reply" && event.problem);
+    expect(reply).toMatchObject({ text: expect.stringContaining(said) });
+    await t.agent.converse("still there?");
+    await tick();
+    expect(notes(t.events).filter((note) => note.includes(said)).length).toBeGreaterThan(1);
+
+    t.supervisor.cardActions.act(card.id, "try-again");
+    await tick();
+    expect(t.account(CLAUDE_ACCOUNT).cutOff).toBeUndefined();
+    expect(seat.prompts).toHaveLength(3);
   });
 
   // The same plan: the first mate's sign-in card, raised when a failure
@@ -857,13 +901,17 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     const f = setup();
     await f.agent.converse("first");
     const rule = () => compactionNow(f.specs[0]?.compaction);
-    expect(rule()).toEqual({ maxContextTokens: 300_000, belowPriceStep: true });
+    // Automatic's 300,000, sooner by the tool text a first mate on commands is spared.
+    const automatic = rule();
+    expect(automatic).toEqual({ maxContextTokens: expect.any(Number), belowPriceStep: true });
+    expect(automatic?.maxContextTokens).toBeLessThan(300_000);
+    expect(automatic?.maxContextTokens).toBeGreaterThan(250_000);
     f.settings.setSummaryPoint(150_000);
     expect(rule()).toEqual({ maxContextTokens: 150_000 });
     f.settings.setSummaryPoint("model");
     expect(rule()).toEqual({});
     f.settings.setSummaryPoint("automatic");
-    expect(rule()).toEqual({ maxContextTokens: 300_000, belowPriceStep: true });
+    expect(rule()).toEqual(automatic);
   });
 
   it("Observe's peek names the setting's model before a seat attaches, and nothing as its file", async () => {
@@ -900,6 +948,31 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(f.specs).toHaveLength(2);
     expect(f.specs[1]?.model).toEqual(local.model);
     expect(runtimeKind(f.specs[1])).toBe("local");
+  });
+
+  // `let_wait` is served only while Heartbeat is on, and no row comes without it (docs/automation.md, "A row's answer").
+  it("a conversation already open holds let_wait from its next turn once Heartbeat goes on, and not once it goes off", async () => {
+    let on = false;
+    const f = setup({ letRowsWait: () => (on ? () => "saved" : undefined) });
+    const held = () => toolsOf(f.specs.slice(-1)).has("let_wait");
+    const turn = async (words: string) => {
+      await f.agent.converse(words);
+      f.session.emitTurnEnd("Done.");
+      f.session.resolveNextPrompt();
+      await tick();
+    };
+    await turn("first");
+    expect(held()).toBe(false);
+    on = true;
+    f.agent.toolsChanged();
+    await turn("second");
+    expect(f.specs).toHaveLength(2);
+    expect(held()).toBe(true);
+    on = false;
+    f.agent.toolsChanged();
+    await turn("third");
+    expect(f.specs).toHaveLength(3);
+    expect(held()).toBe(false);
   });
 
   it("a Settings account pick waits for a seat to apply it: before any session, nothing opens", async () => {

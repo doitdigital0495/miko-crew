@@ -46,7 +46,9 @@ export class RecordCopyError extends Error {
 
 /** Whether an error says the disk, or this account's share of it, is full. */
 export function isNoRoom(error: unknown): boolean {
-  const code = (error as { code?: unknown } | null)?.code;
+  const failed = error as { code?: unknown; fault?: { code?: unknown } } | null;
+  // A private copy that could not be made keeps the system's code in its fault (`SavedDataCopyError`).
+  const code = failed?.fault?.code ?? failed?.code;
   return code === "ENOSPC" || code === "EDQUOT" || code === "SQLITE_FULL";
 }
 

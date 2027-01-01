@@ -42,7 +42,7 @@ The seven kinds:
 | `availability` | the stage's view of an offer changes | `available`, or `waiting` on `answer` or `close-out`, the cause, the offer it replaced, and whether this started or reopened the lifecycle |
 | `action` | an action is admitted | the action id and label as the offer declared them, closes / keeps open, the effect, the answers, the question definitions, the display fidelity and the task slice read before the choice; for the app's automatic choice (source and actor `host`), `automatic`: the Decision cards value, whether the task or the project set it, and the repository (`docs/fleet.md`, "Decision cards") |
 | `message_ref` | a thread line is written | the message id, who wrote it, and for a captain line the offer the captain was looking at |
-| `exit` | a lifecycle ends without an action | dismissed, author withdrawal, host withdrawal, task retired or duplicate |
+| `exit` | a lifecycle ends without an action | dismissed, author withdrawal, host withdrawal, task retired or duplicate; `quietMerge` on a host withdrawal says the note closed unshown because its work merged on its own with merge notes off (`docs/card-authoring.md`, "Merge notes turned off") |
 | `effect_receipt` | never, in capture 1 | the schema a D4 receipt will use |
 | `seen` | the window showed an offer on the stage, visible and focused - once per offer on the legacy path, or once per exact released update | optional `updateId` identifies a released update; source `stage`, actor `captain` |
 
@@ -75,8 +75,17 @@ Nothing older is invented.
 ### What the captain saw
 
 `seen` supplies the snapshot's legacy lifecycle-wide `seen` fact without changing its meaning.
-An availability observation's identifier supplies `currentUpdateId`; `currentUpdateSeen` is true once a `seen` observation names that exact identifier, or one earlier in the quiet run the update ends: decision revisions that each ask what the update before them asked, with nobody but the app writing in the thread between them (`QuietUpdates.read` in `src/core/storage/quietUpdates.ts`; `docs/card-threads.md`, "A quiet revision").
-A quiet update records no sighting of its own; the window reports one only for an update that does not read as seen.
+An availability observation's identifier supplies `currentUpdateId`;
+`currentUpdateSeen` is true once a `seen` observation names that exact identifier,
+or one earlier in the quiet run the update ends (`QuietUpdates.read` in `src/core/storage/quietUpdates.ts`).
+A quiet run is decision revisions that each ask what the update before them asked,
+with nobody but the app writing in the thread between them and the card on the stage throughout (`docs/card-threads.md`, "A quiet revision").
+An ended card has no availability observation to name.
+The ending of one standing in for its task's closing note carries an identifier of its own,
+and a sighting of it is saved on the card's row as `ended.read` with no observation (`EndedCards.noteRead`);
+every other ended card comes with `currentUpdateSeen` true and no identifier.
+The release of a quiet update records no sighting.
+A window and an iPhone report each update they draw in front, quiet or not (`useSeenReport`, `markSeen`); an Android phone reports only one that does not read as seen.
 A released revision or final author answer gets a new identifier, including an unchanged-body, unchanged-offer answer; status pushes, repeated close-outs and redraws do not.
 `miko:cards:seen-update(cardId, lifecycleId, updateId)` rejects stale lifecycle/update reports, deduplicates accepted sightings and broadcasts the new snapshot.
 The existing `miko:cards:seen(cardId, offerId)` still records historical offers for revision highlights, but cannot acknowledge a released answer without its identifier.
@@ -97,6 +106,7 @@ the rule its resolution follows,
 so the past card,
 the record's Cards row and the first mate's turn never say the captain chose it.
 Its actions travel without their `effect`.
+It holds the closing press of the card's newest lifecycle alone; the notes every press sent, on any lifecycle, are `CardStore.choiceNotes` (`docs/card-threads.md`, "Pointing at a card").
 It is a pure read: it records no observation, takes no turn and never reopens the card.
 
 Bringing one forward is `miko:cards:show` (FI3-579 piece 4), the single door behind the `show-card` catalog action: it brings an open card back to the stack, a crewmate's new card still waiting for its close-out and a crewmate's held edit of a card already up included (`docs/card-threads.md`, "When a card reaches the stage"), refuses an unknown card in words, and for a closed card broadcasts `past_card_shown` and returns the same read (`miko:cards:show-past` is the closed-card half alone).
@@ -249,7 +259,20 @@ Never drop the table or rewrite its rows to recover from a capture problem.
 - `tests/e2e/card-evidence.spec.ts` - the stale-offer journey through the app and the real export command, every question shape the bridge defines, and no draft kept on a close or a quit.
 
 Author-directed replies also commit their bounded named answers in the existing `message_ref` observation.
-Basis handoffs read the newest captain-submitted answers from action or message observations; legacy resolution-only answers remain readable.
+A brief that hands over an earlier task's card (`answeredCardFacts`,
+`src/core/orchestrator/workShape.ts`) heads its answers as submitted only when the captain pressed a choice that goes on with the work,
+or the app took one under Decision cards;
+that form comes whole,
+kept proposals included.
+A reply,
+and a choice that declines,
+puts off or discards (`goesOnWithWork`),
+sends the same form,
+so the brief lists only the answers the captain changed or wrote,
+as context,
+and leaves out the defaults nobody touched,
+in the thread's lines too.
+Legacy resolution-only answers remain readable.
 Draft control changes alone create no submission.
 
 ## Evidence shared with a future pull or merge request

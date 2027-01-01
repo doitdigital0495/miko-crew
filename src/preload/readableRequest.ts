@@ -20,6 +20,8 @@ const SAVE_FILES = {
   prefix: "",
 } as const;
 
+const CARD_PRESS = { fallback: m.projectFilesApplyFailed(), prefix: "" } as const;
+
 const PROJECT_CHANGE = {
   fallback: "Could not save this project change. Please try again.",
   prefix: "",
@@ -34,6 +36,8 @@ const REASONING_SAVE = {
   fallback: "Could not save reasoning. Please try again.",
   prefix: "",
 } as const;
+
+const SETTING_SAVE = { fallback: m.settingsSaveFailed(), prefix: "" } as const;
 
 // Only requests whose caught rejection is shown directly to the captain.
 // Other channels retain their existing error contract.
@@ -62,6 +66,7 @@ export const REQUEST_COPY = {
   "miko:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
   "miko:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },
   "miko:repos:configure": PROJECT_CHANGE,
+  "miko:repos:batch-name-files": PROJECT_CHANGE,
   "miko:repos:apply-file-settings": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "miko:repos:batch-answer": {
     fallback: "Could not answer this held batch. Please try again.",
@@ -74,6 +79,9 @@ export const REQUEST_COPY = {
     fallback: "Could not read your repos. Please try again.",
     prefix: "",
   },
+  // A computer's row shows its refused sign-out itself, such as a computer out of reach.
+  "miko:forges:sign-out": { fallback: m.settingsForgeSignOutFailed(), prefix: "" },
+  "miko:forges:sign-in": INTEGRATION_SIGN_IN,
   "miko:accounts:custom:review": {
     fallback: "Could not review this server address. Please try again.",
     prefix: "Could not review this server address: ",
@@ -105,6 +113,10 @@ export const REQUEST_COPY = {
     prefix: "Could not check this connection: ",
   },
   "miko:cards:act": { fallback: "Could not use this choice. Please try again.", prefix: "" },
+  // A refused press shows the first mate's computer's own words on the card it returns.
+  "miko:cards:minimize": CARD_PRESS,
+  "miko:cards:close": CARD_PRESS,
+  "miko:cards:note-done": CARD_PRESS,
   "miko:cards:reply": { fallback: "Could not send this reply. Please try again.", prefix: "" },
   // The Crewmate tab words a failure with no reason itself, in the window's language.
   "miko:task:steer": { fallback: "", prefix: "" },
@@ -222,6 +234,7 @@ export const REQUEST_COPY = {
   "miko:accounts:allowance-reader": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:accounts:allowance-reader-check": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:accounts:try-again": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:accounts:set-enabled": {
     fallback: "Could not pause or resume this account. Please try again.",
@@ -242,7 +255,11 @@ export const REQUEST_COPY = {
   "miko:settings:runbooks:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "miko:settings:project-panels:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "miko:settings:share": { fallback: m.listingShareFailed(), prefix: "" },
   "miko:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:settings:added-panels:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:settings:added:update": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:settings:added:turn-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:settings:personal-resources:set": {
     fallback: "Could not save your instructions and skills setting. Please try again.",
     prefix: "",
@@ -293,6 +310,9 @@ export const REQUEST_COPY = {
   },
   "miko:retention:kept-files:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:retention:kept-files:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:retention:set-aside:remove": { fallback: m.settingsGeneralSetAsideFailed(), prefix: "" },
+  // Stop shows why it asked nothing, in the first mate's language.
+  "miko:app:stop-command": { fallback: m.settingsCommandStopFailed(), prefix: "" },
   "miko:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
   "miko:keyboard:save": {
     fallback: "Could not save these keys. Please try again.",
@@ -309,6 +329,53 @@ export const REQUEST_COPY = {
   "miko:integrations:other-account": INTEGRATION_SIGN_IN,
   "miko:integrations:sign-in-again": INTEGRATION_SIGN_IN,
   "miko:integrations:discord": INTEGRATION_SIGN_IN,
+  "miko:integrations:cloud": INTEGRATION_SIGN_IN,
+  // Settings shows why each of these was not made beside its control.
+  "miko:settings:local-orchestrator:set": {
+    fallback: m.settingsLocalSeatSaveFailed(),
+    prefix: "",
+  },
+  "miko:settings:usage-connection:remove": {
+    fallback: m.settingsUsageConnectionFailed(),
+    prefix: "",
+  },
+  "miko:devices:keep": { fallback: m.settingsDevicesKeepFailed(), prefix: "" },
+  "miko:devices:carry-on": { fallback: m.settingsDevicesCarryFailed(), prefix: "" },
+  "miko:devices:fix-work": { fallback: m.settingsDevicesTryAgainFailed(), prefix: "" },
+  "miko:devices:update-app": { fallback: m.settingsDevicesTryAgainFailed(), prefix: "" },
+  "miko:devices:update-later": { fallback: m.devicesUpdateLaterFailed(), prefix: "" },
+  "miko:devices:restart": SETTING_SAVE,
+  "miko:devices:tailscale:set": SETTING_SAVE,
+  "miko:devices:tailscale:logout": SETTING_SAVE,
+  "miko:home-update:install": { fallback: m.settingsDevicesUpdateFailed(), prefix: "" },
+  "miko:home-update:later": { fallback: m.devicesUpdateLaterFailed(), prefix: "" },
+  "miko:projects:tag-check": SETTING_SAVE,
+  "miko:app:reset": SETTING_SAVE,
+  "miko:browser:sign-ins:automatic": SETTING_SAVE,
+  "miko:browser:sign-ins:remove": SETTING_SAVE,
+  "miko:browser:sign-ins:remove-all": SETTING_SAVE,
+  "miko:devices:set-ability": SETTING_SAVE,
+  "miko:devices:set-scheduler": SETTING_SAVE,
+  "miko:standby:name": SETTING_SAVE,
+  "miko:settings:live-voice:set": SETTING_SAVE,
+  "miko:settings:live-voice:style": SETTING_SAVE,
+  "miko:live-voice:key:remove": SETTING_SAVE,
+  "miko:live-voice:openai-key:remove": SETTING_SAVE,
+  "miko:settings:hooks:change": SETTING_SAVE,
+  "miko:settings:crew-actions:set": SETTING_SAVE,
+  "miko:automation:kept-check": SETTING_SAVE,
+  "miko:automation:kept-remove": SETTING_SAVE,
+  "miko:automation:kept-forget": SETTING_SAVE,
+  "miko:integrations:rule": SETTING_SAVE,
+  "miko:integrations:group-rule": SETTING_SAVE,
+  "miko:integrations:forget-place": SETTING_SAVE,
+  "miko:integrations:remove": SETTING_SAVE,
+  "miko:integrations:check": SETTING_SAVE,
+  "miko:integrations:secret": SETTING_SAVE,
+  "miko:integrations:sign-in-return": INTEGRATION_SIGN_IN,
+  "miko:integrations:inbox-link": SETTING_SAVE,
+  "miko:integrations:sign-in-page": SETTING_SAVE,
+  "miko:integrations:sign-in-cancel": SETTING_SAVE,
 } as const;
 
 type ReadableRequestChannel = keyof typeof REQUEST_COPY;

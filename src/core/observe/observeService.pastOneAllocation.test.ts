@@ -1,6 +1,6 @@
 import { statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
 import { afterEach, expect, it, vi } from "vitest";
 import { ALLOCATION_LIMIT, limitAllocations } from "../../../tests/helpers/allocationLimit";
 import { liveHeap } from "../../../tests/helpers/liveHeap";

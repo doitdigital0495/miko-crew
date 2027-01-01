@@ -1,8 +1,9 @@
+import type { RestartLock } from "@shared/channels/secrets";
+import { HOME } from "@shared/deviceNames";
 import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
-import { hostPlatform } from "../platform";
 import type { CustodySetup, KeyringPassword } from "./custody";
-import { LINUX_SEALED_SECRETS } from "./fromAWindow";
+import { LINUX_SEALED_SECRETS, LINUX_TPM_ACCESS } from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
 import type { SecretsSettingsOptions } from "./settings";
 
@@ -93,6 +94,28 @@ export function sealReading(host: SecretsSettingsOptions): SecretsView["seal"] {
   return seal;
 }
 
+export async function restartDetails(
+  host: SecretsSettingsOptions,
+  availability: "locked" | "unavailable",
+  verifyTpm: boolean,
+): Promise<Omit<RestartLock, "id">> {
+  const seal = sealReading(host);
+  const takesPassword =
+    seal === "recover" || (await keyringPasswordHere(host, availability, undefined));
+  const setup =
+    availability === "locked" &&
+    (seal === "access" || seal === "libraries") &&
+    (!askingView() || askingViewLists(LINUX_TPM_ACCESS))
+      ? await host.seal?.setup?.(verifyTpm)
+      : undefined;
+  return {
+    computer: host.homeName?.() ?? HOME.the,
+    takesPassword,
+    ...(seal ? { seal } : {}),
+    ...(setup ? { setup } : {}),
+  };
+}
+
 export async function lockedCopy(host: SecretsSettingsOptions, seal: SecretsView["seal"]) {
   return (seal === "user" || seal === "device") && (await host.seal?.copyLocked?.()) === true;
 }
@@ -114,11 +137,10 @@ export async function unlockStorage(
   const lacking = await owner.setup();
   const refused = await unlockWithoutPrompt(host, { ...asked, lacking }, onlyThere);
   if (refused !== undefined) return refused;
-  const unlocked = lacking === "no-store" ? false : host.unlock ? await host.unlock() : true;
-  const setup = unlocked ? undefined : await owner.setup();
-  return unlocked
-    ? null
-    : setup
-      ? SECRET_ASK_CARD_WORDS.setup(setup, true).title
-      : SECRET_ASK_CARD_WORDS.stillLocked(hostPlatform() === "darwin");
+  const unlocked = lacking === "no-store" ? "locked" : host.unlock ? await host.unlock() : "opened";
+  if (unlocked === "opened") return null;
+  const setup = await owner.setup();
+  return setup
+    ? SECRET_ASK_CARD_WORDS.setup(setup, true).title
+    : SECRET_ASK_CARD_WORDS.stillLocked(unlocked);
 }

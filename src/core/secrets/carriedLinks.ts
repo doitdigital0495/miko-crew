@@ -16,7 +16,12 @@ const carriedSchema = z.object({ format: z.literal(1), links: z.array(z.unknown(
 
 export function sealLinks(files: RecoveryFiles, links: RecoveryLink[]): string {
   const carried = { format: 1, links: z.array(recoveryLinkSchema).parse(links) };
-  return sealBeside(files, KIND, Buffer.from(canonical(carried)));
+  const body = Buffer.from(canonical(carried));
+  try {
+    return sealBeside(files, KIND, body);
+  } finally {
+    body.fill(0);
+  }
 }
 
 /**
@@ -26,10 +31,18 @@ export function sealLinks(files: RecoveryFiles, links: RecoveryLink[]): string {
  * read still cross.
  */
 export function openLinks(files: RecoveryFiles, sealed: string): RecoveryLink[] | undefined {
-  const parsed = carriedSchema.safeParse(openBeside(files, KIND, sealed));
-  if (!parsed.success) return undefined;
-  return parsed.data.links.flatMap((link) => {
-    const known = recoveryLinkSchema.safeParse(link);
-    return known.success ? [known.data] : [];
-  });
+  const body = openBeside(files, KIND, sealed);
+  if (!body) return undefined;
+  try {
+    const parsed = carriedSchema.safeParse(JSON.parse(body.toString("utf8")));
+    if (!parsed.success) return undefined;
+    return parsed.data.links.flatMap((link) => {
+      const known = recoveryLinkSchema.safeParse(link);
+      return known.success ? [known.data] : [];
+    });
+  } catch {
+    return undefined;
+  } finally {
+    body.fill(0);
+  }
 }

@@ -134,7 +134,7 @@ const TABLE_FLOW_BOX =
 const TABLE_BODY = "body:is(:not(:has(style)), :has(> [data-miko-bars]))";
 /** A table in the body's own flow, at most five boxes deep, and neither hidden nor styled by its author. */
 const FLOW_TABLE = `:is(${Array.from({ length: 6 }, (_, depth) =>
-  [TABLE_BODY, ...Array<string>(depth).fill(TABLE_FLOW_BOX)].join(" > "),
+  [TABLE_BODY, ...new Array<string>(depth).fill(TABLE_FLOW_BOX)].join(" > "),
 ).join(", ")}) > table:not([hidden], [style])`;
 
 /**
@@ -198,13 +198,14 @@ export const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
  * card's width instead. A table with a fixed layout, such as a
  * story's Before and After, needs a definite width to keep its columns even,
  * so it takes the whole room; a picture in any table cell stands as tall as
- * one on its own.
+ * one on its own. An option's box breaks out whole, sized by its picture; its
+ * heading asks for no width of its own, so long words wrap and never widen it.
  *
  * The body is positioned so the change bars, placed absolutely, stay beside
  * its text; a body with bars is wider by their gutter and moved toward the
  * gutter's side by half of it, so its text keeps its width and stays
  * centered. A bar stays in the bars' column, or moves out beside a part that
- * breaks out past it (an anchor follows its part's translate). A part breaks
+ * breaks out past it, or holds a drawing or picture that does (an anchor follows its part's translate). A part breaks
  * out from the start of its line and its translate takes it back by half its
  * width, the other way where lines run right to left. The risk chart's spacer
  * takes only the part of the chart's box that reaches over the column.
@@ -241,17 +242,25 @@ export const CARD_MAXIMIZED_STYLE = `
   }
   ${FLOW} > .miko-pictures { width: var(--miko-breakout); justify-content: center; ${BREAKOUT} }
   ${READING} .miko-pictures > figcaption { max-width: 66ch; margin-inline: auto; padding-inline-end: 0; }
-  ${READING} :is(.miko-pictures > img:first-of-type, td img, th img) {
+  ${FLOW} > .miko-option {
+    width: max-content; min-width: 100%; max-width: var(--miko-breakout); ${BREAKOUT}
+  }
+  ${READING} .miko-option > figcaption { width: 0; min-width: 100%; }
+  ${READING} :is(.miko-pictures > img:first-of-type, .miko-option > img, td img, th img) {
     max-height: ${MAXIMIZED_PICTURE_HEIGHT_PX}px;
   }
-  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures)) > img {
+  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures, .miko-option)) > img {
     max-width: var(--miko-breakout); max-height: ${MAXIMIZED_PICTURE_HEIGHT_PX}px; ${BREAKOUT}
   }
-  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures)) > svg[width="100%"] {
+  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures, .miko-option)) > svg[width="100%"] {
     width: calc(100vw - 2 * var(--space-3)); ${BREAKOUT}
   }
   ${READING} [data-miko-bar] {
-    inset-inline-start: min(calc(var(--space-1) - 2px), calc(anchor(start) - ${CHANGE_GUTTER_PX + 2}px));
+    inset-inline-start: min(
+      calc(var(--space-1) - 2px),
+      calc(anchor(start) - ${CHANGE_GUTTER_PX + 2}px),
+      calc(var(--miko-wide, 99999px) - ${CHANGE_GUTTER_PX + 2}px)
+    );
   }
   ${READING} [data-miko-inset] {
     width: max(0px, calc(var(--miko-inset-width, 0px) - var(--space-1) - (100vw - 100%) / 2));
@@ -326,6 +335,13 @@ export const AFTER_MERGE_STYLE = `
   [data-miko-after-merge] ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); }
   [data-miko-after-merge] li + li { margin-top: var(--space-2); }
   [data-miko-after-merge] li > span { color: var(--fg-1); }
+  [data-miko-after-merge-names] { border: 0; padding: 0; margin: 0; }
+  [data-miko-after-merge-names] > summary { width: fit-content; color: var(--accent); list-style: none; cursor: pointer; }
+  [data-miko-after-merge-names] > summary::-webkit-details-marker { display: none; }
+  [data-miko-after-merge-names]:not([open]) > summary > span + span,
+  [data-miko-after-merge-names][open] > summary > span:first-child { display: none; }
+  [data-miko-after-merge] [data-miko-after-merge-names] ul { margin: 2px 0; padding: 0; list-style: none; }
+  [data-miko-after-merge] [data-miko-after-merge-names] li + li { margin-top: 2px; }
 `;
 
 let cardStyle: string | undefined;

@@ -59,6 +59,16 @@ export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 export const STAR_PROJECT = BRAND_REPOSITORY;
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
+/** The form that reports a listed panel or runbook, with the listing and the version, once known, filled in (.github/ISSUE_TEMPLATE/listing-report.yml). */
+export function listingReportPage(listing: string, version?: string): string {
+  // The phones' script engines run this too, and have no URLSearchParams.
+  const fields = Object.entries({
+    template: "listing-report.yml",
+    listing,
+    ...(version === undefined ? {} : { version }),
+  });
+  return `${STAR_PAGE_URL}/issues/new?${fields.map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join("&")}`;
+}
 /** The project's account on X, which a note that lists changes closes on. */
 export const X_HANDLE = "@getinfinitary";
 export const X_PAGE_URL = "https://x.com/getinfinitary";
@@ -108,9 +118,9 @@ export const starViewSchema = z.object({ starred: z.boolean() });
 export type StarView = z.infer<typeof starViewSchema>;
 
 /**
- * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in a sentence.
- * The core names each note by it, and Settings names the version running
- * by it before the notes are read.
+ * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in an English
+ * sentence, as the core's release notes write it. Settings names versions in
+ * the reader's language with `versionLabel` (updateWords.ts).
  */
 export function versionName(version: string): string {
   return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
@@ -123,7 +133,10 @@ export function versionName(version: string): string {
  */
 export const shownReleaseNoteSchema = z.object({
   version: z.string(),
-  /** The version as a sentence names it, with its channel: "stable 0.1.27", "alpha 0.1.28-alpha.3". */
+  /**
+   * The version as an English sentence names it, with its channel: "stable 0.1.27".
+   * Settings names it from `version` in the reader's language; this stays for windows built before.
+   */
   name: z.string(),
   cardId: z.string(),
   /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */
@@ -133,7 +146,7 @@ export const shownReleaseNoteSchema = z.object({
 export type ShownReleaseNote = z.infer<typeof shownReleaseNoteSchema>;
 
 export const releaseNotesViewSchema = z.object({
-  /** The version running now, and its name in a sentence. */
+  /** The version running now, and its English name in a sentence, as `ShownReleaseNote.name`. */
   version: z.string(),
   name: z.string(),
   /** Every note the app showed, newest first. */

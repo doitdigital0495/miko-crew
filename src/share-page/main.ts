@@ -1,4 +1,5 @@
 import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
+import { BODY_PART_START } from "@shared/cardNotes";
 import { isInsideOpenFence } from "@shared/enterKeys";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { formatNumber, formatTime } from "@shared/i18n/format";
@@ -8,6 +9,8 @@ import type { FrameAnnotationTarget, FramePicture } from "@shared/plugins/bridge
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import type { FrameVoteMessage } from "@shared/plugins/frameVoteScript";
 import { cardCarriesScripts } from "@shared/share/cardScripts";
+import { typedName } from "@shared/share/names";
+import { SHARED_NAME_MAX, SHARED_NOTE_MAX } from "@shared/share/noteLimits";
 import {
   fromBase64url,
   type ShareKeys,
@@ -18,8 +21,6 @@ import {
 } from "@shared/share/sealing";
 import {
   readShareLink,
-  SHARED_NAME_MAX,
-  SHARED_NOTE_MAX,
   type SharedCard,
   type SharedNote,
   type SharedPlace,
@@ -28,7 +29,6 @@ import {
 } from "@shared/share/sharedCard";
 import { CardFrame } from "./cardFrame";
 import { linkVerdict } from "./links";
-import { typedName } from "./names";
 import { noteEnter, noteFieldHeight } from "./noteBox";
 import { type NoteThread, noteThreads, type OpenNote, openNote } from "./notes";
 import { pressHold } from "./pressHold";
@@ -44,6 +44,7 @@ import {
   readCard,
   report,
 } from "./service";
+import { dropStrayTaps } from "./strayTap";
 import { askTurnstile } from "./turnstile";
 import { keepViewerName, keptViewerKey, viewerKey, viewerName } from "./viewer";
 import {
@@ -305,7 +306,7 @@ class SharedPage {
   /** The field's draw waiting for the page's type to land, so a draw made while it loads is redone once. */
   private fontWait: Promise<void> | undefined;
   /** The selected words Copy and Annotate are offered for, while the offer shows. */
-  private pending: FrameAnnotationTarget | undefined;
+  private pending: string | undefined;
   /** Point at, the first button in the card's head as in the app, its outline pointer arrow. */
   private pointButton = el(
     "button",
@@ -359,6 +360,7 @@ class SharedPage {
 
   async start(): Promise<void> {
     document.title = this.card.title;
+    dropStrayTaps(window);
     this.drawShell();
     if (!(await this.openFrame())) return;
     this.connect();
@@ -524,7 +526,7 @@ class SharedPage {
         drawn: () => this.cardBox.removeAttribute("aria-busy"),
         link: (href) => this.askLink(href),
         picture: (index, pictures) => this.openPicture(index, pictures),
-        annotate: (target, focus, box) => this.annotated(target, focus, box),
+        annotate: (target, focus, box, words) => this.annotated(target, focus, box, words),
         pressed: () => this.hideOffer(),
         pointExit: () => this.point(false),
         votes: (message) => void this.heardVotes(message),
@@ -883,9 +885,12 @@ class SharedPage {
         html: this.card.html,
         document: new DOMParser().parseFromString(this.card.html, "text/html"),
       };
-    return (
-      this.parsed.document.querySelector(`[data-miko-target="${start}"]`)?.textContent ?? undefined
-    );
+    const { document } = this.parsed;
+    const part =
+      start === BODY_PART_START
+        ? document.body
+        : document.querySelector(`[data-miko-target="${start}"],[data-miko-words="${start}"]`);
+    return part?.textContent ?? undefined;
   }
 
   private drawNotes(): void {
@@ -1194,6 +1199,7 @@ class SharedPage {
     target: FrameAnnotationTarget,
     focus: boolean,
     box: { top: number; bottom: number; left: number; right: number },
+    words: string | undefined,
   ): void {
     const existing = [...this.notes.values()].find(
       (note) =>
@@ -1208,14 +1214,14 @@ class SharedPage {
       this.noteInView(existing.id);
       return;
     }
-    if (!focus && target.span) {
+    if (!focus && words !== undefined) {
       // Words selected: Copy and Annotate under them, below the frame's own box and inside the window.
       const frame = this.frame?.element.getBoundingClientRect();
       if (!frame) return;
-      this.pending = target;
+      this.pending = words;
       // The frame sends at most 240 characters of the words, so Copy shows only for words it sent whole; the
       // browser's own copy key still copies a longer selection in the card.
-      this.copyButton.hidden = target.excerpt.length >= FRAME_EXCERPT_MAX;
+      this.copyButton.hidden = words.length >= FRAME_EXCERPT_MAX;
       this.drawCopy(false);
       this.offer.hidden = false;
       const room = document.documentElement.clientWidth - this.offer.offsetWidth - 8;
@@ -1244,7 +1250,7 @@ class SharedPage {
 
   /** Copies the selected words whole, leaving the selection and the frame's focus as they are. */
   private async copySelection(): Promise<void> {
-    const words = this.pending?.excerpt;
+    const words = this.pending;
     if (!words) return;
     try {
       await navigator.clipboard.writeText(words);

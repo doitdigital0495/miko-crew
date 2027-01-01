@@ -23,8 +23,7 @@ When Google Chrome or Microsoft Edge is installed on that computer, the task's b
 Google refuses sign-in in a browser built into an app, so a Google sign-in in a task's browser needs Google Chrome on that computer; without it, the line under the address field says so.
 On a computer your organization manages, its administrator can require Chrome or Edge: then each browser starts with a fresh profile under the organization's browser policy, and with neither usable the browser does not open, and the crewmate and the Browser tab say why.
 Its window stays minimized, and the crewmate's pictures of the page never bring it onto your screen.
-It can appear for an instant when a site opens a second page, and on Linux also when the browser opens.
-On Linux, a click in the page can also bring it forward and give it the keyboard, and Miko Crew then asks Chrome to minimize it again.
+It can appear for an instant when a site opens a second page; on Linux, Chrome and Edge run with no window, so nothing appears.
 Nothing a page asks for opens in your own browser or in another app by itself.
 A sign-in that tries to reach an app on your computer, such as an authenticator, is refused while the crewmate drives.
 While you have control, the line above the page asks you first, or says the page tried to open another app.
@@ -37,6 +36,7 @@ A crewmate's browser may open:
 
 While the crewmate drives, the browser says no to a page that asks for your camera, microphone, clipboard or notifications.
 A site that asks for a passkey is told there is none, so it offers another way, such as a password or a code.
+On Linux this holds while you have control too, so a site that signs you in with a security key needs its other way there.
 When a page needs a sign-in, a code or a payment, the crewmate asks you ([below](#when-a-page-needs-you)).
 
 The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when Miko Crew quits.
@@ -138,6 +138,7 @@ The card goes away, the crewmate carries on, and any words left in the card's fi
 
 When a crewmate asks you to sign in, or to create an account, what you sign in to stays in that computer's own browser profile.
 It covers the whole site, so a sign-in made on example.com's separate sign-in page also serves its other pages, such as developer.example.com.
+On a local page, such as localhost:5173, a kept sign-in works only on the exact port you kept it for, so a local app that changes its port needs a new sign-in.
 When you press **Return control**, a question above the page asks what later tasks may do, such as "Your example.com sign-in stays on this computer. Later tasks:":
 
 - **Use it without asking** leads and is picked for a new site.
@@ -150,7 +151,7 @@ A rule applies to tasks across all projects on that computer.
 A browser using a signed-in site opens only that site and the sign-in pages it passed through; any other site opens signed out.
 A task keeps the signed-in sites it may use when its browser stops on its own or the app restarts, until you press **Stop browser** or the task closes.
 When you sign in for any other reason, such as after pressing **Take control** yourself, the sign-in usually lasts only until that browser stops.
-The line under the page says which, such as "temporary · keeps what you signed in to until it stops".
+The line under the page says which, such as "temporary keeps what you signed in to until it stops".
 
 Each computer keeps its own sign-ins, and none is copied to another computer or to a file.
 They stay in that computer's browser profile, not in protected storage, so they are as safe as that computer's own login and disk.
@@ -194,6 +195,7 @@ The list is under **Private sites** in Settings → **Integrations**, and applie
 
 A listed site opens over https or http, from any page, as in an ordinary browser.
 It never reaches a program that listens only inside the computer itself.
+A link to a listed site in a card or its thread opens in your default browser too, over https or http ([Links in a card](/cards-and-decisions/#links-in-a-card)).
 
 ## Purchases and bookings are yours
 
@@ -227,3 +229,23 @@ You watch it and take control from any window, as you would a browser on the com
 That computer keeps its own signed-in sites, and the [private sites](#private-sites) list applies there too.
 A page there that asks for a file while you have control waits for the crewmate, since Miko Crew's file picker cannot reach that computer.
 See [Your other computers](/your-other-computers/).
+
+## From your phone or tablet
+
+The Miko Crew apps for iPhone, iPad and Android show a task's browser too, so you can sign in to a site with only your phone at hand.
+Press a request card's button, such as "Open browser and sign in", or a card's **Open browser**, or choose **Browser** in the task's record.
+
+Each time you take control, your phone asks for Face ID, your fingerprint or your passcode first.
+If you took control on another screen, your phone shows the page and asks once before you can use it there.
+The page is then laid out for your phone:
+
+- tap to press, drag with one finger to scroll, and pinch to zoom the picture;
+- tap a field to type, with your phone's own keyboard and saved passwords;
+- hold a finger on the page for copy and paste.
+
+**Return control** asks what later tasks may do, as on your computer, and the crewmate carries on.
+
+If you leave the app, you keep control, and any of your windows can return it.
+The app switcher does not show the page, and your phone does not save the page's pictures or what you type.
+To use a passkey or give the page a file, take control from a computer.
+If a site also signs in with a short code, the crewmate can offer that on its card instead.

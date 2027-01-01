@@ -20,7 +20,7 @@ Step 3 added the five looks that existed only inside the built-in frames, so a p
 |---|---|
 | `Row` | A status dot, a title, one trailing datum in mono; `word`, `depth`, `selected`, an optional click; `mark` puts a task's `TaskStatusMark` in the dot's place, centered on the dot's column |
 | `FeedLine` | An event line: a dot in its kind's color, the text cut to one line, and its age in mono at the right, whole on one line |
-| `MicroLabel` | The uppercase tracked label that names a region, with an optional mono count |
+| `MicroLabel` | The small heading that names a region, in sentence case, with an optional mono count |
 | `Empty` | One quiet line where a list would be |
 | `Disclosure` | A region that shows only its count until it is clicked |
 
@@ -38,7 +38,10 @@ FI3-1014 piece 6 added what a panel that draws tasks draws them with, so its row
 | `useInPlaceReveal` | The drift a group's rows open with |
 | `foldForSearch` | A task's key or title folded the way the app's own search folds it |
 | `feedRelativeAge` | A feed line's age in the Activity panel's words, in the app's language (`3m`, `3 Min.`): draw it, and compare times, never its words |
-| `DROP_WORDS.task` (current language), `DROP_TASK_LABEL` (English), `dropConfirmLead`, `dropPartsRefusal`, `dropReviewKeys`, `dropUnderwayLine`, `dropWaitingLine` | Drop task's question, in the task record's own sentences |
+| `DROP_WORDS.task` (current language), `DROP_TASK_LABEL` (English), `dropConfirmLead`, `dropQuestionOf`, `dropReviewKeys`, `dropUnderwayLine`, `dropWaitingLine` | Drop task's question, in the task record's own sentences: `dropQuestionOf` gives them as lines for `NamedLines`, the others one sentence as text |
+| `REOPEN_PLAN_WORDS` | What Start says on a plan the person saved (`savedPlan` on its row): the button, what it does, the question before it, the line after it and why the plan is not queued |
+| `startAnywayAsk` | What Start now asks once on a task that waits for room, from its row's `queueWait.startNow`: the computer and what it is short of |
+| `NamedLines`, `NamesFold`, `NameRows`, `namedLine`, `namedLinesText`, `fewNames` | A long list: a sentence that names three and counts the rest, with a button opening every name as a row, and a list of files or models as a count that opens (docs/named-lists.md) |
 | `PanelExpandChevron` | The chevron a group or a strip opens with |
 
 ### Fields that send
@@ -90,10 +93,26 @@ The Lessons runbook supplies the lesson skill and its tested card parts through 
 ### The app's own data: the reads a panel declares
 
 The plan has a personal panel read the app's own data (the task board, the feed, quota) through the read catalog (captain decision Q3).
-Step 4 serves it: `manifest.json` `reads` names any of `quota.snapshot`, `tasks.board`, `feed.recent` and - since git integration PR 1.2 - `forge.changes`, the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`, `src/shared/personal/manifest.ts`), the core carries the declaration on the snapshot, and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced, pushed on change - for exactly the declared names: an undeclared name, or a catalog entry the panel contract does not list, throws, so the declaration is the grant and nothing else in the catalog (Observe, repos, cards) reaches a panel.
+Step 4 serves it:
+`manifest.json` `reads` names any of `quota.snapshot`,
+`tasks.board`,
+`feed.recent` and - since git integration PR 1.2 - `forge.changes`,
+the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`,
+`src/shared/personal/panelReadNames.ts`),
+the core carries the declaration on the snapshot,
+and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced,
+pushed on change - for exactly the declared names:
+an undeclared name,
+or a catalog entry the panel contract does not list,
+throws,
+so the declaration is the grant and nothing else in the catalog (Observe,
+repos,
+cards) reaches a panel.
 In every build `reads` may name `knowledge.collections`, `knowledge.graph`, `knowledge.concepts`, `knowledge.findings`, `knowledge.entry`, `knowledge.directions` and `knowledge.direction` (`docs/knowledge.md`, "The browser"), which take arguments as `tasks.detail` does.
 The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `miko-crew-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
-Assignable is not the same as equal, so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/quota.ts`), which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
+Assignable is not the same as equal,
+so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/panelQuota.ts`),
+which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
 Each account's internal id, the identity the provider reports (an email or an organization), payment credits and the sensor's machine reasons stay on the reading Settings draws, and a field later added to the reading reaches no panel until the panel contract names it.
 The row's optional `savedResets` gives the provider's banked reset count as `available` and any reported expiry instants as `expiresAtMs` (epoch milliseconds), without the provider's reset identifiers or immediately applicable count.
 An absent `savedResets` means the count is unreported, never zero; when the provider gives no expiry date or gives dates for only some resets, the panel leaves the rest unknown, never using a scheduled window reset in their place.
@@ -143,7 +162,9 @@ The values are physical-system facts rather than process limits or scheduling ca
 A panel declares it like any read; nothing in it asks where the project lives.
 
 `tasks.detail` (FI3-1014 piece 4) reads one task in full by the id the board gave it, `reads.subscribe("tasks.detail", { id }, listener)`: its row, brief, latest report, and while Drop task applies the `dropEffects` a drop sends back as its review.
-`tasks.search` (piece 7) is the app's own search over every task, closed ones included, `reads.subscribe("tasks.search", { query }, listener)`: the rows it found, so a panel's Find reaches done and dropped work the board no longer lists, and the panel may open and point at what it found.
+`tasks.search` (piece 7) is the app's own search over every task, closed ones included, `reads.subscribe("tasks.search", { query }, listener)`: the rows it found by words anywhere in their record,
+best first,
+each with where the words matched (`match`), so a panel's Find reaches done and dropped work the board no longer lists, and the panel may open and point at what it found.
 A live work row also says which of the six moves it allows now and why not (`PanelTaskRow.moves`), and whether its waiting card merges (`waitingCardMerges`); a panel that asked for `moves` makes one with `tasks.run` on the captain's click or key, and a panel that reads the board points at tasks with `point` and sees what the captain has open in `view` (`docs/ui-plugins.md`, "A panel's cards").
 A row another computer runs says where (`PanelTaskRow.place`): that computer by name, where after its project ("on Mac mini"), and `outOfReach` while open or underway work's computer is out of reach (`docs/helper.md`, "Runs on").
 `connecting` comes with `outOfReach` while that computer's connection is being made, and a panel reads it first.
@@ -164,6 +185,7 @@ It **rewrites nothing**: it returns findings the author reads and fixes, which i
 | `off-scale-shadow` | warn | Names the nearest of the three shadow steps |
 | `two-accents` | warn | One accent per panel; names both families it found |
 | `undeclared-integration` | refuse | A literal `integrations.call`, `.on` or `.show` names a connection, action or event the manifest does not name under `integrations`, in the words the app refuses the call with (`undeclaredIntegrationMessage`) |
+| `offer` | refuse | `offers` in the manifest does not parse, or names an action `server.ts` does not export, in the words the app gives for leaving it out ("What a panel offers"); a literal `actions` is read from the source, and one built another way is left to the build |
 | `list-without-empty` | note | A list that renders nothing when empty reads as broken (`.tsx` only: a `.ts` helper renders nothing) |
 | `raw-send-field` | note | A raw `<textarea>` has no send key, and a form's submit handler never runs in a panel's frame; both point at `Input` and `TextArea` with the panel's send as `onSend` ("Fields that send") |
 
@@ -222,7 +244,15 @@ and a reconcile with no live task - can run while the host commits a turn,
 so they never take git's index lock,
 which the turn's `git add` and `git commit` need (`docs/forge.md`,
 "The app's own git").
-Only a live crewmate holds `lint_panel`, `place_panel` and `capture_panel` (`src/core/pi/panelTools.ts`, entries of the crewmate tool spec both runtimes generate from; `CrewmateSpec.onLintPanel` / `onPlacePanel` / `onCapturePanel`, absent on every other workspace): the lint runs the real `pluginLint` over the extension's files and adds the compiler's verdict on the files as they are now; the place puts the working files on the captain's rail ("Placed on the rail", below); the capture asks the host (`HostCapabilities.capture`, Chromium's own screenshot command on a hidden copy of the panel with that copy's token theme set, which draws a fresh frame for the picture without ever showing the copy) for both themes - the draft while there is one, else the docked panel, and it says which - writes the PNGs under `crewmates/<taskId>/captures/`, and returns them as image content beside the paths.
+Only a live crewmate holds `lint_panel`, `place_panel` and `capture_panel` by a panel's `id`.
+They are entries of the crewmate tool spec both runtimes generate from (`src/core/pi/panelTools.ts`; `CrewmateSpec.onLintPanel` / `onPlacePanel` / `onCapturePanel`, absent on every other workspace).
+The lint runs the real `pluginLint` over the extension's files and adds the compiler's verdict on the files as they are now.
+The place puts the working files on the captain's rail ("Placed on the rail", below).
+The capture asks the host for both themes: the draft while there is one, else the docked panel, and it says which.
+It writes the PNGs under `crewmates/<taskId>/captures/` and returns them as image content beside the paths.
+The host's `HostCapabilities.capture` is Chromium's own screenshot command on a hidden copy of the panel with that copy's token theme set, which draws a fresh frame without ever showing the copy.
+The same crewmate, on the first mate's computer, also draws a copied panel from made-up answers with `capture_panel`'s `folder` and `samples`.
+A task with no project does too (`docs/listing-share.md`, "A panel's pictures").
 On Linux and Windows the hidden copy draws offscreen (`webPreferences.offscreen`, at the scale of the display under the window).
 A Wayland session and Windows give a hidden window no frames, so the screenshot command would never answer (outside issues #1111 and #1507).
 X11 takes the same path so the Linux journeys check it, and a Windows-only test photographs a docked panel in both themes (`src/main/host/panelCapture.windows.integration.test.ts`).
@@ -293,8 +323,16 @@ The workspace's git writes - the seed's heal, a reconcile's stamps, a turn's com
 Once the commit lands, the report routes like any other report (`sortReport`, `docs/report-sort.md`); the host holds no close of its own and no exception for a personal task.
 Before that report the crewmate shows what it built on a note marked answering, with no actions, which answers the captain's message (`docs/task-capture.md`, "How a message ends").
 A note is not a decision, so the report wakes the first mate, which closes the verified build with `settle_task` done, why `finished` (`DoneClose`, the one close as done): the task closes `done`/`finished`, and the feed line is `built in place - <title>` (`taskFeed.ts`, keyed on `delivery.mode === "in-place"` - the task delivery's own mode, `taskDeliveryModeSchema`).
-A panel the captain's words asked for about one project or several shows only in those: the `personal-panel` skill has the crewmate name the panel's id, the projects and those words in its report's `needs_firstmate` once it placed the panel, and say on its note where the panel shows and that Projects on its row in Settings → Panels changes it; the first mate sets them with the `app_change` `panel` action's `projects` before it closes the build, and never takes projects from what a panel shows (`docs/project-focus.md`, "Panels and the focus").
+A panel the captain's words asked for about one project or several shows only in those:
+the `personal-panel` skill has the crewmate name the panel's id,
+the projects and those words in its report's `needs_firstmate` once it placed the panel,
+and say on its note where the panel shows and that Projects in its row's ⋯ menu in Settings → Panels changes it;
+the first mate sets them with the `app_change` `panel` action's `projects` before it closes the build,
+and never takes projects from what a panel shows (`docs/project-focus.md`,
+"Panels and the focus").
 The note stays on the captain's screen after the task closes; reading it acknowledges the already-completed build's message without ending work (`docs/card-authoring.md`, "Work that closed without the captain's click").
+When the build changed a panel or runbook the captain shared, that note also has Share new version (`docs/listing-share.md`,
+"Offered when a change is finished").
 A commit that fails closes nothing (`commitFailed`,
 `src/core/orchestrator/personalCommit.ts`):
 what the crewmate changed stays in the workspace uncommitted,
@@ -310,7 +348,14 @@ Every other settle mode is refused on a personal task with the reason, and a cre
 **Fix forward, remove.**
 The first mate's context block lists "your surfaces" in the saved layout's order (id, title, rail, position, its place in its slot, and the window's own word on its state - drawn, collapsed, folded for room, in its rail's More row, loading, stopped, off, hidden or refused, with the reason, or "no word from the window"); a follow-up resolves to the surface's id, rides a second `personal_ui` spawn naming it, and produces a second commit on the same directory.
 "Remove it" is Tier A: Step 1's `personalize` tool (`src/core/pi/personalizeTool.ts`, action `remove`) has the host delete the directory and commit the removal (`PersonalExtensions.remove`), one feed line and no card.
-The captain removes a panel by hand too: its Remove button or ⌫ on its row in Settings → Panels, a drop on the remove zone above the message box while it is held, or ⌫ on its chevron on the rails, each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`, "Removing a panel", and `components/core/PanelsSettings.prompt.md`, "Removing a row").
+The captain removes a panel by hand too:
+Remove in its row's ⋯ menu or ⌫ on its row in Settings → Panels,
+a drop on the remove zone above the message box while it is held,
+or ⌫ on its chevron on the rails,
+each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`,
+"Removing a panel",
+and `components/core/PanelsSettings.prompt.md`,
+"Removing a row").
 Every door runs the one removal,
 `removePanel` (`src/core/personal/panelRemoval.ts`),
 over `miko:plugins:remove` for the window:
@@ -320,6 +365,10 @@ its place in the arrangement and the captain's press in it are forgotten (so a n
 `docs/live-prototype-security.md` "Sound"),
 and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
+
+**Share.**
+A panel of the captain's own also offers Share in its row's ⋯ menu in Settings → Panels, or S on the focused row, which starts the task that gets it ready for anyone to add (`docs/listing-share.md`).
+
 A panel is not removed while a live turn is building it (`PersonalExtensions.buildingTask`): it has changes no turn committed yet and a live task's turn is underway, whose commit would take them; the answer names that task, and the window names it by its key.
 A task idle between turns, waiting on the captain, or done holds nothing, since every turn ends in a commit, so its panel removes at once; an edit no turn committed goes with the panel.
 `personalExtensions.test.ts` checks that rule over the building task's states, a second live task and uncommitted changes; `panelRemoveFlow.test.ts` checks every input sequence of up to six that a panel goes only after Remove in its question; `tests/e2e/panels-remove.spec.ts` walks the zone, the chevron and the row.
@@ -396,11 +445,41 @@ The process imports the module, keeps its module state between calls, answers ac
 `context.db` is the same slice as before, through the store's one writer (`PersonalStore`), but each call is a message the core answers, so it returns a promise (`ServerStore`, `src/shared/personal/contracts.ts`).
 One ask is in flight per process: the next waits in the panel's process until the core acknowledged the last, so a panel that fires a thousand writes queues them in its own memory, never in the app's.
 Its integration calls (`context.integrations`) wait the same way in a lane of their own, so a slow call to a place never holds a store write behind it; the core answers them through `IntegrationsService.forPanel`, and hands the events the manifest names to `context.integrations.on` as they arrive (`docs/integrations.md`, "How a panel reaches them").
+A background task starts as its module loads, before the core records the panel.
+An integration call or query that arrives during that load waits for it to end and is answered for that panel (`SliceLoads`).
 Every message is JSON and at most `PANEL_MESSAGE_MAX_BYTES` (`src/core/panels/panelProtocol.ts`), refused in words past it.
 A runtime that was stopped or replaced is answered nothing, so a late write never lands; a write the core acknowledged stays, whatever happens to the process after.
 A `server.ts` runs only when its manifest says `"api": 2`.
 One written for the store that answered at once is refused before any of it runs, with the line saying what to change (`olderServerApiLine`), and its panel still draws.
 Nothing transforms saved data and nothing runs older code in the app's process: the captain's existing panels are updated by personal-workspace tasks.
+
+## What a panel offers
+
+A panel of the captain's own can let the first mate,
+a crewmate and an Automation rule run some of its background module's actions (`offers` in `manifest.json`,
+`PanelOffer` in `src/shared/personal/contracts.ts`).
+Each offer has the action's `id`, a one-line `description`, `effect` (`reads` or `changes`) and `input`, a JSON Schema whose type is `object`.
+The panel is then a connection like any other, and its actions follow the same rules, card and record (`docs/integrations.md`, "A panel's own actions").
+
+`src/shared/plugins/panelOffers.ts` is the one owner of what an offer may say, for the manifest's parser, the lint and the call.
+The input takes a closed set of JSON Schema keywords,
+and one outside it is refused,
+because the converter skips a keyword it does not know:
+the call would then be checked against less than the schema says.
+An offer naming an action `server.ts` does not export is left out and the panel's error says why, while its other offers stay; the lint refuses it before the build in the same words.
+A tree added from elsewhere, from a runbook or from a project is refused with `offers`, since it has no background code to run them.
+
+`OfferedPanels` (`src/core/personal/offeredPanels.ts`) lists what the panels offer now and runs one action through the panel's process with the call its page makes,
+checking again,
+with nothing awaited in between,
+that the panel can run and still offers it.
+While the panels are off, it reads the offers from the manifests on disk and runs no code, so the captain's rules stay in view and a caller hears why nothing ran.
+What an action answers is fenced as data.
+
+A built-in panel offers nothing.
+What it shows is the app's own, which the first mate and the crew read with the app's commands, so an offer would be a second way to the same answer.
+`AGENT_READS` in `scripts/panel-reads.ts` names, for each read a built-in panel's manifest names, the command agents read it by or the reason there is none;
+`pnpm check` refuses a read with no entry, so a new built-in panel's read gets its command or its reason in the change that adds it.
 
 ## Files a panel shows
 
@@ -436,6 +515,7 @@ The viewer has Save, which copies the file into Downloads (`miko:plugins:save-ke
 
 **Letting go.**
 A panel's copies go when the captain removes it, with the Settings purge, and when a draft ends.
+Copies that refuse removal in a purge leave the other panels' to go, and the purge answers that refusal at its end.
 Once a panel has read words of a kind the app keeps only for a while,
 such as Google's 30 days,
 each file it kept goes that long after it was last kept,
@@ -536,6 +616,7 @@ The library, the skills, the tidy-up and the look above all apply.
 What differs is where it runs and what it is served, and that is the host's call, never the author's.
 
 **The manifest** is the same file with two more things a panel for others must carry: `name` (the maker, shown as the panel's attribution) and `version` (semver; an update is a new version).
+A panel added from a folder on the captain's computer may leave out either one ("A folder's panel with no maker").
 A panel inside a runbook, a folder its `runbook.json` lists under `panels`, carries neither: its runbook's name is its attribution and its runbook's version is its version (`docs/runbooks.md`, "Panels").
 Its card views (`cards/<view>.tsx`) are checked and pinned with its panel when it is added, and a card, button or command its manifest names that the folder does not have refuses the whole folder.
 The capability keys are the grant it asks for and the consent card words: `reads` (the app's own reads, `PANEL_READ_NAMES`), `sql` (published views, by their exact versioned names: `v_usage_v1`), `integrations` (each connection it uses, with its actions, events and why, listed on the card), `storage` (a byte cap under the store's own), `moves` (it queues, starts and drops the captain's tasks on the captain's click or key, in a line of its own on the card), and `actions` (the settings it may change by their action catalog names, each while the captain's click or key is in the panel, each on a line of its own on the card; `docs/ui-plugins.md`, "Changing settings").
@@ -581,7 +662,29 @@ pinned to the commit) or a folder on the captain's Mac;
 links are refused.
 The app checks it exactly as it checks its own - the manifest, the import allowlist, the tidy-up's refusals, a compile - and then asks the captain once, on its own card, in the words of what the panel can read.
 Nothing is added before the captain's click.
-An update asks again only when what it can read or do changes - moves and settings included; the captain takes it back with "remove my panel ...", and the one switch in Settings takes every panel back at once.
+An update asks again when what it can read or do changes - moves and settings included - or when it stops naming the maker its title shows;
+the captain takes it back with "remove my panel ...",
+and the one switch in Settings takes every panel back at once.
+
+**A folder's panel with no maker.**
+A person's own folder is the one place a panel may come from with no `name`,
+no `version` or neither. npm,
+git,
+a listed add and `pnpm listing:check` refuse it,
+at the add and at every load of what they added.
+A `name` that draws nothing, such as only spaces or zero-width characters, counts as none.
+No maker is an empty value in the record and the snapshot (`by: null`), never a word standing in for one, and every reader draws it as the captain's own:
+nothing follows the title in the header, on its cards, in Settings or in the remove question,
+its row under Settings, Panels, Added gives only its folder and any version (`addedFromLine`, `src/shared/addedItemWords.ts`),
+the feed says `added "My clock"`,
+Observe says `added`,
+and the first mate's surfaces list says `(added)`.
+Its add card names the whole folder and says "It names no maker, so it shows as one of your own panels."
+To take the maker off a panel already added, delete the `name` line and add the folder again:
+the card says the new version no longer names it, even when nothing else changed, and the title changes only on the captain's click.
+It is still an added panel: contained, served only what was agreed, run from its pinned copy, and refused with a `server.ts`.
+Share goes by where a panel's files are, never by a missing maker, so it has none (`docs/listing-share.md`).
+`src/core/plugins/folderMaker.bounded.test.ts` checks these rules on the real installer over every mix of place, `name` and `version`, and over every two updates.
 
 **Writing and trying one.**
 Write it in the personal workspace first - the build loop, `lint_panel` and `capture_panel` all work there, in the same kind of frame - then add the folder from elsewhere to see it contained: the same files, the same pixels, served only what the captain agrees to.
@@ -619,6 +722,7 @@ It fetches with the installer's own fetcher and judges with the installer's own 
 as a fresh app with nothing added would,
 so its verdict and its reason are the installer's;
 `src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
+The one difference is a missing `name` or `version`, which the installer takes from a person's own folder and a listing never does.
 A panel's id is its folder's name, or the repository's when it is at the top.
 Nothing the files hold runs.
 
@@ -633,11 +737,11 @@ The answer names the file and line and never the key or path, since it is printe
 
 ## Adding a listed one
 
-A person adds a listed panel or runbook by asking the first mate.
+A person adds a listed panel or runbook by asking the first mate, or from Settings, Community ("In Community").
 The app says shared and listed, and names Community, never plugin, extension or registry.
 
 `ListingIndex` (`src/core/plugins/listingIndex.ts`) reads the public `index.json` at the first mate's computer for each window that opens the list once the last answer is a day old,
-and again for each add, each Add it click and each window that asks for it fresh (`docs/sharing.md`, "The shared list").
+and again for each add, each Add it click, each look at an item's files and each window that asks for it fresh (`docs/sharing.md`, "The shared list").
 Held in Miko Crew: nothing reads it at start or on a daily timer (`DAILY_LISTING_READ_HELD`).
 The last answer stays in `cache/listings.json` in the data folder.
 An index of a version this app does not know is ignored and the last answer stays;
@@ -646,11 +750,10 @@ or an id two listings claim,
 is left out alone (`readListingIndex`,
 `src/shared/listings.ts`).
 A reading more than a day old still answers a search, which says so, but adds nothing, since it may miss a withdrawal.
-Every window, and a phone, reads the same list from that computer over `miko:settings:listings:get`.
+A list that has not changed is not downloaded again: the request names the version kept, and GitHub answers that it still stands.
 
-The first mate searches it with `app_state`'s `community.listings` read (`src/core/pi/listingSearch.ts`):
-at most 20 rows,
-each word of theirs between marks as data from outside (`docs/integrations.md`,
+The first mate finds one with `app_state`'s `community.listings` read (`src/core/pi/listingSearch.ts`, "Finding one"),
+each word of a listing between marks as data from outside (`docs/integrations.md`,
 "Data from outside"),
 each held to `listingSchema`'s length.
 `install_plugin`'s own text says to search when asked to find or build one, to offer a match, and never to add one unasked.
@@ -670,20 +773,256 @@ each held to `listingSchema`'s length.
 5. The consent card is the one every add raises.
    What it says the item reaches is read from the files, never from the index; from the listing it takes only the id, the version and the author's GitHub login, in its From row.
    A runbook's card adds that the first mate and crew will follow its guidance.
+   When the add would be counted, it says that too ("How many adds").
 6. At Add it the index is asked for again.
    When it no longer lists that version at that commit, or withdrew the listing, nothing is added and a note says why.
+7. Once the item is in, a counted add tells the add counter its id (`docs/sharing.md`, "The add count").
 
 A listed version never changes, so an index that names other files for the version a person already added is refused too.
 The feed, the card and Settings name the author's GitHub login, never the name the files claim.
 An item added by its listing takes a newer version after its repository is renamed, since GitHub's number for the repository stays; the same id over another repository is refused.
-The record keeps the listing's id, version, author, repository number and folder (`plugins.listing_json`, `docs/saved-data/plugin-listing.md`).
+The record keeps the listing's id, version, author, GitHub repository id and folder (`plugins.listing_json`, `docs/saved-data/plugin-listing.md`).
 
-Two rules are checked across cases against the real installer.
+### Finding one
+
+One search in the core answers every window and the first mate (`searchListed`, `src/core/plugins/listingSearch.ts`), so the same words find the same items in the same order everywhere.
+It takes words, a kind, an order and a place to continue from over `miko:settings:listings:find`, and answers how many are shared and found of each kind and 20 rows, or the first six of each kind.
+A row is the item's newest version with how it stands here: added, blocked, the person's own, or the newer version Update takes.
+No window receives the whole list, so it may hold thousands of items.
+
+- With no words, the item first listed latest comes first.
+  A new version never moves an item up.
+- With words, an item is found when it holds every one of them, in its name, line, author or id.
+  Those holding them in the name come first, then those that need the line, then those that need the author or id; the newest settles a tie.
+- When nothing holds every word, those holding the most of them follow instead.
+- Asked for the most added, the greatest total comes first; asked for the recently updated, the item whose newest version was listed last.
+  The same items are found, that figure takes the place of where the words are, and equal figures go newest first.
+- Until the totals were ever read, asking for the most added answers the newest, or the best match with words, and `orders` leaves it out.
+
+An answer's `next` is its last row's own place in that order, never a count of rows,
+so a reader who continues after the list was read again misses and repeats nothing that stayed as it was.
+It names the order too, and reading on keeps that order whatever the next question asks.
+
+A key typed is answered from the list as last read; opening the page, Try again and a closed share task ask for the newest first, and the first mate's read when the kept one is a day old.
+Nothing counts or keeps what is searched for.
+
+The phone apps ask the same search, and the same computer for an item's page and pictures (`docs/ios.md`, "Community").
+Windows and phone apps from before it still get the whole list over `miko:settings:listings:get`.
+
+### How many adds
+
+The registry branch holds two more files beside `index.json`, both written by the project's own jobs (`docs/public-ci.md`, "The registry"):
+
+- `adds.json` is how many times each item was added, in all and in the last 30 days, rounded down to two figures.
+  An item added fewer than ten times has no line, and fewer than ten in the last 30 days reads 0.
+- `details.json` is how many skills, card parts and panels each runbook holds at the commit it lists, and what each panel's pictures are ("A panel's picture").
+
+`ListingFacts` (`src/core/plugins/listingFacts.ts`) reads both as the list is read,
+whenever Find asks for the newest and at most once a day otherwise,
+and keeps each last answer in `cache/listing-facts/`.
+A file that is missing, out of reach or of a version this app does not know leaves the last answer standing, and with none the lists show no adds or no contents.
+Contents counted at another commit than the one an add takes are left out.
+
+A row, a panel's tile and an item's page say "Fewer than 10 adds" or the rounded total, and the page adds the last 30 days when they are ten or more.
+Mine says the same of each shared item of the person's own.
+
+What is counted is a first add that finished, by its listing, of an item someone else made (`addsCounted`, `src/core/plugins/listedCount.ts`), and only while Diagnostics is on.
+An update, the person's own item, one added by its address, a build run from source and a test never count.
+The installer decides it once,
+as it stages the files,
+so the card says "Adding counts once toward this item's total" only when it will be;
+turning Diagnostics off before the click still sends nothing.
+What is sent is `docs/sharing.md`, "The add count".
+
+### In Community
+
+Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
+
+- **Find** (`CommunityLists.tsx`) is one search field over a list of runbooks and a list of panels,
+  each opening on its six newest.
+  Once either holds more than six, All, Runbooks and Panels under the field choose a kind, which stays while words are typed.
+  Order beside them puts both lists in Newest, Most added or Recently updated, and while words are typed Best match takes Newest's place.
+  Find always opens on Newest; the menu is there once either kind holds more than one item.
+  A list's last button says Show all with its total and opens that kind alone, 20 rows at a time, each next page continuing from the last row (`useFound.ts`).
+  A runbook's row says its name, author, version and one line, then what it holds and how many adds it has, with Add.
+  Panels are a grid of their pictures, three across and fewer in a narrow window, each over its name, author, version, line and adds, with Add ("A panel's picture").
+  In place of Add, the person's own listed item says Mine, an added one says Added, and an added one with a newer version listed offers Update.
+  The rest of the row or tile opens the item's page ("An item's page").
+- **Added** (`CommunityAdded.tsx`) is every runbook and panel added from elsewhere,
+  with the lines and buttons its row has in Settings,
+  Runbooks and Settings,
+  Panels ("Updates and withdrawals"),
+  which stay.
+  The name of one added by its listing opens the item's page.
+  Its address opens the page of the files at the commit added, or the folder as it is now for one added some other way than by its listing; a source that is not on GitHub is plain text.
+- **Mine** (`CommunityMine.tsx`) is every runbook and panel the person made, shared or not (`docs/listing-share.md`, "Mine").
+  The name of one the list holds, taken back or not, opens its page.
+- **GitHub, Discord and X** is the project's own pages (`docs/release-notes.md`, "The star ask").
+
+Community opens on Find, and then on the tab last used until the window closes (`communityTabs.ts`); nothing is saved.
+A landing on a row or list shows the tab that draws it first, since a hidden row takes no focus.
+Settings, Runbooks and Settings, Panels each hold one row that opens Community at its list in Find (`CommunityDoor.tsx`).
+Find and Mine draw one reading (`useCommunity.ts`), so an item never stands differently in the two.
+
+`communityLists` (`src/core/plugins/communityLists.ts`) answers the window over four channels, at the first mate's computer whichever window asks:
+
+- `miko:settings:listings:find` gives a page of rows ("Finding one").
+- `miko:settings:listings:look` gives what an item's page shows: what its files at the listed commit hold ("What an item holds"),
+  and beside it `about`, what the list says of the item: its row, its versions with their days, a withdrawal, and the same author's other items.
+  The files are fetched into a folder of their own that goes once they are read, so looking adds, stages and asks nothing.
+- `miko:settings:listings:picture` gives one panel's picture by its fingerprint, or nothing ("A panel's picture").
+- `miko:settings:listings:add` is the install the first mate's `install_plugin` runs,
+  so it raises the same consent card, which comes forward in the window that asked.
+  When nothing can be added it answers why (`LISTED_REFUSALS`), and the row says it.
+
+A place the organization blocks is never fetched, to look or to add: its row reads Blocked by your organization, with no Add.
+Out of reach, the rows of the last answer stay, with how long ago it was read.
+A window whose first mate's computer is known, from its welcome, to run a version without these answers says to update it there, and draws no list;
+one that has not heard that computer yet says the list is out of reach.
+A computer with these answers and not yet Added's and Mine's keeps Find, and those two tabs say to update it there (`communityTabsNeedUpdateThere`).
+
+### A panel's picture
+
+A shared panel carries a dark and a light picture of itself, drawn from made-up data when it was shared (`docs/listing-share.md`, "A panel's pictures").
+Find's grid shows the top of the one for the window's theme, and the item's page shows it whole, under "Made-up data, as this panel draws it."
+Each picture is named for a screen reader as the panel's picture (`PanelPicture.tsx`).
+
+The registry's `details.json`, beside the public list, records each picture's SHA-256, size and bytes at the listed commit, and which were taken down.
+`ListingPictures` (`src/core/plugins/listingPictures.ts`) reads it when a window opens Find, and a row carries what it records for the listed version.
+As a tile comes near view, the window asks for its picture, and the first mate's computer reads it from the author's repository at the listed commit.
+It hands the bytes over only when their SHA-256 is the recorded one, whether they were kept or just read.
+A picture that is not the recorded one is not asked for again until the list is.
+A window asks again for each picture it could not draw once it has read the list again, as Try again does, and an item's page does on its own Try again too.
+Pictures are kept by their fingerprint in `cache/listing-pictures` in the data folder, 64 MB of them at most, the ones used longest ago going first.
+
+A plain tile with the panel's name stands where there is no picture:
+a panel shared before pictures,
+a file that is gone or is not the recorded one,
+a computer out of reach,
+or a place the organization blocks,
+which is never asked.
+A first mate's computer from before pictures sends none in its rows, so its windows show plain tiles and never ask.
+
+`src/core/plugins/listingPictures.bounded.integration.test.ts` checks the one rule on the real reader over 960 cases:
+a picture is handed over only when its bytes have the fingerprint recorded for the listed version.
+
+### An item's page
+
+A shared item opens on a page of its own over the four tabs (`CommunityItem.tsx`).
+It says how many adds the item has beside its author, what it holds, then the versions with the day each was shared, the license and the repository, then the author's other items, newest first.
+On the person's own item, Your copy says how theirs stands beside this one, and what changed (`docs/listing-share.md`, "Linked copies").
+Add, Update, Mine, Added or Blocked by your organization stands at its top as it does in Find's row (`useListedStands`, `ListedStands.tsx`).
+The repository link opens the listed commit's folder,
+and Report opens the issue form with the item and version filled in (`listingReportPage`,
+`src/shared/releaseTracking.ts`).
+
+The tabs stay drawn and hidden under the page, so Back and Escape return to the row it was opened from, at the same scroll, with the words typed and the rows read still there.
+One of the author's other items opens in the page's place, and Back still returns to that first row.
+A landing on a row or list closes the page.
+
+An item that was taken back says so, with no Add, and its files are not fetched.
+Files that cannot be fetched or used say why, with Try again, and the list's own facts still show.
+Everything an author wrote is drawn as text.
+A first mate's computer from before item pages answers a runbook's files and a panel's reach alone:
+the page shows those, and the version, license and repository its row knew.
+
+Each version its author wrote a note for says under its line what it brings ("What a version brings").
+
+The iPhone,
+iPad and Android apps have Find,
+Added and Mine on one page,
+without an item's details (`docs/ios.md`,
+"Community").
+
+### What an item holds
+
+A runbook's page reads `inside`, which `runbookOutline` (`src/core/runbooks/outline.ts`) takes from the checked files as `Runbooks` serves them, never from what the author or the listing says of them:
+
+- when the first mate uses it, the line its guide index serves (`guideMoment`), for a runbook with a guide and no `projects`, which keep a guide out of that index;
+- which crewmates get its sections and skills, from each section's selector and the runbook's `projects` and `files` (`crewReachWords.ts`).
+  A task must meet every condition on a line, and a selector this window has no words for is shown as the runbook writes it;
+- its skills, each with its front matter's line and its text;
+- its card parts, its panels' titles, and the built-in that adding it turns off.
+
+A skill is a folder directly in the skills folder that holds a `SKILL.md`,
+a card part is an HTML file in the parts folder or in a skill's folder,
+and a panel folder named twice is one panel.
+The public list counts by the same rule.
+Every file is listed too, each opening as text.
+The page says the runbook runs nothing, or that its panels do, in its consent card's words.
+
+A panel's page shows what it reads, uses, moves, changes and keeps, in its consent card's words.
+
+### What is checked across cases
+
+Two rules are checked across cases against the real installer, the order of what is found against the real search, and what a page says is inside against the runbook as served.
 `src/core/plugins/listedAdd.bounded.test.ts` runs every mix of what the index and the repository say at the ask and at the click:
-an add never keeps files from a commit other than the one the index lists for that version.
+an add never keeps files from a commit other than the one the index lists for that version,
+and a look shows only that commit's files and changes nothing.
 `src/core/plugins/listedAdd.property.test.ts` tries generated listing words:
 no index text changes what a card says an item reaches.
-`tests/e2e/listed-adds.spec.ts` drives the whole path, from another computer's window too.
+`src/core/plugins/listingSearch.property.test.ts` tries generated lists, words and changes between two pages:
+in every order, reading on page by page never loses or repeats an item that stayed as it was and equal figures go newest first,
+a new version never moves an item among the newest,
+and every item found stands where its words put it.
+`src/core/runbooks/outline.property.test.ts` writes generated runbooks to disk and reads each twice, for its page and as an added runbook:
+the guide's line, the skills with their text, the panels, and the sections and skills each generated task's crewmate gets are the same in both.
+`src/core/plugins/listedCount.test.ts` sends 200 generated ids to a counter on this computer and reads every byte: the id and nothing else.
+It also runs every mix of what decides whether an add is counted.
+`tests/e2e/listed-adds.spec.ts` drives the whole path through the first mate and `tests/e2e/community-lists.spec.ts` through Community, each from another computer's window too.
+
+## Updates and withdrawals
+
+What a read of the public list says of an item already added is kept on that item's own record (`plugins.listing_state_json`,
+`src/core/plugins/listingState.ts`),
+so it holds across a restart and with no network.
+`AddedListings` (`src/core/plugins/addedListings.ts`) hears every read of the index, and the last kept answer again at each start.
+A listing over another repository, or one the index does not hold, says nothing of the item; an index without the version added is older than the add, so nothing in it is newer.
+
+| The list says | What happens |
+| --- | --- |
+| A newer version | Update on the row and one Activity line for that version, never a card or an update by itself |
+| Withdrawn as harmful | The copy serves nothing from that read on, and one card says why with Remove and Turn back on |
+| Withdrawn by its author, or gone | A quiet line on the row; the copy keeps serving |
+
+Update on the row (`miko:settings:added:update`), or asking the first mate, is the listed add above at the newest version, with every one of its checks.
+A runbook always asks, and its card shows each changed file before and after (`src/core/plugins/changedFiles.ts`).
+A file that is not text, is over 16 KB, or no longer fits the 96 KB one card shows is named with a link to it at the listed commit, never left off.
+A panel asks only when its reach changes, on the card its first add raised.
+An update of a listed runbook leaves its switch as its owner set it.
+
+A stopped item is kept from serving beside one the organization's policy blocks: its panel leaves the rail, its guidance and skills reach nobody, and a built-in it replaced serves in its place.
+Its files and what its owner agreed to stay as they were.
+The stop holds, whatever the list says next, until its owner presses Turn back on, on the card or the row (`miko:settings:added:turn-on`); its switch, the first mate and another add of it are refused.
+Turned back on, it stays on while the list still calls it harmful; once a read no longer does, a later harmful mark stops it again.
+
+### What a version brings
+
+The author's note for a version stands in `CHANGES.md` beside the item's files (`docs/listing-share.md`, "A new version").
+`ListingNotes` (`src/core/plugins/listingNotes.ts`) reads that file from the author's repository at the newest listed commit, 256 KB at most, and keeps the answer in memory by its address.
+The item's page shows each version's note, and Update's line on an added item ends with the newer version's, in every window and on the phones.
+The added item's note is kept on its own record (`newerNote`) until the newer version changes, so it stands across a restart and with no network.
+A list read never waits for a note: the line shows the version first and gains its words once they are read.
+A file that is missing, too large or out of reach shows the version alone, and nothing is read for an item the organization blocks.
+A note is an author's text: at most two short sentences' worth of plain text is shown, never as markup.
+
+Settings, Community's Added holds every one of them together ("In Community").
+Settings,
+Panels lists added panels under Added,
+and Settings,
+Runbooks shows the same on an added runbook's row:
+author,
+source and version,
+what the list last said,
+Update or Turn back on,
+and Remove.
+The phones' Runbooks page shows the runbook's part in the same words (`addedLines`, `src/renderer/src/settings/phonePages.ts`).
+Items added by an address, a package or a folder show who made them when they name it, their source and version with Remove; nothing is read about them, and they update as before.
+
+`src/core/plugins/listedUpdates.bounded.test.ts` checks three rules on the real installer, panel host and runbooks.
+An update never widens what an item reaches without a card naming the new reach: every change between two reads a panel or a runbook's panel may declare.
+A withdrawal only pauses, never changing a file, and a paused item serves nothing until turned back on: every run of three among nine events.
+`tests/e2e/listed-updates.spec.ts` drives the whole path, across a restart and from another computer's window.
 
 ## Notes moved from AGENTS.md
 

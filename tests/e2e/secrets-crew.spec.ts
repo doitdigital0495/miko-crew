@@ -2,8 +2,9 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { SECRETS_USE_ENDED_LEAD, SECRETS_USE_RESTARTED } from "../../src/core/orchestrator/wakes";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { askFirstmate } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
@@ -17,10 +18,9 @@ import {
   PROTECTED_USE_TITLE,
   protectedSecretUse,
 } from "./scenarios/protectedSecretUse";
-import { LABEL, programTitle, REFERENCE, SH, TOKEN } from "./secretsFixtures";
+import { LABEL, REFERENCE, TOKEN } from "./secretsFixtures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { cardMeta, shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
 
 // INF-1109's actual task path: the first mate starts the crewmate, its supervisor
 // grants the command, and a terminal use resumes that same task through the inbox.
@@ -45,7 +45,9 @@ printf '%s' "$SERVICE_TOKEN"
     // Trusted fixture entry only; the supervisor, task shell, approval and wake stay real.
     await app.evaluate(
       async (_electron, input) => {
-        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put(input);
+        await (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+          services.secrets.put(input),
+        );
       },
       {
         ref: REFERENCE,
@@ -60,17 +62,14 @@ printf '%s' "$SERVICE_TOKEN"
     // INF-1690's card names the secret and the task that asked, and says who asks:
     // since INF-7339's plan, piece 4, the task sits in the line above the title
     // and the reason's label names the crewmate.
-    const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
+    const title = askTitle.secret(PROTECTED_USE_TITLE, LABEL);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
     await expect(cardMeta(page, title)).toContainText(PROTECTED_USE_TITLE);
     await expect(cardBody(page, title).locator("body")).toContainText(
       SECRET_APPROVAL_CARD_WORDS.reason(PROTECTED_USE_TITLE),
     );
-    await pressKey(
-      approval.getByRole("button", { name: SECRETS_WORDS.once, exact: true }),
-      "Enter",
-    );
+    await pressAllow(approval, "once");
     await expect(shownCard(page, PROTECTED_USE_DONE)).toBeVisible();
     await expect
       .poll(() =>
@@ -130,7 +129,9 @@ printf 'ran\n' >> "$PWD/executions"
   try {
     await app.evaluate(
       async (_electron, input) => {
-        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put(input);
+        await (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+          services.secrets.put(input),
+        );
       },
       {
         ref: REFERENCE,
@@ -142,13 +143,10 @@ printf 'ran\n' >> "$PWD/executions"
       },
     );
     await askFirstmate(page, PROTECTED_USE_PROMPT);
-    const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
+    const title = askTitle.secret(PROTECTED_USE_TITLE, LABEL);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
-    await pressKey(
-      approval.getByRole("button", { name: SECRETS_WORDS.once, exact: true }),
-      "Enter",
-    );
+    await pressAllow(approval, "once");
     await expect(shownCard(page, PROTECTED_USE_DONE)).toBeVisible();
     expect(readFileSync(join(cwd, "executions"), "utf8")).toBe("ran\n");
     const traffic = launched.mockProvider?.requestBodies() ?? [];
@@ -198,7 +196,9 @@ done
     const { app, page, userDataDir, homeDir } = launched;
     await app.evaluate(
       async (_electron, input) => {
-        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put(input);
+        await (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+          services.secrets.put(input),
+        );
       },
       {
         ref: REFERENCE,
@@ -210,13 +210,10 @@ done
       },
     );
     await askFirstmate(page, PROTECTED_USE_PROMPT);
-    const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
+    const title = askTitle.secret(PROTECTED_USE_TITLE, LABEL);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
-    await pressKey(
-      approval.getByRole("button", { name: SECRETS_WORDS.once, exact: true }),
-      "Enter",
-    );
+    await pressAllow(approval, "once");
     await expect.poll(() => existsSync(join(cwd, "running"))).toBe(true);
     // The computer's custody outlives the app, so the relaunch opens the same Secrets.
     const slots = await app.evaluate(() =>

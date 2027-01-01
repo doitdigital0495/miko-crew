@@ -32,8 +32,8 @@ Sa partie projet, `WEB`, est plus vive que son numéro : vous voyez d’un coup 
 Pointez la partie projet, ou rejoignez-la avec Tab, pour voir le nom du projet, combien de ses tâches vous attendent, travaillent ou sont inactives, et ses dépôts s’il en a plusieurs.
 Pointez le numéro pour voir le résumé de la tâche.
 Un clic sur l’une ou l’autre partie, ou Entrée dessus, ouvre la tâche.
-Une clé de tâche dans le texte d’une carte, dans son fil ou dans le panneau Activité se partage de la même façon, et ses parties fonctionnent de la même façon.
-Une carte écrite par votre second ne nomme aucune tâche dans sa ligne du haut. Elle nomme à la place les projets des tâches sur lesquelles elle agit ou qu’elle mentionne, comme `APP · WEB · first mate`, et un nombre comme `+1` pour les projets au-delà des deux premiers.
+Une clé de tâche dans le texte d’une carte, dans son fil, dans les mots de la conversation ou dans le panneau Activité se partage de la même façon, et ses parties fonctionnent de la même façon.
+Une carte écrite par votre second ne nomme aucune tâche dans sa ligne du haut. Elle nomme à la place les projets des tâches sur lesquelles elle agit ou qu’elle mentionne, comme `APP WEB first mate`, et un nombre comme `+1` pour les projets au-delà des deux premiers.
 Pointez un projet, ou rejoignez-le avec Tab, pour voir son résumé ; un clic dessus ouvre la tâche de ce projet.
 
 ## La liste {#the-list}
@@ -78,6 +78,7 @@ La plupart des décisions ont aussi un discret bouton **Refuser**, pour mettre f
 
 Appuyez sur un bouton pour choisir.
 ⌘1 (Ctrl+1 sous Linux et Windows) appuie sur le bouton principal, et ⌘2 à ⌘4 sur les autres.
+Laissez le pointeur sur un bouton, ou allez-y avec Tab, pour lire ce qu’il lance et ce qui attend.
 
 Certaines cartes posent plusieurs questions dans leur corps, à côté de la partie que concerne chaque question.
 Choisissez une réponse pour chacune, puis appuyez sur un bouton pour les envoyer toutes ensemble.
@@ -132,6 +133,15 @@ La carte quitte En attente de vous, et la même carte revient d’elle-même à 
 Vos choix et tout ce que vous aviez tapé reviennent avec elle.
 Si vous l’aviez vue, elle reste devant vous, marquée « Reportée par votre réponse jusqu’à 16:30 », ou ce qui la fait revenir, avec un seul **Fermer**.
 
+Quand l’auteur d’une carte la retire, ou que son travail se termine, avant votre réponse, ce que vous y avez choisi ou tapé reste, même après un redémarrage.
+La carte dit combien de choix ne sont pas envoyés et affiche **Envoyer mes réponses** à côté de **Fermer**.
+**Envoyer mes réponses** les envoie à son auteur en une seule réponse ; **Fermer** supprime les choix non envoyés et envoie ce que vous avez tapé comme réponse.
+Vous pouvez mettre cette carte de côté sans rien en perdre, et une carte que vous aviez déjà mise de côté y reste, marquée comme terminée.
+
+Si l’auteur pose la même question avec les mêmes choix sur une nouvelle carte alors que la carte terminée est encore là, la nouvelle commence avec vos choix précédents.
+Elle dit combien de choix ont été repris, et **Effacer** les retire.
+Son auteur n’en est pas informé, et rien n’est envoyé tant que vous n’appuyez pas sur un bouton de la carte ou n’envoyez pas de réponse.
+
 ## Désigner une partie d’une carte {#pointing-at-part-of-a-card}
 
 Pour dire de quelle partie d’une carte parlent vos mots, désignez-la.
@@ -151,7 +161,7 @@ Avec d’autres touches, cherchez **Déplacer un curseur dans la carte** dans le
 Sur une carte de décision, utilisez `{` et `}` avec Vim ou Tmux (ou **Question suivante** et **Question précédente** avec d’autres touches) pour passer d’une question à l’autre et aux boutons du bas après la dernière ; Espace choisit une option, Entrée choisit une option unique et passe à la question suivante, `1` à `9` choisissent par numéro, et `i` ou Entrée ouvrent un champ texte où Échap ramène au curseur.
 Depuis le curseur, appuyez sur Maj avec une flèche (ou `v` avec Vim ou Tmux) pour sélectionner des mots, étendez la sélection avec les touches de déplacement (`o` échange ses bouts avec Vim ou Tmux), puis appuyez sur Entrée pour écrire une note, `y` pour copier ou `V` (Maj+V) avec Vim ou Tmux pour désigner la partie entière.
 Échap quitte la sélection pour revenir au curseur et un second Échap masque le curseur ; après avoir mis une note en attente, le curseur revient à la fin de ces mots.
-Une bande en bas de la fenêtre liste les touches actives de chaque mode.
+Une bande en bas de la fenêtre liste les touches actives de chaque mode ; dans une fenêtre de la taille d’un ordinateur portable, elle se place juste au-dessus de la zone de message, pour ne jamais cacher ce que vous écrivez.
 
 Chaque note attend dans le fil, marquée **Non envoyée**, avec **Modifier** et **Retirer**.
 **Désigner** se désactive après chaque note : appuyez de nouveau dessus pour la partie suivante.
@@ -159,6 +169,7 @@ Avec deux notes en attente, **Discuter** indique **Envoyer 2 notes**, et les env
 L’auteur de la carte lit chaque note avec la partie qu’elle désigne, et avec son emplacement en mots : l’option ou la ligne qui contient les mots choisis, la question ou le titre au-dessus, et sur la carte d’une automatisation la tâche dont la ligne les contient.
 Ainsi, une note sur un mot que la carte répète souvent atteint quand même la seule question que vous visiez.
 Votre second ne transmet une note qu’à la tâche ou à l’élément que cet endroit désigne ; quand l’endroit peut en désigner plusieurs, il vous demande dans le fil de la carte lequel vous visiez avant de transmettre la note.
+Il peut retrouver une note plus tard, avec l’endroit où vous l’avez écrite, y compris une note envoyée avec un bouton de la carte.
 
 ### Désigner un endroit sur une image {#pointing-at-a-picture}
 
@@ -190,6 +201,14 @@ Pour ramener une carte, cliquez sur sa tâche dans Tâches.
 Votre second ne met une carte de côté que lorsque vous le lui demandez, et peut ramener une carte ou toutes les cartes.
 Vous pouvez désigner la carte avec vos propres mots, même une carte fermée, qui revient en lecture seule ; quand vos mots correspondent à plusieurs cartes, il vous demande laquelle vous voulez dire.
 Une carte affichée dans la carte d’une automatisation se déplace avec cette carte.
+
+## Lire une longue carte {#reading-a-long-card}
+
+Une carte grandit avec la place de votre fenêtre, et une fenêtre de la taille d’un ordinateur portable lui donne presque tout ce qui sépare la barre du haut de la zone de message.
+Faites défiler une carte plus longue pour continuer à lire : son titre monte avec son texte, qui a ainsi plus de place.
+Une fois le titre hors de vue, son nom apparaît dans la ligne du haut de la carte ; appuyez sur ce nom pour revenir en haut.
+Les boutons et le champ pour vos mots restent en place.
+Sur une carte de fusion trop longue pour la fenêtre, les faits près des boutons tiennent sur une ligne, avec le nom de la modification raccourci ; pointez ce nom, ou atteignez-le avec Tab, pour le lire en entier.
 
 ## Agrandir une carte {#maximizing-a-card}
 
@@ -232,6 +251,8 @@ Elle marche de la même façon dans une carte passée, dans [toute la conversati
 Une adresse web dans une carte s’ouvre dans votre navigateur par défaut quand vous cliquez dessus, cliquez dessus avec le bouton du milieu, la touchez ou appuyez sur Entrée.
 Cela vaut aussi pour une adresse qu’un membre d’équipage a écrite en texte simple, comme une étape qui dit d’ouvrir une page de connexion, sur votre ordinateur et sur votre iPhone ou iPad.
 Cela concerne les adresses qui commencent par https://, et les adresses http:// de votre propre ordinateur.
+Cela concerne aussi une adresse http:// vers un site de votre liste [Sites privés](/fr/the-crews-browser/#private-sites), comme un aperçu qu’un autre de vos ordinateurs affiche à `http://macbook:8300/` une fois `macbook` listé.
+Une adresse écrite en chiffres, comme `http://192.168.1.20:8300/`, reste du texte.
 Une longue adresse passe à la ligne dans la carte.
 Une adresse que l’app ne peut pas ouvrir reste du texte, dans la carte et dans son fil, pour ne jamais ressembler à un lien qui ne fait rien.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
@@ -243,6 +264,31 @@ Cliquez ou touchez **Copier**, ou atteignez-le avec Tab et appuyez sur Entrée, 
 Le bouton affiche **Copié** un instant.
 Rien n'est envoyé : vous collez le texte où vous voulez.
 **Copier** fonctionne de la même façon sur votre ordinateur, dans une fenêtre d'un autre ordinateur, sur votre iPhone, iPad et téléphone Android, et sur une carte passée.
+
+## Une carte qui utilise votre caméra ou votre micro {#a-card-that-uses-your-camera-or-microphone}
+
+Certaines cartes utilisent votre caméra ou votre micro, comme un petit jeu qui suit vos mouvements ou un jouet sonore qui vous entend.
+La carte demande d'abord : une ligne au-dessus d'elle dit ce qu'elle veut, avec **Autoriser** et **Pas maintenant**.
+Rien ne s'active tant que vous n'avez pas choisi **Autoriser**, et après **Pas maintenant** la carte ne peut plus demander tant que vous ne l'avez pas rouverte.
+Pendant l'utilisation, la ligne montre ce qui est activé et depuis combien de temps, avec **Arrêter** et, si vous avez plusieurs appareils, un choix de caméra ou de micro.
+Quand la ligne n'est pas visible, la barre du haut l'indique, avec un bouton qui arrête tout.
+
+Tout se coupe quand vous choisissez **Arrêter**, quand vous fermez la carte, la mettez de côté ou passez à une autre, quand vous ouvrez les Réglages, quand la fenêtre est masquée, et quand votre ordinateur se verrouille ou se met en veille.
+Sur votre iPhone, iPad ou téléphone Android, tout se coupe aussi quand vous quittez l'app, verrouillez le téléphone ou recevez un appel téléphonique.
+Sur un téléphone Android en mode silencieux ou vibreur, un appel téléphonique ne coupe tout qu'une fois que vous y répondez.
+Rien ne se réactive tout seul : la fois suivante, la carte demande à nouveau.
+Un appel avec votre second, ou la dictée, prend le micro à la carte, et ensuite la ligne propose de le réactiver.
+
+Miko Crew ne garde ni images ni son d'une carte.
+Une fois que vous avez autorisé l'accès, la carte n'envoie quelque chose que lorsque vous appuyez sur un de ses éléments.
+
+Sur un Mac, macOS demande aussi une fois si Miko Crew peut utiliser la caméra, la première fois que vous choisissez **Autoriser** pour une carte qui en a besoin.
+La même question peut apparaître quand vous autorisez la caméra à un site web dans le [navigateur de l’équipage](/fr/the-crews-browser/).
+Ce oui vaut pour tous les programmes que lance Miko Crew : Miko Crew arrête donc le programme d’un équipier qui ouvre la caméra ou le micro et le nomme dans l’Activité de la tâche.
+Il agit juste après l’ouverture, pas avant, et seulement sur un compte administrateur.
+
+La première fois, votre téléphone demande aussi si Miko Crew peut les utiliser.
+Une carte dans un navigateur et une carte passée ne peuvent utiliser ni l'un ni l'autre.
 
 ## Cartes de fusion {#merge-cards}
 
@@ -275,19 +321,49 @@ Un fichier de la modification vient de la version proposée, et la ligne indique
 Une carte de fusion sur une demande de tirage ouverte par quelqu’un d’autre dit à qui elle est dans sa ligne du haut, par exemple **Demande de tirage de @octo-crew**.
 Tout le reste s’affiche comme pour les vôtres.
 Si son auteur l’a proposée avec la revue minutieuse de Miko Crew, la ligne Revue montre son relevé, que l’app lit dans la description de la demande et ne peut pas confirmer ; la revue de votre propre équipage passe toujours en premier.
+Si son propre Miko Crew a écrit le récit de la demande, il figure aussi sur la carte, replié sous celui de votre équipage, avec le titre **Le récit de @octo-crew**.
+Ce sont ses mots et l’app ne les a pas vérifiés ; les points de risque et la revue de la carte restent ceux de votre équipage.
 Si son relevé couvre déjà la version proposée, **Revoir minutieusement** redemande avant de lancer une autre revue.
 
 **Les boutons.**
 **Fusionner la demande de tirage** la fusionne, **Revoir minutieusement** demande d’abord une revue indépendante, et **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
 Votre travail reste enregistré.
-**Revoir minutieusement** apparaît aussi sur un projet qui fusionne de lui-même quand l’équipier, suivant l’une de vos consignes, vous laisse cette fusion.
+**Revoir minutieusement** apparaît aussi sur un projet qui fusionne de lui-même chaque fois qu’une fusion attend votre clic, par exemple quand l’une de vos consignes vous la laisse ou que Miko Crew ne peut pas déterminer ce que vos consignes en disent.
+Si Miko Crew fusionne ensuite la modification lui-même, les boutons de la carte disparaissent.
 Quand l’hébergeur du projet attend encore la revue d’une personne, le bouton indique **Fusionner une fois approuvée** : votre clic est conservé, la tâche attend les relecteurs qu’il nomme, et la modification est fusionnée dès qu’ils l’approuvent. Si GitHub laisse votre connexion fusionner sans la revue, le bouton reste **Fusionner la demande de tirage**, la ligne **Approbation** indique que votre connexion peut fusionner sans elle, et votre clic fusionne aussitôt.
 Quand les fusions d’un projet demandent une revue, sa demande de tirage s’ouvre en brouillon, et le bouton indique **Envoyer en revue** : votre clic la marque comme prête pour les personnes que la carte nomme, ou la carte indique qui peut l’approuver quand l’hébergeur ne sollicite personne, et la modification est fusionnée une fois approuvée.
+La fusion attend cette approbation même si l’hébergeur du projet n’en exige aucune ; **Fusionner sans approbation**, à côté, fusionne aussitôt, pour qui travaille seul.
 Voir [Votre première tâche](/fr/your-first-task/) pour ce que fait chaque bouton pendant que les vérifications tournent ou après leur échec.
 
 Si la demande de tirage de la tâche existe déjà à l’état de brouillon, **Envoyer en revue uniquement** la marque comme prête sans approuver sa fusion, même si les vérifications ignorent les brouillons.
 Même après un nouveau push, cette demande attend que vous cliquiez pour fusionner sa version actuelle.
 Nommer une personne dans une réponse lui demande une revue, sans marquer le brouillon comme prêt.
+
+## Choisir quelle autorisation donner {#choose-which-yes}
+
+Quand une demande peut être autorisée pour des durées différentes, comme seulement cette fois ou le reste d’une tâche, sa carte a un seul bouton **Autoriser** avec une petite flèche.
+La flèche ouvre un menu des choix, le plus court d’abord, chacun avec ce qu’il couvre et quand il prend fin.
+Ton choix change les mots du bouton et la ligne au-dessus des boutons, et ne lance rien tant que tu n’appuies pas sur le bouton.
+Il vaut sur cette carte seulement, et tes autres fenêtres le montrent aussi.
+Appuie sur Suppr sur la flèche pour revenir au choix avec lequel la carte est arrivée.
+Dans les apps pour iPhone, iPad et Android, chaque choix a son propre bouton.
+
+## Choisir des réglages en approuvant un plan {#choose-settings-as-you-approve-a-plan}
+
+Quand un plan énumère les tâches que son approbation lancera, son bouton principal a une petite flèche à côté de ses mots qui ouvre un menu de réglages pour ces tâches.
+Il commence sur **Réglages habituels** : appuie sur le bouton sans ouvrir le menu et les tâches démarrent comme toujours.
+
+- **Ordinateur** choisit où elles tournent, quand tu as plus d’un ordinateur pour le projet.
+- **Démarrage** les retient jusqu’à l’heure que tu fixes, la prochaine fois que ton horloge l’affiche. Une tâche qui attend aussi un autre travail démarre au plus tard des deux moments.
+- **Modèle** choisit le modèle sur lequel elles tournent.
+- **Priorité** les place avant ou après tes autres tâches.
+- **Fusion** est **Fusionne seul**, une fois les vérifications d’une tâche passées, ou **Demande d’abord**, même là où une de tes règles permettrait la fusion.
+
+Ce que tu choisis s’affiche sur une ligne au-dessus des boutons et ne lance rien tant que tu n’appuies pas sur le bouton.
+Cela ne vaut que pour cette carte, et tes autres fenêtres l’affichent aussi.
+Ce que tu écris pour une tâche l’emporte pour cette tâche.
+Choisis **Réglages habituels**, ou appuie sur Suppr sur la flèche, pour effacer tous tes choix.
+Dans les apps iPhone, iPad et Android, le bouton n’a pas de flèche et approuve avec les réglages habituels.
 
 ## Faire critiquer un plan {#critique-a-plan}
 
@@ -296,13 +372,28 @@ Appuie dessus pour qu’un relecteur indépendant lise le plan avant que tu l’
 Rien n’est approuvé ni fermé.
 La carte quitte ta pile tout de suite et la suivante apparaît ; son fil et le flux disent que la critique a commencé, et la ligne du planificateur dit quel modèle lit le plan.
 La carte revient une fois la critique arrivée et le planificateur y a répondu, ou tout de suite si la critique n’a pas pu se faire ; tu peux quand même l’ouvrir plus tôt depuis la ligne ou la fiche de sa tâche, depuis la recherche de commandes, depuis un téléphone, pendant un appel ou en le demandant au second, et l’approuver.
-Une ligne Critique en bas de la carte, juste au-dessus de ses boutons, dit où en est la critique : elle compte ses remarques selon leur gravité, et le planificateur révise la même carte : il change le plan là où il est d’accord, te demande là où seul ton choix tranche, et replie les remarques dans la carte.
+Le planificateur révise la même carte : il change le plan là où il est d’accord, te demande là où seul ton choix tranche, et replie dans la carte ce qu’il a fait de chaque remarque.
+La carte s’ouvre alors sur ce que la critique a trouvé : combien de problèmes sont graves et combien sont à considérer, chacun en une phrase, et si le plan a été révisé depuis.
+Ce que le relecteur ferait à la place est replié en dessous, et tout reste sur chaque version suivante de la carte jusqu’à ce que tu appuies de nouveau sur Critiquer.
 Une fois le plan changé, le bouton devient **Critiquer à nouveau**.
 Décider automatiquement et le balayage ne l’appuient jamais.
 
-**Critiquer** et **Revoir minutieusement** ont chacun une petite flèche à côté de leurs mots qui choisit le modèle qui fait la revue.
+**Critiquer**, **Conseiller** et **Revoir minutieusement** ont chacun une petite flèche à côté de leurs mots qui choisit le modèle qui fait la revue.
 **Auto**, le réglage par défaut, laisse l’app choisir comme avant ; un niveau ou un modèle que tu choisis s’affiche dans le bouton, comme **Critiquer avec Grok 5 Heavy**, et ne lance rien tant que tu n’appuies pas sur le bouton.
 Choisis de nouveau **Auto**, ou appuie sur Suppr sur la flèche, pour l’effacer.
+
+## Demander conseil sur les constats d’une revue {#get-advice-on-a-reviews-findings}
+
+Quand une revue indépendante a besoin de ton choix, sa carte **Constat de la revue** a un bouton **Conseiller** à gauche de son bouton principal.
+Appuie dessus pour qu’un autre modèle pèse les constats avant que tu répondes : il lit le changement, la carte, tes mots et les rapports, jamais la conversation du relecteur ni celle de qui a construit le changement, et dit pour chaque question si le constat est exact, quelle option il choisirait et s’il en manque une meilleure.
+Rien n’est répondu ni fermé.
+La carte quitte ta pile et revient une fois que le relecteur a répondu au conseil, ou tout de suite si le conseil n’a pas pu se faire ; tu peux l’ouvrir plus tôt des mêmes façons qu’un plan parti pour sa critique.
+Le relecteur révise la même carte : il déplace sa recommandation, ajoute une option ou retire un constat là où il est d’accord et dit pourquoi là où il ne l’est pas.
+La carte s’ouvre alors sur ce qu’a dit le conseiller : s’il est d’accord, quelle option il choisit et pourquoi, et ce que le relecteur a changé.
+Le choix du conseiller est aussi indiqué sur cette option, et ce qu’il a vérifié est replié.
+Si la revue est déjà fermée, la carte montre le conseil tel qu’il a été donné.
+Une fois la carte changée, le bouton devient **Conseiller à nouveau**.
+Décider automatiquement et le balayage ne l’appuient jamais.
 
 ## Ce que vous seul pouvez faire {#things-only-you-can-do}
 

@@ -111,6 +111,14 @@ export const SECRETS_CHECK_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   allowedByTask:
     "This run passed every check, and the captain pressed Allow for this task for every secret it names: inject runs it without a card, where it is. That allowance is the captain's yes to using these keys and spending on them inside this task; a send, deploy, publish, real data or anything others can see still needs its own consent.",
+  /**
+   * Instead of `decision.allow` when its project's yes covers one of the
+   * run's secrets and yeses cover the rest (docs/secrets.md, "For this
+   * project"): the same yes as the setting's, inside this project.
+   */
+  // i18n-exempt: served to the asking agent, which reads English
+  allowedByProject:
+    "This run passed every check, and the captain's yes to this project covers it: inject runs it without a card, where it is. That is the captain's yes to using these keys and spending on them in this project; a send, deploy, publish, real data or anything others can see still needs its own consent.",
   /** Beside an inject that answered unavailable because no allow can be carried out here. */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so this run cannot be allowed. ${REPORT_IT}`,
@@ -237,7 +245,7 @@ export const SECRETS_COPY_WORDS = {
     "Only the search path, home folder, user name, language, time zone, temporary folder, terminal and the app's git folder reach the run, with Windows' own folders on a Windows PC; your shell's other variables never do.",
   // i18n-exempt: served to the asking agent, which reads English
   firstInPlace:
-    "If the captain presses Allow for this task on its card, this run and the task's later runs with these secrets, of any program, start where they are, beside their files.",
+    "If the captain presses Allow for this task or Allow for this project on its card, this run and the later runs that yes covers, of any program, start where they are, beside their files.",
 } as const;
 
 export function checkWords(check: UseCheck): string {
@@ -247,7 +255,9 @@ export function checkWords(check: UseCheck): string {
       ? SECRETS_CHECK_WORDS.allowedBySetting
       : check.allowedBy === "task"
         ? SECRETS_CHECK_WORDS.allowedByTask
-        : SECRETS_CHECK_WORDS.decision[check.decision];
+        : check.allowedBy === "project"
+          ? SECRETS_CHECK_WORDS.allowedByProject
+          : SECRETS_CHECK_WORDS.decision[check.decision];
   if (check.decision === "never") return words;
   return [
     words,
@@ -280,6 +290,9 @@ export const SECRETS_FAILURE_WORDS = {
   signal: (signal: string) =>
     `A signal, ${signal}, stopped the program, so it may have done part of its work.`,
   // i18n-exempt: served to the asking agent, which reads English
+  libraryNotLoaded:
+    "A signal, SIGABRT, stopped the program, so it may have done part of its work. Its error output holds the system loader's line for a library it could not load: check that the libraries it needs are there. A program can print that line itself, so the use stays unknown.",
+  // i18n-exempt: served to the asking agent, which reads English
   "task-command":
     "Its error output holds the lines one of Miko Crew's own task commands prints when it has no channel to its task: the run called one, and it never reaches its task from a protected run. Run that command from your own shell instead, before or after the protected run.",
   // i18n-exempt: served to the asking agent, which reads English
@@ -301,8 +314,9 @@ export const SECRETS_FAILURE_WORDS = {
 
 /** What a failed run's reason says, or what its exit code usually means; nothing otherwise. */
 export function failureWords(
-  receipt: Pick<UseReceipt, "exitCode" | "failure">,
+  receipt: Pick<UseReceipt, "exitCode" | "failure" | "libraryNotLoaded">,
 ): string | undefined {
+  if (receipt.libraryNotLoaded) return SECRETS_FAILURE_WORDS.libraryNotLoaded;
   const failure: UseFailure | undefined = receipt.failure;
   if (!failure) {
     if (receipt.exitCode === 126) return SECRETS_FAILURE_WORDS.exit126;
@@ -326,9 +340,11 @@ export function failureWords(
 /** What a receipt says beside its state; nothing when the state says it all. */
 export function receiptWords(receipt: InjectAnswer | UseReceipt): string | undefined {
   const said = stateWords(receipt);
-  const setting =
-    "allowedBy" in receipt && receipt.allowedBy === "setting" ? SECRETS_SETTING_WORDS : undefined;
-  return setting ? [setting, said].filter((part) => part !== undefined).join(" ") : said;
+  const by = "allowedBy" in receipt && receipt.allowedBy;
+  if (!by) return said;
+  return [by === "setting" ? SECRETS_SETTING_WORDS : SECRETS_PROJECT_WORDS, said]
+    .filter((part) => part !== undefined)
+    .join(" ");
 }
 
 /**
@@ -338,6 +354,11 @@ export function receiptWords(receipt: InjectAnswer | UseReceipt): string | undef
 // i18n-exempt: served to the asking agent, which reads English
 const SECRETS_SETTING_WORDS =
   "It ran with no card: the captain set every secret it names to Always allowed. That setting covers using these keys and spending on them, never a send, deploy, publish, real data or anything others can see.";
+
+/** Beside an inject that ran with no card under its project's yes (docs/secrets.md, "For this project"). */
+// i18n-exempt: served to the asking agent, which reads English
+const SECRETS_PROJECT_WORDS =
+  "It ran with no card: the captain's yes to this project covers it. That yes covers using these keys and spending on them in this project, never a send, deploy, publish, real data or anything others can see.";
 
 function stateWords(receipt: InjectAnswer | UseReceipt): string | undefined {
   const failed = failureWords(receipt);
@@ -383,14 +404,18 @@ export const SECRET_ASK_WORDS = {
 export const SECRET_GIVE_COMMAND_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   waiting:
-    "Miko Crew's own card asks the captain to allow it. End the turn: whether the connection got it reaches this task once through its inbox. You never receive the value.",
+    "Miko Crew's own card asks the captain to allow it. End the turn: whether it was given reaches this task once through its inbox. You never receive the value.",
   // i18n-exempt: served to the asking agent, which reads English
   waitingFirstMate:
-    "Miko Crew's own card asks the captain to allow it; emit none. You hear once whether the connection got it, never the value.",
+    "Miko Crew's own card asks the captain to allow it; emit none. You hear once whether it was given, never the value.",
   /** A computer that runs work whose app or home carries no give (no `secret-gives-elsewhere`). */
   // i18n-exempt: served to the asking agent, which reads English
   notHere:
     "Giving a kept secret to a connection is not offered from this computer: a Miko Crew here or on the computer that keeps Secrets is on an older version. Nothing was asked. Name the secret, the connection and the variable in your report so the first mate can ask.",
+  /** A home that hands secrets to program connections alone (no `secret-give-places`). */
+  // i18n-exempt: served to the asking agent, which reads English
+  placesNotThere:
+    "The computer that keeps Secrets is on an older version that gives a secret only to a connection that runs a program. Nothing was asked. Say in your report that the captain must update it before a key can go to that place.",
   // i18n-exempt: served to the asking agent, which reads English
   refused: {
     secret: `That reference names no secret the captain added. Run \`${SECRETS_COMMAND}\` to list them, then ask with a new id.`,
@@ -404,6 +429,8 @@ export const SECRET_GIVE_COMMAND_WORDS = {
       "The organization's policy does not allow that program, so nothing was asked. Name one it allows with a new id, or say so in your report.",
     name: "The new connection cannot take that name, which is in use or kept by the app. Choose another, or leave runs off to give the secret to the connection that has it, then ask with a new id.",
     runs: "That program line cannot take a key, so nothing was asked. For a new connection, runs is its program and arguments on one line that no shell reads, with no NAME=value word but PATH: the secret goes in by its variable. A saved connection's line still holds a value beside its program, which moves to Secrets once Secrets is unlocked. Then ask with a new id.",
+    // The place's own words say what it takes; these stand only when it gives none.
+    place: "That place takes no key as asked, so nothing was asked. Name another with a new id.",
     never:
       "A saved decision never gives this secret, so nothing was asked. Say so in your report when the work needs it.",
     id: "This id was already used for another give. Ask with a new id.",

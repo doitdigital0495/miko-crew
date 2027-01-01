@@ -57,6 +57,10 @@ export function assertPhoneReaderShapes(contract: ReaderContract): void {
     requireRows(`miko:tasks:delta links ${side}`, delta?.properties?.links?.properties?.[side], { fromId: "string", toId: "string", type: "string" });
   }
   requireRows("miko:tasks:search", contract.requests["miko:tasks:search"]?.response, task);
+  const asks = contract.requests["miko:tasks:asks"]?.response;
+  requireFields("miko:tasks:asks", asks, { seq: "number", asks: "array", tasks: "array", releases: "object" });
+  requireRows("miko:tasks:asks asks", asks?.properties?.asks, { id: "string", at: "number", words: "string", taskIds: "array" });
+  requireRows("miko:tasks:asks tasks", asks?.properties?.tasks, task);
   const detail = contract.requests["miko:tasks:detail"]?.response;
   requireFields("miko:tasks:detail", detail, task);
   requireRows("task events", detail?.properties?.events, { id: "number", at: "number", actor: "string", kind: "string", text: "string" });

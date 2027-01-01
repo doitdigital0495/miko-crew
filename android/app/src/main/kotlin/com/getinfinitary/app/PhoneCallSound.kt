@@ -23,6 +23,8 @@ import android.os.SystemClock
 import com.getinfinitary.kit.PhoneCallAudio
 import com.getinfinitary.kit.PhoneCallOpening
 import com.getinfinitary.kit.PhoneCallOutput
+import com.getinfinitary.kit.PhoneCallPlayback
+import com.getinfinitary.kit.PhoneCallPlayed
 import com.getinfinitary.kit.PhoneCallTrack
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneError
@@ -44,14 +46,15 @@ class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) :
     private val main = Handler(Looper.getMainLooper())
     /** The call's sound from the moment it starts to open, so `stop` reaches one that is still opening. */
     private var open: OpenSound? = null
-    /** When what has been queued so far has played out, on the clock that runs since the phone started. */
-    private var playedOutAt = 0L
+    /** What has been queued so far, on the clock that runs since the phone started. */
+    private val playback = PhoneCallPlayback()
 
     override suspend fun allowed(): Boolean = ask()
 
     override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
         val sound = OpenSound(app, main, hear, lost, played)
         open = sound
+        PageSound.watching = true
         try { withContext(opener) { sound.open() } } catch (error: Throwable) {
             // A cancelled wait too: the microphone may have opened by then.
             if (open === sound) stop()
@@ -59,23 +62,25 @@ class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) :
         }
     }
 
-    override fun play(pcm: ByteArray) {
-        val length = pcm.size / 2 * 1000L / PhoneContract.callAudioOutRate
-        playedOutAt = maxOf(playedOutAt, SystemClock.elapsedRealtime()) + length
+    override fun play(pcm: ByteArray, reply: String?) {
+        playback.play(pcm, reply, SystemClock.elapsedRealtime())
         open?.play(pcm)
     }
 
-    override fun cut() { playedOutAt = 0; open?.cut() }
+    override fun played(reply: String): PhoneCallPlayed? = playback.played(reply, SystemClock.elapsedRealtime())
+
+    override fun cut() { playback.cut(SystemClock.elapsedRealtime()); open?.cut() }
 
     override fun stop() {
-        playedOutAt = 0
+        playback.clear()
         val sound = open ?: return
         open = null
+        PageSound.watching = false
         sound.silence()
         opener.executor.execute(sound::close)
     }
 
-    override val speaking: Boolean get() = SystemClock.elapsedRealtime() < playedOutAt
+    override val speaking: Boolean get() = playback.speaking(SystemClock.elapsedRealtime())
     override val level: Double get() = open?.level ?: 0.0
 
     private companion object {
@@ -126,11 +131,18 @@ private class OpenSound(
     /** The Bluetooth headset whose voice link `routeByLink` last asked for, by its id. */
     private var linked: Int? = null
 
-    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(VOICE)
-        .setOnAudioFocusChangeListener({ change ->
-            // A phone call or another app took the sound.
-            if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) gone()
-        }, main).build()
+    private val focusHeard: AudioManager.OnAudioFocusChangeListener = AudioManager.OnAudioFocusChangeListener { change ->
+        if (change != AudioManager.AUDIOFOCUS_LOSS && change != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) return@OnAudioFocusChangeListener
+        // A card's page never ends the call: it plays on more quietly while the call has the sound back, which Android
+        // refuses while the phone rings.
+        if (!over && PageSound.tookIt() && manager.requestAudioFocus(focus(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
+            return@OnAudioFocusChangeListener
+        // A phone call or another app took the sound.
+        gone()
+    }
+    private val focus = focus(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+    /** Android knows a request by its listener, so each of the call's takes the place of the one before. */
+    private fun focus(gain: Int): AudioFocusRequest = AudioFocusRequest.Builder(gain).setAudioAttributes(VOICE).setOnAudioFocusChangeListener(focusHeard, main).build()
     private val devices = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>) = route()
         override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) = route()

@@ -23,8 +23,7 @@ Cuando Google Chrome o Microsoft Edge está instalado en esa computadora, el nav
 Google rechaza el inicio de sesión en un navegador integrado en una app, así que iniciar sesión en Google en el navegador de una tarea necesita Google Chrome en esa computadora; sin él, la línea bajo el campo de dirección lo dice.
 En una computadora que administra tu organización, su administrador puede exigir Chrome o Edge: entonces cada navegador empieza con un perfil nuevo bajo la política de navegador de la organización y, si ninguno se puede usar, el navegador no se abre, y el tripulante y la pestaña Navegador dicen por qué.
 Su ventana sigue minimizada, y las fotos que el tripulante toma de la página nunca la traen a tu pantalla.
-Puede aparecer un instante cuando un sitio abre una segunda página, y en Linux también cuando se abre el navegador.
-En Linux, un clic en la página también puede traerla al frente y darle el teclado, y entonces Miko Crew le pide a Chrome que la vuelva a minimizar.
+Puede aparecer un instante cuando un sitio abre una segunda página; en Linux, Chrome y Edge funcionan sin ventana, así que no aparece nada.
 Nada de lo que pide una página se abre por sí solo en tu propio navegador ni en otra app.
 Un inicio de sesión que intenta llegar a una app de tu computadora, como un autenticador, se rechaza mientras conduce el tripulante.
 Mientras tienes el control, la línea sobre la página te pregunta primero, o dice que la página intentó abrir otra app.
@@ -37,6 +36,7 @@ El navegador de un tripulante puede abrir:
 
 Mientras el tripulante lo maneja, el navegador rechaza una página que pide tu cámara, tu micrófono, tu portapapeles o tus notificaciones.
 A un sitio que pide una llave de acceso se le dice que no hay ninguna, así que ofrece otra forma, como una contraseña o un código.
+En Linux esto también vale mientras tienes el control, así que un sitio en el que inicias sesión con una llave de seguridad necesita allí su otra forma.
 Cuando una página necesita un inicio de sesión, un código o un pago, el tripulante te pregunta ([más abajo](#when-a-page-needs-you)).
 
 El navegador se detiene cuando el tripulante lo cierra, cuando presionas **Detener el navegador**, cuando se cierra su tarea, tras 30 minutos sin uso mientras nadie lo mira, o cuando se cierra Miko Crew.
@@ -138,7 +138,8 @@ La tarjeta desaparece, el tripulante continúa, y las palabras que hayas dejado 
 
 Cuando un tripulante te pide que inicies sesión o que crees una cuenta, aquello en lo que inicias sesión se queda en el propio perfil de navegador de esa computadora.
 Cubre todo el sitio, así que un inicio de sesión hecho en la página de inicio de sesión aparte de example.com también sirve para sus otras páginas, como developer.example.com.
-Cuando presionas **Devolver el control**, una pregunta sobre la página te pide qué pueden hacer las tareas posteriores, como «Tu sesión de example.com se queda en esta computadora. Tareas posteriores:»:
+En una página local, como localhost:5173, un inicio de sesión guardado solo funciona en el puerto exacto para el que lo guardaste, así que una app local que cambia de puerto necesita un nuevo inicio de sesión.
+Cuando presionas **Devolver el control**, una pregunta sobre la página te pide qué pueden hacer las tareas posteriores, como «Tu inicio de sesión en example.com se queda en esta computadora. Tareas posteriores:»:
 
 - **Usarla sin preguntar** va primero y está elegida para un sitio nuevo.
   Una tarea posterior abre el sitio con la sesión iniciada, sin tarjeta, y su Actividad lo dice cada vez.
@@ -150,7 +151,7 @@ Una regla se aplica a las tareas de todos los proyectos en esa computadora.
 Un navegador que usa un sitio con sesión iniciada solo abre ese sitio y las páginas de inicio de sesión por las que pasó; cualquier otro sitio se abre sin sesión iniciada.
 Una tarea conserva los sitios con sesión iniciada que puede usar cuando su navegador se detiene solo o la app se reinicia, hasta que presionas **Detener el navegador** o la tarea se cierra.
 Cuando inicias sesión por cualquier otro motivo, como después de presionar **Tomar el control** por tu cuenta, el inicio de sesión suele durar solo hasta que ese navegador se detiene.
-La línea debajo de la página dice cuál es el caso, como «temporal · conserva aquello en lo que iniciaste sesión hasta que se detiene».
+La línea debajo de la página dice cuál es el caso, como «temporal conserva aquello en lo que iniciaste sesión hasta que se detiene».
 
 Cada computadora conserva sus propios inicios de sesión, y ninguno se copia a otra computadora ni a un archivo.
 Se quedan en el perfil de navegador de esa computadora, no en el almacenamiento protegido, así que están tan seguros como el inicio de sesión y el disco de esa misma computadora.
@@ -194,6 +195,7 @@ La lista está en **Sitios privados**, en Configuración → **Integraciones**, 
 
 Un sitio de la lista se abre por https o http, desde cualquier página, como en un navegador normal.
 Nunca alcanza un programa que solo escucha dentro de la propia computadora.
+Un enlace a un sitio de la lista en una tarjeta o en su hilo también se abre en tu navegador predeterminado, por https o http ([Enlaces en una tarjeta](/es/cards-and-decisions/#links-in-a-card)).
 
 ## Las compras y las reservas son tuyas {#purchases-and-bookings-are-yours}
 
@@ -227,3 +229,23 @@ Lo miras y tomas el control desde cualquier ventana, como harías con un navegad
 Esa computadora conserva sus propios sitios con sesión iniciada, y la lista de [sitios privados](#private-sites) también se aplica ahí.
 Una página ahí que pide un archivo mientras tienes el control espera al tripulante, ya que el selector de archivos de Miko Crew no puede alcanzar esa computadora.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
+
+## Desde tu teléfono o tableta {#from-your-phone-or-tablet}
+
+Las apps de Miko Crew para iPhone, iPad y Android también muestran el navegador de una tarea, así que puedes iniciar sesión en un sitio con solo tu teléfono a mano.
+Presiona el botón de una tarjeta que te pide ayuda, como «Abrir el navegador e iniciar sesión», o **Abrir navegador** en una tarjeta, o elige **Navegador** en el registro de la tarea.
+
+Cada vez que tomas el control, tu teléfono te pide antes Face ID, tu huella o tu código.
+Si tomaste el control en otra pantalla, tu teléfono muestra la página y te lo pide una vez antes de que puedas usarla ahí.
+Después la página se adapta a tu teléfono:
+
+- toca para presionar, arrastra con un dedo para desplazarte y pellizca para ampliar la imagen;
+- toca un campo para escribir, con el teclado y las contraseñas guardadas de tu teléfono;
+- mantén un dedo sobre la página para copiar y pegar.
+
+**Devolver el control** pregunta qué pueden hacer las tareas posteriores, como en tu computadora, y el tripulante continúa.
+
+Si sales de la app, conservas el control, y cualquiera de tus ventanas puede devolverlo.
+El selector de apps no muestra la página, y tu teléfono no guarda las imágenes de la página ni lo que escribes.
+Para usar una llave de acceso o darle un archivo a la página, toma el control desde una computadora.
+Si un sitio también permite iniciar sesión con un código corto, el tripulante puede ofrecértelo en su tarjeta.

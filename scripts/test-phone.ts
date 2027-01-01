@@ -16,21 +16,24 @@ import { libraryPhotoAdded, photosOpened } from "../tests/helpers/phonePhotos.ts
 import { changePhoneTextSize, hardwareKeyboardArguments, observePhoneKeyboard, type PhoneChord, type PhoneDisplayReport, type PhoneTextSize, phoneApplicationPid, phoneDisplayDeadline, phoneTouchDeadline, withPhoneHardwareKeyboard } from "../tests/helpers/phoneKeyboard.ts";
 import { removeScratchDirs, scratchDir } from "../tests/helpers/scratchDirs.ts";
 import { ciModeRefusal } from "./checks-mode.ts";
+import { completeMigrationOrder } from "./migration-list.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { takeHeavyRunPlace } from "./heavy-run-place.ts";
 import { startPhoneActivity } from "./phone-activity.ts";
-import { keepPhonePasses, phonePassesLeft, readPhonePasses, readPhonePlan } from "./phone-test-plan.ts";
+import { keepPhonePasses, phoneAttemptWork, readPhonePasses, readPhonePlan } from "./phone-test-plan.ts";
 import { finishPhoneCheck, joinPhoneObserver, keepPhoneDiagnostic, runEveryCheck } from "./phone-checks.ts";
 import { keepPhoneFailureLogs, runPhoneLog } from "./phone-failure-logs.ts";
 import { GATE_SIMULATOR, removePhoneLeftovers, SCRATCH_PREFIX } from "./phone-leftovers.ts";
 import { buildPhoneHinge, type PhoneHinge, type PhoneKey, type PhoneTurn, pressPhoneKey, setPhoneHinge, turnPhone } from "./phone-hinge.ts";
 import { phoneRecording } from "./phone-recording.ts";
+import { nearLimitLines } from "./near-limit.ts";
+import { writePhoneFiles } from "./phone-files.ts";
 import { phoneBuildArguments, phoneGateEnvs, phonePackageResolveArguments, readPhoneBuildIdentity, swiftPackageResolveArguments, useSharedPhoneBuild } from "./phone-build.ts";
 import { checkPhoneBundleLoads } from "./phone-bundle-loads.ts";
 import { endPhoneHang, PHONE_COMMAND_BUDGET_MS, PHONE_WRAP_UP_BUDGET_MS, PhoneDeadlinePassed, phoneCommandBudget, phoneCommandName, phoneMacPace, phonePartBudget, withinPhoneDeadline } from "./phone-deadlines.ts";
 import { startPhoneGuestObserver } from "./phone-guest-observer.ts";
 import { buildPhoneFaceId, PHONE_BOOT_BUDGET_MS, PHONE_FACE_ID_BUDGET_MS, PHONE_PREWARM_BUDGET_MS, phoneFaceIdStarted, phonePrewarmFinished, phoneSharedCacheFolder, phoneSimulator, phoneSimulatorBooted, phoneSimulatorInEnglish, phoneXcode, removeEmptyPhoneSharedCache } from "./phone-simulator.ts";
-import { devicePartNames, PHONE_APP, PHONE_STORE_TEST, devicePhotos, endPhoneGate, phoneSimulatorSkip, firstPhoneLanes, macTestFilter, packageTestFilter, packageTestsStarted, partHinge, PHONE_DEVICES, PHONE_PARTS, partOnMac, partPlanEdits, partPlanPath, type PhoneWork, phoneWork, phoneWorkPast, runSideBySide, type PhoneDevice, type PhoneJob, type PhonePassEnd, phonePassName, phoneCasesEnded, phoneSelectedCases, phoneSelectionRunsJourney, phoneTestSelection, phoneTestsStarted, phoneAnimationWaits, phoneExecutionArguments, phoneLanePlan, phoneLanes, phonePasses, phoneStopsEarly, PHONE_PART_TIMES, partTimes, runDeviceLanes } from "./phone-test-plan.ts";
+import { devicePartNames, PHONE_APP, PHONE_STORE_TEST, devicePhotos, endPhoneGate, phoneSimulatorSkip, firstPhoneLanes, macTestFilter, packageTestFilter, packageTestsRunning, packageTestsStarted, partHinge, PHONE_DEVICES, PHONE_PARTS, partOnMac, partPlanEdits, partPlanPath, type PhoneWork, phoneWork, phoneWorkPast, runSideBySide, type PhoneDevice, type PhoneJob, type PhonePassEnd, phonePassName, phoneCasesEnded, phoneSelectedCases, phoneSelectionRunsJourney, phoneTestSelection, phoneTestsStarted, phoneAnimationWaits, phoneExecutionArguments, phoneLimitUses, phoneLanePlan, phoneLanes, phonePasses, phoneStopsEarly, PHONE_PART_TIMES, partTimes, runDeviceLanes } from "./phone-test-plan.ts";
 
 // INF-800: with CI mode on, the phone check runs only through CI (docs/testing.md).
 const refusal = ciModeRefusal("phone");
@@ -175,21 +178,25 @@ const jobs: PhoneJob[] = storeSizes ? devices.map((device) => ({ device, part: "
 // devices run would pass having checked nothing.
 if (!jobs.length) throw new Error(devices.map((device) => `None of the named parts runs on the ${device}; the parts that do: ${devicePartNames(device).join(" ")}`).join(". "));
 const simulators = Number(values.simulators);
-// INF-4496's fix 2: a rerun of a failed job runs only what its run's earlier attempts did not pass, at the same version.
+// INF-4496's fix 2: a rerun of a failed job runs only what its run's earlier attempts did not pass, at the same version,
+// the Swift package tests included (`phoneAttemptWork`).
 const earlierPasses = values.passes ? readPhonePasses(values.passes) : [];
-const left = phonePassesLeft(jobs, earlierPasses);
+const { left, packageTests: runsPackageTests } = phoneAttemptWork(jobs, earlierPasses, !packageTests && !onePartOnly && !values["skip-package-tests"]);
 if (earlierPasses.length) console.log(`Passed in an earlier attempt of this run, not run again: ${jobs.filter((job) => !left.includes(job)).map(phonePassName).join(", ") || "none"}`);
-if (!left.length) {
+if (!left.length && !runsPackageTests) {
   console.log("Every pass of this gate passed in an earlier attempt of this run, at this version");
   process.exit(0);
 }
+if (!left.length) console.log("Every pass of this gate passed in an earlier attempt of this run; only the Swift package tests run again");
 // INF-4326: a part on the Mac takes no lane; the plan's queues index the device jobs alone, as `runDeviceLanes` gets them.
 const recordedTimes = partTimes(readFileSync(join(REPO_ROOT, PHONE_PART_TIMES), "utf8"));
 const lanePlan = phoneLanePlan(left.filter((job) => !partOnMac(job.part)), simulators, recordedTimes);
 mkdirSync(evidence, { recursive: true });
 // INF-1541 piece 4 and INF-1664: a local gate waits in its computer's load line, never for a quieter
 // Mac; its parts ride the gate's place. CI's job, and a shell with no line, start at once (INF-2137).
-const runPlace = onePartOnly ? { close() {} } : await takeHeavyRunPlace("phone", { simulators: packageTests ? 1 : Math.min(simulators, lanePlan.lanes.length) });
+const runPlace = onePartOnly ? { close() {} } : await takeHeavyRunPlace("phone", { simulators: packageTests || !left.length ? 1 : Math.min(simulators, lanePlan.lanes.length) });
+// Every pass the gate starts reads the one checkout, so the gate writes a missing phone file before the first of them.
+if (!onePartOnly) writePhoneFiles(REPO_ROOT, "inherit", { unlessWhole: true });
 // Capture the account home before the disposable app/test HOME replaces it.
 const invokingHome = userInfo().homedir;
 const root = scratchDir(SCRATCH_PREFIX);
@@ -209,6 +216,7 @@ process.env.INFINITARY_GITHUB_API_URL = "http://127.0.0.1:9";
 startPhoneLoadClock(macPace);
 if (macPace !== 1 && !onePartOnly)
   console.log(`This Mac's pace is ${macPace} (PHONE_MAC_PACE): each deadline below waits ${macPace} times its minutes on the phone Macs.`);
+completeMigrationOrder(REPO_ROOT);
 const runner = await openModuleRunner();
 const core = await runner.import<typeof import("../src/core/hostEnv")>(join(REPO_ROOT, "src/core/hostEnv.ts"));
 const { env, packageFetch } = phoneGateEnvs(core, home);
@@ -233,7 +241,12 @@ const run = async (command: string, args: string[], cleanup = false, onLine?: (l
   extraEnv: Record<string, string> = {}, budget = phoneCommandBudget(command, args),
   wrapUp?: { after: Promise<unknown>; budget: number }) => {
   if (interrupted && !cleaningUp && !cleanup) throw new Error("The native gate was interrupted");
-  const child = spawn(command, args, { cwd: REPO_ROOT, env: { ...env, ...extraEnv }, stdio: ["ignore", "pipe", "pipe"] });
+  const name = phoneCommandName(command, args);
+  const testing = name === "swift test";
+  // `swift test` holds what it prints in 64 KB blocks when it prints to a pipe, so one ended at its deadline lost every
+  // line after its last full block, the names of the tests that hung among them (run 52509903587).
+  const child = spawn(command, args, { cwd: REPO_ROOT, env: { ...env, ...(testing ? { NSUnbufferedIO: "YES" } : {}), ...extraEnv },
+    stdio: ["ignore", "pipe", "pipe"] });
   children.add(child);
   const end = () => child.kill("SIGTERM");
   stop?.addEventListener("abort", end, { once: true });
@@ -248,10 +261,9 @@ const run = async (command: string, args: string[], cleanup = false, onLine?: (l
   const closed = new Promise<number | null>((resolveExit, reject) => {
     child.once("error", reject); child.once("close", resolveExit);
   }).finally(() => { children.delete(child); stop?.removeEventListener("abort", end); for (const reader of readers) reader.close(); });
-  const name = phoneCommandName(command, args);
   let late: PhoneDeadlinePassed | undefined;
   const status = await withinPhoneDeadline(name, budget, closed, () => endPhoneHang({ name, pid: child.pid, evidence, env,
-    simulator: args.find((arg) => ownedSimulators.has(arg)) ?? simulator }), wrapUp).catch((error: Error) => {
+    running: testing ? packageTestsRunning(output) : undefined, simulator: args.find((arg) => ownedSimulators.has(arg)) ?? simulator }), wrapUp).catch((error: Error) => {
     if (!(error instanceof PhoneDeadlinePassed)) throw error;
     late = error;
     return null;
@@ -385,7 +397,8 @@ const recording = {
   // INF-5183: a part presses a key once, as an attached keyboard does, and the answer names where the simulator sent
   // it: the app's own process, or nowhere. The keyboard is attached for the press alone, as XCTest's own is for its
   // key, so the simulator ends detached and still shows its own keyboard for the next field. The fold part needs it on
-  // the open Duo; a part marked `keys` needs it for a key XCTest's typist sends no event for, such as Escape.
+  // the open Duo; a part marked `keys` needs it for a key XCTest's typist sends no event for, such as Escape, and for
+  // the keys an open UIKit menu takes.
   ...(values["key-helper"] ? {
     key: async (key: PhoneKey) => {
       if (!simulator || !keyboard) throw new Error("No owned simulator keyboard observer exists");
@@ -468,12 +481,13 @@ const recording = {
   // INF-1109's phone approvals: the owned simulator's Face ID, through its own enrollment and match signals.
   // A face stays in view while the system's prompt looks for it, so the match signal repeats until the
   // journey looks away; one signal sent before the prompt opens would be a face the prompt never saw.
-  biometry: async (step: "enroll" | "face-in-view" | "face-away") => {
+  biometry: async (step: "enroll" | "face-in-view" | "face-unknown" | "face-away") => {
     if (!simulator) throw new Error("No owned simulator exists");
     const owned = simulator;
     if (step === "enroll") {
-      await run("xcrun", ["simctl", "spawn", owned, "notifyutil", "-s", "com.apple.BiometricKit.enrollmentChanged", "1"]);
-      await run("xcrun", ["simctl", "spawn", owned, "notifyutil", "-p", "com.apple.BiometricKit.enrollmentChanged"]);
+      await faceEnrolled(owned, true);
+    } else if (step === "face-unknown") {
+      await run("xcrun", ["simctl", "spawn", owned, "notifyutil", "-p", "com.apple.BiometricKit_Sim.pearl.nomatch"]);
     } else if (step === "face-in-view") {
       if (faceInView) return;
       let looking = true;
@@ -493,6 +507,10 @@ const recording = {
   },
 };
 let faceInView: { stop(): Promise<void> } | undefined;
+const faceEnrolled = async (owned: string, enrolled: boolean) => {
+  await run("xcrun", ["simctl", "spawn", owned, "notifyutil", "-s", "com.apple.BiometricKit.enrollmentChanged", enrolled ? "1" : "0"]);
+  await run("xcrun", ["simctl", "spawn", owned, "notifyutil", "-p", "com.apple.BiometricKit.enrollmentChanged"]);
+};
 let fixture: Awaited<ReturnType<typeof import("../tests/helpers/phoneHome").startPhoneHome>> | undefined;
 // INF-2125 piece 3: the Swift packages' fetched repositories, which the package tests and Xcode share. CI keeps
 // them outside the gate's scratch folder, restored from the nightly check of main; otherwise they stay in it.
@@ -573,8 +591,8 @@ const installedApps = async (owned: string): Promise<Record<string, unknown>> =>
   return JSON.parse(await run("plutil", ["-convert", "json", "-o", "-", listed]));
 };
 // Every part starts from a clean app on the device: the previous part's app and test runner, Keychain,
-// permission answers, appearance, type size and hardware keyboard are gone, as on a new simulator, and its Face ID
-// interface runs.
+// permission answers, appearance, type size, hardware keyboard and enrolled face are gone, as on a new simulator, and its
+// Face ID interface runs.
 const readyForPart = async (lane: Lane, name: string) => {
   const { owned, device } = lane;
   const state = await simulatorState(owned);
@@ -596,6 +614,8 @@ const readyForPart = async (lane: Lane, name: string) => {
   await run("xcrun", ["simctl", "ui", owned, "appearance", "light"]);
   await run("xcrun", ["simctl", "ui", owned, "content_size", "large"]);
   await run("xcrun", hardwareKeyboardArguments(owned, false));
+  // A face an earlier part enrolled makes iOS ask with Face ID, which has no Cancel, where a part expects the passcode.
+  await faceEnrolled(owned, false);
   // Apple's own pictures show this status bar; a store picture shows no simulator's clock or carrier.
   if (storeSizes) await run("xcrun", ["simctl", "status_bar", owned, "override", "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active",
     "--wifiBars", "3", "--cellularMode", "active", "--cellularBars", "4", "--batteryState", "charged", "--batteryLevel", "100"]);
@@ -779,7 +799,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   for (const line of past) console.log(`::warning title=Phone part work::${line}`);
   if (!past.length) console.log("Every part's work stayed within its recorded amount");
   // A rerun of this job skips what passed here (INF-4496's fix 2).
-  if (values.passes) keepPhonePasses(values.passes, earlierPasses, left, outcomes);
+  if (values.passes) keepPhonePasses(values.passes, earlierPasses, left, outcomes, runsPackageTests && !failures.length);
   // A full gate keeps its part times and work; any failed part fails it.
   endPhoneGate(left, outcomes, evidence);
 };
@@ -802,9 +822,11 @@ const onePart = async () => {
   keyboard = await observePhoneKeyboard({ simulator: owned, env, evidence, children });
   const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(join(REPO_ROOT, "tests/helpers/phoneHome.ts"));
   await demo.prepare();
-  // INF-3563: only the part that reads the phone's Settings pages starts its computer with accounts, projects,
-  // recorded usage and automations; every other part's computer stays as it was.
-  fixture = await startPhoneHome(root, recording, { settings: values.part![0] === "settings-pages", call: values.part![0] === "call",
+  // INF-3563: only the parts that read the phone's Settings pages, and the one whose card offers a new version of a
+  // shared runbook, start their computer with accounts, projects, recorded usage, automations and Community's list;
+  // every other part's computer stays as it was.
+  fixture = await startPhoneHome(root, recording, { settings: values.part![0]!.startsWith("settings-") || values.part![0] === "cards-new-version", call: ["call", "cards-capture"].includes(values.part![0]!),
+    browser: values.part![0] === "browser",
     launch: values.test?.includes(PHONE_STORE_TEST) });
   writeFileSync(join(evidence, "published-client.json"), JSON.stringify(await fixture.checkPublishedClient(), null, 2));
   const destination = ["-parallel-testing-enabled", "NO", "-destination", `platform=iOS Simulator,id=${owned}`,
@@ -929,6 +951,11 @@ const onePart = async () => {
   // INF-2625: a test XCTest no longer finds passes silently; the part's own journey test must have started.
   if (!only && !phoneTestsStarted(values.part![0]!, output, values.test, values["tool-test"]))
     throw new Error(`The ${values.part![0]} part never started its journey test${values["tool-test"] ? " or an edited tool test it runs" : ""}: XCTest did not find it in the built tests`);
+  // INF-19681: only a branch's own request fails here (phone.yml). The release and main's runs hold many changes, so
+  // they only name the part. A graded run keeps Xcode's own allowances, not this limit.
+  const near = GRADES_BUDGETS ? [] : nearLimitLines(phoneLimitUses(values.part![0]!, output, partBudget / 1000));
+  if (near.length && process.env.INFINITARY_PHONE_NEAR_LIMIT === "1") throw new Error(near.join("\n"));
+  for (const line of near) console.log(line);
 };
 // INF-4326 (INF-4241's speed-ups): a part on the Mac itself, beside the simulated devices: its own disposable home, and
 // its tests from the phone's package, built by the gate's package tests, on the real timers. Its phone identity is kept
@@ -966,7 +993,7 @@ try {
     if (!packageTestsStarted(packageTests, output)) throw new Error(`swift test started none of ${packageTests.join(", ")}: its filter found no such suite`);
   }
   // INF-5387's plan, piece 2: a request's dealt jobs run the package tests once, in its first job.
-  else if (!onePartOnly && !values["skip-package-tests"]) {
+  else if (runsPackageTests) {
     // A failed check here is reported, and the simulator tests still run (INF-663). INF-2125 piece 3: the
     // generated files' checks are `pnpm check`'s, which every pull request runs on Linux.
     const testing = Date.now();
@@ -980,11 +1007,15 @@ try {
     console.log(`Ran the Swift package tests in ${((Date.now() - testing) / 60_000).toFixed(1)} minutes`);
     for (const failure of failures) console.log(`::error::${failure}`);
   } else if (!onePartOnly && left.some((job) => partOnMac(job.part))) await resolveSwiftPackages();
-  if (!packageTests) await (values.mac ? macPart() : values.xctestrun ? onePart() : everyPart());
+  if (!left.length) {
+    if (values.passes) keepPhonePasses(values.passes, earlierPasses, [], [], !failures.length);
+  } else if (!packageTests) await (values.mac ? macPart() : values.xctestrun ? onePart() : everyPart());
   if (failures.length > 0)
-    throw new Error(`${simulatorSkip ? "The app built" : "The simulator tests passed"}, but ${failures.length} earlier check(s) failed: ${failures.join("; ")}`);
+    throw new Error(`${!left.length ? "Every pass passed in an earlier attempt" : simulatorSkip ? "The app built" : "The simulator tests passed"}, but ${failures.length} earlier check(s) failed: ${failures.join("; ")}`);
   console.log(packageTests ? `${packageTests.join(", ")} passed on this Mac, with no app build or simulator.`
+    : !left.length ? "The Swift package tests passed; every pass of this gate passed in an earlier attempt of this run, at this version."
     : simulatorSkip ? "Everything this Mac ran passed; it skipped the simulator passes it cannot hold, as PHONE_SMALL_MAC asks."
+    : only ? `Native ${only === "waits" ? "wait-clock" : "tool"} tests passed on ${devices.join(" and ")}, with disposable simulators and homes.`
     : values.mac ? `The ${values.part![0]} part passed on this Mac, beside the simulated devices, against its own disposable Mac.`
     : values.xctestrun ? `The ${values.part![0]} part passed on the gate's simulator and its own disposable Mac.`
     : `Every part passed on ${devices.join(" and ")}, each simulator started once and every part on its own disposable Mac.`);

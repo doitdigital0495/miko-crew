@@ -2,8 +2,8 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
+import { chromeArguments } from "./chromeArguments";
 import {
-  chromeArguments,
   chromeCacheFolder,
   chromeMajor,
   chromeTooOld,

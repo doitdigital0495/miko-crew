@@ -9,6 +9,7 @@ Each problem below starts with the words Miko Crew shows you.
 
 Wait while the step changes. After 30 seconds on one step or 3 minutes in all, you can try restarting. If that fails, try Start it here.
 If this window says the local connection was refused after startup, check that your security software allows Miko Crew to connect on this computer.
+On a Mac, if this window says your first mate could not keep running in the background, press Start it here to run it in this window. Then open System Settings › General › Login Items and turn Miko Crew on if it is off. It may be listed as Infinitary Labs, Inc.
 
 Copy details includes up to 50 lines of run.log. Report this problem opens a draft for you to review and submit with a GitHub account.
 Check copied logs for private information before sharing. The public GitHub draft leaves out the log.
@@ -40,7 +41,7 @@ To go on sooner:
 - Ask your first mate to move the work to another model, or [switch the task's model](/tasks-and-crewmates/#switch-a-tasks-model) yourself.
 
 Settings → **Intelligence** shows how much of each plan's allowance is left, and when it resets.
-For Claude and Codex, **Keep going on credits** lets an account carry on with credits set up with your provider.
+For Claude, Codex and OpenCode Go, **Keep going on credits** lets an account carry on with credits set up with your provider.
 
 ## Your first mate is not answering
 
@@ -50,6 +51,10 @@ Press **Ask again** to send it once more, or **Leave it**.
 If the provider itself is not answering, a card reads that it "is not answering your first mate right now".
 Press **Try Claude again**, or the same button with your provider's name, or **Open settings** to pick another subscription.
 When a provider has a short problem, Activity says so, and the app tries again on its own.
+
+If your provider refuses your first mate's model the same way three times, your first mate stops trying, and the card says so.
+Press **Move to** with the name of another model of the same account, or **Open settings** to choose one yourself.
+Your messages are kept and answered after the move, and the model changes only when you press.
 
 ## A crewmate is waiting
 
@@ -62,7 +67,12 @@ Other words on a task say what holds it:
 - "Retrying at its provider": the provider failed, and the app tries again on its own.
 - "Stuck at its provider": the provider refused the same request three times, and your first mate is choosing what to do.
 - "Blocked by another task": it starts once that task finishes.
+- "Waiting while another task is at work": that Mac is short on memory and starts one task at a time, so this one starts by itself once the task at work there pauses or finishes.
 - "Waiting for" and something outside the app, such as another project's release: a part of an approved plan starts once that comes.
+
+A queued task that waits only because no computer has enough memory or processors free offers **Start now** in its menu and on its record.
+It asks once, naming the computer and how short it is, then starts the task there anyway.
+You can also tell your first mate to start it anyway.
 
 ## The checks failed on a pull request
 
@@ -133,12 +143,21 @@ On a Mac, type `/Applications/Infinitary.app/Contents/MacOS/Infinitary` in place
 Your computer confirms it is you, and the command answers "Miko Crew is reset. It opens on the welcome screen next time."
 While Miko Crew is open on that computer, or when you do not confirm, the command says that nothing was reset.
 
-## macOS asks about other apps' data
+## macOS asks about files or folders
 
-macOS may ask "Miko Crew would like to access data from other apps."
-This happens when a crewmate's search reaches files another app keeps.
-Miko Crew's work rarely needs them, so **Don't Allow** is usually fine.
-The task's record says it is "Waiting on macOS" until you answer, and the search then goes on.
+macOS may ask on a Mac's own screen whether Miko Crew may open data from other apps, or a folder such as Documents.
+This happens when a program a crewmate runs reaches files macOS protects.
+Miko Crew's work rarely needs other apps' data, so **Don't Allow** is usually fine for that question.
+
+The program waits until someone at that Mac answers.
+If nobody is using that Mac, Miko Crew ends the program after two minutes or a little more and tells the crewmate why, so it can go another way.
+The crewmate asks you on a card only when its work needs that folder.
+Its task says "Waiting on macOS", with the Mac, the program and what it wants to read.
+On the task's **Info** tab, **Stop the command** ends that program and allows nothing.
+On another Mac, **Open Screen Sharing** opens that Mac's screen so you can answer, if that Mac allows Screen Sharing.
+Settings → **Devices** names each Mac whose question still waits for an answer.
+
+Miko Crew sees these questions only on an administrator account.
 
 ## Claude Code is missing
 
@@ -146,6 +165,16 @@ To use a Claude subscription, install Claude Code on that computer first.
 Without it, Miko Crew says "Claude Code isn't installed on this computer. Install it to use Claude here."
 If yours is too old, it names the version needed and says to run `claude update`.
 On another computer, Claude Code signs in there itself: log in to it there once, and Miko Crew uses that login.
+
+## Commands cannot reach the network through your proxy
+
+Miko Crew uses the proxy it is started with, such as when you open it from a terminal where `HTTPS_PROXY` is set.
+Your first mate and the commands crewmates run then get `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`, and addresses on the same computer are reached without the proxy.
+Miko Crew's own requests go through it only when you also set `NODE_USE_ENV_PROXY=1`.
+To add, change or remove the proxy, press **Stop** in Settings → **General**, quit Miko Crew, and start it again with the proxy you want, or with none.
+**Start at login** uses the proxy from the last time you started it yourself, if there was one.
+Another computer that runs work uses the proxy that was set there when it joined.
+Commands that run in a container and the crew's browser do not use this proxy.
 
 ## Still stuck
 

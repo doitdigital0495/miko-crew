@@ -73,7 +73,7 @@ description: Miko Crew 賦予特定意思的詞語，每一個用一兩句話說
 ### 執行工作的電腦（Computer that runs work） {#computer-that-runs-work}
 
 你加入的另一台電腦，負責你專案的工作，不需要在那裡打開視窗，並使用它自己的訂閱方案。
-設定 → **專案** 裡的 **執行於** 會為每個專案選擇電腦。
+設定 → **專案** 裡的 **執行於** 會為每個專案選擇電腦或雲端沙盒。
 請看 [你的其他電腦](/zh-hant/your-other-computers/#a-computer-that-runs-work)。
 
 ### 大副所在的電腦（Computer where your first mate lives） {#computer-where-your-first-mate-lives}
@@ -96,7 +96,7 @@ description: Miko Crew 賦予特定意思的詞語，每一個用一兩句話說
 ### 船員的瀏覽器（Crew's browser） {#crews-browser}
 
 船員為自己的任務使用的瀏覽器，和你自己的瀏覽器以及它的登入分開。
-你可以觀看它、接手控制，而購買或預訂永遠由你來做。
+你可以觀看它、取得控制權，而購買或預訂永遠由你來做。
 請看 [船員的瀏覽器](/zh-hant/the-crews-browser/)。
 
 ### 船員（Crewmate） {#crewmate}
@@ -207,11 +207,12 @@ description: Miko Crew 賦予特定意思的詞語，每一個用一兩句話說
 
 船員在建置比較大的東西之前帶來的卡片，只問該由你做的決定。
 **核准並建置** 會開始這份工作，**儲存並延後** 會把計畫留到之後。
+在已儲存的計畫上按 **重新開啟計畫**，或提出要求，同一張卡片就會回來，並已選好你先前的回答。
 請看 [你可以請它做什麼](/zh-hant/what-you-can-ask-for/#a-plan-before-building)。
 
 ### 私人網站（Private sites） {#private-sites}
 
-你列出的、位於公司、家中或 VPN 網路上的網站，讓任務的瀏覽器可以打開它們。
+你列出的、位於公司、家中或 VPN 網路上的網站，讓任務的瀏覽器和卡片上的連結可以打開它們。
 大副絕不會自己新增網站：它會用卡片問你。
 請看 [船員的瀏覽器](/zh-hant/the-crews-browser/#private-sites)。
 

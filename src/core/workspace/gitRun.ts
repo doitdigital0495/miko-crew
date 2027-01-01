@@ -8,6 +8,11 @@ export type GitRunOptions = {
   env: NodeJS.ProcessEnv;
   maxBuffer: number;
   timeoutMs?: number;
+  /**
+   * How long git may run, counted here from its own start: a wait to be started,
+   * or a held app thread, is never git's. Past it the run fails with `late` set.
+   */
+  limitMs?: number;
   /** What git reads on its standard input, such as a list too long for its arguments. */
   input?: string;
   /**
@@ -113,7 +118,7 @@ export function startGit(
   /** With one, stdout goes to it whole, however large, and `done` answers "". */
   sink?: GitSink,
 ): GitRun {
-  const { maxBuffer, timeoutMs, ownGroup, cwd, gate } = options;
+  const { maxBuffer, timeoutMs, limitMs, ownGroup, cwd, gate } = options;
   const cmd = [file, ...args].join(" ");
   const group = ownGroup || gate !== undefined;
   const spawned = { env: options.env, cwd, windowsHide: true };
@@ -155,6 +160,19 @@ export function startGit(
   // Without a gate git reads from its start; a gated one gets it after the byte that lets it go.
   if (gate === undefined && options.input !== undefined) child.stdin.end(options.input);
   let letGo = gate === undefined;
+  let ownLimit: NodeJS.Timeout | undefined;
+  const startOwnLimit = (): void => {
+    if (!limitMs) return;
+    ownLimit = setTimeout(() => {
+      // The check after the next poll sees a git that ended while this thread was held.
+      setImmediate(() => {
+        if (child.exitCode !== null || child.signalCode !== null) return;
+        // i18n-exempt: `gitProcess.ts` names this failure again
+        stop(Object.assign(new Error("git ran past its own limit"), { late: true }));
+      });
+    }, limitMs);
+  };
+  if (gate === undefined) startOwnLimit();
   const limit = (): void => stop(letGo ? undefined : timedOut(cmd));
   const go = (): void => {
     // Heard late, as by a process that was stuck: the limit's own timer may not have run yet.
@@ -162,6 +180,7 @@ export function startGit(
     else if (gate) {
       letGo = true;
       child.stdin.write("\n");
+      startOwnLimit();
       if (options.input !== undefined) child.stdin.end(options.input);
     }
   };
@@ -172,6 +191,7 @@ export function startGit(
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
+      clearTimeout(ownLimit);
       if (errno) failure ??= launchError(Number(errno), file, args);
       const stdout = Buffer.concat(output.stdout).toString("utf8");
       const stderr = Buffer.concat(output.stderr).toString("utf8");

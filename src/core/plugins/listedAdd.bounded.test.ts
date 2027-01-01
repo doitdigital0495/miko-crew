@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { authorDesk, itemFiles, listed, listedHarness } from "../../../tests/helpers/listedAdds";
+import { freeSpentMemory } from "../../../tests/helpers/spentMemory";
 import { consentCardId } from "./pluginInstaller";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -15,6 +16,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * mix of them runs on the real installer, list reader and git, which a written spec of them would only
  * copy. Each commit's files carry its own mark, so what was kept says which it was. A second ask while
  * the card waits and a restart before the click are not among the mixes.
+ *
+ * A look at a listing (INF-17153's part "community-lists": a row's details read the item's files) runs
+ * first in every mix, for the rule: looking at a listed item shows only the files of the commit its
+ * listing names, and adds, stages and asks nothing.
  */
 
 type Commit = "listed" | "other" | "nowhere";
@@ -99,6 +104,23 @@ describe("an add by a listing, over every mix of what the index and the reposito
 
                 h.list(one(["0.9.0", commits.earlier], ["1.0.0", commits[ask]]));
                 if (handed === "other") h.state.answers = () => commits.other;
+                // Any reading of the list marks a newer version on what is added, so it is read before the look.
+                await h.read();
+                const cardsBefore = h.cards().length;
+                const recordBefore = h.records.get(id);
+                const look = await h.installer.lookListed(id);
+                const readable = ask === "listed" && handed === "asked";
+                expect(look.state, `${label}: looked`).toBe(readable ? kind : "refused");
+                if (look.state === "runbook")
+                  expect(look.files.find((file) => file.name === "mark.txt")?.text, label).toBe(
+                    "listed",
+                  );
+                if (look.state === "panel")
+                  expect(look.reach.reads, label).toEqual(["tasks.board"]);
+                expect(kept(), `${label}: looking kept nothing`).toBe(had);
+                expect(h.records.get(id), `${label}: looking`).toEqual(recordBefore);
+                expect(h.cards().length, `${label}: looking`).toBe(cardsBefore);
+
                 const said = await h.installer.install({ source: "listed", spec: id });
                 const asked =
                   ask === "listed" && handed === "asked" && before !== "same version, other files";
@@ -144,6 +166,7 @@ describe("an add by a listing, over every mix of what the index and the reposito
                   goes ? "1.0.0" : had === "other" ? "1.0.0" : had === "earlier" ? "0.9.0" : null,
                 );
                 expect(record?.pending ?? null, label).toBeNull();
+                await freeSpentMemory();
               }
         // 2 × 2 × 3 × 8 mixes. A runbook goes in for 4 of the 8 clicks after nothing or an earlier
         // version; a panel does so after nothing, and after an earlier version at every one.

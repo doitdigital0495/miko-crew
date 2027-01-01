@@ -24,6 +24,7 @@ import {
 import { claimedPort } from "../helpers/claimedPort";
 import { disposableCustody } from "../helpers/disposableCustody";
 import { scratchDir } from "../helpers/scratchDirs";
+import { pressAllow } from "./allowMenu";
 import { endCommands } from "./commandRun";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
@@ -156,34 +157,35 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   await expect.poll(() => typeof signInFile().secret, { timeout: 30_000 }).toBe("string");
   const forgeSignIn = signInFile().secret as string;
   await pro.app.evaluate(
-    async (_electron, { secret, value }) => {
-      await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put({
-        ...secret,
-        value,
-        expectedVersion: 0,
-        expectedRevision: null,
-      });
-    },
+    (_electron, { secret, value }) =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+        await core.services.secrets.put({
+          ...secret,
+          value,
+          expectedVersion: 0,
+          expectedRevision: null,
+        });
+      }),
     { secret: SECRET, value: TOKEN },
   );
   // A sign-in kept as Google's is, in a hidden entry (docs/secrets.md, "App services").
-  const signIn = await pro.app.evaluate(async () => {
-    const settings = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
-    return settings.keepHidden({
-      label: "Google sign-in",
-      value: Buffer.from("1//invented-google-refresh-token"),
-    });
-  });
+  const signIn = await pro.app.evaluate(() =>
+    (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+      const settings = core.services.secrets;
+      return settings.keepHidden({
+        label: "Google sign-in",
+        value: Buffer.from("1//invented-google-refresh-token"),
+      });
+    }),
+  );
   if (!signIn) throw new Error("Secrets kept no sign-in.");
   await connectAccount(pro);
   const linked = await linkCredential(pro);
   const entriesOf = (app: LaunchedApp["app"]) =>
-    app.evaluate(async () =>
-      (
-        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view()
-      ).entries
-        .map((entry) => entry.ref)
-        .sort(),
+    app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+        (await core.services.secrets.view()).entries.map((entry) => entry.ref).sort(),
+      ),
     );
   const keptHere = await entriesOf(pro.app);
   // With them, 1Password's own service account token and the GitHub sign-in, hidden entries like
@@ -196,55 +198,63 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
    * here would match its uses there.
    */
   const addingBroker = (app: LaunchedApp["app"]) =>
-    app.evaluate(async (_electron, ref) => {
-      const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      fixture.core.services.secrets.registerBroker(
-        fixture.httpBroker({
-          id: "calendar-add",
-          label: "Planning calendar",
-          resolve: () => ({
-            url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-            method: "POST",
-            body: JSON.stringify({ summary: "Planning" }),
-            credentials: {
-              access: {
-                ref,
-                delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+    app.evaluate(
+      (_electron, ref) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
+          core.services.secrets.registerBroker(
+            fixture.httpBroker({
+              id: "calendar-add",
+              label: "Planning calendar",
+              resolve: () => ({
+                url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+                method: "POST",
+                body: JSON.stringify({ summary: "Planning" }),
+                credentials: {
+                  access: {
+                    ref,
+                    delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+                  },
+                },
+                operation: "Add a planning meeting",
+                read: false,
+                result: "The new meeting's id to the trusted owner only",
+              }),
+              send: async (_url, options) => {
+                const probe = fixture.readProbe;
+                if (probe) {
+                  probe.deliveries += 1;
+                  probe.credentialMatched &&=
+                    new Headers(options?.headers).get("authorization") ===
+                    "Bearer ya29.invented-moved-calendar";
+                }
+                return new Response(JSON.stringify({ id: "meeting-1" }));
               },
-            },
-            operation: "Add a planning meeting",
-            read: false,
-            result: "The new meeting's id to the trusted owner only",
-          }),
-          send: async (_url, options) => {
-            const probe = fixture.readProbe;
-            if (probe) {
-              probe.deliveries += 1;
-              probe.credentialMatched &&=
-                new Headers(options?.headers).get("authorization") ===
-                "Bearer ya29.invented-moved-calendar";
-            }
-            return new Response(JSON.stringify({ id: "meeting-1" }));
-          },
+            }),
+          );
         }),
-      );
-    }, SECRET.ref);
+      SECRET.ref,
+    );
   const brokered = (app: LaunchedApp["app"], id: string, broker: string) =>
     app.evaluate(
-      async (_electron, { id, broker }) =>
-        (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.broker(
-          { id, reason: "Plan the week", broker, input: { calendar: "primary" } },
-          "",
+      (_electron, { id, broker }) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+          core.services.secrets.broker(
+            { id, reason: "Plan the week", broker, input: { calendar: "primary" } },
+            "",
+          ),
         ),
       { id, broker },
     );
   const useState = (app: LaunchedApp["app"], request: string) =>
-    app.evaluate(async (_electron, request) => {
-      const view = await (
-        globalThis as SecretsJourneyGlobal
-      ).secretsJourney.core.services.secrets.view();
-      return view.uses.find((one) => one.request === request)?.state;
-    }, request);
+    app.evaluate(
+      (_electron, request) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const view = await core.services.secrets.view();
+          return view.uses.find((one) => one.request === request)?.state;
+        }),
+      request,
+    );
   // A decision saved here, Always allow on adding a meeting, which never crosses.
   await addingBroker(pro.app);
   const savedHere = await brokered(pro.app, "add-before-move", "calendar-add");
@@ -256,24 +266,28 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   const adding = shownCard(pro.page, addTitle);
   await expect(adding).toBeVisible();
   await runFromSearch(pro.app, pro.page, "focus.card-actions");
-  await pressKey(adding.getByRole("button", { name: SECRETS_WORDS.always, exact: true }), "Enter");
+  await pressAllow(adding, "always");
   await expect.poll(() => useState(pro.app, savedHere.request)).toBe("completed");
   // The use runs before its Always allow is saved, so its completion does not mean the rule is kept yet.
   await expect
     .poll(() =>
-      pro.app.evaluate(
-        async () =>
-          (await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view())
-            .rules.length,
+      pro.app.evaluate(() =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(
+          async (core) => (await core.services.secrets.view()).rules.length,
+        ),
       ),
     )
     .toBe(1);
 
   // A phone approves Secrets uses here, enrolled through the code card.
-  await pro.app.evaluate(async (_electron, { device, label, key }) => {
-    const settings = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
-    await settings.enroll({ device, label, key });
-  }, phone);
+  await pro.app.evaluate(
+    (_electron, { device, label, key }) =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+        const settings = core.services.secrets;
+        await settings.enroll({ device, label, key });
+      }),
+    phone,
+  );
   const enrollment = shownCard(pro.page, SECRET_DEVICE_WORDS.enrollTitle(phone.label));
   await expect(enrollment).toBeVisible();
   await runFromSearch(pro.app, pro.page, "focus.card-actions");
@@ -432,52 +446,58 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   await test.step("the new home runs an approved use with the value, with no restore by hand", async () => {
     if (!mini) throw new Error("The work mode never started the first mate.");
     const { app, page } = await mini;
-    await app.evaluate(async (_electron, ref) => {
-      const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      fixture.readProbe = { deliveries: 0, credentialMatched: true };
-      fixture.core.services.secrets.registerBroker(
-        fixture.httpBroker({
-          id: "calendar-after-move",
-          label: "Planning calendar",
-          resolve: () => ({
-            url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-            method: "GET",
-            credentials: {
-              access: {
-                ref,
-                delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+    await app.evaluate(
+      (_electron, ref) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+          const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
+          fixture.readProbe = { deliveries: 0, credentialMatched: true };
+          core.services.secrets.registerBroker(
+            fixture.httpBroker({
+              id: "calendar-after-move",
+              label: "Planning calendar",
+              resolve: () => ({
+                url: "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+                method: "GET",
+                credentials: {
+                  access: {
+                    ref,
+                    delivery: { kind: "header", name: "authorization", prefix: "Bearer " },
+                  },
+                },
+                operation: "Read planning meetings",
+                read: true,
+                result: "Calendar response to the trusted owner only",
+              }),
+              send: async (_url, options) => {
+                const probe = fixture.readProbe;
+                if (!probe) throw new Error("No calendar proof was prepared.");
+                probe.deliveries += 1;
+                probe.credentialMatched &&=
+                  new Headers(options?.headers).get("authorization") ===
+                  "Bearer ya29.invented-moved-calendar";
+                return new Response(JSON.stringify({ items: [] }));
               },
-            },
-            operation: "Read planning meetings",
-            read: true,
-            result: "Calendar response to the trusted owner only",
-          }),
-          send: async (_url, options) => {
-            const probe = fixture.readProbe;
-            if (!probe) throw new Error("No calendar proof was prepared.");
-            probe.deliveries += 1;
-            probe.credentialMatched &&=
-              new Headers(options?.headers).get("authorization") ===
-              "Bearer ya29.invented-moved-calendar";
-            return new Response(JSON.stringify({ items: [] }));
-          },
+            }),
+          );
         }),
-      );
-    }, SECRET.ref);
+      SECRET.ref,
+    );
     await expect
       .poll(() => entriesOf(app), { timeout: 60_000 })
       // The sign-in's key, the 1Password token and the link crossed with the rest, each under its own
       // reference; the GitHub sign-in's entry stayed behind as the old computer's seal.
       .toEqual(keptHere.filter((ref) => ref !== forgeSignIn));
-    const receipt = await app.evaluate(async () =>
-      (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.broker(
-        {
-          id: "after-move",
-          reason: "Read the next planning meeting",
-          broker: "calendar-after-move",
-          input: { calendar: "primary" },
-        },
-        "",
+    const receipt = await app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+        core.services.secrets.broker(
+          {
+            id: "after-move",
+            reason: "Read the next planning meeting",
+            broker: "calendar-after-move",
+            input: { calendar: "primary" },
+          },
+          "",
+        ),
       ),
     );
     expect(receipt.state).toBe("waiting");
@@ -494,14 +514,17 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     const card = shownCard(page, title);
     await expect(cardBody(page, title).locator("body")).toBeVisible();
     await runFromSearch(app, page, "focus.card-actions");
-    await pressKey(card.getByRole("button", { name: SECRETS_WORDS.once, exact: true }), "Enter");
+    await pressAllow(card, "once");
     await expect
       .poll(() =>
-        app.evaluate(async (_electron, request) => {
-          const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-          const view = await fixture.core.services.secrets.view();
-          return view.uses.find((use) => use.request === request)?.state;
-        }, receipt.request),
+        app.evaluate(
+          (_electron, request) =>
+            (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+              const view = await core.services.secrets.view();
+              return view.uses.find((use) => use.request === request)?.state;
+            }),
+          receipt.request,
+        ),
       )
       .toBe("completed");
     expect(
@@ -526,10 +549,14 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     if (!mini) throw new Error("The work mode never started the first mate.");
     const { app, page } = await mini;
     expect(
-      await app.evaluate(async () =>
-        (
-          await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view()
-        ).devices.map(({ device, label, generation }) => ({ device, label, generation })),
+      await app.evaluate(() =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+          (await core.services.secrets.view()).devices.map(({ device, label, generation }) => ({
+            device,
+            label,
+            generation,
+          })),
+        ),
       ),
     ).toEqual([
       { device: phone.device, label: phone.label, generation: 1 },
@@ -549,9 +576,9 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     /** A device's signed Allow on one waiting use, as a phone sends it. */
     const allow = async (request: string, device: string, privateKey: KeyObject) => {
       const approvals = await app.evaluate(
-        async (_electron, device) =>
-          (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.approvals(
-            device,
+        (_electron, device) =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+            core.services.secrets.approvals(device),
           ),
         phone.device,
       );
@@ -564,12 +591,10 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
       }).toString("base64");
       const decision = { kind: "allow" as const, request, device, generation: 1 };
       return app.evaluate(
-        async (_electron, input) =>
-          (
-            await (
-              globalThis as SecretsJourneyGlobal
-            ).secretsJourney.core.services.secrets.decideRemotely(input)
-          ).state,
+        (_electron, input) =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(
+            async (core) => (await core.services.secrets.decideRemotely(input)).state,
+          ),
         { ...decision, nonce: fields.nonce, signature },
       );
     };

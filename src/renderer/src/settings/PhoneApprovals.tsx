@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import {
   SECRET_DEVICE_WORDS,
   SECRETS_CREW_OFF_WORDS,
+  SECRETS_WORDS,
   type SecretAction,
   type SecretsView,
 } from "@shared/secrets";
@@ -10,7 +11,8 @@ import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
 import { isView } from "../devices/viewWords";
 import { ReadRound, windowReads } from "../plugins/reads/oneTime";
-import { SecretQuestion } from "./SecretQuestion";
+import { SecretQuestion, useKeptQuestion } from "./SecretQuestion";
+import { SettingError } from "./settingRows";
 
 /**
  * Whether a paired phone approves secret uses (INF-1690 piece 4; docs/secrets.md,
@@ -50,9 +52,13 @@ function showCard(card: string): void {
   shell.focusCard(card);
 }
 
+/** What was pressed: the switch, or an answer to the question under it. */
+type Press = "switch" | "keep" | "confirm";
+
 /** The Secrets view while storage is open, read again whenever Secrets change; null otherwise. */
-function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, boolean] {
-  const [view, setView] = useState<SecretsView | null>(null);
+function useOpenSecrets() {
+  const [home, setView] = useState<SecretsView | null>(null);
+  const { view, keep, settle } = useKeptQuestion(home);
   const read = useCallback(async (round = new ReadRound()) => {
     const secrets = window.mikocrew.secrets;
     const offer = await round
@@ -67,23 +73,28 @@ function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, 
     void read();
     return window.mikocrew.secrets.onChange(() => void read());
   }, [read]);
-  const [busy, setBusy] = useState(false);
-  const act = useCallback((action: SecretAction) => {
-    setBusy(true);
-    void window.mikocrew.secrets
-      .action(action)
-      .then(
-        (next) => setView(next.availability === "available" ? next : null),
-        () => undefined,
-      )
-      .finally(() => setBusy(false));
-  }, []);
-  return [view, act, busy];
+  const [busy, setBusy] = useState<Press | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const act = async (press: Press, action: SecretAction) => {
+    setBusy(press);
+    setError(null);
+    if (press === "keep" && action.kind === "answer") keep(action.pass);
+    try {
+      const next = await window.mikocrew.secrets.action(action);
+      setView(next.availability === "available" ? next : null);
+    } catch {
+      setError(SECRETS_WORDS.unavailable);
+    } finally {
+      if (press === "keep") settle();
+      setBusy((now) => (now === press ? null : now));
+    }
+  };
+  return { view, act, busy, error };
 }
 
 /** The line under a paired phone's, Mac's or Windows PC's summary and its switch, or nothing while Secrets are not open. */
 export function PhoneApprovals({ paired, name }: { paired: string; name: string }) {
-  const [view, act, busy] = useOpenSecrets();
+  const { view, act, busy, error } = useOpenSecrets();
   // In a window on another computer the switch is that computer's own window's (docs/secrets.md).
   const there = useShellStore((s) => (isView(s.thisMac) ? s.thisMac.name : null));
   const approval = view ? phoneApprovalOf(view, paired) : null;
@@ -142,6 +153,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
     >
       <Switch
         checked={checked}
+        pending={busy === "switch"}
         label={SECRET_DEVICE_WORDS.approves}
         aria-label={`${name} ${SECRET_DEVICE_WORDS.approves.toLowerCase()}`}
         off={!setUp && !stop && (there !== null || !confirms)}
@@ -153,7 +165,8 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
               ? {}
               : { note: SECRETS_CREW_OFF_WORDS.note })}
         onChange={() =>
-          act(
+          void act(
+            "switch",
             approval.state === "on"
               ? { kind: "forget-device", device: approval.device }
               : approval.state === "off"
@@ -167,6 +180,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
           {line}
         </span>
       )}
+      <SettingError error={error} />
       {approval.state === "comparing" && approval.card && (
         <Button
           variant="secondary"
@@ -179,10 +193,11 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
       {question && (
         <SecretQuestion
           question={question}
-          answering={busy}
-          onAnswer={(pass) => {
+          answering={busy === "confirm"}
+          waiting={busy !== null}
+          onAnswer={(pass, confirmed) => {
             answered.current = true;
-            act({ kind: "answer", pass });
+            void act(confirmed ? "confirm" : "keep", { kind: "answer", pass });
           }}
         />
       )}

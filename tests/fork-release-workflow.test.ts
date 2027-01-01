@@ -511,10 +511,6 @@ describe("the publish gate on a build run's checks", () => {
       ...FORK_RELEASE_FRESH_WINDOWS_JOBS.map((fresh) => ran(fresh.job)),
       ran(`${updateCall} / Manual request · Build the Windows installer`),
       { ...skippedInstall, name: skippedInstall.name.replace(windowsCall, updateCall) },
-      // Both calls into windows.yml skip its wait for places, as the recorded build lists it for one.
-      ...recordedCurrentBuild.jobs
-        .filter((job) => job.name.includes("Wait for Windows 11 places"))
-        .flatMap((job) => [job, { ...job, name: job.name.replace(windowsCall, updateCall) }]),
       ran(assembly),
     ];
   };
@@ -596,7 +592,7 @@ describe("the publish gate on a build run's checks", () => {
     });
     const status = { success: true, failure: false, always: true, cancelled: false };
     const calledNames = FORK_RELEASE_NOT_STARTED_JOBS.filter((name) => name.includes(" / "));
-    expect(calledNames).toHaveLength(5);
+    expect(calledNames).toHaveLength(3);
     for (const name of calledNames) {
       const [call = "", listed = ""] = name.split(" / ");
       const label = listed.slice(listed.lastIndexOf(" · "));
@@ -612,22 +608,17 @@ describe("the publish gate on a build run's checks", () => {
   });
 
   it("lists the jobs a hosted-only build never starts under the names GitHub gives them", () => {
+    // windows.yml no longer holds the wait for places that build still lists.
     const recorded = recordedCurrentBuild.jobs
-      .filter((job) => job.conclusion === "skipped" && !job.name.includes("(fresh Windows 11"))
+      .filter(
+        (job) =>
+          job.conclusion === "skipped" &&
+          !job.name.includes("(fresh Windows") &&
+          !job.name.includes("Wait for Windows 11 places"),
+      )
       .map((job) => job.name);
-    // The update-check call skipped whole in that build, so it lists none of the call's own jobs.
-    const updateCallWait = recorded
-      .filter((name) => name.includes("Wait for Windows 11 places"))
-      .map((name) =>
-        name.replace(
-          String(forkRelease.jobs.windows?.name),
-          String(forkRelease.jobs["windows-update"]?.name),
-        ),
-      );
-    expect(recorded).toHaveLength(6);
-    expect([...FORK_RELEASE_NOT_STARTED_JOBS].sort()).toEqual(
-      [...recorded, ...updateCallWait].sort(),
-    );
+    expect(recorded).toHaveLength(5);
+    expect([...FORK_RELEASE_NOT_STARTED_JOBS].sort()).toEqual([...recorded].sort());
   });
 
   it("passes a new hosted-only build, whose publish job is skipped, and refuses it once a Linux test is missing or a fresh job is not listed", () => {
@@ -638,7 +629,7 @@ describe("the publish gate on a build run's checks", () => {
     expect(check(newBuildJobs().filter((job) => job !== leg))).toEqual([
       `Build run 50304474747 attempt 1 never ran the Linux test Install and run package (Ubuntu 24.04 host) ("${leg?.name}").`,
     ]);
-    const cut = newBuildJobs().filter((job) => !job.name.includes("(fresh Windows 11"));
+    const cut = newBuildJobs().filter((job) => !job.name.includes("(fresh Windows"));
     expect(check(cut)).toEqual([
       "Build run 50304474747 attempt 1 lists no skipped fresh Windows 11 job, so a hosted-only build cannot be told from an incomplete reading.",
     ]);
@@ -648,8 +639,7 @@ describe("the publish gate on a build run's checks", () => {
     const real = realBuild.jobs
       .filter(
         (job) =>
-          !job.name.includes("(fresh Windows 11") &&
-          !job.name.includes("Android journeys (emulator"),
+          !job.name.includes("(fresh Windows") && !job.name.includes("Android journeys (emulator"),
       )
       .map((job) => job.name)
       .sort();
@@ -1469,6 +1459,13 @@ describe("the Android release app in a fork release", () => {
     expect(build[0]?.run).not.toMatch(/assembleDebug|bundleRelease/);
     const code = steps.find((step) => step.run?.includes("android-version-code"));
     expect(code?.run).toContain(".release-tooling/scripts/fork-release.ts");
+  });
+
+  // Upstream e15b82d747 took the phone's generated files out of git, so a build without this step has no words or contract.
+  it("writes the phone's generated files before it builds, restoring no shared package store", () => {
+    const written = steps.findIndex((step) => step.uses === "./.github/actions/phone-files");
+    expect(steps[written]?.with).toEqual({ cache: "false" });
+    expect(written).toBeLessThan(steps.findIndex((step) => step.run?.includes("assembleRelease")));
   });
 
   it("checks the built file with the workflow's own tooling before it is kept", () => {

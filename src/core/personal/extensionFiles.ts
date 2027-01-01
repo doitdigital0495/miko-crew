@@ -1,7 +1,8 @@
 import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { PanelReadName } from "@shared/personal/contracts";
-import { PANEL_READ_NAMES, type PersonalError } from "@shared/personal/manifest";
+import type { PersonalError } from "@shared/personal/manifest";
+import { PANEL_READ_NAMES } from "@shared/personal/panelReadNames";
 import { PersonalCompileError } from "./compiler";
 import { errorText } from "./errorText";
 

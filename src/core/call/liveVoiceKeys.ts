@@ -1,11 +1,18 @@
 import { randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
-import type { SecretConsumer } from "@shared/secrets";
 import type { IntegrationKeys } from "../integrations/secrets";
 import { QuotaTransportError, readBoundedBody } from "../quota/http";
 import type { SecretBroker } from "../secrets/brokers";
 import { canonical, sha256 } from "../secrets/custody";
 import type { SettingsStore } from "../storage/settingsStore";
+import {
+  type KeyedOutcome,
+  keepVoiceKey,
+  LIVE_VOICE_CONSUMER,
+  removeVoiceKey,
+  type VoiceKeySlot,
+  voiceKeyPlace,
+} from "./liveVoiceKeySlot";
 
 /**
  * The Gemini key a person gives Live voice (docs/live-voice.md, "A Gemini
@@ -17,7 +24,6 @@ import type { SettingsStore } from "../storage/settingsStore";
  */
 
 export const LIVE_VOICE_BROKER = "live-voice";
-const LIVE_VOICE_CONSUMER = "live-voice" satisfies SecretConsumer;
 
 /** Google's Generative Language API, or a stand-in's in a development run. */
 export const GEMINI_API_URL = "https://generativelanguage.googleapis.com";
@@ -33,26 +39,22 @@ const MAX_REPLY_BYTES = 2 * 1024 * 1024;
 /** A live model in Google's list; `leftOut` marks one Live voice does not offer. */
 export type GeminiLiveModel = { model: string; name: string; leftOut?: true };
 
-/** What one keyed request came to; the key never appears in it. */
-export type KeyedOutcome<T> =
-  | { ok: true; value: T }
-  | {
-      ok: false;
-      why: "no-key" | "rejected" | "region" | "limited" | "unreachable" | "failed" | "unavailable";
-    };
-
 type Operation = "models" | "token";
 
 export type LiveVoiceKeysDeps = {
   secrets: Pick<
     IntegrationKeys,
-    "shown" | "keepHidden" | "forgetHidden" | "registerBroker" | "use"
+    "shown" | "keepHidden" | "forgetHidden" | "registerBroker" | "registerPlace" | "use"
   >;
   settings: Pick<SettingsStore, "getLiveVoiceKey" | "readLiveVoiceKeys" | "setLiveVoiceKey">;
   /** Google's address, which the key is sent to alone. */
   url: string;
   fetch?: typeof fetch;
   now?: () => number;
+  /** A kept secret given here, or its Replace, changed the key. */
+  given?: () => void;
+  /** The other providers' keys kept for Live voice, which join its one place in Secrets. */
+  beside?: readonly VoiceKeySlot[];
 };
 
 export type LiveVoiceKeys = {
@@ -71,7 +73,9 @@ export type LiveVoiceKeys = {
 export function liveVoiceKeys(deps: LiveVoiceKeysDeps): LiveVoiceKeys {
   const pending = new Map<string, Operation>();
   deps.secrets.registerBroker(broker(deps, pending));
-  const use = async <T>(operation: Operation): Promise<KeyedOutcome<T>> => {
+  const slot = geminiSlot(deps);
+  deps.secrets.registerPlace?.(voiceKeyPlace(deps.secrets, [slot, ...(deps.beside ?? [])]));
+  const run = async <T>(operation: Operation): Promise<KeyedOutcome<T>> => {
     if (!deps.secrets.shown()) return { ok: false, why: "unavailable" };
     if (!deps.settings.getLiveVoiceKey()) return { ok: false, why: "no-key" };
     const call = randomUUID();
@@ -94,29 +98,23 @@ export function liveVoiceKeys(deps: LiveVoiceKeysDeps): LiveVoiceKeys {
   return {
     has: () => deps.secrets.shown() && Boolean(deps.settings.getLiveVoiceKey()),
     available: () => deps.secrets.shown(),
-    async set(key) {
-      const value = key.trim();
-      // i18n-exempt: the form sends no empty key, so only a hand-made call meets this
-      if (!value) throw new Error("a live voice key cannot be empty");
-      const ref = await deps.secrets.keepHidden({
-        label: m.settingsLiveVoiceKeyLabel(),
-        value: Buffer.from(value, "utf8"),
-        consumer: LIVE_VOICE_CONSUMER,
-      });
-      if (!ref) throw new Error(m.settingsLiveVoiceKeyNotKept());
-      const replaced = deps.settings.getLiveVoiceKey();
-      deps.settings.setLiveVoiceKey(ref);
-      if (replaced && replaced !== ref)
-        await deps.secrets.forgetHidden(replaced).catch(() => false);
-    },
-    async remove() {
-      const ref = deps.settings.getLiveVoiceKey();
-      if (!ref) return;
-      deps.settings.setLiveVoiceKey(undefined);
-      await deps.secrets.forgetHidden(ref).catch(() => false);
-    },
-    models: () => use<GeminiLiveModel[]>("models"),
-    token: () => use<string>("token"),
+    set: (key) => keepVoiceKey(deps.secrets, slot, key),
+    remove: () => removeVoiceKey(deps.secrets, slot),
+    models: () => run<GeminiLiveModel[]>("models"),
+    token: () => run<string>("token"),
+  };
+}
+
+/** The Gemini key, tried with Google's own list of live models. */
+function geminiSlot(deps: LiveVoiceKeysDeps): VoiceKeySlot {
+  return {
+    provider: "gemini",
+    label: () => m.settingsLiveVoiceKeyLabel(),
+    url: deps.url,
+    kept: () => deps.settings.getLiveVoiceKey(),
+    save: (ref) => deps.settings.setLiveVoiceKey(ref),
+    takes: async (key) => (await run(deps, "models", key)).ok,
+    given: deps.given,
   };
 }
 
@@ -250,6 +248,7 @@ function broker(deps: LiveVoiceKeysDeps, pending: Map<string, Operation>): Secre
   return {
     id: LIVE_VOICE_BROKER,
     signIn: true,
+    // Secrets asks one broker for a consumer's references, so this one names every provider's.
     keeps: { consumer: LIVE_VOICE_CONSUMER, named: () => deps.settings.readLiveVoiceKeys() },
     async prepare(input) {
       const asked = input && typeof input === "object" && !Array.isArray(input) ? input : undefined;

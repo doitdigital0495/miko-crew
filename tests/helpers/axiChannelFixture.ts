@@ -25,14 +25,18 @@ export function channelFixture(bundleAxiProcess: () => Promise<string>) {
   async function openChannel(
     keysDir = join(scratchDir("infinitary-axi-channel-"), "task-channel"),
     answering?: (shell: string) => void,
-    spawner: HostChildSpawner = forkChildProcess(entry),
+    // The processes it starts, or the hook run once its keys are on disk.
+    given?: HostChildSpawner | (() => Promise<void>),
   ) {
+    const onDisk = typeof given === "function" ? given : undefined;
+    const spawner = typeof given === "object" ? given : forkChildProcess(entry);
     const channel = await AxiChannel.open({
       spawner,
       binDir: BIN_DIR,
       version: "9.9.9-test",
       keysDir,
       ...(answering ? { answering } : {}),
+      ...(onDisk ? { onDisk } : {}),
     });
     channels.push(channel);
     return channel;

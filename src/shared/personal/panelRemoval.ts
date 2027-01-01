@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { personalIdSchema } from "./manifest";
+import { personalIdSchema } from "./storeRequest";
 
 export const removablePanelSourceSchema = z.enum(["yours", "installed"]);
 export const offPanelSchema = z.object({
@@ -15,6 +15,11 @@ export const offPanelSchema = z.object({
    * with Remove whether or not your panels are on.
    */
   blocked: z.literal(true).optional(),
+  /**
+   * An added panel withdrawn from the public list as harmful, which serves
+   * nothing until its owner turns it back on: listed as a blocked one is.
+   */
+  stopped: z.literal(true).optional(),
   /**
    * A panel from a project's own folder (docs/project-files.md, "Panels"),
    * by its project's name: listed without Remove, since it leaves with its
@@ -33,6 +38,7 @@ export function sameOffPanel(a: OffPanel, b: OffPanel): boolean {
     a.by === b.by &&
     a.sharedData === b.sharedData &&
     a.blocked === b.blocked &&
+    a.stopped === b.stopped &&
     a.project === b.project
   );
 }

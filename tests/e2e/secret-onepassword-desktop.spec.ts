@@ -8,8 +8,8 @@ import { hostEnv } from "../../src/core/hostEnv";
 import type { StandInOnePasswordData } from "../../src/core/integrations/providers/onepassword/client";
 import { SECRETS_CHECK_WORDS } from "../../src/core/secrets/commandWords";
 import { SECRETS_COMMAND } from "../../src/core/secrets/requests";
-import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
@@ -110,18 +110,21 @@ esac
     );
     chmodSync(script, 0o755);
 
-    const { shell, ref } = await app.evaluate(async (_electron, task) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-      services.tasks.create({ ...task, prompt: task.title, repoId: null });
-      const view = await services.secrets.view();
-      const linked = view.entries.find((e) => e.linked !== undefined);
-      if (!linked) throw new Error("Expected linked secret entry.");
-      const granted = services.taskCommands.grant("secret-op-desktop", {
-        secrets: services.secrets.commandFor({ task: task.id }),
-      });
-      return { shell: granted, ref: linked.ref };
-    }, TASK);
+    const { shell, ref } = await app.evaluate(
+      async (_electron, task) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+          if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+          services.tasks.create({ ...task, prompt: task.title, repoId: null });
+          const view = await services.secrets.view();
+          const linked = view.entries.find((e) => e.linked !== undefined);
+          if (!linked) throw new Error("Expected linked secret entry.");
+          const granted = services.taskCommands.grant("secret-op-desktop", {
+            secrets: services.secrets.commandFor({ task: task.id }),
+          });
+          return { shell: granted, ref: linked.ref };
+        }),
+      TASK,
+    );
     const [bin] = shell.path;
     if (!bin) throw new Error("No command bin folder.");
     const cmdEnv = { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") };
@@ -143,12 +146,9 @@ esac
         { cwd: project, env: cmdEnv, encoding: "utf8" },
       );
       const { receipt } = decode(req.stdout) as { receipt: { request: string } };
-      const card = shownCard(
-        page,
-        SECRET_APPROVAL_CARD_WORDS.titleProgram(["Staging API key"], "check-op.sh"),
-      );
+      const card = shownCard(page, askTitle.secret(TASK.title, "Staging API key"));
       await expect(card).toBeVisible();
-      await card.getByRole("button", { name: "Only this time" }).click();
+      await pressAllow(card, "once");
       await expect(card).toHaveCount(0);
       return async () => {
         const res = await promisify(execFile)(

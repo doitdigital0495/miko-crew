@@ -14,6 +14,8 @@ export type LoadClaim = {
   kind?: string;
   parent?: string;
   caller?: number;
+  /** The group only holds room for the task's open container, and runs no command. */
+  container?: true;
 };
 /**
  * A claim's answer: its run, or, when the process table could not be read

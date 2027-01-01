@@ -73,7 +73,7 @@ Consulta [Teclado](/es/keyboard/#command-search).
 ### Computadora que hace trabajo {#computer-that-runs-work}
 
 Otra computadora que agregaste y que hace el trabajo de tus proyectos, sin ninguna ventana abierta ahí y con sus propias suscripciones.
-**Se ejecuta en**, en Configuración → **Proyectos**, elige la computadora para cada proyecto.
+**Se ejecuta en**, en Configuración → **Proyectos**, elige la computadora, o un sandbox en la nube, para cada proyecto.
 Consulta [Tus otras computadoras](/es/your-other-computers/#a-computer-that-runs-work).
 
 ### Computadora donde vive tu primer oficial {#computer-where-your-first-mate-lives}
@@ -207,11 +207,12 @@ Consulta [Conocimiento](/es/knowledge/#tell-your-first-mate-about-yourself).
 
 Una tarjeta que trae un tripulante antes de construir algo más grande, que solo pregunta las decisiones que te corresponden.
 **Aprobar y construir** inicia el trabajo, y **Guardar y aplazar** guarda el plan para más adelante.
+Pulsa **Reabrir el plan** en un plan guardado, o pídelo, y vuelve la misma tarjeta con tus respuestas anteriores ya elegidas.
 Consulta [Lo que puedes pedir](/es/what-you-can-ask-for/#a-plan-before-building).
 
 ### Sitios privados {#private-sites}
 
-Sitios de la red de tu oficina, de tu casa o de tu VPN que agregaste a la lista, para que el navegador de una tarea pueda abrirlos.
+Sitios de la red de tu oficina, de tu casa o de tu VPN que agregaste a la lista, para que el navegador de una tarea y los enlaces de las tarjetas puedan abrirlos.
 Tu primer oficial nunca agrega uno por su cuenta: te pregunta en una tarjeta.
 Consulta [El navegador de la tripulación](/es/the-crews-browser/#private-sites).
 

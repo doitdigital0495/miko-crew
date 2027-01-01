@@ -374,14 +374,18 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   const row = await rowTitled(page, SEND_TO_STAND.title);
   const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-miko-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
-  expect(
-    (launched?.mockProvider?.requestBodies() ?? []).some(
-      (raw) =>
-        !raw.includes(FIRSTMATE_PERSONA) &&
-        raw.includes(SEND_TO_STAND.goal) &&
-        raw.includes(STANDING_WITHOUT_WRITE_REFUSAL),
-    ),
-  ).toBe(true);
+  await expect
+    .poll(
+      () =>
+        (launched?.mockProvider?.requestBodies() ?? []).some(
+          (raw) =>
+            !raw.includes(FIRSTMATE_PERSONA) &&
+            raw.includes(SEND_TO_STAND.goal) &&
+            raw.includes(STANDING_WITHOUT_WRITE_REFUSAL),
+        ),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
 
   const cardId = (await page.evaluate(() => window.mikocrew.cards.list())).find(
@@ -428,6 +432,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
     ]);
   const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.filter((one) => one.title === KEPT_REPLY_CARD_TITLE)).toEqual([]);
+  expect(cards.filter((one) => one.id.startsWith("integration-ask-"))).toEqual([]);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([
     REPLY_CALL,
     REPLY_CALL,

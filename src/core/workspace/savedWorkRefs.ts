@@ -1,9 +1,15 @@
-import { existsSync, statSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { access, readdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import type { SavedWorkPage } from "../storage/savedWork";
+import type { LostSave, SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
-import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
+import { GC_LOCK, MAINTENANCE_LOCK, maySweepUnnamed } from "./gitCleanup";
+import {
+  AWAY_COPY_REF_PREFIX,
+  KEPT_REF_PREFIX,
+  keptRefsFor,
+  OLDER_KEPT_REF_PREFIX,
+} from "./workspaceService";
 
 /**
  * Saved work named again (docs/task-record.md, "Saved work named again"): a
@@ -23,15 +29,6 @@ const PAGE = 2_000;
  * every one of thousands, each at the cost of a few git runs.
  */
 const MAX_REFUSED = 20;
-
-/**
- * What git keeps in a repository's folder while it cleans up there: the first
- * is `git gc`'s own, the second `git maintenance run`'s around any cleanup it starts.
- */
-const CLEANUP_LOCKS = ["gc.pid", "objects/maintenance.lock"];
-
-/** The age at which `git gc` takes such a file as left by a cleanup that died. */
-const CLEANUP_LOCK_LEFT_MS = 12 * 60 * 60 * 1000;
 
 /** Where the record's saves live, and no other ref does. */
 const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
@@ -82,6 +79,64 @@ export async function nameSavedWorkAgain(options: {
       if (signal.aborted) return;
       // i18n-exempt: a log line
       log(`[workspace] saved work in ${folder} was not looked at: ${gitFailure(caught)}`);
+    }
+  }
+}
+
+/**
+ * Finds again where the work of `lost` tasks was saved, whose records no
+ * longer say: the ref a close saves on is named by the task's id, so the
+ * project's folder still answers. Only a commit made at or after the task's
+ * close is its save; an older one is from before the task was opened again
+ * or moved, and its last copy may have held nothing that was not merged.
+ */
+export async function findLostSaves(options: {
+  lost: readonly LostSave[];
+  folderOf: (repoId: string | null) => string | undefined;
+  found: (taskId: string, save: { ref: string; sha: string }) => void;
+  signal: AbortSignal;
+  log: (line: string) => void;
+}): Promise<void> {
+  const { lost, folderOf, found, signal, log } = options;
+  for (const repoId of new Set(lost.map((task) => task.repoId))) {
+    if (signal.aborted) return;
+    const folder = folderOf(repoId);
+    if (!folder) continue;
+    const here = await access(join(folder, ".git")).then(
+      () => true,
+      () => false,
+    );
+    if (!here) continue;
+    try {
+      const listed = await git(
+        folder,
+        [
+          "for-each-ref",
+          // i18n-exempt: git's own format, never shown to a person
+          "--format=%(refname) %(objectname) %(committerdate:unix)",
+          KEPT_REF_PREFIX,
+          OLDER_KEPT_REF_PREFIX,
+        ],
+        { signal },
+      );
+      const saves = new Map(
+        listed.split("\n").map((line) => {
+          const [ref = "", sha = "", madeAt = ""] = line.split(" ");
+          return [ref, { ref, sha, madeAt: Number(madeAt) }] as const;
+        }),
+      );
+      for (const { taskId, closedAt } of lost.filter((task) => task.repoId === repoId)) {
+        const save = keptRefsFor(taskId)
+          .map((ref) => saves.get(ref))
+          .find((each) => each !== undefined);
+        // Git keeps whole seconds.
+        if (save && COMMIT.test(save.sha) && save.madeAt >= Math.floor(closedAt / 1000))
+          found(taskId, { ref: save.ref, sha: save.sha });
+      }
+    } catch (caught) {
+      if (signal.aborted) return;
+      // i18n-exempt: a log line
+      log(`[workspace] saved work in ${folder} was not looked for: ${gitFailure(caught)}`);
     }
   }
 }
@@ -195,19 +250,16 @@ async function savedWorkFiles(repoDir: string): Promise<Set<string>> {
   );
 }
 
-/** Throws while git cleans up in this repository, whoever started it. */
+/** Throws while git cleans up in this repository, whoever started it; the app's own packing is none of git's. */
 async function refuseDuringCleanup(repoDir: string): Promise<void> {
   const locks = await git(repoDir, [
     "rev-parse",
     "--path-format=absolute",
-    ...CLEANUP_LOCKS.flatMap((lock) => ["--git-path", lock]),
+    ...[GC_LOCK, MAINTENANCE_LOCK].flatMap((lock) => ["--git-path", lock]),
   ]);
-  const cleaning = locks.split("\n").some((lock) => {
-    const madeAt = statSync(lock, { throwIfNoEntry: false })?.mtimeMs;
-    return madeAt !== undefined && Date.now() - madeAt < CLEANUP_LOCK_LEFT_MS;
-  });
   // i18n-exempt: a log line
-  if (cleaning) throw new Error("git is cleaning up there");
+  for (const lock of locks.split("\n"))
+    if (await maySweepUnnamed(lock)) throw new Error("git is cleaning up there");
 }
 
 const lines = (all: readonly string[]): string => all.map((line) => `${line}\n`).join("");

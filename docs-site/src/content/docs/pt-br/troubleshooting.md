@@ -9,6 +9,7 @@ Cada problema abaixo começa com as palavras que o Miko Crew mostra para você.
 
 Aguarde enquanto as etapas avançam. Após 30 segundos na mesma etapa ou 3 minutos no total, tente reiniciar. Se não funcionar, tente iniciar aqui.
 Se a janela indicar que a conexão local foi recusada após a inicialização, confira se o software de segurança permite conexões locais do Miko Crew.
+Em um Mac, se esta janela disser que seu imediato não conseguiu continuar rodando em segundo plano, pressione Iniciar aqui para executá-lo nesta janela. Depois abra Ajustes do Sistema › Geral › Itens de Início e ative o Miko Crew se estiver desativado. Ele pode aparecer como Infinitary Labs, Inc.
 
 Copiar detalhes inclui até 50 linhas de run.log. Relatar este problema abre um rascunho para revisar e enviar com uma conta do GitHub.
 Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.
@@ -40,7 +41,7 @@ Para continuar antes:
 - Peça ao seu imediato para passar o trabalho para outro modelo, ou [troque você mesmo o modelo da tarefa](/pt-br/tasks-and-crewmates/#switch-a-tasks-model).
 
 Ajustes → **Inteligência** mostra quanto resta da franquia de cada plano, e quando ela renova.
-Para o Claude e o Codex, **Continuar com créditos** deixa uma conta seguir usando créditos configurados com seu provedor.
+Para o Claude, o Codex e o OpenCode Go, **Continuar com créditos** deixa uma conta seguir usando créditos configurados com seu provedor.
 
 ## Seu imediato não está respondendo {#your-first-mate-is-not-answering}
 
@@ -50,6 +51,10 @@ Pressione **Perguntar de novo** para enviá-la mais uma vez, ou **Deixar assim**
 Se o próprio provedor não está respondendo, um cartão diz que ele “não está respondendo ao seu imediato agora”.
 Pressione **Tentar o Claude de novo**, ou o mesmo botão com o nome do seu provedor, ou **Abrir Ajustes** para escolher outra assinatura.
 Quando um provedor tem um problema passageiro, a Atividade avisa, e o app tenta de novo sozinho.
+
+Se o seu provedor recusar o modelo do seu imediato três vezes do mesmo jeito, seu imediato para de tentar, e o cartão avisa.
+Pressione **Mudar para** com o nome de outro modelo da mesma conta, ou **Abrir Ajustes** para escolher um por conta própria.
+Suas mensagens ficam guardadas e são respondidas depois da mudança, e o modelo só muda quando você pressiona.
 
 ## Um tripulante está esperando {#a-crewmate-is-waiting}
 
@@ -62,7 +67,12 @@ Outras palavras em uma tarefa dizem o que a retém:
 - “Tentando de novo no provedor”: o provedor falhou, e o app tenta de novo sozinho.
 - “Travada no provedor”: o provedor recusou o mesmo pedido três vezes, e seu imediato está escolhendo o que fazer.
 - “Bloqueada por outra tarefa”: ela começa assim que aquela tarefa terminar.
+- “Aguardando enquanto outra tarefa trabalha”: aquele Mac está com pouca memória e começa uma tarefa por vez, então esta começa sozinha assim que a tarefa que trabalha lá pausar ou terminar.
 - “Aguardando” e algo fora do app, como a versão de outro projeto: uma parte de um plano aprovado começa quando isso chegar.
+
+Uma tarefa na fila que espera só porque nenhum computador tem memória ou processadores livres suficientes oferece **Iniciar agora** no menu e no registro da tarefa.
+O app pergunta uma vez, dizendo qual é o computador e o que falta nele, e então inicia a tarefa lá mesmo assim.
+Você também pode dizer ao seu imediato para iniciá-la mesmo assim.
 
 ## As verificações falharam em uma solicitação de pull {#the-checks-failed-on-a-pull-request}
 
@@ -133,12 +143,21 @@ Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lu
 Seu computador confirma que é você, e o comando responde “O Miko Crew foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
 Enquanto o Miko Crew está aberto nesse computador, ou quando você não confirma, o comando diz que nada foi redefinido.
 
-## O macOS pergunta sobre dados de outros apps {#macos-asks-about-other-apps-data}
+## O macOS pergunta sobre arquivos ou pastas {#macos-asks-about-files-or-folders}
 
-O macOS pode perguntar “O Miko Crew gostaria de acessar dados de outros apps.”
-Isso acontece quando a busca de um tripulante alcança arquivos que outro app guarda.
-O trabalho do Miko Crew raramente precisa deles, então **Não Permitir** costuma ser suficiente.
-O registro da tarefa diz que ela está “Aguardando o macOS” até você responder, e então a busca continua.
+O macOS pode perguntar, na tela de um Mac, se o Miko Crew pode abrir dados de outros apps ou uma pasta como Documentos.
+Isso acontece quando um programa que um tripulante executa alcança arquivos que o macOS protege.
+O trabalho do Miko Crew raramente precisa de dados de outros apps, então **Não Permitir** costuma ser suficiente para essa pergunta.
+
+O programa espera até que alguém naquele Mac responda.
+Se ninguém estiver usando aquele Mac, o Miko Crew encerra o programa depois de dois minutos ou um pouco mais e diz o motivo ao tripulante, para que ele siga por outro caminho.
+O tripulante só pergunta a você em um cartão quando o trabalho dele precisa daquela pasta.
+A tarefa dele diz “Aguardando o macOS”, com o Mac, o programa e o que ele quer ler.
+Na aba **Info** da tarefa, **Parar o comando** encerra esse programa e não permite nada.
+Em outro Mac, **Abrir Compartilhamento de Tela** abre a tela daquele Mac para você responder, se ele permitir o Compartilhamento de Tela.
+Ajustes → **Dispositivos** mostra cada Mac cuja pergunta ainda espera uma resposta.
+
+O Miko Crew só vê essas perguntas em uma conta de administrador.
 
 ## O Claude Code não está instalado {#claude-code-is-missing}
 
@@ -146,6 +165,16 @@ Para usar uma assinatura do Claude, instale primeiro o Claude Code nesse computa
 Sem ele, o Miko Crew diz “O Claude Code não está instalado neste computador. Instale-o para usar o Claude aqui.”
 Se o seu for antigo demais, ele diz a versão necessária e pede para rodar `claude update`.
 Em outro computador, o Claude Code faz login lá por conta própria: faça login nele lá uma vez, e o Miko Crew usa esse login.
+
+## Os comandos não chegam à rede pelo seu proxy {#commands-cannot-reach-the-network-through-your-proxy}
+
+O Miko Crew usa o proxy com que é iniciado, como quando você o abre em um terminal onde `HTTPS_PROXY` está definido.
+Seu imediato e os comandos que os tripulantes executam recebem então `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` e `NO_PROXY`, e os endereços do mesmo computador são acessados sem o proxy.
+As solicitações do próprio Miko Crew só passam por ele quando você também define `NODE_USE_ENV_PROXY=1`.
+Para adicionar, mudar ou remover o proxy, pressione **Parar** em Ajustes → **Geral**, encerre o Miko Crew e inicie-o de novo com o proxy que quiser, ou sem nenhum.
+**Abrir ao fazer login** usa o proxy da última vez que você mesmo o iniciou, se havia um.
+Outro computador que executa trabalho usa o proxy que estava definido nele quando entrou.
+Os comandos executados em um contêiner e o navegador da tripulação não usam esse proxy.
 
 ## Ainda com problemas {#still-stuck}
 

@@ -66,6 +66,7 @@ export type FirstmateWakeKind =
   | "connection-back"
   | "provider-stuck"
   | "crash-held"
+  | "unasked-stop"
   | "claude-disconnected"
   | "provider-cut-off"
   | "provider-back"
@@ -83,6 +84,7 @@ export type FirstmateWakeKind =
   | "task-failed"
   | "settled"
   | "answer-closed"
+  | "answer-chosen"
   | "guidance-set-aside"
   | "quiet"
   | "long-turn"
@@ -125,6 +127,7 @@ export type FirstmateWakeKind =
   | "taken-back"
   | "directions-to-confirm"
   | "direction-until-unmet"
+  | "closed-copy-stays"
   | "command-answered";
 
 /**
@@ -185,6 +188,7 @@ export type OwnBatchWakeKind =
   | "batch-rebuild"
   | "batch-trial-failed"
   | "batch-trial-not-started"
+  | "batch-fix-stopped"
   | "approval-left-line"
   | "batch-clash-merged"
   | "merge-line";

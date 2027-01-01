@@ -1,8 +1,13 @@
 import { join } from "node:path";
 import { PassThrough, type Readable } from "node:stream";
+import { withoutSignIns } from "@shared/forge";
+import { saidPart } from "@shared/i18n/said";
+import { SaidError } from "@shared/i18n/saidError";
 import type { HostChildProcess, HostChildSpawner } from "../host";
+import { processRoots } from "../placed/processRoots";
 import { windowsJobs } from "../placed/windowsProcesses";
 import { hostPlatform } from "../platform";
+import { type ProgramEnd, startProgram } from "../programThread";
 import type { GitChildMessage, GitFailure, GitParentMessage } from "./gitProtocol";
 import {
   type GitRunOptions,
@@ -13,12 +18,20 @@ import {
   timedOut,
 } from "./gitRun";
 
+/** A git that had not answered within the `limitMs` its caller gave it, and was stopped. */
+export class GitTookTooLong extends SaidError {
+  override readonly name = "GitTookTooLong";
+  constructor() {
+    super(saidPart("crewmateGitTookTooLong"));
+  }
+}
+
 /**
- * One git process the host runs (`git.ts`), and its output: the whole of
- * stdout, at most `maxBuffer` bytes a stream. A failure carries `stdout`,
- * `stderr`, `cmd`, the exit `code`, the `signal` that ended it and
- * `killed` once the time limit stopped it, as `execFile`'s did; an abort
- * rejects with an `AbortError`.
+ * One git process the host runs (`git.ts`) and its output: the whole of stdout, at most
+ * `maxBuffer` bytes a stream. A failure carries `stdout`, `stderr`, `cmd`,
+ * the exit `code`, the `signal` that ended it and `killed` once the time
+ * limit stopped it, as `execFile`'s did; an abort rejects with an
+ * `AbortError`.
  *
  * A run that can be stopped - a time limit or an abort signal - leads a
  * process group of its own, and a stop ends the whole group. Git starts
@@ -30,6 +43,10 @@ import {
  * detached maintenance does, is not stopped. Windows has no process group
  * to signal: there a stop ends git alone, as before.
  *
+ * `timeoutMs` counts on the calling thread, from the call. `limitMs` counts
+ * where git runs, from its start, so time the app's own thread is held is
+ * never git's (#2707); past it the run fails with `GitTookTooLong`.
+ *
  * `ownGroup` asks for such a group for a run nothing here stops, so a Ctrl-C
  * in the terminal that started the app does not reach it either.
  *
@@ -39,36 +56,41 @@ import {
  *
  * Where the host installed a starter (`installGitStarter`), one long-lived
  * process of its own starts git (`gitStarterProcess.ts`), so no start holds
- * this thread; with none, git starts from this process. So does a run the
- * starter says nothing can hold back (`gateFor`). A starter lost under a run
- * fails it as interrupted (`isGitInterrupted`).
+ * this thread; a run the starter says nothing can hold back (`gateFor`)
+ * starts from this process. A starter lost under a run fails it as
+ * interrupted (`isGitInterrupted`). Where none was ever installed, git starts
+ * on the programs' thread (`programThread.ts`), unless its caller asks for
+ * its number: that comes from this thread, before the app goes on.
  */
-export function runGitProcess(
+export async function runGitProcess(
   file: string,
   args: readonly string[],
   options: {
     env: NodeJS.ProcessEnv;
     maxBuffer: number;
     timeoutMs?: number;
+    limitMs?: number;
     input?: string;
     signal?: AbortSignal;
     ownGroup?: boolean;
     onStart?: (pid: number) => void;
   },
 ): Promise<string> {
-  const { env, maxBuffer, timeoutMs, signal } = options;
+  const { env, maxBuffer, timeoutMs, limitMs, input, signal, onStart } = options;
   const cmd = [file, ...args].join(" ");
   const ownGroup =
-    (options.ownGroup || Boolean(timeoutMs) || signal !== undefined) && hostPlatform() !== "win32";
-  const { input, onStart } = options;
+    (options.ownGroup || Boolean(timeoutMs) || Boolean(limitMs) || signal !== undefined) &&
+    hostPlatform() !== "win32";
   const run = {
     env,
     maxBuffer,
     ownGroup,
     ...(timeoutMs ? { timeoutMs } : {}),
     ...(input === undefined ? {} : { input }),
+    ...(limitMs ? { limitMs } : {}),
   };
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve, fail) => {
+    const reject = (caught: unknown) => fail(told(caught));
     if (signal?.aborted) {
       reject(Object.assign(abortError(signal), { cmd, stdout: "", stderr: "" }));
       return;
@@ -79,8 +101,89 @@ export function runGitProcess(
       starter.run(file, args, run, signal, undefined, onStart).then(resolve, reject);
       return;
     }
+    if (starter === undefined && !onStart) {
+      runOnThread(file, args, run, signal).then(resolve, reject);
+      return;
+    }
     startHere(file, args, run, signal, undefined, onStart).done.then(resolve, reject);
   });
+}
+
+/**
+ * A failure as the app may log, keep on a record and serve it: the command and
+ * git's own words lose any sign-in in an address they name, and a git its
+ * `limitMs` stopped, which crosses from the starter as data, is named again.
+ */
+function told(caught: unknown): Error {
+  const error = caught as Error & {
+    cmd?: string;
+    stdout?: string;
+    stderr?: string;
+    spawnargs?: string[];
+    late?: true;
+  };
+  const words = {
+    ...(error.cmd === undefined ? {} : { cmd: withoutSignIns(error.cmd) }),
+    ...(error.stderr === undefined ? {} : { stderr: withoutSignIns(error.stderr) }),
+  };
+  if (error.late) return Object.assign(new GitTookTooLong(), { stdout: error.stdout }, words);
+  error.message = withoutSignIns(error.message);
+  if (error.stack) error.stack = withoutSignIns(error.stack);
+  if (error.spawnargs) error.spawnargs = error.spawnargs.map(withoutSignIns);
+  return Object.assign(error, words);
+}
+
+/** A run on the programs' thread, which says itself what it runs (`programsRunning`). */
+async function runOnThread(
+  file: string,
+  args: readonly string[],
+  { timeoutMs, ...program }: GitRunOptions,
+  signal: AbortSignal | undefined,
+): Promise<string> {
+  const cmd = [file, ...args].join(" ");
+  const run = startProgram({ file, args, ...program });
+  let asked = false;
+  let why: Error | undefined;
+  const stop = (reason?: Error): void => {
+    if (asked) return;
+    asked = true;
+    why = reason;
+    run.stop();
+  };
+  const timer = timeoutMs ? setTimeout(() => stop(), timeoutMs) : undefined;
+  const onAbort = () => stop(signal && abortError(signal));
+  signal?.addEventListener("abort", onAbort, { once: true });
+  const end = await run.ended;
+  if (timer) clearTimeout(timer);
+  signal?.removeEventListener("abort", onAbort);
+  const failure = gitError(cmd, end, why);
+  if (failure) throw failure;
+  return end.stdout;
+}
+
+/**
+ * The failure an end stands for, or undefined for a git that did its work; `why` is the reason it was stopped, which a time limit has none of.
+ * Failures are logged, kept on records and served, so the command and git's own words lose any
+ * sign-in in an address they name.
+ */
+function gitError(ran: string, end: ProgramEnd, why: Error | undefined): Error | undefined {
+  const { stdout, code, signal, stopped, late, over } = end;
+  let error = end.error;
+  if (over)
+    error = Object.assign(new RangeError(`${over} maxBuffer length exceeded`), {
+      code: "ERR_CHILD_PROCESS_STDIO_MAXBUFFER",
+    });
+  else if (late) error = new GitTookTooLong();
+  else if (stopped) error ??= why;
+  if (!error && code === 0 && signal === null) return undefined;
+  const cmd = withoutSignIns(ran);
+  const stderr = withoutSignIns(end.stderr);
+  error ??= Object.assign(new Error(`Command failed: ${cmd}\n${stderr}`), {
+    code,
+    killed: stopped,
+    signal,
+  });
+  return Object.assign(error, { cmd, stdout, stderr });
 }
 
 /** A run started from this process. */
@@ -93,6 +196,8 @@ function startHere(
   onStart?: (pid: number) => void,
 ): { done: Promise<string>; stop: () => void } {
   const git = startGit(file, args, options, sink);
+  // The app's own work, so nothing ends it as a command macOS holds (`readOnlyShown`).
+  const unmark = git.pid === undefined ? undefined : processRoots.addOwnWork(git.pid);
   if (git.pid !== undefined) {
     try {
       onStart?.(git.pid);
@@ -102,7 +207,10 @@ function startHere(
   }
   const onAbort = () => git.stop(signal ? abortError(signal) : undefined);
   signal?.addEventListener("abort", onAbort, { once: true });
-  const done = git.done.finally(() => signal?.removeEventListener("abort", onAbort));
+  const done = git.done.finally(() => {
+    unmark?.();
+    signal?.removeEventListener("abort", onAbort);
+  });
   return { done, stop: git.stop };
 }
 
@@ -143,7 +251,12 @@ export function streamGitProcess(
   } else {
     ({ done, stop } = startHere(file, args, run, undefined, sink));
   }
-  const ended = done.then(() => {});
+  const ended = done.then(
+    () => {},
+    (caught) => {
+      throw told(caught);
+    },
+  );
   // The end of the stream is a later turn, so a reader hears a failure first.
   ended.finally(() => stream.end()).catch(() => {});
   return { stream, done: ended, stop: () => stop() };
@@ -167,10 +280,11 @@ export function gitGateLocation(app: {
  */
 export function installGitStarter(spawner: HostChildSpawner | undefined, gate?: string): void {
   starter?.close();
-  starter = spawner ? new GitStarter(spawner, gate) : undefined;
+  starter = spawner ? new GitStarter(spawner, gate) : null;
 }
 
-let starter: GitStarter | undefined;
+/** Null once a host asked for git from this process; undefined while none has asked. */
+let starter: GitStarter | null | undefined;
 
 /**
  * Whether the starter was lost under this run. Git may or may not have acted,
@@ -192,6 +306,8 @@ type Pending = {
   pid: number | undefined;
   /** Hears git's number while it is still held back. */
   onStart: ((pid: number) => void) | undefined;
+  /** Marks git, once its number is known, as the app's own work until the run is released. */
+  ownWork: (pid: number) => void;
   deadline?: number;
   sink: GitSink | undefined;
   /** Whether the starter was told to start it: before that, no git ran. */
@@ -254,6 +370,7 @@ class GitStarter {
       const send = (message: GitParentMessage) => child.process.postMessage(message);
       const deadline = options.timeoutMs ? { deadline: submitted + options.timeoutMs } : {};
       const clocks: NodeJS.Timeout[] = [];
+      let unmark: (() => void) | undefined;
       const answerBy = (ms: number, overdue: boolean) =>
         clocks.push(setTimeout(() => this.stuck(child, id, overdue), ms));
       const onAbort = () => {
@@ -296,6 +413,9 @@ class GitStarter {
         signal,
         pid: undefined,
         onStart,
+        ownWork: (pid) => {
+          unmark = processRoots.addOwnWork(pid);
+        },
         sink,
         overdue: false,
         refuse: (error) => {
@@ -303,6 +423,7 @@ class GitStarter {
           onAbort();
         },
         release: () => {
+          unmark?.();
           signal?.removeEventListener("abort", onAbort);
           for (const clock of clocks) clearTimeout(clock);
         },
@@ -311,6 +432,14 @@ class GitStarter {
       });
       signal?.addEventListener("abort", onAbort, { once: true });
       if (options.timeoutMs) answerBy(options.timeoutMs + STARTER_GRACE_MS, true);
+      // This thread may have been held past the limit: an answer already sent is heard first.
+      if (options.limitMs)
+        clocks.push(
+          setTimeout(
+            () => setImmediate(() => this.stuck(child, id, true)),
+            options.limitMs + STARTER_GRACE_MS,
+          ),
+        );
     });
   }
 
@@ -330,6 +459,7 @@ class GitStarter {
     if (!run) return;
     if (message.type === "started") {
       run.pid = message.pid;
+      if (message.pid !== undefined) run.ownWork(message.pid);
       if (!this.own(child)) {
         // i18n-exempt: an error's detail, beside git's own words
         run.refuse(

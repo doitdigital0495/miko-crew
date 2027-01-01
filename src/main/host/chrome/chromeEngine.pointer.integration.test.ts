@@ -8,6 +8,7 @@ import { readPicture } from "@core/pictureFormat";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
+import type { ComputerClipboard } from "../pageProtocol";
 import { type ChromeEngine, createChromeEngine } from "./chromeEngine";
 import { pressRaisesWindow } from "./chromeWindowPresses";
 import { findChrome } from "./findChrome";
@@ -41,11 +42,13 @@ const chrome =
 const HELD_BACK = process.platform === "win32" || process.platform === "linux";
 const site = { server: undefined as Server | undefined, port: 0 };
 /** No page here pastes or copies: an empty clipboard that keeps nothing, so the computer's own is never touched. */
-const NO_CLIPBOARD = {
+const NO_CLIPBOARD: ComputerClipboard = {
   readText: () => "",
   keep: () => undefined,
   clear: () => undefined,
   empty: () => true,
+  read: () => ({ text: "", html: "", png: "" }),
+  write: () => undefined,
 };
 
 const PAGES: Record<string, string> = {

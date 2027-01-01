@@ -32,7 +32,7 @@ export function homeMoveHandlers(
         ? move.start(deviceId, leave, address ?? undefined, startAtLogin)
         : { ok: false, text: NO_MOVE };
     },
-    "miko:home-move:now": () => move?.now() ?? null,
+    "miko:home-move:now": () => move?.now() ?? move?.ended() ?? null,
     "miko:home-move:cancel": () => (move ? move.cancel() : { ok: false, text: NO_MOVE }),
     "miko:home-move:start-here": () => (move ? move.startHere() : { ok: false, text: NO_MOVE }),
     "miko:home-move:look-for-space": (deviceId, line) => {

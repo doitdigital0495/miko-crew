@@ -1,4 +1,6 @@
 import type { AccountView } from "@shared/accounts";
+import type { AddedItem } from "@shared/addedItems";
+import { addedFromLine, addedStateLine } from "@shared/addedItemWords";
 import type {
   AutomationList,
   AutomationRule,
@@ -7,7 +9,8 @@ import type {
 } from "@shared/automation";
 import {
   automationDateWords,
-  automationEventWords,
+  automationEventFactOf,
+  automationEventWhen,
   automationLooksFailingWords,
   automationNextWords,
   automationRuleTitle,
@@ -22,6 +25,8 @@ import { COST_LIMIT_DEFAULT_USD, type CostLimit } from "@shared/costLimit";
 import { isCustomApiProvider } from "@shared/customApi";
 import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hereAs } from "@shared/deviceNames";
+import { FACT_GAP } from "@shared/factGap";
+import { joinedRow } from "@shared/i18n/direction";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
@@ -32,13 +37,8 @@ import type { ProjectRunbookView, RunbookView } from "@shared/runbooks";
 import { runbookName, runbooksSummary } from "@shared/runbookWords";
 import { type DeviceSignIns, signInPlace, wordedPlace } from "@shared/signIns";
 import type { ProjectView } from "@shared/tasks";
-import {
-  DEFAULT_USAGE_QUERY,
-  type UsagePeriod,
-  type UsageSummary,
-  type UsageUnit,
-  usageValue,
-} from "@shared/usage";
+import { DEFAULT_USAGE_QUERY, type UsageSummary, type UsageUnit, usageValue } from "@shared/usage";
+import type { UsagePeriod } from "@shared/usageReadArgs";
 import {
   AUTONOMY_SWITCH_NAME,
   AUTONOMY_WORDS,
@@ -80,6 +80,7 @@ import {
   oneActiveSeats,
   saysNotActive,
 } from "./oneActiveGroup";
+import { communityPage } from "./phoneCommunityPage";
 import { projectAccountNames } from "./projectAccountsWords";
 import { PROJECT_COST_WORDS } from "./projectCostWords";
 import { projectEntries } from "./projectGroups";
@@ -129,8 +130,7 @@ import {
 /** Sentences only the phone says: where the things it leaves to the computer are done. */
 export const PHONE_SETTINGS_WORDS = {
   /** Where a waiting account signs in: "Sign in on Mac mini.", with the row's own action where it has one. */
-  signIn: (where: string, action = m.settingsPhoneSignInAction()) =>
-    m.settingsPhoneSignIn({ action, where }),
+  signIn: (where: string, action: string) => m.settingsPhoneSignIn({ action, where }),
   accountsThere: (home: string) => m.settingsPhoneAccountsThere({ home }),
   get noAccounts() {
     return m.settingsPhoneNoAccounts();
@@ -264,17 +264,26 @@ function accountRow(
   const provider = providerName(account.providerId);
   const month =
     spend && rowSaysMonth(account)
-      ? spendParts(spend.find((entry) => entry.accountId === account.id)).join(" · ")
+      ? spendParts(spend.find((entry) => entry.accountId === account.id)).join(FACT_GAP)
       : undefined;
   const stateText = [view.stateText, month].filter(Boolean).join(" ");
   const stale = view.kind === "stale";
+  // An address that refused is tried again there, or signed in to while that may be the way back.
+  const way = view.tryAgain
+    ? view.signIn
+      ? m.settingsPhoneTryAgainOrSignIn()
+      : m.accountsGatewayTryAgain()
+    : view.signIn
+      ? (view.signInLabel ?? m.settingsPhoneSignInAction())
+      : undefined;
   // The first-run sentence already says where to sign in; every other waiting row gets the line.
   const saysWhere = view.stateText === SUBSCRIPTIONS_WORDS.claudeFirstRun;
   return {
     id: account.id,
     provider,
     name: account.label,
-    sub: view.sub,
+    // The plan or email that opens it is Latin where the words after it are the phone's language.
+    sub: joinedRow(view.sub.split(FACT_GAP)),
     dot: view.dot,
     dotLabel: view.dotLabel,
     marks: [
@@ -314,8 +323,8 @@ function accountRow(
           },
         }
       : {}),
-    ...(view.signIn && !saysWhere
-      ? { signIn: PHONE_SETTINGS_WORDS.signIn(place.where, view.signInLabel) }
+    ...(way !== undefined && !saysWhere
+      ? { signIn: PHONE_SETTINGS_WORDS.signIn(place.where, way) }
       : {}),
     ...(seat
       ? {
@@ -482,7 +491,7 @@ export type PhoneAutomation = {
 };
 
 function ruleWhen(rule: AutomationRule): string {
-  return rule.stopped ? automationStoppedWhen(rule) : automationWhenWords(rule.spec, rule.when);
+  return rule.stopped ? automationStoppedWhen(rule) : automationWhenWords(rule.spec, rule);
 }
 
 function runsNext(rule: AutomationRule): boolean {
@@ -602,7 +611,7 @@ function listenedOf(
   const event = integration?.events?.find((one) => one.name === spec.event);
   if (!integration || !event) return undefined;
   return {
-    when: rule.when ?? automationEventWords(event.label, integration.name),
+    when: automationEventWhen(rule.event ?? automationEventFactOf(integration, event)),
     every: event.every,
     ...(event.filters ? { filters: event.filters } : {}),
   };
@@ -636,7 +645,10 @@ function pendingFacts(rule: AutomationRule): PhoneFact[] {
   return [
     {
       term: m.projectFilesAfter(),
-      value: `${pending.name || automationRuleTitle(pending)} · ${automationWhenWords(pending.spec)}`,
+      value: joinedRow([
+        pending.name || automationRuleTitle(pending),
+        automationWhenWords(pending.spec),
+      ]),
     },
     { term: m.settingsAutomationPrompt(), value: pending.prompt, prompt: true as const },
   ];
@@ -741,9 +753,9 @@ export function automationRulePage(input: RuleInput): PhoneRule {
           id: run.id,
           tone: DELIVERY_TONES[run.delivery],
           state: runStateWords(run),
-          line: `${runWords(run)} · ${m.settingsAutomationVersion({ version: String(run.revision) })}${
+          line: `${runWords(run)}${FACT_GAP}${m.settingsAutomationVersion({ version: String(run.revision) })}${
             rule.source && run.sourceCommit
-              ? ` · ${m.projectFilesSource({ file: rule.source.md, commit: run.sourceCommit.slice(0, 7) })}`
+              ? `${FACT_GAP}${m.projectFilesSource({ file: rule.source.md, commit: run.sourceCommit.slice(0, 7) })}`
               : ""
           }`,
           ...(note ? { note } : {}),
@@ -929,6 +941,13 @@ export type PhoneProject = {
   };
   asks: { title: string; label: string; description: string; fixed: boolean; asksFirst: boolean };
   /**
+   * Whether work that merges here on its own leaves a note
+   * (docs/card-authoring.md, "Merge notes turned off"); absent for the
+   * personal workspace and from a home that predates the setting. `info` is
+   * what on and off do, behind the row's info mark.
+   */
+  mergeNotes?: { title: string; info: string; on: boolean };
+  /**
    * Who answers its crewmates' decision cards (docs/fleet.md, "Decision
    * cards"); absent for the personal workspace, which always asks, and from a home that predates the setting.
    */
@@ -1004,7 +1023,10 @@ export function projectsPage(input: {
         groupOf.set(repo.id, {
           id: entry.project.id,
           name: entry.project.name,
-          line: `${entry.project.key} · ${m.settingsProjectsRepositoryCount({ count: entry.repos.length })}`,
+          line: joinedRow([
+            entry.project.key,
+            m.settingsProjectsRepositoryCount({ count: entry.repos.length }),
+          ]),
         });
   const projectOf = new Map<string, string>();
   for (const entry of entries)
@@ -1031,7 +1053,7 @@ export function projectsPage(input: {
       id: repo.id,
       name: repo.name,
       ...(group ? { group } : {}),
-      line: words.join(" · "),
+      line: words.join(FACT_GAP),
       ...(!personal && folder !== null && words.includes(PROJECT_ROW_WORDS.linked)
         ? { path: repo.path }
         : {}),
@@ -1059,6 +1081,15 @@ export function projectsPage(input: {
         fixed: personal,
         asksFirst: !repo.autonomy,
       },
+      ...(personal || repo.mergeNotes === undefined
+        ? {}
+        : {
+            mergeNotes: {
+              title: m.settingsProjectsMergeNotes(),
+              info: m.settingsProjectsMergeNotesDescription(),
+              on: repo.mergeNotes,
+            },
+          }),
       ...(personal || repo.decisionCards === undefined
         ? {}
         : {
@@ -1140,6 +1171,18 @@ export type PhoneRunbook = {
   notes?: string[];
   /** A project's runbook: the commit of the change waiting for Apply, and the button's words. */
   apply?: { commit: string; label: string };
+  /** An added runbook: its Update or Turn back on, and its Remove. */
+  presses?: PhoneAddedPress[];
+};
+
+/** A press on an added runbook's row, by its record's id; `ask` is the question that comes first. */
+export type PhoneAddedPress = {
+  kind: "update" | "turn-on" | "remove";
+  id: string;
+  label: string;
+  ask?: { question: string; confirm: string; keep: string };
+  /** What an Update that changed nothing says. */
+  refused?: string;
 };
 
 export type PhoneRunbooks = {
@@ -1200,6 +1243,42 @@ function projectRunbookLines(
   };
 }
 
+/** An added runbook's lines and presses on the phone, as its row on the computer has them. */
+function addedLines(
+  name: string,
+  added: AddedItem,
+): Pick<PhoneRunbook, "from" | "notes" | "error" | "presses"> {
+  const line = addedStateLine(added);
+  return {
+    from: addedFromLine(added),
+    ...(line ? (added.stopped ? { error: line } : { notes: [line] }) : {}),
+    presses: [
+      ...(added.stopped
+        ? [{ kind: "turn-on" as const, id: added.id, label: m.settingsAddedTurnOn() }]
+        : added.update !== undefined
+          ? [
+              {
+                kind: "update" as const,
+                id: added.id,
+                label: m.settingsAddedUpdate(),
+                refused: m.settingsAddedUpdateFailed(),
+              },
+            ]
+          : []),
+      {
+        kind: "remove",
+        id: added.id,
+        label: m.settingsRunbooksRemoveConfirm(),
+        ask: {
+          question: m.settingsRunbooksRemoveAsk({ name }),
+          confirm: m.settingsRunbooksRemoveConfirm(),
+          keep: m.settingsRunbooksRemoveKeep(),
+        },
+      },
+    ],
+  };
+}
+
 /** Settings → Runbooks on the phone: the built-in ones and the person's own, each with its switch. */
 export function runbooksPage(input: { books: RunbookView[]; home: string }): PhoneRunbooks {
   const { books, home } = input;
@@ -1208,6 +1287,7 @@ export function runbooksPage(input: { books: RunbookView[]; home: string }): Pho
     name: book.name,
     description: book.description,
     enabled: book.enabled,
+    ...(book.added ? addedLines(runbookName(book), book.added) : {}),
     ...(book.error ? { error: book.error } : {}),
     // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
     ...(book.policyOff && !book.error ? { error: m.settingsRunbooksPersonalPolicy() } : {}),
@@ -1277,6 +1357,7 @@ export const PHONE_PAGES = {
   usage: usagePage,
   projects: projectsPage,
   runbooks: runbooksPage,
+  community: communityPage,
 } as const;
 
 export type PhonePageName = keyof typeof PHONE_PAGES;

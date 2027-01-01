@@ -1,10 +1,11 @@
 import { cardStackVersion } from "@shared/cardStackVersion";
+import { homeCardsOf } from "./predictedCards";
 import type { ShellGet } from "./store";
 
 const CARD_SYNC_MS = 10_000;
 const matched = new WeakMap<
   ShellGet,
-  { snapshot: ReturnType<ShellGet>["ownedCards"]; version: string }
+  { snapshot: ReturnType<typeof homeCardsOf>; version: string }
 >();
 
 /** A delayed reply cannot replace a newer snapshot already drawn in this window. */
@@ -13,20 +14,20 @@ export async function syncCardStack(get: ShellGet): Promise<void> {
   if (!sync || !get().cardsSnapshotLoaded) return;
   const home = await window.mikocrew.app.healthcheck();
   if (!home.changes?.includes("card-stack-sync")) return;
-  const snapshot = get().ownedCards;
+  const snapshot = homeCardsOf(get());
   const last = matched.get(get);
   const version = last?.snapshot === snapshot ? last.version : await cardStackVersion(snapshot);
-  if (get().ownedCards !== snapshot) return;
+  if (homeCardsOf(get()) !== snapshot) return;
   const answer = await sync(version);
-  if (get().ownedCards !== snapshot) return;
+  if (homeCardsOf(get()) !== snapshot) return;
   if (!answer.stale) {
     matched.set(get, { snapshot, version: answer.version });
     return;
   }
   const cards = await window.mikocrew.cards.list();
-  if (get().ownedCards === snapshot) {
+  if (homeCardsOf(get()) === snapshot) {
     get().applyCards(cards);
-    matched.set(get, { snapshot: get().ownedCards, version: answer.version });
+    matched.set(get, { snapshot: homeCardsOf(get()), version: answer.version });
   }
 }
 

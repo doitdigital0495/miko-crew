@@ -1,0 +1,12 @@
+{
+  "pathFaultDenied": "twoje konto nie ma uprawnień",
+  "pathFaultFileMessage": "Miko Crew nie może odczytać {file}: {cause}. Twoja zapisana praca nie została zmieniona.",
+  "pathFaultFileNext": "Zezwól swojemu kontu na odczyt tego pliku, a potem ponownie otwórz Miko Crew.",
+  "pathFaultFileTitle": "Miko Crew nie może odczytać twojej zapisanej pracy",
+  "pathFaultFolderMessage": "Miko Crew nie może użyć folderu {folder} na pliki tymczasowe: {cause}. Twoja zapisana praca nie została zmieniona.",
+  "pathFaultFolderNext": "Sprawdź, czy ten folder istnieje, ma wolne miejsce i czy twoje konto może w nim zapisywać, a potem ponownie otwórz Miko Crew.",
+  "pathFaultFolderTitle": "Miko Crew nie może użyć swojego folderu tymczasowego",
+  "pathFaultFull": "brak wolnego miejsca",
+  "pathFaultMissing": "nie istnieje",
+  "pathFaultReadOnly": "tylko do odczytu"
+}

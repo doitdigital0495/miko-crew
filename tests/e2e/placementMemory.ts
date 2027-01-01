@@ -1,4 +1,7 @@
+import { expect, type Page } from "@playwright/test";
+import { RESOURCE_MAX_AGE_MS } from "../../src/shared/resources";
 import type { LaunchedApp } from "./launch";
+import { homeReading } from "./placementCpu";
 
 /**
  * Real `process.getSystemMemoryInfo()` readings in KiB, as Electron gives
@@ -59,4 +62,71 @@ export async function replayMemoryWithRoom(app: LaunchedApp): Promise<void> {
   await app.app.evaluate((_, reading) => {
     process.getSystemMemoryInfo = () => ({ ...reading }) as Electron.SystemMemoryInfo;
   }, recorded());
+}
+
+/**
+ * A 64 GiB Mac mini's reading in KiB from the moment macOS warned about its
+ * memory, kept with a start in the task record: almost no page free, and a
+ * file cache that Automatic does not count at that level.
+ */
+const SHORT = { total: 67_108_864, free: 101_616, fileBacked: 9_330_640, purgeable: 0 };
+
+/**
+ * Override the isolated Electron process's memory input with the recorded
+ * reading of a Mac short on memory, and answer it in the reading's bytes.
+ * The level itself is the launch's `INFINITARY_MEMORY_PRESSURE`.
+ */
+export async function replayMemoryShort(app: LaunchedApp): Promise<Record<string, number>> {
+  await app.app.evaluate((_, reading) => {
+    process.getSystemMemoryInfo = () => ({ ...reading }) as Electron.SystemMemoryInfo;
+  }, SHORT);
+  return {
+    totalBytes: SHORT.total * 1024,
+    freeBytes: SHORT.free * 1024,
+    purgeableBytes: SHORT.purgeable * 1024,
+    fileBackedBytes: SHORT.fileBacked * 1024,
+  };
+}
+
+/**
+ * Turns the first mate's computer's System resource scheduler on, as its switch in
+ * Settings, Devices does: off by default, its line admits every run at once and none
+ * waits (docs/heavy-runs.md, "When the scheduler is off").
+ */
+export async function homeSchedulerOn(page: Page): Promise<void> {
+  const answer = await page.evaluate(() => window.mikocrew.devices.setScheduler(null, true));
+  if (!answer.ok)
+    throw new Error(`The home's scheduler did not turn on: ${JSON.stringify(answer)}`);
+}
+
+type KeptReader = { keptMemory?: typeof process.getSystemMemoryInfo };
+
+/**
+ * With its scheduler on, the first mate's own memory reading fails until the
+ * returned restore runs, so its line keeps every run waiting. It returns only
+ * once the home reads unknown: the line goes by its last good reading until
+ * the next one fails, about two seconds later, and a fast computer admits a
+ * run that joins in that gap. The view read here is the one windows draw,
+ * which keeps the last good reading until it is `RESOURCE_MAX_AGE_MS` old
+ * (docs/helper/last-good-reading.md), so unknown there is unknown to the line.
+ */
+export async function failHomeReading(app: LaunchedApp): Promise<() => Promise<void>> {
+  await homeSchedulerOn(app.page);
+  await app.app.evaluate(() => {
+    const scope = globalThis as typeof globalThis & KeptReader;
+    scope.keptMemory = process.getSystemMemoryInfo;
+    process.getSystemMemoryInfo = () => {
+      throw new Error("Isolated unavailable load reading");
+    };
+  });
+  await expect
+    .poll(async () => (await homeReading(app))?.status, { timeout: RESOURCE_MAX_AGE_MS + 5_000 })
+    .toBe("unknown");
+  return async () => {
+    await app.app.evaluate(() => {
+      const scope = globalThis as typeof globalThis & KeptReader;
+      if (!scope.keptMemory) throw new Error("Missing native memory reader");
+      process.getSystemMemoryInfo = scope.keptMemory;
+    });
+  };
 }

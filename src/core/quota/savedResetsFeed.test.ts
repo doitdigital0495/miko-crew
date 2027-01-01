@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { panelQuotaSnapshot, quotaSnapshotViewSchema } from "@shared/quota";
+import { panelQuotaSnapshot } from "@shared/panelQuota";
+import { quotaSnapshotViewSchema } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import type { QuotaAccountRef } from "./auth";
 import { createQuotaFetcher } from "./fetchQuota";

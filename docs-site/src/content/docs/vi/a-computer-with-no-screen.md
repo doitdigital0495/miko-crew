@@ -28,7 +28,7 @@ Trang này làm cùng việc thiết lập đó bằng tay, với các lệnh.
 - **Một tài khoản thông thường ở đó, không phải root.**
   Đăng nhập vào tài khoản đó qua SSH cho từng bước bên dưới.
 - **Một mạng mà cả hai máy tính cùng ở trên.**
-  Miko Crew không bao giờ mở một máy tính ra internet, nên hãy đặt cả hai máy tính trên cùng một mạng riêng, chẳng hạn Tailscale, trừ khi chúng dùng chung một mạng cục bộ.
+  Các máy tính khác của bạn không thể kết nối tới máy này qua internet, nên hãy đặt cả hai máy tính trên cùng một mạng riêng, chẳng hạn Tailscale, trừ khi chúng dùng chung một mạng cục bộ.
 - **Miko Crew trên máy tính kia của bạn, chưa được thiết lập.**
   Bạn tham gia thuyền phó từ lần mở đầu tiên của nó.
   Nếu bạn đã thiết lập một thuyền phó ở đó, xem [Nếu máy tính kia của bạn đã có thuyền phó](#if-your-other-computer-already-has-a-first-mate).
@@ -49,6 +49,22 @@ sudo apt install ./infinitary-*.deb
 
 Trên Fedora, cài tệp .rpm theo cùng cách, bằng `sudo dnf install ./infinitary-*.rpm`.
 Gói cài đặt cũng cài git và Xvfb, những thứ Miko Crew cần để chạy ở đó.
+
+Trên NixOS, cài từ cấu hình hệ thống của bạn.
+Sao chép liên kết của công thức Nix trên trang đó, rồi lưu công thức cạnh cấu hình của bạn:
+
+```sh
+sudo curl -L -o /etc/nixos/infinitary.nix <the link you copied>
+```
+
+Thêm gói vào cấu hình đó, rồi chạy `sudo nixos-rebuild switch`:
+
+```nix
+environment.systemPackages = [ (pkgs.callPackage ./infinitary.nix { }) ];
+```
+
+Công thức cũng mang theo git và Xvfb.
+Nếu cấu hình của bạn là một flake trong kho git, trước hết hãy chạy `git add` với công thức, vì Nix chỉ đọc những tệp git biết.
 
 Trên một hệ thống Linux x64 hoặc ARM64 khác, tải AppImage xuống và cho phép nó chạy bằng `chmod +x`.
 Nó cần cài sẵn git, Xvfb và FUSE 2, cùng các thư viện mà máy tính để bàn có còn máy chủ thường thiếu, chẳng hạn GTK 3.
@@ -145,6 +161,9 @@ Bạn đăng nhập lại vào các gói đăng ký của mình ở đó, và [B
 Cài gói mới theo cùng cách như ở bước 1.
 Miko Crew ở đó nhận ra phiên bản mới, dừng lại, và tự khởi động lại trên phiên bản đó.
 
+Trên NixOS, lưu công thức mới đè lên công thức cũ như ở bước 1 và chạy `sudo nixos-rebuild switch`.
+Sau đó chạy lại `infinitary start-at-boot`: cho đến lúc đó, phiên bản cũ vẫn chạy ở đó.
+
 Để cập nhật gói Ubuntu hoặc Fedora từ máy tính khác của bạn mà không cần mật khẩu, hãy chạy lệnh này một lần tại máy đó:
 
 ```sh
@@ -179,5 +198,8 @@ Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
   Kiểm tra rằng cả hai máy tính ở trên cùng một mạng riêng, và cổng 47623 đã được cho vào, như ở bước 3.
 - **Miko Crew đã dừng và bạn không biết tại sao.**
   `infinitary status` cho biết lý do lần dừng gần nhất, và nhật ký mà `infinitary start-at-boot` đã nêu tên cho biết phần còn lại.
+- **Một tác vụ chờ macOS trên máy Mac không có ai ngồi trước.**
+  macOS hỏi trên màn hình của chính máy Mac đó, và tác vụ nêu câu hỏi.
+  Xem [macOS hỏi về tệp hoặc thư mục](/vi/troubleshooting/#macos-asks-about-files-or-folders).
 
 Xem thêm [Các máy tính khác của bạn](/vi/your-other-computers/) và [Khắc phục sự cố](/vi/troubleshooting/).

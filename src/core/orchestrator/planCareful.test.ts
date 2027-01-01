@@ -36,9 +36,13 @@ const shownBody = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
 const section = (body: string) => body.slice(0, body.indexOf("</section>"));
 /** The English of each saved fact in a card body, in order. */
 const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-miko-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
-    (hit[1] ?? "").replaceAll("&quot;", '"'),
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-miko-said(?:-sentence)?="[^"]*"[^>]*>([^<]*)</g)].map(
+    (hit) => (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
+
+/** What the tick changes, said beside it (its approved line of what follows). */
+const CAREFUL_LINE =
+  "Ticked, an independent crewmate checks this part before it merges. Unticked, the project's usual care applies.";
 
 describe("careful review on a plan card's part rows", () => {
   // The captain's pick on INF-7994: careful review sits on each part's row, beside the answer
@@ -64,18 +68,22 @@ describe("careful review on a plan card's part rows", () => {
     expect(rows.map((row) => row[1])).toEqual(["guard", "phone"]);
     // Each row's words, before the chart's track beside them.
     const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="miko-gantt"')[0]);
-    expect(guard).toContain('<input type="checkbox" name="careful" value="guard">');
+    expect(guard).toContain(
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+    );
     expect(lines(guard ?? "")).toEqual([
       "Starts when you approve this plan",
       "Build part 1 with a careful review",
+      CAREFUL_LINE,
     ]);
     expect(phone).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended>',
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-plan-careful-rest-2">',
     );
     expect(lines(phone ?? "")).toEqual([
       "Starts after part 1 merges",
       "Only if you choose “Draw it”",
       "Build part 2 with a careful review",
+      CAREFUL_LINE,
     ]);
     expect(phone).toContain(`<p class="miko-plan-careful-why">${PHONE.review}</p>`);
     // The ticks are one question, labelled apart from the body's own questions.
@@ -96,10 +104,13 @@ describe("careful review on a plan card's part rows", () => {
       ...strip.matchAll(/<li[^>]*data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
     ];
     expect(rows.map((row) => row[1])).toEqual(["guard"]);
-    expect(rows[0]?.[2]).toContain('<input type="checkbox" name="careful" value="guard">');
+    expect(rows[0]?.[2]).toContain(
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+    );
     expect(lines(rows[0]?.[2] ?? "")).toEqual([
       "Starts when you approve this plan",
       "Build part 1 with a careful review",
+      CAREFUL_LINE,
     ]);
     const rigorOf = (one: typeof h) =>
       one.tasks.policiesOf(one.tasks.get(byTitle(one, GUARD.title)?.id ?? ""))?.rigor.value;

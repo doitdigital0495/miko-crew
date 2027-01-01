@@ -158,6 +158,12 @@ const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
   "host-held": "its project took it out of the host's merge queue on purpose",
   // i18n-exempt: a batch check's status words are served to models, which read English.
   questions: "its review's questions wait on the captain",
+  // i18n-exempt: a batch check's status words are served to models, which read English.
+  decisions: "its crewmate's open question or a wait on the captain holds it",
+  // i18n-exempt: a batch check's status words are served to models, which read English.
+  continuation: "its task waits for its scheduled continuation",
+  // i18n-exempt: a batch check's status words are served to models, which read English.
+  allowance: "its task waits for the plan's allowance",
 };
 
 /**

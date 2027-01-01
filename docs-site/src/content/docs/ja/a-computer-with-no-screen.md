@@ -28,7 +28,7 @@ description: 誰も前に座らない Linux サーバーなどのコンピュー
 - **そのコンピューターの、root ではない通常のアカウント。**
   以下の各手順では、SSH でそのアカウントにログインします。
 - **両方のコンピューターがつながっているネットワーク。**
-  Miko Crew はコンピューターをインターネットに公開しないため、同じローカルネットワークにない場合は、Tailscale などの同じプライベートネットワークに両方のコンピューターを入れてください。
+  ほかのコンピューターからインターネット経由では接続できないため、同じローカルネットワークにない場合は、Tailscale などの同じプライベートネットワークに両方のコンピューターを入れてください。
 - **まだ設定していない、もう一方のコンピューターの Miko Crew。**
   一等航海士には、その初回起動時に参加します。
   そこですでに一等航海士を設定している場合は、[もう一方のコンピューターにすでに一等航海士がいる場合](#if-your-other-computer-already-has-a-first-mate)を参照してください。
@@ -49,6 +49,22 @@ sudo apt install ./infinitary-*.deb
 
 Fedora では、同じように `sudo dnf install ./infinitary-*.rpm` で .rpm をインストールします。
 パッケージは、Miko Crew がそこで動くのに必要な git と Xvfb もインストールします。
+
+NixOS では、システム構成からインストールします。
+そのページで Nix のレシピのリンクをコピーし、レシピを構成の隣に保存します：
+
+```sh
+sudo curl -L -o /etc/nixos/infinitary.nix <the link you copied>
+```
+
+パッケージをその構成に追加してから、`sudo nixos-rebuild switch` を実行します：
+
+```nix
+environment.systemPackages = [ (pkgs.callPackage ./infinitary.nix { }) ];
+```
+
+レシピは git と Xvfb も用意します。
+構成が git リポジトリ内の flake の場合、Nix は git が把握しているファイルだけを読むので、先にレシピに対して `git add` を実行します。
 
 そのほかの x64 または ARM64 の Linux システムでは、AppImage をダウンロードし、`chmod +x` で実行を許可します。
 git、Xvfb、FUSE 2 がインストールされている必要があり、GTK 3 など、デスクトップにはあってもサーバーには入っていないことが多いライブラリも必要です。
@@ -145,6 +161,9 @@ Windows PC はパスワードを尋ねないため、Windows PC から参加す�
 手順 1 と同じ方法で新しいパッケージをインストールします。
 そこで動いている Miko Crew が新しいバージョンに気づき、停止してから、新しいバージョンで自動的に起動し直します。
 
+NixOS では、手順 1 と同じように新しいレシピを古いレシピに上書き保存し、`sudo nixos-rebuild switch` を実行します。
+そのあと `infinitary start-at-boot` をもう一度実行します。実行するまで、そこでは古いバージョンが動き続けます。
+
 別のコンピューターから Ubuntu または Fedora のパッケージをパスワードなしでアップデートするには、そのコンピューターで次を一度実行します：
 
 ```sh
@@ -179,5 +198,8 @@ KWallet または KeePassXC の場合は、Linux コンピューター本体で�
   手順 3 のとおりに、両方のコンピューターが同じプライベートネットワークにあること、ポート 47623 が許可されていることを確認します。
 - **Miko Crew が停止したが、理由がわからない。**
   `infinitary status` で前回停止した理由がわかります。それ以外のことは、`infinitary start-at-boot` が示したログでわかります。
+- **誰も前にいない Mac で、タスクが macOS の回答を待っている。**
+  macOS はその Mac の画面で尋ね、タスクにはその質問が表示されます。
+  [macOS がファイルやフォルダについて尋ねてくる](/ja/troubleshooting/#macos-asks-about-files-or-folders)を参照してください。
 
 [ほかのコンピューター](/ja/your-other-computers/)、[トラブルシューティング](/ja/troubleshooting/)も参照してください。

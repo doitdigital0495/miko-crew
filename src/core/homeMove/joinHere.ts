@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { z } from "zod";
 import { writePrivate } from "../devices/identity";
@@ -6,6 +7,7 @@ import { DevicePairing } from "../devices/pairing";
 import { readInstalled } from "../helper/background";
 import { takeFolderWithin } from "../helper/lock";
 import { homeWorkId } from "../helper/movedHomeWork";
+import { removeTreeSync } from "../removeWhole";
 import { finishHandOver, handedOverDir, handOverWork, madeSinceOf } from "./handOver";
 import {
   HandOverJournal,
@@ -57,7 +59,8 @@ export const SERVICE_STOP_WAIT_MS = 60_000;
 
 /**
  * How long the service's run gives its conversations to stop where nothing
- * is lost once a join stops it (`joinNotedBeside`): inside the 20 seconds
+ * is lost once a join stops it (`joinNotedBeside`), or this Mac's own app
+ * update does (`stoppedForUpdate`): inside the 20 seconds
  * launchd waits after asking a stop before it kills the run, and inside the
  * run's own let-go limit (`HELPER_LET_GO_MS`), so what it saves is written
  * before either cuts it.
@@ -113,6 +116,16 @@ function readJoining(homeData: string): { joining: Joining; log: HandOverStepLog
   const steps = log.read();
   if (!joining || !steps) return null;
   return { joining: { ...joining, steps }, log };
+}
+
+/** Whether a join not settled yet may still take back what it set aside under `move`; one whose journal cannot be read may name any. */
+export async function joinNeeds(homeData: string, move: string): Promise<boolean> {
+  try {
+    const joining = await readFile(join(homeData, JOINING_FILE), "utf8");
+    return joiningSchema.parse(JSON.parse(joining)).id === move;
+  } catch (caught) {
+    return (caught as NodeJS.ErrnoException).code !== "ENOENT";
+  }
 }
 
 /** Removes the join's journal: its step log first, so a stop between leaves a journal that reads whole. */
@@ -347,7 +360,7 @@ async function takeBack(
 
 /** Removes the record's copies a join kept for its undo, and the folders above them it leaves empty. */
 function removeKept(homeData: string, id: string): void {
-  rmSync(join(handedOverDir(homeData, id), "record-before"), { recursive: true, force: true });
+  removeTreeSync(join(handedOverDir(homeData, id), "record-before"));
   for (const dir of [handedOverDir(homeData, id), join(homeData, MOVED_AWAY_DIR, id)])
     try {
       if (readdirSync(dir).length === 0) rmdirSync(dir);

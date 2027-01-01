@@ -9,6 +9,37 @@ export const physical = (way: string): LimitEntry => ({ rests: "physical limit",
  * its way out; those of `src/core` are in `limits-ledger-core.ts`.
  */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  // What a person types into Settings, Community's Find (docs/personal-panels.md, "Finding one").
+  "src/shared/listings.ts": {
+    LISTED_WORDS_MAX: physical(
+      "the search field takes no more than 200 characters; the person deletes words to type others",
+    ),
+    LISTED_PICTURE_BYTES_MAX: outside(
+      "the registry refuses a larger picture, so a record naming one is not its own; the panel shows its name in place of a picture",
+    ),
+  },
+  // The start of every batch's branch (docs/forge.md, "A project's batch branch name").
+  "src/shared/batchBranchName.ts": {
+    BATCH_BRANCH_NAME_MAX: outside(
+      "the field takes no more, since GitHub refuses a longer ref; the person or the first mate gives a shorter name",
+    ),
+  },
+  // The captain's approved plan for new versions asks for one or two sentences for people.
+  "src/shared/versionNotes.ts": {
+    VERSION_NOTE_MAX: {
+      rests: "consent",
+      way: "a longer note is refused and the crewmate says it in one or two sentences; one an author wrote by hand is cut, and their repository holds the whole",
+    },
+  },
+  // A shared panel's pictures, drawn from made-up answers (docs/listing-share.md, "A panel's pictures").
+  "src/shared/panelPreview.ts": {
+    PANEL_PREVIEW_MAX_CSS_HEIGHT: physical(
+      "the window draws no taller; the picture is cut at the bottom and the answer says so, and shorter samples show the whole panel",
+    ),
+    SAMPLES_MAX: physical(
+      "a samples file answers 200 reads and 200 calls; one entry with no args answers every ask of its name",
+    ),
+  },
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.
@@ -28,12 +59,35 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer command is listed as Not run, shown cut; the person moves it into a script the command names",
     ),
   },
+  // A conversation's state carries the error with each message from a computer that runs work.
+  "src/shared/unstagedRunbookSkills.ts": {
+    RUNBOOK_SKILLS_UNSTAGED_MAX: physical(
+      "a longer error is cut to its first 1,000 characters; the whole error is in the session's log",
+    ),
+  },
+  "src/shared/reviewAdvice.ts": {
+    // The approved plan for Advise on review findings: up to two new options a question.
+    NEW_OPTIONS_MAX: {
+      rests: "consent",
+      way: "an adviser that sees more than two better options offers its best two; the person still writes any other answer in on the card",
+    },
+  },
   // A voice pass on a graphics card takes seconds; one on Microsoft's software
   // adapter outlasted 20 minutes, and one that never ended held every later
   // request behind it (#1517, #1686).
   "src/shared/voiceRecognizer.ts": {
     RECOGNIZER_LIMIT_MS: outside(
       "the recognizer is ended, the window says it could not transcribe, and the next press starts a fresh one; the person can still type",
+    ),
+  },
+  // Each picture and sound block crosses into a card's own process as it is
+  // taken (docs/live-prototype-security.md, "Camera and microphone").
+  "src/shared/plugins/capture.ts": {
+    CAPTURE_MAX: physical(
+      "a card asking for a larger or faster picture as its ideal gets 1280 by 720 at 30 a second, and one that says exact or min gets the web's OverconstrainedError; the card asks for less",
+    ),
+    ID_MAX: physical(
+      "a longer id, name or value in a card's ask is refused as the web's TypeError; every id the app gives a card is shorter",
     ),
   },
   "src/shared/reasoning.ts": {
@@ -106,10 +160,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "past 4,096 distinct entries the cache starts again empty and entries are read again as asked; nothing is refused",
     ),
   },
-  // A policy is a few kilobytes; the cap keeps a wrong address from filling the core's memory.
   // The yes at a computer (docs/managed-policy.md, "A yes on this computer"):
-  // its asks wait in its own process and its file, and its door reads one
-  // small request at a time from this computer's own window and commands.
+  // its asks wait in its own process and its file.
   "src/shared/localYes.ts": {
     LOCAL_YES_ASKS_MAX: physical(
       "an order past 32 waiting asks is refused as Not now, not asked; the person answers or ends what waits, and a task refused that way waits in the backlog for the captain's Start, as after Not now",
@@ -208,6 +260,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Settings' field takes no more and the order refuses it; a longer command goes in a script the command names",
     ),
   },
+  "src/shared/plugins/panelOffers.ts": {
+    SCHEMA_DEPTH_MAX: physical("the manifest is refused in words naming the depth; the action takes a flatter input"),
+  },
   // A project file's schedule takes the app's own repeating floor (`MIN_INTERVAL_MINUTES`, docs/project-files.md).
   "src/shared/projectFiles.ts": {
     FLOOR_MINUTES: record("the rule file is a fault naming the floor; its rule keeps its last applied version"),
@@ -256,6 +311,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "a ninth label is refused in words naming the limit; the person or the first mate removes one and saves again",
     },
   },
+  // The approved plan's audit stream part (audit-browser-integrations): an
+  // address and a file name each kept to a bound the work request's schema
+  // holds. Its shell command part (audit-shell-commands) keeps an event's
+  // command to the address's bound.
   "src/shared/auditEvents.ts": {
     AUDIT_URL_MAX: physical("the address goes cut; the page itself is unchanged"),
     AUDIT_FILE_MAX: physical("the file name goes cut; the saved file keeps its own name"),
@@ -274,7 +333,26 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/frames/frameMounts.ts": {
     FRAME_MOUNT_CAP: physical("refused in words naming the cap: unmount one first"),
     CARD_MOUNT_CAP: physical("refused in words naming the cap: unmount one first"),
-    PANEL_MOUNT_CAP: physical("refused in words naming the cap: unmount one first"),
+    PANEL_MOUNT_CAP: record(
+      "sized from the computer's memory as its task browsers are, from 32 up to 256 panel mounts; a mount past the limit is refused in words naming the cap, and the next mounts once a panel is closed",
+    ),
+  },
+  "src/main/frames/panelMountLimit.ts": {
+    PANEL_MOUNT_MEMORY_BUDGET: record(
+      "each panel mount is a renderer process of its own carrying the panel library, budgeted 256 MiB; a mount past the limit is refused in words naming the cap, and the next mounts once a panel is closed",
+    ),
+    PANEL_MOUNTS_FLOOR: record(
+      "the least memory-sized limit on any computer, so both rails hold a full arrangement and every panel can draw",
+    ),
+    PANEL_MOUNTS_CEILING: record(
+      "the most memory-sized limit on any computer; a mount past it is refused in words naming the cap, and the next mounts once a panel is closed",
+    ),
+  },
+  // A window's record of its own slow waits (docs/freeze-recorder.md, "A window's own waits").
+  "src/main/windowWaits.ts": {
+    WAIT_LINES_MAX: physical(
+      "the oldest line goes, since the file is written whole for each wait; the newest waits are the ones someone asks about",
+    ),
   },
   "src/main/host/claudeKeychainTool.ts": {
     MAX_OUTPUT: physical("the read counts as incomplete or untrusted; the next refresh retries"),
@@ -285,6 +363,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/main/host/linuxSecretCustody.ts": {
+    KEYRING_LIMIT_MS: physical(
+      "the operation ends as unavailable, a secret use asks again until the keyring answers, and Settings and the feed say it is not answering",
+    ),
     KEYRING_PROMPT_LIMIT_MS: physical("Unlock cancels the store's prompt and stops waiting on it, and the card offers Set up keyring again, whose next press opens a fresh prompt"),
   },
   "src/main/host/linuxPasswordStore.ts": {
@@ -299,6 +380,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/main/host/panelCapture.ts": {
     CAPTURE_STABLE_MAX_POLLS: physical("photographs the last measured box anyway"),
+    CAPTURE_RENEWED_MAX_POLLS: physical("photographs the page on screen anyway, with the waiting one left out"),
   },
   "src/main/host/chrome/chromeEngine.ts": {
     MIN_CHROME_MAJOR: outside("an older Chrome opens the task browser in the built-in engine, logged as too-old"),
@@ -330,14 +412,33 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "bounds the open-external request a window may send; a thread keeps a longer address as words to select and copy",
     ),
   },
+  // A sign-in's page and its browser's return cross between two computers
+  // (docs/view.md, "A sign-in that returns to the first mate's computer").
+  "src/shared/signInAddress.ts": {
+    SIGN_IN_ADDRESS_MAX: physical(
+      "bounds the request a loopback listener reads and passes on; a longer return is refused in words in the browser and on the form, and signing in on the first mate's own computer hands nothing over",
+    ),
+    SIGN_IN_ADDRESS_MAX_BEFORE: outside(
+      "what the versions already out take; a longer return is refused in words naming the computer to update",
+    ),
+    SIGN_IN_PAGE_MAX: physical(
+      "bounds the page address a window is sent; a longer one is not opened there, and the first mate's own computer can still sign in",
+    ),
+  },
   "src/shared/cardNotes.ts": {
+    NOTE_KEY_MAX: physical(
+      "a block with a longer one is no place of its own, so words selected in it take their note on the whole card, whose key is cut to this length",
+    ),
     NOTE_LINE_POINTS_MAX: physical("a longer line is thinned evenly as it is drawn; its start and end are kept"),
     NOTE_PLACE_LINES_MAX: physical("refused as an invalid note; the window writes one line to a note"),
-  },
-  "src/shared/cardNoteWhere.ts": {
+    NOTE_SETTINGS_MAX: physical(
+      "a note rides one connection frame beside its reply, so a preview with more settings keeps those nearest the pick",
+    ),
     NOTE_WHERE_PHRASE_MAX: record(
       "the approved plan bounds each place phrase near 120 characters; a longer one is cut with an ellipsis, around the picked words for a line",
     ),
+  },
+  "src/shared/cardNoteWhere.ts": {
     EXCERPT_MAX: physical(
       "the frame keeps only a pick's first 240 characters as its excerpt, so only those are compared",
     ),
@@ -358,12 +459,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/cards.ts": {
     CARD_CHANGE_MARKS_MAX: physical("past it new parts are counted in the line, not drawn as bars"),
-    REVISION_TARGETS_MAX: physical("past it the revision offers one Whole card target"),
     TURN_IMAGES_MAX: physical(
       "the first 4 ride with the words; a crewmate gets the rest in its hand-over folder, named by path, and the first mate a line saying how many more came",
     ),
     TURN_IMAGE_MAX_BYTES: physical("refused out loud naming 5 MB; the picture is not added"),
     CARD_OBSERVATION_NOTE_MAX: physical("clipped in the observation; the card's resolution keeps the reason"),
+  },
+  "src/shared/cardBodyShape.ts": {
+    REVISION_TARGETS_MAX: physical("past it the revision offers one Whole card target"),
   },
   "src/shared/pictureSets.ts": {
     MESSAGE_PICTURES_MAX_BYTES: physical(
@@ -399,6 +502,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DEFAULT_COST_LIMIT: {
       rests: "consent",
       way: "the task asks on its card; the captain allows more, lifts it, or changes it in Settings",
+    },
+  },
+  "src/shared/cloudSandboxes.ts": {
+    // It stands in the row of an account the person connected (docs/integrations.md, "Cloud sandboxes").
+    DEFAULT_LIMIT_USD: {
+      rests: "consent",
+      way: "the person sets another amount in the account's row in Settings → Integrations",
     },
   },
   "src/shared/feedback.ts": {
@@ -486,6 +596,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/knowledge.ts": {
     KNOWLEDGE_GRAPH_LIMITS: physical("shown beside total; focus or Find narrows the graph"),
+  },
+  "src/shared/knowledgeReadArgs.ts": {
     QUERY_MAX: physical("none yet: a longer Find is refused at the IPC check, unnamed"),
     KNOWLEDGE_REFS_MAX: physical("ids past 32 stay plain text, unlinked"),
   },
@@ -495,10 +607,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/personal/manifest.ts": {
     MIN_BACKGROUND_INTERVAL_MS: physical("clamped up to 60 s; the panel's snapshot shows the clamped cadence"),
     PERSONAL_STORE_MAX_BYTES: physical("the write throws naming the cap; delete something first"),
-    PERSONAL_STORE_VALUE_MAX_BYTES: physical("the write throws naming the bound; nothing changes"),
-    PERSONAL_STORE_KEY_MAX_LENGTH: physical("the write throws naming the bound; nothing changes"),
     PERSONAL_REFUSED_MAX: physical("the panels past it are named in the panel log alone"),
     PANEL_FAILING_ANSWER_MAX: physical("cut short with an ellipsis; the rest of the answer is not kept"),
+  },
+  "src/shared/personal/storeRequest.ts": {
+    PERSONAL_STORE_VALUE_MAX_BYTES: physical("the write throws naming the bound; nothing changes"),
+    PERSONAL_STORE_KEY_MAX_LENGTH: physical("the write throws naming the bound; nothing changes"),
   },
   "src/shared/personal/mounts.ts": {
     PANEL_MOUNT_WHY_MAX: physical("clipped with an ellipsis at the window; the rest is not sent"),
@@ -511,6 +625,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/placement.ts": {
     RESOLVED_TOOL_LIMIT: record("none needed: no resolved set can exceed it"),
+    SANDBOX_LACKS_MAX: record(
+      "the refusal says so, and the crewmate names what is missing in fewer words and puts the rest in its report",
+    ),
     FLOOR_REJECTIONS: record("the start is held until that level's reset, then placed again"),
   },
   "src/shared/protocolVersion.ts": {
@@ -532,6 +649,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/share/sharedCard.ts": {
     SHARED_CARD_MAX_BYTES: outside("the share service refuses a larger sealed card; share a card with smaller pictures"),
+  },
+  "src/shared/share/noteLimits.ts": {
     SHARED_NOTE_MAX: outside("a longer note would pass the share service's sealed note bound; the box stops there, so reply to go on"),
     SHARED_NAME_MAX: outside("a longer name would pass the share service's sealed note bound beside a whole note; the box stops there"),
   },
@@ -576,8 +695,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/plugins/panelCards.ts": {
     PANEL_HEADER_MAX: physical("manifest refused with the issue at header; the panel does not load"),
+  },
+  "src/shared/plugins/panelCardEmit.ts": {
     PANEL_CARD_DATA_MAX_BYTES: physical("refused in words naming the bound; send smaller data"),
     PANEL_CARD_KEPT_MAX_BYTES: physical("refused in words naming the bound; keep less"),
+  },
+  // A collapsed panel's header is a rail or a phone wide (docs/ui-plugins.md, "A collapsed panel speaks for itself").
+  "src/shared/plugins/panelSummary.ts": {
+    PANEL_SUMMARY_PARTS_MAX: physical("refused in words naming the bound; the panel says fewer parts"),
+    PANEL_SUMMARY_TEXT_MAX: physical("refused in words naming the bound; the panel says a shorter part, or a line"),
+    PANEL_SUMMARY_LINE_MAX: physical("refused in words naming the bound; the panel says a shorter line"),
   },
   "src/shared/releaseTracking.ts": {
     // The captain chose up to three asks, 30 or more days apart, on INF-6429.
@@ -610,6 +737,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     SSH_MESSAGE_MAX_BYTES: physical("a longer line ends the SSH session; the app's own lines stay short"),
   },
   "src/shared/taskBrowser.ts": {
+    // The approved plan for pictures on a phone caps them at ten a second.
+    TASK_BROWSER_PICTURE_GAP_MIN_MS: {
+      rests: "consent",
+      way: "a watch asking for less than 100 ms is refused as an invalid request; one that names no options gets every picture of the stream",
+    },
     TASK_BROWSER_PAGE_MIN: physical("the view's room is clamped up to it; the page lays out there"),
     TASK_BROWSER_PAGE_MAX: physical("the view's room is clamped down to it; the page lays out there"),
     TASK_BROWSER_DIALOG_TEXT_MAX: physical("the view shows a message's first 4,000 characters, and its answer field takes no more"),
@@ -632,11 +764,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     },
   },
   "src/shared/usage.ts": {
-    USAGE_TASKS_MAX: physical("none yet: Show more stops at 5,000; older tasks are not listed"),
     COST_MIN_TASKS: {
       rests: "consent",
       way: "the captain's approved Cost per task plan; a thinner window reads too few tasks and its count, never 0",
     },
+  },
+  "src/shared/usageReadArgs.ts": {
+    USAGE_TASKS_MAX: physical("none yet: Show more stops at 5,000; older tasks are not listed"),
   },
   "src/shared/sessionOrders.ts": {
     // The count of pictures a computer that runs work takes in one prompt or steer, by its schema.
@@ -681,24 +815,18 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/shared/writeAsk.ts": {
+    APPROVAL_ROW_LIMIT: physical(
+      "the next ask starts another card, so none is dropped; a click carries at most 256 answers",
+    ),
     WRITE_ASK_CAP: physical(
       "answered asks drop first; a waiting one that drops is refused at once; ask again",
     ),
-  },  // The word comparison's table grows with both sides' lengths multiplied, and its
+  },
+  // The word comparison's table grows with both sides' lengths multiplied, and its
   // 16-bit cells hold a common run of at most 65,535 pieces.
   "src/shared/wordingMarks.ts": {
     WORDING_MARKS_MAX_PIECES: physical(
       "both wordings show whole and unmarked side by side; the captain reads them as written",
-    ),
-  },  // On Linux every task program shares one memory ceiling below the computer's
-  // memory (docs/helper.md, "Task programs in groups of their own").
-  "src/core/crewGroups.ts": {
-    // The approved plan for #480 keeps at least 1.5 GiB back for the app and the desktop.
-    RESERVE_FLOOR_BYTES: record(
-      "task programs past the ceiling are slowed, and stopped one at a time only if slowing fails; their crewmate is told and runs less at once",
-    ),
-    MAX_LAUNCHED: physical(
-      "the oldest program's name is forgotten; a hold or stop in its task is still told, as one of its programs",
     ),
   },
   "src/shared/bank.ts": {
