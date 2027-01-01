@@ -31,10 +31,11 @@ describe("a work computer asked to slim the tasks its home slimmed", () => {
 
     await slimConversationsHere(tasks, () => {})([{ tasks: ["open0001", "closed01", "gone0001"] }]);
 
+    // The marker names a file, at size 0, before its slimming starts; the size comes after.
     await vi.waitFor(async () =>
       expect(
-        Object.keys((await readSlimmed(tasks.folders("closed01").sessions))?.files ?? {}),
-      ).toEqual([`${SESSION}.jsonl`]),
+        (await readSlimmed(tasks.folders("closed01").sessions))?.files[`${SESSION}.jsonl`],
+      ).toBeGreaterThan(0),
     );
     expect(readKept(file("closed01")).toString("utf8")).not.toContain("checked in");
     expect(readKept(file("open0001")).toString("utf8")).toBe(claudeConversation(SESSION, 20));
