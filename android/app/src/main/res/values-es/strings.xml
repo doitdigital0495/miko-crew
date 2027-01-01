@@ -2117,6 +2117,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarea no pudo salir de %2$s, que agotó su asignación: %1$s</string>
     <string name="crewmateClaudeSwitched">Moviste esta tarea a la cuenta de Claude %1$s; conserva su conversación</string>
     <string name="crewmateClosed">Esta tarea está cerrada; sus notas se leen tal como ocurrieron.</string>
+    <string name="crewmateClosedSlimmed">Esta tarea está cerrada.</string>
     <string name="crewmateCompacted">Su conversación se acortó para que cupiera.</string>
     <plurals name="crewmateCut">
         <item quantity="one">No se muestra %1$s carácter más.</item>

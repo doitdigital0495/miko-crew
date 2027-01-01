@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">這項任務無法從額度已用完的 %2$s 移走：%1$s</string>
     <string name="crewmateClaudeSwitched">你已把這項任務移到 Claude 帳號 %1$s；它保留原來的對話</string>
     <string name="crewmateClosed">這項任務已關閉；對話內容保持當時執行的樣子。</string>
+    <string name="crewmateClosedSlimmed">這項任務已關閉。</string>
     <string name="crewmateCompacted">它的對話已縮短以便容納。</string>
     <plurals name="crewmateCut">
         <item quantity="other">還有 %1$s 個字元未顯示。</item>

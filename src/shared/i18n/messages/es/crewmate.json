@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Esta tarea no pudo salir de {from}, que agotó su asignación: {detail}",
   "crewmateClaudeSwitched": "Moviste esta tarea a la cuenta de Claude {account}; conserva su conversación",
   "crewmateClosed": "Esta tarea está cerrada; sus notas se leen tal como ocurrieron.",
+  "crewmateClosedSlimmed": "Esta tarea está cerrada.",
   "crewmateCompacted": "Su conversación se acortó para que cupiera.",
   "crewmateCut": {
     "plural": "count",

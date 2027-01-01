@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Cette tâche n’a pas pu quitter %2$@, qui a épuisé son allocation : %1$@";
 "crewmateClaudeSwitched" = "Vous avez déplacé cette tâche vers le compte Claude %1$@ ; elle garde sa conversation";
 "crewmateClosed" = "Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.";
+"crewmateClosedSlimmed" = "Cette tâche est terminée.";
 "crewmateCompacted" = "Sa conversation a été raccourcie pour tenir.";
 "crewmateEffortAskedCaptain" = "vous avez demandé un raisonnement %1$@ à la fin de son tour";
 "crewmateEffortAskedFirstmate" = "votre second a demandé un raisonnement %1$@ à la fin de son tour";

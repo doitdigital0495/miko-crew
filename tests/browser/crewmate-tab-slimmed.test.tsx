@@ -22,4 +22,6 @@ test("the Crewmate tab of a slimmed conversation says tool output was removed", 
   useShellStore.getState().openCrewmateView(TASK_ID);
   await expect.element(page.getByText(CREWMATE_WORDS.slimmed)).toBeVisible();
   await expect.element(page.getByText("I check the footer.")).toBeVisible();
+  // A slimmed session no longer reads as it ran.
+  expect(document.body.textContent).not.toContain(CREWMATE_WORDS.closed);
 });

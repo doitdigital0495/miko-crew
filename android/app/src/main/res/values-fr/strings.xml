@@ -2117,6 +2117,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Cette tâche n’a pas pu quitter %2$s, qui a épuisé son allocation : %1$s</string>
     <string name="crewmateClaudeSwitched">Vous avez déplacé cette tâche vers le compte Claude %1$s ; elle garde sa conversation</string>
     <string name="crewmateClosed">Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.</string>
+    <string name="crewmateClosedSlimmed">Cette tâche est terminée.</string>
     <string name="crewmateCompacted">Sa conversation a été raccourcie pour tenir.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s caractère de plus n’est pas affiché.</item>

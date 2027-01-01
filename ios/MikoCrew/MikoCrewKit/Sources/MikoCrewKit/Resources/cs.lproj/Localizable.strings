@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Tento úkol se nepodařilo přesunout z účtu %2$@, který vyčerpal limit: %1$@";
 "crewmateClaudeSwitched" = "Tento úkol byl na váš pokyn přesunut na účet Claude %1$@; jeho konverzace zůstává zachována";
 "crewmateClosed" = "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.";
+"crewmateClosedSlimmed" = "Tento úkol je uzavřený.";
 "crewmateCompacted" = "Jeho konverzace byla zkrácena, aby se vešla.";
 "crewmateEffortAskedCaptain" = "na vaši žádost se po skončení kola změní uvažování na úroveň %1$@";
 "crewmateEffortAskedFirstmate" = "váš první důstojník požádal, aby se po skončení kola změnilo uvažování na úroveň %1$@";

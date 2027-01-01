@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Эту задачу не удалось перенести с аккаунта {from}, у которого закончился лимит: {detail}",
   "crewmateClaudeSwitched": "Вы перенесли эту задачу в аккаунт Claude {account}; её разговор сохраняется",
   "crewmateClosed": "Эта задача закрыта; разговор показан так, как он шёл.",
+  "crewmateClosedSlimmed": "Эта задача закрыта.",
   "crewmateCompacted": "Его разговор сокращён, чтобы уместиться.",
   "crewmateCut": {
     "plural": "count",

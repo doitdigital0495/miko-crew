@@ -2201,6 +2201,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Эту задачу не удалось перенести с аккаунта %2$s, у которого закончился лимит: %1$s</string>
     <string name="crewmateClaudeSwitched">Вы перенесли эту задачу в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClosed">Эта задача закрыта; разговор показан так, как он шёл.</string>
+    <string name="crewmateClosedSlimmed">Эта задача закрыта.</string>
     <string name="crewmateCompacted">Его разговор сокращён, чтобы уместиться.</string>
     <plurals name="crewmateCut">
         <item quantity="one">Ещё %1$s символ не показан.</item>

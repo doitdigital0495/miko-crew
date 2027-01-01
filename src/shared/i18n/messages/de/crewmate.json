@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Diese Aufgabe konnte nicht von {from} wechseln, dessen Kontingent aufgebraucht ist: {detail}",
   "crewmateClaudeSwitched": "Du hast diese Aufgabe auf das Claude-Konto {account} verschoben; die Unterhaltung bleibt erhalten",
   "crewmateClosed": "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.",
+  "crewmateClosedSlimmed": "Diese Aufgabe ist geschlossen.",
   "crewmateCompacted": "Seine Unterhaltung wurde gekürzt, damit sie passt.",
   "crewmateCut": {
     "plural": "count",

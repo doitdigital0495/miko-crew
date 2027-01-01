@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Không thể chuyển tác vụ này khỏi %2$s (đã hết hạn mức): %1$s</string>
     <string name="crewmateClaudeSwitched">Bạn đã chuyển tác vụ này sang tài khoản Claude %1$s; cuộc trò chuyện vẫn được giữ nguyên</string>
     <string name="crewmateClosed">Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.</string>
+    <string name="crewmateClosedSlimmed">Tác vụ này đã đóng.</string>
     <string name="crewmateCompacted">Cuộc trò chuyện đã được rút gọn cho vừa khung.</string>
     <plurals name="crewmateCut">
         <item quantity="other">Còn %1$s ký tự không được hiển thị.</item>

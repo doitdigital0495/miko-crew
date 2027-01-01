@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "تعذّر نقل هذه المهمة من %2$@ الذي نفد رصيده: %1$@";
 "crewmateClaudeSwitched" = "نقلت هذه المهمة إلى حساب Claude %1$@؛ وتحتفظ بمحادثتها";
 "crewmateClosed" = "هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.";
+"crewmateClosedSlimmed" = "هذه المهمة مغلقة.";
 "crewmateCompacted" = "اختُصرت محادثته ليتسع لها المجال.";
 "crewmateEffortAskedCaptain" = "طلبتَ الاستدلال %1$@ عند انتهاء دوره";
 "crewmateEffortAskedFirstmate" = "طلب نائب القبطان الاستدلال %1$@ عند انتهاء دوره";

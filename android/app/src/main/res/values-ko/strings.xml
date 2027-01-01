@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">사용 한도가 바닥난 %2$s에서 이 작업을 옮기지 못했어요: %1$s</string>
     <string name="crewmateClaudeSwitched">이 작업을 Claude 계정 %1$s(으)로 옮겼어요. 대화는 그대로 이어져요</string>
     <string name="crewmateClosed">이 작업은 닫혔어요. 대화는 진행된 그대로 보여요.</string>
+    <string name="crewmateClosedSlimmed">이 작업은 닫혔어요.</string>
     <string name="crewmateCompacted">대화가 맞도록 줄어들었어요.</string>
     <plurals name="crewmateCut">
         <item quantity="other">%1$s자가 더 있지만 보이지 않아요.</item>

@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "This task could not move off {from}, which ran out of allowance: {detail}",
   "crewmateClaudeSwitched": "You moved this task to the Claude account {account}; it keeps its conversation",
   "crewmateClosed": "This task is closed; its session reads as it ran.",
+  "crewmateClosedSlimmed": "This task is closed.",
   "crewmateCompacted": "Its conversation was shortened to fit.",
   "crewmateCut": {
     "plural": "count",

@@ -69027,6 +69027,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task is closed; its session reads as it ran.`;
   }
+  function crewmateClosedSlimmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المهمة مغلقة.`;
+      case "cs":
+        return `Tento úkol je uzavřený.`;
+      case "de":
+        return `Diese Aufgabe ist geschlossen.`;
+      case "es":
+        return `Esta tarea está cerrada.`;
+      case "fr":
+        return `Cette tâche est terminée.`;
+      case "ja":
+        return `このタスクは終了しています。`;
+      case "ko":
+        return `이 작업은 닫혔어요.`;
+      case "pl":
+        return `To zadanie jest zamknięte.`;
+      case "pt-BR":
+        return `Esta tarefa foi encerrada.`;
+      case "ru":
+        return `Эта задача закрыта.`;
+      case "vi":
+        return `Tác vụ này đã đóng.`;
+      case "zh-Hans":
+        return `此任务已关闭。`;
+      case "zh-Hant":
+        return `這項任務已關閉。`;
+      case "en-XA":
+        return `[Ţĥîš ţášķ îš çļöšéð. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This task is closed.‬`;
+    }
+    return `This task is closed.`;
+  }
   function crewmateCompacted() {
     switch (currentLanguage()) {
       case "ar":
@@ -383355,6 +383390,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateClaudeRunOutMoveFailed,
     crewmateClaudeSwitched,
     crewmateClosed,
+    crewmateClosedSlimmed,
     crewmateCompacted,
     crewmateCut,
     crewmateEarlier,
@@ -393165,6 +393201,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
     "crewmateClaudeSwitched": ["account"],
     "crewmateClosed": [],
+    "crewmateClosedSlimmed": [],
     "crewmateCompacted": [],
     "crewmateCut": ["count"],
     "crewmateEarlier": ["count"],

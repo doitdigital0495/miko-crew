@@ -343,6 +343,9 @@ export const CREWMATE_WORDS = {
   get closed() {
     return m.crewmateClosed();
   },
+  get closedSlimmed() {
+    return m.crewmateClosedSlimmed();
+  },
   /** No copied session lines to read yet; the turn may already be running. */
   get empty() {
     return m.crewmateEmpty();

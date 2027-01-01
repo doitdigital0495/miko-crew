@@ -2033,6 +2033,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">This task could not move off %2$s, which ran out of allowance: %1$s</string>
     <string name="crewmateClaudeSwitched">You moved this task to the Claude account %1$s; it keeps its conversation</string>
     <string name="crewmateClosed">This task is closed; its session reads as it ran.</string>
+    <string name="crewmateClosedSlimmed">This task is closed.</string>
     <string name="crewmateCompacted">Its conversation was shortened to fit.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s more character is not shown.</item>

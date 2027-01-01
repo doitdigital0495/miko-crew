@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "This task could not move off %2$@, which ran out of allowance: %1$@";
 "crewmateClaudeSwitched" = "You moved this task to the Claude account %1$@; it keeps its conversation";
 "crewmateClosed" = "This task is closed; its session reads as it ran.";
+"crewmateClosedSlimmed" = "This task is closed.";
 "crewmateCompacted" = "Its conversation was shortened to fit.";
 "crewmateEffortAskedCaptain" = "you asked for %1$@ reasoning when its turn ends";
 "crewmateEffortAskedFirstmate" = "your first mate asked for %1$@ reasoning when its turn ends";

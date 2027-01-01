@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Không thể chuyển tác vụ này khỏi %2$@ (đã hết hạn mức): %1$@";
 "crewmateClaudeSwitched" = "Bạn đã chuyển tác vụ này sang tài khoản Claude %1$@; cuộc trò chuyện vẫn được giữ nguyên";
 "crewmateClosed" = "Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.";
+"crewmateClosedSlimmed" = "Tác vụ này đã đóng.";
 "crewmateCompacted" = "Cuộc trò chuyện đã được rút gọn cho vừa khung.";
 "crewmateEffortAskedCaptain" = "bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";
 "crewmateEffortAskedFirstmate" = "thuyền phó của bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";

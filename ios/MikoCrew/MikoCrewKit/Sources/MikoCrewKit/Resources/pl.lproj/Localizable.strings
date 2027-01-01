@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Tego zadania nie udało się przenieść z konta %2$@, na którym wyczerpał się limit: %1$@";
 "crewmateClaudeSwitched" = "To zadanie zostało przez ciebie przeniesione na konto Claude %1$@; zachowuje swoją rozmowę";
 "crewmateClosed" = "To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.";
+"crewmateClosedSlimmed" = "To zadanie jest zamknięte.";
 "crewmateCompacted" = "Jego rozmowa została skrócona, żeby się zmieścić.";
 "crewmateEffortAskedCaptain" = "na twoją prośbę rozumowanie zmieni się na %1$@, gdy skończy się jego tura";
 "crewmateEffortAskedFirstmate" = "na prośbę twojego pierwszego oficera rozumowanie zmieni się na %1$@, gdy skończy się jego tura";

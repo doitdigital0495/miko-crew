@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Diese Aufgabe konnte nicht von %2$@ wechseln, dessen Kontingent aufgebraucht ist: %1$@";
 "crewmateClaudeSwitched" = "Du hast diese Aufgabe auf das Claude-Konto %1$@ verschoben; die Unterhaltung bleibt erhalten";
 "crewmateClosed" = "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.";
+"crewmateClosedSlimmed" = "Diese Aufgabe ist geschlossen.";
 "crewmateCompacted" = "Seine Unterhaltung wurde gekürzt, damit sie passt.";
 "crewmateEffortAskedCaptain" = "du hast Denkaufwand %1$@ gewünscht, sobald sein Durchgang endet";
 "crewmateEffortAskedFirstmate" = "dein erster Offizier hat Denkaufwand %1$@ gewünscht, sobald sein Durchgang endet";

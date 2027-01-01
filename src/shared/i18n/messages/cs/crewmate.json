@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Tento úkol se nepodařilo přesunout z účtu {from}, který vyčerpal limit: {detail}",
   "crewmateClaudeSwitched": "Tento úkol byl na váš pokyn přesunut na účet Claude {account}; jeho konverzace zůstává zachována",
   "crewmateClosed": "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.",
+  "crewmateClosedSlimmed": "Tento úkol je uzavřený.",
   "crewmateCompacted": "Jeho konverzace byla zkrácena, aby se vešla.",
   "crewmateCut": {
     "plural": "count",

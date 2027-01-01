@@ -1783,6 +1783,7 @@ object PhoneMessages {
     fun `crewmateClaudeRunOutMoveFailed`(`detail`: String, `from`: String): String = PhoneWords.format("crewmateClaudeRunOutMoveFailed", listOf(`detail`, `from`))
     fun `crewmateClaudeSwitched`(`account`: String): String = PhoneWords.format("crewmateClaudeSwitched", listOf(`account`))
     fun `crewmateClosed`(): String = PhoneWords.format("crewmateClosed", listOf())
+    fun `crewmateClosedSlimmed`(): String = PhoneWords.format("crewmateClosedSlimmed", listOf())
     fun `crewmateCompacted`(): String = PhoneWords.format("crewmateCompacted", listOf())
     fun `crewmateCut`(`count`: Int): String = PhoneWords.format("crewmateCut", listOf(`count`), count = `count`)
     fun `crewmateEarlier`(`count`: Int): String = PhoneWords.format("crewmateEarlier", listOf(`count`), count = `count`)

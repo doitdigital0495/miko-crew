@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">利用枠を使い切った %2$s からこのタスクを移せませんでした: %1$s</string>
     <string name="crewmateClaudeSwitched">このタスクを Claude アカウント %1$s に移しました。会話はそのまま続きます</string>
     <string name="crewmateClosed">このタスクは終了しています。会話は実行時のまま表示されます。</string>
+    <string name="crewmateClosedSlimmed">このタスクは終了しています。</string>
     <string name="crewmateCompacted">会話は収まるように短縮されました。</string>
     <plurals name="crewmateCut">
         <item quantity="other">さらに%1$s文字は表示されていません。</item>

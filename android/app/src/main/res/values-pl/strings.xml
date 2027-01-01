@@ -2201,6 +2201,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Tego zadania nie udało się przenieść z konta %2$s, na którym wyczerpał się limit: %1$s</string>
     <string name="crewmateClaudeSwitched">To zadanie zostało przez ciebie przeniesione na konto Claude %1$s; zachowuje swoją rozmowę</string>
     <string name="crewmateClosed">To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.</string>
+    <string name="crewmateClosedSlimmed">To zadanie jest zamknięte.</string>
     <string name="crewmateCompacted">Jego rozmowa została skrócona, żeby się zmieścić.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s kolejny znak nie jest pokazany.</item>

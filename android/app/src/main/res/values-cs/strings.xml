@@ -2201,6 +2201,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Tento úkol se nepodařilo přesunout z účtu %2$s, který vyčerpal limit: %1$s</string>
     <string name="crewmateClaudeSwitched">Tento úkol byl na váš pokyn přesunut na účet Claude %1$s; jeho konverzace zůstává zachována</string>
     <string name="crewmateClosed">Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.</string>
+    <string name="crewmateClosedSlimmed">Tento úkol je uzavřený.</string>
     <string name="crewmateCompacted">Jeho konverzace byla zkrácena, aby se vešla.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s další znak se nezobrazuje.</item>

@@ -1777,6 +1777,7 @@ crewmateClaudeRanOutMoved	account,from
 crewmateClaudeRunOutMoveFailed	detail,from	
 crewmateClaudeSwitched	account	
 crewmateClosed		
+crewmateClosedSlimmed		
 crewmateCompacted		
 crewmateCut	count	count
 crewmateEarlier	count	count

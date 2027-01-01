@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Không thể chuyển tác vụ này khỏi {from} (đã hết hạn mức): {detail}",
   "crewmateClaudeSwitched": "Bạn đã chuyển tác vụ này sang tài khoản Claude {account}; cuộc trò chuyện vẫn được giữ nguyên",
   "crewmateClosed": "Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.",
+  "crewmateClosedSlimmed": "Tác vụ này đã đóng.",
   "crewmateCompacted": "Cuộc trò chuyện đã được rút gọn cho vừa khung.",
   "crewmateCut": {
     "plural": "count",

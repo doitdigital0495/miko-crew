@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "利用枠を使い切った {from} からこのタスクを移せませんでした: {detail}",
   "crewmateClaudeSwitched": "このタスクを Claude アカウント {account} に移しました。会話はそのまま続きます",
   "crewmateClosed": "このタスクは終了しています。会話は実行時のまま表示されます。",
+  "crewmateClosedSlimmed": "このタスクは終了しています。",
   "crewmateCompacted": "会話は収まるように短縮されました。",
   "crewmateCut": {
     "plural": "count",

@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Tego zadania nie udało się przenieść z konta {from}, na którym wyczerpał się limit: {detail}",
   "crewmateClaudeSwitched": "To zadanie zostało przez ciebie przeniesione na konto Claude {account}; zachowuje swoją rozmowę",
   "crewmateClosed": "To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.",
+  "crewmateClosedSlimmed": "To zadanie jest zamknięte.",
   "crewmateCompacted": "Jego rozmowa została skrócona, żeby się zmieścić.",
   "crewmateCut": {
     "plural": "count",

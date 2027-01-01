@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "تعذّر نقل هذه المهمة من {from} الذي نفد رصيده: {detail}",
   "crewmateClaudeSwitched": "نقلت هذه المهمة إلى حساب Claude {account}؛ وتحتفظ بمحادثتها",
   "crewmateClosed": "هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.",
+  "crewmateClosedSlimmed": "هذه المهمة مغلقة.",
   "crewmateCompacted": "اختُصرت محادثته ليتسع لها المجال.",
   "crewmateCut": {
     "plural": "count",
