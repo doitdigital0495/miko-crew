@@ -1,3 +1,5 @@
+import { NEWEST_FIRST, OWN_SPELLING } from "@shared/codeNames";
+import * as m from "@shared/i18n/messages.generated";
 import type { PanelProps } from "@shared/personal/contracts";
 import type { FrameBridgeApi } from "@shared/plugins/bridge";
 import {
@@ -47,10 +49,48 @@ export type ModuleLoader = (url: string) => Promise<unknown>;
 
 const importForReal: ModuleLoader = (url) => import(/* @vite-ignore */ url);
 
+/** The document's element of that name, in the spelling of whichever version wrote the document. */
+function documentElement(doc: Document, ownId: string): HTMLElement | null {
+  const name = ownId.slice(OWN_SPELLING.length);
+  const found = NEWEST_FIRST.map((spelling) => doc.getElementById(`${spelling}${name}`));
+  return found.find(Boolean) ?? null;
+}
+
 export function readPanelConfig(doc: Document): PanelDocumentConfig {
-  const text = doc.getElementById(PANEL_CONFIG_ID)?.textContent;
+  const text = documentElement(doc, PANEL_CONFIG_ID)?.textContent;
   if (!text) throw new Error("this panel document carries no config");
   return JSON.parse(text) as PanelDocumentConfig;
+}
+
+/**
+ * Boots the panel, and says so on the page when that fails before anything
+ * could draw, such as a document that lacks the bridge or the root: the
+ * host already counts the page as mounted, so it would otherwise stay blank.
+ */
+export async function startPanel(
+  doc: Document = document,
+  bridge?: FrameBridgeApi,
+  load?: ModuleLoader,
+): Promise<void> {
+  try {
+    await bootPanel(doc, bridge, load);
+  } catch (error) {
+    console.warn("panel did not start:", error);
+    // Without React, which may be what failed.
+    const line = doc.createElement("p");
+    line.setAttribute("data-personal-stopped", "");
+    line.style.cssText = "margin:0;color:var(--fg-3);font-size:var(--text-sm)";
+    line.textContent = isCardDocument(doc) ? m.panelCardStopped() : m.panelStoppedLine();
+    doc.body.append(line);
+  }
+}
+
+function isCardDocument(doc: Document): boolean {
+  try {
+    return readPanelConfig(doc).card !== undefined;
+  } catch {
+    return false;
+  }
 }
 
 export async function bootPanel(
@@ -58,7 +98,7 @@ export async function bootPanel(
   bridge: FrameBridgeApi = frameBridge(),
   load: ModuleLoader = importForReal,
 ): Promise<void> {
-  const host = doc.getElementById(PANEL_ROOT_ID);
+  const host = documentElement(doc, PANEL_ROOT_ID);
   if (!host) throw new Error("this panel document has no root");
   // Before the module loads: a letter typed as a page born again takes focus is kept.
   noteStrayLetters(doc);

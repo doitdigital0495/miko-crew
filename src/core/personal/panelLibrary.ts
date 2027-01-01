@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { FILE_VIEWER_LIB_DIR } from "@shared/fileViewer";
 import {
   BUILTIN_FRAME_PANELS,
   type BuiltinFramePanel,
@@ -10,10 +11,14 @@ import {
 } from "@shared/plugins/frameLib";
 
 /**
- * Where the lib keeps the app's own panels, which a phone asks for one by
- * one (`readAppPanelFiles`), never with the library.
+ * What the lib keeps beside the library: the app's own panels, which a phone
+ * asks for one by one (`readAppPanelFiles`), and the file viewer's modules,
+ * which only the viewer's own frame may load (`fileViews.ts`).
  */
-const APP_PANEL_DIRS = BUILTIN_FRAME_PANELS.map((id) => `${builtinPanelDir(id)}/`);
+const NOT_LIBRARY_DIRS = [
+  ...BUILTIN_FRAME_PANELS.map((id) => `${builtinPanelDir(id)}/`),
+  `${FILE_VIEWER_LIB_DIR}/`,
+];
 
 /** One library file as the computer answers it. */
 export type PanelLibraryFile = { path: string; integrity: string; data: string };
@@ -29,7 +34,7 @@ export class PanelLibraryChanged extends Error {
  * Reads the frame realm's library this build made (docs/ui-plugins.md, "The
  * frame realm") for a view that carries no copy of this build, as a phone
  * never does (docs/view.md, "Panels on the phone"): every pinned file but
- * the app's own panels, each with its pin. A file whose bytes no longer
+ * those kept beside the library, each with its pin. A file whose bytes no longer
  * match its pin is refused, as the shell never serves one to its own frames
  * (`frameProtocol.ts`), so a view runs only what this build made.
  */
@@ -38,7 +43,7 @@ export async function readPanelLibrary(lib: {
   pins: FrameLibPins;
 }): Promise<PanelLibraryFile[]> {
   const paths = Object.keys(lib.pins)
-    .filter((path) => isFrameLibPath(path) && !APP_PANEL_DIRS.some((dir) => path.startsWith(dir)))
+    .filter((path) => isFrameLibPath(path) && !NOT_LIBRARY_DIRS.some((dir) => path.startsWith(dir)))
     .sort();
   return Promise.all(paths.map((path) => readPinned(lib, path, path)));
 }

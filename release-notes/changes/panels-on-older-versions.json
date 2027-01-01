@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "panels-on-older-versions",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Panels draw again on a phone or computer running an older version",
+      "body": "Panels showed only their titles, with nothing under them, on a phone or a second computer whose Miko Crew was older than the computer running your first mate. They draw again once that computer is up to date, and a panel that cannot start now says so.",
+      "noPicture": "Panels look as they did before the fault.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

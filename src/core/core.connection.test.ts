@@ -507,7 +507,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(files?.files.map((file) => file.path)).toContain("panel.mjs");
 
     // The library they import, at that version: every pinned file with its
-    // pin, but the app's own panels.
+    // pin, but the app's own panels and the file viewer's modules.
     const lib = frameLib as { dir: string; pins: Record<string, string> };
     // A file that is no longer the one the build made is never served.
     const chunk = join(lib.dir, "chunks", "react-e5f6a7b8.mjs");
@@ -521,7 +521,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(library?.version).toBe(home);
     expect(library?.files.map((file) => file.path)).toEqual(
       Object.keys(lib.pins)
-        .filter((path) => !path.startsWith("builtin/"))
+        .filter((path) => !path.startsWith("builtin/") && !path.startsWith("viewer/"))
         .sort(),
     );
     for (const file of library?.files ?? []) {
@@ -1473,8 +1473,9 @@ describe("a core a unit test boots announces only to the run's own dns-sd stand-
 
 /**
  * A frame realm library as the build lays it out (scripts/frame-lib.ts):
- * the boot module, the host modules, a shared chunk they import, and some of
- * the app's own panels under `builtin/`, each pinned by its SHA-256.
+ * the boot module, the host modules, a shared chunk they import, some of
+ * the app's own panels under `builtin/` and the file viewer's modules under
+ * `viewer/`, each pinned by its SHA-256.
  */
 function panelLibraryOnDisk(dir: string): { dir: string; pins: Record<string, string> } {
   const files: Record<string, string> = {
@@ -1484,6 +1485,8 @@ function panelLibraryOnDisk(dir: string): { dir: string; pins: Record<string, st
     "ui.mjs": 'import * as ui from "./chunks/runtime-a1b2c3d4.mjs";\nexport default ui;\n',
     "chunks/react-e5f6a7b8.mjs": "export const createElement = () => null;\n",
     "chunks/runtime-a1b2c3d4.mjs": "export function bootPanel() {}\n",
+    "viewer/view.mjs": 'import "./chunks/pdf-a1b2c3d4.mjs";\n',
+    "viewer/chunks/pdf-a1b2c3d4.mjs": "export const getDocument = () => null;\n",
     "builtin/activity/panel.mjs":
       'import React from "../../react.mjs";\nexport default () => null;\n',
     "builtin/automation/panel.mjs":
