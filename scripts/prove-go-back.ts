@@ -23,6 +23,7 @@ import type * as CardModule from "../src/core/storage/cardStore.ts";
 import type * as DbModule from "../src/core/storage/db.ts";
 import type * as CopyModule from "../src/core/storage/recordCopy.ts";
 import type * as GoBackModule from "../src/core/storage/recordGoBack.ts";
+import type * as FormatModule from "../src/core/storage/savedDataCompatibility.ts";
 import type * as SeedModule from "../src/core/tasks/seedTask.ts";
 import type * as TaskModule from "../src/core/tasks/taskService.ts";
 import { type ModuleRunner, openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
@@ -31,6 +32,7 @@ const TASKS = 200;
 
 type Source = {
   db: typeof DbModule;
+  format: typeof FormatModule;
   knowledge: typeof KnowledgeModule;
   cards: typeof CardModule;
   seed: typeof SeedModule;
@@ -41,6 +43,7 @@ async function sourceOf(runner: ModuleRunner, root: string): Promise<Source> {
   const load = <T>(path: string) => runner.import<T>(join(root, path));
   return {
     db: await load("src/core/storage/db.ts"),
+    format: await load("src/core/storage/savedDataCompatibility.ts"),
     knowledge: await load("src/core/storage/knowledgeStore.ts"),
     cards: await load("src/core/storage/cardStore.ts"),
     seed: await load("src/core/tasks/seedTask.ts"),
@@ -141,9 +144,12 @@ function previousSource(commit: string, into: string): string {
   return root;
 }
 
+/** What decides whether an update changes the saved data: both databases' versions and the format of the other files. */
+type Versions = { database: number; knowledge: number; format: number };
+
 export type Proof = {
-  previous: { commit: string; database: number; knowledge: number };
-  next: { database: number; knowledge: number };
+  previous: Versions & { commit: string };
+  next: Versions;
   copied: boolean;
   tasks: number;
 };
@@ -169,11 +175,14 @@ export async function proveGoBack(previousCommit: string): Promise<Proof> {
     const back = await nextRunner.import<typeof GoBackModule>(
       join(REPO_ROOT, "src/core/storage/recordGoBack.ts"),
     );
-    const versions = (source: Source) => ({
+    const versions = (source: Source): Versions => ({
       database: source.db.DATABASE_VERSION,
       knowledge: source.knowledge.KNOWLEDGE_SCHEMA_VERSION,
+      format: source.format.PERSISTED_FORMAT_REVISION,
     });
-    const changes = !isDeepStrictEqual(versions(previous), versions(next));
+    const from = versions(previous);
+    const to = versions(next);
+    const changes = !isDeepStrictEqual(from, to);
 
     const dir = join(work, "record");
     mkdirSync(dir);
@@ -194,8 +203,10 @@ export async function proveGoBack(previousCommit: string): Promise<Proof> {
       } catch {
         refused = true;
       }
+      // The start's check reads the main database and the format marker, never the knowledge database.
+      const mustRefuse = from.database !== to.database || from.format !== to.format;
       must(
-        refused || previous.db.DATABASE_VERSION === next.db.DATABASE_VERSION,
+        refused || !mustRefuse,
         "the previous version opened the updated record",
       );
       const went = await back.goBack(dir);
@@ -215,8 +226,8 @@ export async function proveGoBack(previousCommit: string): Promise<Proof> {
       db.close();
     }
     return {
-      previous: { commit, ...versions(previous) },
-      next: versions(next),
+      previous: { commit, ...from },
+      next: to,
       copied: changes,
       tasks: TASKS,
     };

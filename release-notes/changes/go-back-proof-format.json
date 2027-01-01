@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "go-back-proof-format",
+      "reason": "Internal: the release build's proof of going back to the previous version now counts a change of the saved-data format. Nothing in the app changes."
+    }
+  ]
+}
