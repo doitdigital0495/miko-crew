@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "first-screen-check-all-year",
+      "reason": "Internal: the browser check of each first screen's layout in other languages leaves out the December Wrapped button, so it expects the same layout all year. Nothing in the app changes."
+    }
+  ]
+}

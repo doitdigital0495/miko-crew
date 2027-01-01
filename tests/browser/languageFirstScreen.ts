@@ -1,7 +1,7 @@
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { vi } from "vitest";
 import { seededFirstScreen } from "../../scripts/languageDebt";
-import { type Answers, fakeBridge } from "./bridge";
+import { type Answers, fakeBridge, NoAnswer } from "./bridge";
 import { languages, sweep } from "./languageSweep";
 
 /** Each browser story owns its bridge and viewport. Use a second realm so the checks can't send the story a request or change its language, focus or store. */
@@ -13,6 +13,14 @@ export async function firstScreen(home: Answers, name: string) {
   frame.style.cssText = "position:fixed;inset:0;border:0;pointer-events:none";
   const bridge = fakeBridge(home);
   bridge.answer("miko:cards:seen-update", { ok: true });
+  // In December the top bar adds the Wrapped door once a task has finished. The ledger names one
+  // layout for the whole year, and the home's own times follow the real clock, so the door goes, not the date.
+  const usage = home["miko:usage:summary"];
+  bridge.answer("miko:usage:summary", async (...request) => {
+    const summary = typeof usage === "function" ? await usage(...request) : usage;
+    if (!summary) throw new NoAnswer("The home read no usage summary");
+    return { ...summary, finishedEver: 0 };
+  });
   document.body.append(frame);
   try {
     const view = frame.contentWindow;
