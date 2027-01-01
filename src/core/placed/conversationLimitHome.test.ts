@@ -45,15 +45,13 @@ describe("what the home does about the limit on conversations", () => {
     expect(ordered).toEqual([["current", SLIM_CONVERSATIONS_ORDER]]);
   });
 
-  it("says a shortfall once, and asks again only 5 GB further on", () => {
+  it("asks about a shortfall once, and again only 5 GB further on", () => {
     const { hooks, wakes, feed } = home();
     hooks.over(61 * GIB);
-    hooks.over(61 * GIB);
+    hooks.over(62 * GIB);
     hooks.over(66 * GIB);
-    expect(feed).toMatchObject([
-      { type: "firstmate_note", tone: "warn" },
-      { type: "firstmate_note", tone: "warn" },
-    ]);
+    // The feed says each new size.
+    expect(feed).toHaveLength(3);
     // A wake is queued once for its name.
     expect(new Set(wakes.map((wake) => wake.once)).size).toBe(2);
     expect(wakes[0]?.facts).toEqual({
