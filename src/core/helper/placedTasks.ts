@@ -50,6 +50,7 @@ import {
   keptFrom,
   otherFormOf,
 } from "../storage/packedSession";
+import { isSlimmedMarker } from "../storage/slimmedMarker";
 import { receiveEvidenceFile } from "../tasks/evidenceFile";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { COMMAND_OUTPUT_DIR_NAME, KeptFilesStore } from "../tasks/keptFilesStore";
@@ -671,7 +672,7 @@ export class PlacedTasks {
     const dir = this.folders(task).sessions;
     const offsets = new Map(from.map((entry) => [entry.name, entry.offset]));
     const found = (await plainFiles(dir, isStagedRecordPath)).filter(
-      (name) => !isCrewSignIn(name) && !isHalfWritten(name),
+      (name) => !isCrewSignIn(name) && !isHalfWritten(name) && !isSlimmedMarker(name),
     );
     const names = [...new Set(found.map(conversationNameOf))].sort();
     let budget = PLACED_COPY_CHUNK_BYTES;

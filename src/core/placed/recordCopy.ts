@@ -11,7 +11,7 @@ import { lstat } from "../plainFs";
 import { isStagedRecordPath, removeStaging } from "../session/stagingFolders";
 import { conversationNameOf, stillAt, withUnpacked } from "../storage/packedSession";
 import { claudeCallsBetween } from "../storage/sessionReader";
-import { forgetSlimmed, readSlimmed } from "../storage/slimmedMarker";
+import { forgetSlimmed, isSlimmedMarker, readSlimmed } from "../storage/slimmedMarker";
 import type { WorkDevices } from "./workDevices";
 
 /**
@@ -303,7 +303,12 @@ export class RecordCopy {
   async copyAgain(): Promise<void> {
     const names = textFilesUnder(this.dir)
       .map((file) => recordName(this.dir, file))
-      .filter((name) => !isStagedRecordPath(name) && name.split("/")[0] !== CREW_HOME_NAME);
+      .filter(
+        (name) =>
+          !isStagedRecordPath(name) &&
+          !isSlimmedMarker(name) &&
+          name.split("/")[0] !== CREW_HOME_NAME,
+      );
     if (names.length > 0) {
       const { short } = await this.copyWhole(names);
       // i18n-exempt: kept in this Mac's log until the next contact tries again
@@ -531,7 +536,7 @@ function transcripts(dir: string): { path: string; offset: number }[] {
  * (`CopyNames.refuse`).
  */
 async function copiedFiles(dir: string): Promise<HeldFile[]> {
-  const names = await plainFiles(dir, isStagedRecordPath);
+  const names = (await plainFiles(dir, isStagedRecordPath)).filter((n) => !isSlimmedMarker(n));
   const files: HeldFile[] = [];
   for (const name of names)
     for (const offset of await fileEnd(join(dir, ...name.split("/")))) files.push({ name, offset });

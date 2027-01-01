@@ -10,6 +10,13 @@ import { join } from "node:path";
  */
 const SLIMMED_FILE = "slimmed.json";
 
+/**
+ * Each computer's marker speaks of its own files, so a record copy never
+ * carries one: appended to the other's at an offset, it would read as neither.
+ */
+export const isSlimmedMarker = (name: string) =>
+  name === SLIMMED_FILE || name === `${SLIMMED_FILE}.next`;
+
 export type Slimmed = { files: Record<string, number> };
 
 export function readSlimmed(dir: string): Slimmed | undefined {

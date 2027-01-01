@@ -34,7 +34,7 @@ import {
 import { antigravityCrewHome } from "../antigravity/antigravityHomes";
 import { PlacedTasks } from "../helper/placedTasks";
 import { packConversation, readKept } from "../storage/packedSession";
-import { readSlimmed } from "../storage/slimmedMarker";
+import { readSlimmed, writeSlimmed } from "../storage/slimmedMarker";
 import { slimTask } from "../tasks/conversationLimit";
 import { RecordCopy } from "./recordCopy";
 import { WorkDevices } from "./workDevices";
@@ -291,7 +291,7 @@ describe("a placed task's record copied home", () => {
 // nothing about where the computer's file goes on.
 describe("a slimmed record of a task that goes back to its computer", () => {
   it("comes home whole again, with what the computer added since", async () => {
-    const { sessions, recordDir, copy } = trip(scratchDir("record-trip-slimmed-"));
+    const { sessions, recordDir, copy, sent } = trip(scratchDir("record-trip-slimmed-"));
     const name = "session-1.jsonl";
     const first = claudeConversation("session-1", 20);
     writeConversation(join(sessions, name), first);
@@ -305,9 +305,12 @@ describe("a slimmed record of a task that goes back to its computer", () => {
 
     const more = '{"type":"user","text":"now the header"}\n';
     writeConversation(join(sessions, name), first + more);
+    // The computer's own marker, which speaks of its files and stays there.
+    writeSlimmed(sessions, { files: {} });
     await copy.copy();
 
     expect(readKept(join(recordDir, name)).toString("utf8")).toBe(first + more);
+    expect(sent).not.toContain("slimmed.json");
     await vi.waitFor(() => expect(readSlimmed(recordDir)).toEqual({ files: {} }));
   });
 });
