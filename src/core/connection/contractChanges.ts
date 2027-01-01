@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { sharedListOffered } from "@shared/sharedList";
+import { sharedListOffered } from "../../shared/sharedList";
 import { CHANGES_LISTED_FIRST } from "./changesListedFirst";
 
 /**
@@ -27,9 +27,10 @@ import { CHANGES_LISTED_FIRST } from "./changesListedFirst";
  * names every older build may know, fixed in `CHANGES_LISTED_FIRST`, and
  * every name added since.
  *
- * This module imports only Node and that list, as
- * `src/core/prompts/contractVersion.ts` imports only Node: a packaged app has
- * no source folder to read, so its build lists the files once and bakes the
+ * This module imports Node, that list and `sharedList.ts` alone, each by its
+ * path, since the build's configuration loads it before any alias exists. As
+ * with `src/core/prompts/contractVersion.ts`, a packaged app has no source
+ * folder to read, so its build lists the files once and bakes the
  * list in (`electron.vite.config.ts`); tests read the folder.
  */
 

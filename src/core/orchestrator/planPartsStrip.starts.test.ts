@@ -574,10 +574,10 @@ describe("the plan card's strip of when each part and step starts", () => {
       "Asks you when you approve this plan",
     ]);
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-tick-1">',
     );
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-plan-careful-rest-2">',
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-tick-2">',
     );
     expect(listed).toContain(`<p class="miko-plan-careful-why">${PHONE.review}</p>`);
 

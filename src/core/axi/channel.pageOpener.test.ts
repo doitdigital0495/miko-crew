@@ -19,7 +19,7 @@ import { AxiChannel, type TaskShell } from "./channel";
 
 const fixture = channelFixture(bundleAxiProcess);
 
-const { channels, openChannel } = fixture;
+const { channels } = fixture;
 
 // Intent: INF-20217, the captain's pick on INF-21776, "Open no page, and tell
 // the crewmate so": on Linux, while the app works in the background on a

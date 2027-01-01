@@ -743,7 +743,7 @@ function carefulTick(part: PlanPart, number: string): string {
     ? `<p class="miko-plan-careful-why">${escapeCardText(part.review)}</p>`
     : "";
   const follows: SaidSentence = [said("planPartCarefulFollows")];
-  const restId = `miko-plan-careful-rest-${number}`;
+  const restId = `miko-tick-${number}`;
   // The title is the pointer's; the keyboard's focus shows the same words on a line under the
   // tick, which describes it to a screen reader while hidden too.
   // i18n-exempt: element attributes; the words come from the catalog

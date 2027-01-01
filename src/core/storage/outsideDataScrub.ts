@@ -1,9 +1,5 @@
-import { BANK_DATA_FENCE } from "@shared/bank";
-import { CLICKUP_DATA_FENCE } from "@shared/clickup";
-import { EBOEKHOUDEN_DATA_FENCE } from "@shared/eboekhouden";
-import { fencedSpans, fenceReminder, GOOGLE_DATA_FENCE } from "@shared/outsideData";
+import { fencedSpans, fenceReminder } from "@shared/outsideData";
 import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
-import { X_DATA_FENCE } from "@shared/x";
 import { READER_DATA_LABEL } from "../orchestrator/readerData";
 import { WIDER_OUTSIDE_DELETION } from "./widerOutsideDeletion";
 

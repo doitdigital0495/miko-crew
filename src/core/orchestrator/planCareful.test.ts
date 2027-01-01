@@ -69,7 +69,7 @@ describe("careful review on a plan card's part rows", () => {
     // Each row's words, before the chart's track beside them.
     const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="miko-gantt"')[0]);
     expect(guard).toContain(
-      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-tick-1">',
     );
     expect(lines(guard ?? "")).toEqual([
       "Starts when you approve this plan",
@@ -77,7 +77,7 @@ describe("careful review on a plan card's part rows", () => {
       CAREFUL_LINE,
     ]);
     expect(phone).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-plan-careful-rest-2">',
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended aria-describedby="miko-tick-2">',
     );
     expect(lines(phone ?? "")).toEqual([
       "Starts after part 1 merges",
@@ -105,7 +105,7 @@ describe("careful review on a plan card's part rows", () => {
     ];
     expect(rows.map((row) => row[1])).toEqual(["guard"]);
     expect(rows[0]?.[2]).toContain(
-      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-plan-careful-rest-1">',
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-tick-1">',
     );
     expect(lines(rows[0]?.[2] ?? "")).toEqual([
       "Starts when you approve this plan",
