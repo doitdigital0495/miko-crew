@@ -23,5 +23,6 @@ test("the Crewmate tab of a slimmed conversation says tool output was removed", 
   await expect.element(page.getByText(CREWMATE_WORDS.slimmed)).toBeVisible();
   await expect.element(page.getByText("I check the footer.")).toBeVisible();
   // A slimmed session no longer reads as it ran.
+  await expect.element(page.getByText(CREWMATE_WORDS.closedSlimmed)).toBeVisible();
   expect(document.body.textContent).not.toContain(CREWMATE_WORDS.closed);
 });
