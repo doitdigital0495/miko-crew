@@ -1123,18 +1123,22 @@ describe("a Use on limit saved on another computer before this home hears of it"
     at.computerVault.setUseOn(at.computerAccount, ["another-project"]);
     await home.supervisor.steer.steerCrewmate("t1", "Also fix the header.", "captain");
     await at.settle();
+    await at.ticks(MINUTE);
+    // Its reopen there, refused by the only account there for Use on, says this home's
+    // Use on wait once, naming the project. The Mac mini's own late events can start that
+    // reopen (`adoptPlaced`), which no tick waits for and during which the task reads idle,
+    // so the line itself is the signal that it ended.
+    const project = home.tasks.get("t1")?.projectId ?? "";
+    expect(project).not.toBe("");
+    const waits = () =>
+      feed(at).filter((line) => line === `"website footer": ${placementUseOnWait(project).words}`);
+    await expect.poll(waits).toHaveLength(1);
     await at.ticks(5 * MINUTE);
+    expect(waits()).toHaveLength(1);
     // One prompt reached the Mac mini, which no model took, and none went again while excluded.
     expect(prompts).toHaveBeenCalledTimes(1);
     expect(at.claude.turns).toHaveLength(1);
     expect(home.tasks.get("t1")?.activity).toBe("idle");
-    // Its reopen there, refused by the only account there for Use on, says this home's
-    // Use on wait once, naming the project.
-    const project = home.tasks.get("t1")?.projectId ?? "";
-    expect(project).not.toBe("");
-    expect(
-      feed(at).filter((line) => line === `"website footer": ${placementUseOnWait(project).words}`),
-    ).toHaveLength(1);
 
     // Allowed there again: the words reach the task, once.
     at.computerVault.setUseOn(at.computerAccount, null);
