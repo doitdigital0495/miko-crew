@@ -81,6 +81,7 @@ export class TranscriptTails {
       from,
       lines: transcript.lines.slice(from),
       revision: transcript.revision,
+      ...(transcript.slimmed ? { slimmed: true as const } : {}),
     };
   }
 }

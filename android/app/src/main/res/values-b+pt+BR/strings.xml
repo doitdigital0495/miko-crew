@@ -2264,6 +2264,7 @@
     <string name="crewmateRunning">executando…</string>
     <string name="crewmateSendsTo">ao tripulante</string>
     <string name="crewmateShowCard">Mostrar o cartão</string>
+    <string name="crewmateSlimmed">As saídas de ferramentas e as imagens foram removidas para economizar espaço em disco. Todas as palavras e ações foram mantidas.</string>
     <string name="crewmateSpentCredits">o uso extra de %1$s está esgotado até %2$s</string>
     <string name="crewmateSpentLimit">o limite próprio de %2$s para %1$s está esgotado até %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2897,6 +2898,7 @@
     <string name="feedComputerWorkOn">%1$s pode aceitar trabalho de novo.%2$s</string>
     <string name="feedContainerFinished">Concluída: tudo o que está dentro dela terminou</string>
     <string name="feedContainerStopped">Parada: nada dentro dela foi adiante</string>
+    <string name="feedConversationsOverLimit">Conversas salvas acima do limite · %1$s GB</string>
     <string name="feedCrewMemoryHeld">%1$s desacelerado: limite de memória atingido</string>
     <string name="feedCrewMemoryHeldAny">Programas desta tarefa desacelerados: limite de memória atingido</string>
     <string name="feedCrewMemoryRefused">Mais memória negada a %1$s: limite de memória atingido</string>

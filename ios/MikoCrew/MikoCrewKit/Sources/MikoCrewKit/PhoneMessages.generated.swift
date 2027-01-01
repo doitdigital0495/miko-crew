@@ -1914,6 +1914,7 @@ public enum PhoneMessages {
     public static func `crewmateRunning`() -> String { PhoneWords.format("crewmateRunning", []) }
     public static func `crewmateSendsTo`() -> String { PhoneWords.format("crewmateSendsTo", []) }
     public static func `crewmateShowCard`() -> String { PhoneWords.format("crewmateShowCard", []) }
+    public static func `crewmateSlimmed`() -> String { PhoneWords.format("crewmateSlimmed", []) }
     public static func `crewmateSpentCredits`(`provider`: String, `time`: String) -> String { PhoneWords.format("crewmateSpentCredits", [`provider`, `time`]) }
     public static func `crewmateSpentLimit`(`limit`: String, `provider`: String, `time`: String) -> String { PhoneWords.format("crewmateSpentLimit", [`limit`, `provider`, `time`]) }
     public static func `crewmateSpentMove`(`move`: String, `spent`: String) -> String { PhoneWords.format("crewmateSpentMove", [`move`, `spent`]) }
@@ -2507,6 +2508,7 @@ public enum PhoneMessages {
     public static func `feedComputerWorkOn`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOn", [`name`, `where`]) }
     public static func `feedContainerFinished`() -> String { PhoneWords.format("feedContainerFinished", []) }
     public static func `feedContainerStopped`() -> String { PhoneWords.format("feedContainerStopped", []) }
+    public static func `feedConversationsOverLimit`(`size`: String) -> String { PhoneWords.format("feedConversationsOverLimit", [`size`]) }
     public static func `feedCrewMemoryHeld`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryHeld", [`program`]) }
     public static func `feedCrewMemoryHeldAny`() -> String { PhoneWords.format("feedCrewMemoryHeldAny", []) }
     public static func `feedCrewMemoryRefused`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryRefused", [`program`]) }
@@ -13139,6 +13141,7 @@ extension PhoneWords {
         "crewmateRunning": [],
         "crewmateSendsTo": [],
         "crewmateShowCard": [],
+        "crewmateSlimmed": [],
         "crewmateSpentCredits": ["provider", "time"],
         "crewmateSpentLimit": ["limit", "provider", "time"],
         "crewmateSpentMove": ["move", "spent"],
@@ -13732,6 +13735,7 @@ extension PhoneWords {
         "feedComputerWorkOn": ["name", "where"],
         "feedContainerFinished": [],
         "feedContainerStopped": [],
+        "feedConversationsOverLimit": ["size"],
         "feedCrewMemoryHeld": ["program"],
         "feedCrewMemoryHeldAny": [],
         "feedCrewMemoryRefused": ["program"],

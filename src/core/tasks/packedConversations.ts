@@ -6,6 +6,7 @@ import type { Ticker } from "../orchestrator/ticker";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { packConversation } from "../storage/packedSession";
 import { SIDECAR_SUFFIX } from "../storage/sessionReader";
+import { ConversationLimit, type ConversationLimitOptions } from "./conversationLimit";
 import { TaskService } from "./taskService";
 
 /**
@@ -169,31 +170,63 @@ export function startPackedConversations({
   tasks,
   supervisor,
   ticker,
+  over,
+  slimmed,
+  limitBytes,
 }: {
   paths: Pick<AppPaths, "crewmatesDir">;
-  tasks: Parameters<typeof homeClosedTasks>[0];
+  tasks: Parameters<typeof homeClosedTasks>[0] & Pick<TaskService, "heldByLiveWork">;
   supervisor: { sessions: { conversationHeld(taskId: string): boolean } };
   ticker: Pick<Ticker, "now" | "register">;
-}): () => Promise<void> {
-  return startPacking({
-    closed: homeClosedTasks(tasks),
-    sessionsDir: (taskId) => crewmateSessionsDir(paths, taskId),
-    held: (taskId) => supervisor.sessions.conversationHeld(taskId),
-    ticker,
-    log: (line) => console.info(`[tasks] ${line}`),
-    warn: (line) => console.warn(`[tasks] ${line}`),
+} & Pick<ConversationLimitOptions, "over" | "slimmed" | "limitBytes">): () => Promise<void> {
+  const closed = homeClosedTasks(tasks);
+  const sessionsDir = (taskId: string) => crewmateSessionsDir(paths, taskId);
+  const held = (taskId: string) => supervisor.sessions.conversationHeld(taskId);
+  const log = (line: string) => console.info(`[tasks] ${line}`);
+  const warn = (line: string) => console.warn(`[tasks] ${line}`);
+  const limit = new ConversationLimit({
+    closed: () =>
+      tasks
+        .listClosedRetentionFields(null, ticker.now() - PACK_AFTER_MS)
+        .flatMap(({ id, closedAt }) => (closedAt === null ? [] : [{ id, closedAt }])),
+    builtOn: () => tasks.heldByLiveWork(),
+    sessionsDir,
+    resting: (taskId) => closed.closedAt(taskId) !== null && !held(taskId),
+    over,
+    slimmed,
+    limitBytes,
+    log,
+    warn,
   });
+  const stopPacking = startPacking({
+    closed,
+    sessionsDir,
+    held,
+    ticker,
+    log,
+    warn,
+    // After the pack, as the limit is on what the conversations take packed.
+    packed: () => limit.pass(),
+  });
+  return async () => {
+    limit.stop();
+    await stopPacking();
+  };
 }
 
 /** A pass at the start and each hour. Answers its stop, for a first mate or work that leaves this computer. */
 export function startPacking({
   ticker,
+  packed: after,
   ...options
 }: Omit<PackedConversationsOptions, "now"> & {
   ticker: Pick<Ticker, "now" | "register">;
+  /** What runs after each pass; one still running answers for the next too. */
+  packed?: () => Promise<void>;
 }): () => Promise<void> {
   const conversations = new PackedConversations({ ...options, now: ticker.now });
-  const sweep = () =>
+  let running: Promise<void> | undefined;
+  const pass = () =>
     conversations.sweep().then(
       ({ packed, before, after, failed }) => {
         if (packed + failed > 0)
@@ -205,7 +238,20 @@ export function startPacking({
       // i18n-exempt: a line in the computer's own log, read in English like its others
       (error) => options.warn(`the pass over closed tasks' conversations failed: ${String(error)}`),
     );
+  const sweep = () => {
+    running ??= pass()
+      .then(() => after?.())
+      // i18n-exempt: a line in the computer's own log, read in English like its others
+      .catch((error) => options.warn(`the limit on conversations failed: ${String(error)}`))
+      .finally(() => {
+        running = undefined;
+      });
+    return running;
+  };
   void sweep();
   ticker.register("packed-conversations", PASS_MS, sweep);
-  return () => conversations.stop();
+  return async () => {
+    await conversations.stop();
+    await running;
+  };
 }

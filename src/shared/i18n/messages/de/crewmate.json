@@ -160,6 +160,7 @@
   "crewmateRunning": "läuft …",
   "crewmateSendsTo": "an das Crewmitglied",
   "crewmateShowCard": "Karte anzeigen",
+  "crewmateSlimmed": "Werkzeugausgaben und Bilder wurden entfernt, um Speicherplatz zu sparen. Alle Wörter und Aktionen sind erhalten.",
   "crewmateSpentCredits": "die zusätzliche Nutzung bei {provider} ist bis {time} aufgebraucht",
   "crewmateSpentLimit": "das eigene Limit von {provider} für {limit} ist bis {time} aufgebraucht",
   "crewmateSpentMove": "{move}: {spent}",

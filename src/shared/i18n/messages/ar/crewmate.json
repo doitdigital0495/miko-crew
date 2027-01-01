@@ -176,6 +176,7 @@
   "crewmateRunning": "قيد التشغيل…",
   "crewmateSendsTo": "إلى فرد الطاقم",
   "crewmateShowCard": "عرض البطاقة",
+  "crewmateSlimmed": "أُزيلت مخرجات الأدوات والصور لتوفير مساحة القرص. جميع الكلمات والإجراءات محفوظة.",
   "crewmateSpentCredits": "نفد الاستخدام الإضافي لدى {provider} حتى {time}",
   "crewmateSpentLimit": "نفد حد {provider} الخاص بـ {limit} حتى {time}",
   "crewmateSpentMove": "{move}: {spent}",

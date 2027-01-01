@@ -2352,6 +2352,7 @@
     <string name="crewmateRunning">działa…</string>
     <string name="crewmateSendsTo">do członka załogi</string>
     <string name="crewmateShowCard">Pokaż kartę</string>
+    <string name="crewmateSlimmed">Dane wyjściowe narzędzi i obrazy usunięto, aby oszczędzić miejsce na dysku. Wszystkie słowa i działania zostały zachowane.</string>
     <string name="crewmateSpentCredits">dodatkowe użycie u dostawcy %1$s jest wyczerpane do %2$s</string>
     <string name="crewmateSpentLimit">osobny limit dostawcy %2$s dla %1$s jest wyczerpany do %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2995,6 +2996,7 @@
     <string name="feedComputerWorkOn">Komputer %1$s może znów przyjmować pracę.%2$s</string>
     <string name="feedContainerFinished">Gotowe: wszystko pod nim ukończono</string>
     <string name="feedContainerStopped">Zatrzymane: nic pod nim nie ruszyło dalej</string>
+    <string name="feedConversationsOverLimit">Zapisane rozmowy przekraczają limit · %1$s GB</string>
     <string name="feedCrewMemoryHeld">Spowolniono %1$s: osiągnięto limit pamięci</string>
     <string name="feedCrewMemoryHeldAny">Spowolniono programy tego zadania: osiągnięto limit pamięci</string>
     <string name="feedCrewMemoryRefused">Odmówiono %1$s więcej pamięci: osiągnięto limit pamięci</string>

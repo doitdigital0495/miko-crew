@@ -2352,6 +2352,7 @@
     <string name="crewmateRunning">běží…</string>
     <string name="crewmateSendsTo">členovi posádky</string>
     <string name="crewmateShowCard">Zobrazit kartu</string>
+    <string name="crewmateSlimmed">Výstupy nástrojů a obrázky byly odstraněny kvůli úspoře místa na disku. Všechna slova a akce zůstaly zachovány.</string>
     <string name="crewmateSpentCredits">využití navíc u poskytovatele %1$s je vyčerpané do %2$s</string>
     <string name="crewmateSpentLimit">vlastní limit poskytovatele %2$s pro %1$s je vyčerpaný do %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2995,6 +2996,7 @@
     <string name="feedComputerWorkOn">Počítač %1$s může znovu přijímat práci.%2$s</string>
     <string name="feedContainerFinished">Hotovo: vše pod tím je dokončené</string>
     <string name="feedContainerStopped">Zastaveno: nic pod tím nepokračovalo</string>
+    <string name="feedConversationsOverLimit">Uložené konverzace překročily limit · %1$s GB</string>
     <string name="feedCrewMemoryHeld">Zpomalen program %1$s: dosažen limit paměti</string>
     <string name="feedCrewMemoryHeldAny">Zpomaleny programy tohoto úkolu: dosažen limit paměti</string>
     <string name="feedCrewMemoryRefused">Program %1$s nedostal další paměť: dosažen limit paměti</string>

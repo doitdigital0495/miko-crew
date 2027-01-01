@@ -168,6 +168,7 @@
   "crewmateRunning": "běží…",
   "crewmateSendsTo": "členovi posádky",
   "crewmateShowCard": "Zobrazit kartu",
+  "crewmateSlimmed": "Výstupy nástrojů a obrázky byly odstraněny kvůli úspoře místa na disku. Všechna slova a akce zůstaly zachovány.",
   "crewmateSpentCredits": "využití navíc u poskytovatele {provider} je vyčerpané do {time}",
   "crewmateSpentLimit": "vlastní limit poskytovatele {provider} pro {limit} je vyčerpaný do {time}",
   "crewmateSpentMove": "{move}: {spent}",

@@ -737,6 +737,7 @@ export function CrewmateView({
           facts={facts}
           lines={lines}
           earlier={transcript.earlier}
+          slimmed={transcript.slimmed === true}
           running={running}
           live={words}
           opened={opened}

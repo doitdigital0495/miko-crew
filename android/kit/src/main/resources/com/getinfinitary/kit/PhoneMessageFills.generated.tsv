@@ -1908,6 +1908,7 @@ crewmateRunawayRetry
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
+crewmateSlimmed		
 crewmateSpentCredits	provider,time	
 crewmateSpentLimit	limit,provider,time	
 crewmateSpentMove	move,spent	
@@ -2501,6 +2502,7 @@ feedComputerWorkOff	name,where
 feedComputerWorkOn	name,where	
 feedContainerFinished		
 feedContainerStopped		
+feedConversationsOverLimit	size	
 feedCrewMemoryHeld	program	
 feedCrewMemoryHeldAny		
 feedCrewMemoryRefused	program	

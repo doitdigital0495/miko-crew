@@ -619,6 +619,64 @@ export function packConversation(file: string, may: () => boolean): Promise<Pack
   });
 }
 
+/** A packed conversation written again in place, and what that came to in bytes on disk. */
+export type Rewrite = {
+  /** The new content, from the old. */
+  pieces: (source: KeptHandle) => AsyncIterable<Buffer>;
+  /** Whether the new content may take the old one's place. */
+  sound: (source: KeptHandle, written: KeptHandle) => Promise<boolean>;
+};
+
+/**
+ * Writes a packed conversation again under the same rules as packing it: the
+ * new file is read back and checked before it takes the old one's place, in
+ * one step with a last look that `may` still allows it and nothing wrote the
+ * old one. One that would take no less disk stays as it is. Undefined for one
+ * that is not packed, is needed as it is or failed its check.
+ */
+export function rewritePacked(file: string, may: () => boolean, rewrite: Rewrite): Promise<Packed> {
+  const dir = dirname(file);
+  return inTurn(dir, async () => {
+    const allowed = () => !held.has(dir) && may();
+    const packed = file + PACKED_SUFFIX;
+    // A plain file beside it is the one readers take (`settle`).
+    if (!allowed() || existsSync(file) || !existsSync(packed)) return undefined;
+    const source = new PackedFile(packed);
+    const next = packed + NEXT_SUFFIX;
+    try {
+      const { facts } = source;
+      await writePacked(
+        next,
+        stoppable(rewrite.pieces(apart(source)), allowed),
+        facts.mode & 0o777,
+      );
+      const after = statSync(next).size;
+      if (after >= facts.size) return { before: facts.size, after: facts.size };
+      const written = new PackedFile(next);
+      try {
+        if (!(await rewrite.sound(apart(source), apart(written)))) return undefined;
+      } finally {
+        written.close();
+      }
+      const stamp = await open(next, "r+");
+      try {
+        await stamp.utimes(facts.atime, facts.mtime);
+      } finally {
+        await stamp.close();
+      }
+      if (!allowed() || !unchanged(packed, facts)) return undefined;
+      renameSync(next, packed);
+      return { before: facts.size, after };
+    } catch (error) {
+      if (error === STOPPED) return undefined;
+      throw error;
+    } finally {
+      source.close();
+      await rm(next, { force: true });
+    }
+  });
+}
+
 // i18n-exempt: caught by the pack it stops, never shown to a person
 const STOPPED = new Error("A conversation is needed as it is.");
 

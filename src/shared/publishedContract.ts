@@ -40,6 +40,7 @@ import {
   VIEW_FLOOR,
 } from "./ipc";
 import { VIEW_OPEN_LISTS } from "./openLists";
+import { SLIM_CONVERSATIONS_CHANGE, slimConversationsOrders } from "./conversationLimit";
 import { SET_ASIDE_WORDS_CHANGE, setAsideWordsOrders } from "./outsideWordsSetAside";
 import { RESOURCE_OBSERVATIONS_SINCE, resourceOrders } from "./resources";
 import { SIGN_IN_ORDER_CHANNELS, signInOrders } from "./signIns";
@@ -426,6 +427,24 @@ export function publishedContract() {
       change: SET_ASIDE_WORDS_CHANGE,
       requests: Object.fromEntries(
         Object.entries(setAsideWordsOrders).map(([channel, declared]) => [
+          channel,
+          {
+            effect: declared.effect,
+            // i18n-exempt: descriptions in the published contract, never shown
+            request: received(`The ${channel} order`, declared.request),
+            // i18n-exempt: descriptions in the published contract, never shown
+            response: sent(`The ${channel} answer`, declared.response),
+          },
+        ]),
+      ),
+    },
+    // The order a home asks a computer that runs work to slim its copies of
+    // closed tasks' conversations (`src/shared/conversationLimit.ts`), of one
+    // that lists `slim-conversations`.
+    slimConversationsOrders: {
+      change: SLIM_CONVERSATIONS_CHANGE,
+      requests: Object.fromEntries(
+        Object.entries(slimConversationsOrders).map(([channel, declared]) => [
           channel,
           {
             effect: declared.effect,

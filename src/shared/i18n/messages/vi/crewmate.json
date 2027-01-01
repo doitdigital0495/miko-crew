@@ -156,6 +156,7 @@
   "crewmateRunning": "đang chạy…",
   "crewmateSendsTo": "tới thủy thủ",
   "crewmateShowCard": "Hiện thẻ",
+  "crewmateSlimmed": "Đầu ra của công cụ và ảnh đã được gỡ để tiết kiệm dung lượng đĩa. Mọi lời và thao tác vẫn được giữ.",
   "crewmateSpentCredits": "mức dùng thêm của {provider} đã hết cho đến {time}",
   "crewmateSpentLimit": "giới hạn riêng của {provider} cho {limit} đã hết cho đến {time}",
   "crewmateSpentMove": "{move}: {spent}",

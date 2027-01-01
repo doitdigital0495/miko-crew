@@ -11,6 +11,7 @@ import { lstat } from "../plainFs";
 import { isStagedRecordPath, removeStaging } from "../session/stagingFolders";
 import { conversationNameOf, stillAt, withUnpacked } from "../storage/packedSession";
 import { claudeCallsBetween } from "../storage/sessionReader";
+import { forgetSlimmed, readSlimmed } from "../storage/slimmedMarker";
 import type { WorkDevices } from "./workDevices";
 
 /**
@@ -221,6 +222,7 @@ export class RecordCopy {
    * rewrote shorter is rewritten from where it differs.
    */
   copy(): Promise<void> {
+    this.copySlimmedWhole();
     this.cancelLive();
     const { task, deviceId, devices } = this.options;
     const recordDir = this.dir;
@@ -268,6 +270,27 @@ export class RecordCopy {
       this.options.log(`could not copy ${task}'s record home: ${errorText(caught)}`),
     );
     return run;
+  }
+
+  /**
+   * A conversation slimmed here, or slimmed there as here, no longer ends
+   * where that computer's does once either is added to: it is copied whole
+   * before the next piece of it is asked for (docs/task-retention.md, "The
+   * limit on packed conversations").
+   */
+  private copySlimmedWhole(): void {
+    const dir = this.dir;
+    const names = Object.keys(readSlimmed(dir)?.files ?? {});
+    if (names.length === 0) return;
+    void this.copyWhole(names).then(
+      ({ short }) =>
+        forgetSlimmed(
+          dir,
+          names.filter((name) => !short.includes(name)),
+        ),
+      // Said by `copyWhole`; the names stay for the next copy.
+      () => undefined,
+    );
   }
 
   /**

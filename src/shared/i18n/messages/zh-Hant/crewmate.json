@@ -156,6 +156,7 @@
   "crewmateRunning": "執行中…",
   "crewmateSendsTo": "給船員",
   "crewmateShowCard": "顯示卡片",
+  "crewmateSlimmed": "為節省磁碟空間，已移除工具輸出和圖片。所有文字和操作都保留。",
   "crewmateSpentCredits": "{provider} 的額外用量已用完，{time} 重設",
   "crewmateSpentLimit": "{provider} 為 {limit} 單設的限額已用完，{time} 重設",
   "crewmateSpentMove": "{move}：{spent}",

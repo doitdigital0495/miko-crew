@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "en cours…";
 "crewmateSendsTo" = "à l’équipier";
 "crewmateShowCard" = "Afficher la carte";
+"crewmateSlimmed" = "Les sorties d’outils et les images ont été retirées pour économiser de l’espace disque. Tous les mots et toutes les actions sont conservés.";
 "crewmateSpentCredits" = "l’utilisation supplémentaire de %1$@ est épuisée jusqu’à %2$@";
 "crewmateSpentLimit" = "la limite propre de %2$@ pour %1$@ est épuisée jusqu’à %3$@";
 "crewmateSpentMove" = "%1$@ : %2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "%1$@ peut de nouveau prendre du travail.%2$@";
 "feedContainerFinished" = "Terminée : tout ce qu’elle contient est fini";
 "feedContainerStopped" = "Arrêtée : rien de ce qu’elle contient n’a abouti";
+"feedConversationsOverLimit" = "Conversations enregistrées au-delà de la limite · %1$@ Go";
 "feedCrewMemoryHeld" = "%1$@ ralenti : limite de mémoire atteinte";
 "feedCrewMemoryHeldAny" = "Programmes de cette tâche ralentis : limite de mémoire atteinte";
 "feedCrewMemoryRefused" = "Plus de mémoire refusée à %1$@ : limite de mémoire atteinte";

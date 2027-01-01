@@ -142,6 +142,7 @@
   "feedComputerWorkOn": "{name} peut de nouveau prendre du travail.{where}",
   "feedContainerFinished": "Terminée : tout ce qu’elle contient est fini",
   "feedContainerStopped": "Arrêtée : rien de ce qu’elle contient n’a abouti",
+  "feedConversationsOverLimit": "Conversations enregistrées au-delà de la limite · {size} Go",
   "feedCrewMemoryHeld": "{program} ralenti : limite de mémoire atteinte",
   "feedCrewMemoryHeldAny": "Programmes de cette tâche ralentis : limite de mémoire atteinte",
   "feedCrewMemoryRefused": "Plus de mémoire refusée à {program} : limite de mémoire atteinte",

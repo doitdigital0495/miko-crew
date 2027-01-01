@@ -81,6 +81,7 @@ import { standInCatalog } from "./pi/modelRuntime";
 import { PiAuthService } from "./pi/piAuth";
 import { standInProviders } from "./pi/providerAddress";
 import { attachComputerNotices } from "./placed/computerNotices";
+import { conversationLimitHome } from "./placed/conversationLimitHome";
 import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
 import { startHomeAwake } from "./placed/homeAwake";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
@@ -1174,7 +1175,6 @@ async function buildServices(
     settings,
     outsideReads,
   });
-  const stopPacking = startPackedConversations({ paths, tasks, supervisor, ticker });
   let firstmateForSeat: FirstmateAgent | undefined;
   const { flagship, localOrchestrator, localSeat } = await startHomeSeat({
     host,
@@ -1357,6 +1357,19 @@ async function buildServices(
     onHomeMac: (id) => homeDevices.pairing.onThisMac(id),
     broadcast: broadcastEvent,
     waitingMoves: waitingMovesOf({ tasks, crew: supervisor, automatic: automaticPlacement }),
+  });
+  const stopPacking = startPackedConversations({
+    paths,
+    tasks,
+    supervisor,
+    ticker,
+    ...conversationLimitHome({
+      work: workDevices,
+      devices: () => devices.list(),
+      notify: (wake) => notifyFirstmate(wake, "scheduled"),
+      broadcast: broadcastEvent,
+      log: (line) => console.warn(`[tasks] ${line}`),
+    }),
   });
   // The freeze recorder, in alpha builds only (docs/freeze-recorder.md).
   // Late-bound: Observe is built further down.

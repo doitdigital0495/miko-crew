@@ -164,6 +164,7 @@
   "crewmateRunning": "en cours…",
   "crewmateSendsTo": "à l’équipier",
   "crewmateShowCard": "Afficher la carte",
+  "crewmateSlimmed": "Les sorties d’outils et les images ont été retirées pour économiser de l’espace disque. Tous les mots et toutes les actions sont conservés.",
   "crewmateSpentCredits": "l’utilisation supplémentaire de {provider} est épuisée jusqu’à {time}",
   "crewmateSpentLimit": "la limite propre de {provider} pour {limit} est épuisée jusqu’à {time}",
   "crewmateSpentMove": "{move} : {spent}",

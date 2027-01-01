@@ -126503,6 +126503,10 @@
               },
               "revision": {
                 "type": "string"
+              },
+              "slimmed": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -127123,6 +127127,10 @@
               },
               "revision": {
                 "type": "string"
+              },
+              "slimmed": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -251711,6 +251719,49 @@
           },
           "required": [
             "tasks"
+          ]
+        }
+      }
+    }
+  },
+  "slimConversationsOrders": {
+    "change": "slim-conversations",
+    "requests": {
+      "miko:computer:slim-conversations": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[\\w-]{1,128}$"
+                  }
+                }
+              },
+              "required": [
+                "tasks"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
           ]
         }
       }

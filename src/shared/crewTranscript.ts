@@ -171,6 +171,8 @@ export const crewTranscriptSchema = z.object({
   lines: z.array(crewLineSchema),
   /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
   revision: z.string(),
+  /** Tool output and pictures were removed to save disk space (`slim-conversations.md`). */
+  slimmed: z.literal(true).optional(),
 });
 export type CrewTranscript = z.infer<typeof crewTranscriptSchema>;
 
@@ -203,6 +205,7 @@ export const crewTranscriptTailSchema = z.object({
   from: z.number().int().nonnegative(),
   lines: z.array(crewLineSchema),
   revision: z.string(),
+  slimmed: z.literal(true).optional(),
 });
 export type CrewTranscriptTail = z.infer<typeof crewTranscriptTailSchema>;
 
@@ -248,6 +251,7 @@ export function withTail(held: CrewTranscript, tail: CrewTranscriptTail): CrewTr
     earlier: tail.earlier,
     lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
     revision: tail.revision,
+    ...(tail.slimmed ? { slimmed: true as const } : {}),
   };
 }
 
@@ -423,6 +427,9 @@ export const CREWMATE_WORDS = {
     return m.crewmateCompacted();
   },
   earlier: (count: number) => m.crewmateEarlier({ count }),
+  get slimmed() {
+    return m.crewmateSlimmed();
+  },
 } as const;
 
 /** A result's fold, as the line under its call reads it. */

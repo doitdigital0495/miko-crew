@@ -168,6 +168,7 @@
   "crewmateRunning": "выполняется…",
   "crewmateSendsTo": "члену экипажа",
   "crewmateShowCard": "Показать карточку",
+  "crewmateSlimmed": "Вывод инструментов и изображения удалены для экономии места на диске. Все слова и действия сохранены.",
   "crewmateSpentCredits": "дополнительное использование у провайдера {provider} исчерпано до {time}",
   "crewmateSpentLimit": "отдельный лимит провайдера {provider} для {limit} исчерпан до {time}",
   "crewmateSpentMove": "{move}: {spent}",

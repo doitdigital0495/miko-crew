@@ -3,9 +3,13 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { liveHeap } from "../../../tests/helpers/liveHeap";
 import { longSession } from "../../../tests/helpers/longSession";
+import { claudeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { slimTask } from "../tasks/conversationLimit";
+import { holdUnpacked, packConversation } from "./packedSession";
 import type { SessionCopier, SessionMirrorOutcome } from "./sessionCopyThread";
 import { SessionRecordStore } from "./sessionRecordStore";
+import { readSlimmed } from "./slimmedMarker";
 
 const SESSION = "11111111-2222-4333-8444-555555555555";
 
@@ -452,5 +456,30 @@ describe("the Claude seat's transcript copy", () => {
       }
       expect(checked).toBe(2 ** (BOUND + 1) - 1);
     });
+  });
+});
+
+// INA-792: a slimmed copy is no longer the start of the client's file, and a
+// task opened again must go on being copied.
+describe("the slimmed copy of a reopened task", () => {
+  it("is written again whole from the client's file, and stops counting as slimmed", async () => {
+    const { transcripts, source } = setup();
+    const first = claudeConversation(SESSION, 20);
+    writeFileSync(source, first);
+    await transcripts.mirror(SESSION, source);
+    const copy = transcripts.transcriptPath(SESSION);
+    await packConversation(copy, () => true);
+    await slimTask(
+      dirname(copy),
+      () => true,
+      () => {},
+    );
+    await holdUnpacked(dirname(copy)).ready;
+
+    const more = line({ type: "user", uuid: "again" });
+    appendFileSync(source, more);
+    expect((await transcripts.mirror(SESSION, source)).kind).not.toBe("diverged");
+    expect(readFileSync(copy, "utf8")).toBe(first + more);
+    expect(readSlimmed(dirname(copy))).toEqual({ files: {} });
   });
 });

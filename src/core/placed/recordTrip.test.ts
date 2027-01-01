@@ -16,7 +16,7 @@ import {
   workOrders,
 } from "@shared/work";
 import { PLACED_COPY_CHUNK_BYTES } from "@shared/workIdentity";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   LINK_ROWS,
   outside,
@@ -33,7 +33,9 @@ import {
 } from "../antigravity/antigravityFolder";
 import { antigravityCrewHome } from "../antigravity/antigravityHomes";
 import { PlacedTasks } from "../helper/placedTasks";
-import { packConversation } from "../storage/packedSession";
+import { packConversation, readKept } from "../storage/packedSession";
+import { readSlimmed } from "../storage/slimmedMarker";
+import { slimTask } from "../tasks/conversationLimit";
 import { RecordCopy } from "./recordCopy";
 import { WorkDevices } from "./workDevices";
 
@@ -285,6 +287,31 @@ describe("a placed task's record copied home", () => {
 });
 
 // INA-757: a turn's end waits for the copy, and past 1,024 files it was asked again for ever.
+// INA-792: slimming takes output out of the home's copy, whose size then says
+// nothing about where the computer's file goes on.
+describe("a slimmed record of a task that goes back to its computer", () => {
+  it("comes home whole again, with what the computer added since", async () => {
+    const { sessions, recordDir, copy } = trip(scratchDir("record-trip-slimmed-"));
+    const name = "session-1.jsonl";
+    const first = claudeConversation("session-1", 20);
+    writeConversation(join(sessions, name), first);
+    await copy.copy();
+    await packConversation(join(recordDir, name), () => true);
+    await slimTask(
+      recordDir,
+      () => true,
+      () => {},
+    );
+
+    const more = '{"type":"user","text":"now the header"}\n';
+    writeConversation(join(sessions, name), first + more);
+    await copy.copy();
+
+    expect(readKept(join(recordDir, name)).toString("utf8")).toBe(first + more);
+    await vi.waitFor(() => expect(readSlimmed(recordDir)).toEqual({ files: {} }));
+  });
+});
+
 describe("a record with more files than one order names", () => {
   const BIG = 20_000;
   const TRANSCRIPT = "f3c1a9d2-7b4e-4c8a-9e11-2d6f0a5b8c74.jsonl";

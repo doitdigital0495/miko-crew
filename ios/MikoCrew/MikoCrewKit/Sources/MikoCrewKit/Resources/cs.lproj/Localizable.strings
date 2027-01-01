@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "běží…";
 "crewmateSendsTo" = "členovi posádky";
 "crewmateShowCard" = "Zobrazit kartu";
+"crewmateSlimmed" = "Výstupy nástrojů a obrázky byly odstraněny kvůli úspoře místa na disku. Všechna slova a akce zůstaly zachovány.";
 "crewmateSpentCredits" = "využití navíc u poskytovatele %1$@ je vyčerpané do %2$@";
 "crewmateSpentLimit" = "vlastní limit poskytovatele %2$@ pro %1$@ je vyčerpaný do %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "Počítač %1$@ může znovu přijímat práci.%2$@";
 "feedContainerFinished" = "Hotovo: vše pod tím je dokončené";
 "feedContainerStopped" = "Zastaveno: nic pod tím nepokračovalo";
+"feedConversationsOverLimit" = "Uložené konverzace překročily limit · %1$@ GB";
 "feedCrewMemoryHeld" = "Zpomalen program %1$@: dosažen limit paměti";
 "feedCrewMemoryHeldAny" = "Zpomaleny programy tohoto úkolu: dosažen limit paměti";
 "feedCrewMemoryRefused" = "Program %1$@ nedostal další paměť: dosažen limit paměti";

@@ -146,6 +146,7 @@
   "feedComputerWorkOn": "Počítač {name} může znovu přijímat práci.{where}",
   "feedContainerFinished": "Hotovo: vše pod tím je dokončené",
   "feedContainerStopped": "Zastaveno: nic pod tím nepokračovalo",
+  "feedConversationsOverLimit": "Uložené konverzace překročily limit · {size} GB",
   "feedCrewMemoryHeld": "Zpomalen program {program}: dosažen limit paměti",
   "feedCrewMemoryHeldAny": "Zpomaleny programy tohoto úkolu: dosažen limit paměti",
   "feedCrewMemoryRefused": "Program {program} nedostal další paměť: dosažen limit paměti",

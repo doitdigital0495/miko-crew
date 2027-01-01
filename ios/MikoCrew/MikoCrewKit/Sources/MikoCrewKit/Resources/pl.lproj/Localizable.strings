@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "działa…";
 "crewmateSendsTo" = "do członka załogi";
 "crewmateShowCard" = "Pokaż kartę";
+"crewmateSlimmed" = "Dane wyjściowe narzędzi i obrazy usunięto, aby oszczędzić miejsce na dysku. Wszystkie słowa i działania zostały zachowane.";
 "crewmateSpentCredits" = "dodatkowe użycie u dostawcy %1$@ jest wyczerpane do %2$@";
 "crewmateSpentLimit" = "osobny limit dostawcy %2$@ dla %1$@ jest wyczerpany do %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "Komputer %1$@ może znów przyjmować pracę.%2$@";
 "feedContainerFinished" = "Gotowe: wszystko pod nim ukończono";
 "feedContainerStopped" = "Zatrzymane: nic pod nim nie ruszyło dalej";
+"feedConversationsOverLimit" = "Zapisane rozmowy przekraczają limit · %1$@ GB";
 "feedCrewMemoryHeld" = "Spowolniono %1$@: osiągnięto limit pamięci";
 "feedCrewMemoryHeldAny" = "Spowolniono programy tego zadania: osiągnięto limit pamięci";
 "feedCrewMemoryRefused" = "Odmówiono %1$@ więcej pamięci: osiągnięto limit pamięci";

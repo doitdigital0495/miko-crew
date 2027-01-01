@@ -138,6 +138,7 @@
   "feedComputerWorkOn": "{name} can take work again.{where}",
   "feedContainerFinished": "Done: everything under it is finished",
   "feedContainerStopped": "Stopped: nothing under it went ahead",
+  "feedConversationsOverLimit": "Saved conversations over the limit · {size} GB",
   "feedCrewMemoryHeld": "Slowed {program}: memory limit reached",
   "feedCrewMemoryHeldAny": "Slowed this task's programs: memory limit reached",
   "feedCrewMemoryRefused": "Refused more memory to {program}: memory limit reached",

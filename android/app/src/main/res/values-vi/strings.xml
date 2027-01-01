@@ -2088,6 +2088,7 @@
     <string name="crewmateRunning">đang chạy…</string>
     <string name="crewmateSendsTo">tới thủy thủ</string>
     <string name="crewmateShowCard">Hiện thẻ</string>
+    <string name="crewmateSlimmed">Đầu ra của công cụ và ảnh đã được gỡ để tiết kiệm dung lượng đĩa. Mọi lời và thao tác vẫn được giữ.</string>
     <string name="crewmateSpentCredits">mức dùng thêm của %1$s đã hết cho đến %2$s</string>
     <string name="crewmateSpentLimit">giới hạn riêng của %2$s cho %1$s đã hết cho đến %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2701,6 +2702,7 @@
     <string name="feedComputerWorkOn">%1$s có thể nhận công việc trở lại.%2$s</string>
     <string name="feedContainerFinished">Xong: mọi mục bên dưới đã hoàn tất</string>
     <string name="feedContainerStopped">Đã dừng: không có mục nào bên dưới tiếp tục</string>
+    <string name="feedConversationsOverLimit">Cuộc trò chuyện đã lưu vượt giới hạn · %1$s GB</string>
     <string name="feedCrewMemoryHeld">Đã làm chậm %1$s: chạm giới hạn bộ nhớ</string>
     <string name="feedCrewMemoryHeldAny">Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ</string>
     <string name="feedCrewMemoryRefused">Đã từ chối thêm bộ nhớ cho %1$s: chạm giới hạn bộ nhớ</string>

@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "قيد التشغيل…";
 "crewmateSendsTo" = "إلى فرد الطاقم";
 "crewmateShowCard" = "عرض البطاقة";
+"crewmateSlimmed" = "أُزيلت مخرجات الأدوات والصور لتوفير مساحة القرص. جميع الكلمات والإجراءات محفوظة.";
 "crewmateSpentCredits" = "نفد الاستخدام الإضافي لدى %1$@ حتى %2$@";
 "crewmateSpentLimit" = "نفد حد %2$@ الخاص بـ %1$@ حتى %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "يمكن لـ %1$@ أخذ العمل مجددًا.%2$@";
 "feedContainerFinished" = "اكتملت: انتهى كل ما تحتها";
 "feedContainerStopped" = "توقفت: لم يمضِ شيء مما تحتها";
+"feedConversationsOverLimit" = "المحادثات المحفوظة تتجاوز الحد · %1$@ GB";
 "feedCrewMemoryHeld" = "تم إبطاء %1$@: بلغ حد الذاكرة";
 "feedCrewMemoryHeldAny" = "تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة";
 "feedCrewMemoryRefused" = "رُفض طلب %1$@ لمزيد من الذاكرة: بلغ حد الذاكرة";

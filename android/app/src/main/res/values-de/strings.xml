@@ -2176,6 +2176,7 @@
     <string name="crewmateRunning">läuft …</string>
     <string name="crewmateSendsTo">an das Crewmitglied</string>
     <string name="crewmateShowCard">Karte anzeigen</string>
+    <string name="crewmateSlimmed">Werkzeugausgaben und Bilder wurden entfernt, um Speicherplatz zu sparen. Alle Wörter und Aktionen sind erhalten.</string>
     <string name="crewmateSpentCredits">die zusätzliche Nutzung bei %1$s ist bis %2$s aufgebraucht</string>
     <string name="crewmateSpentLimit">das eigene Limit von %2$s für %1$s ist bis %3$s aufgebraucht</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2799,6 +2800,7 @@
     <string name="feedComputerWorkOn">%1$s kann wieder Arbeit übernehmen.%2$s</string>
     <string name="feedContainerFinished">Erledigt: Alles darunter ist abgeschlossen</string>
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
+    <string name="feedConversationsOverLimit">Gespeicherte Unterhaltungen über dem Limit · %1$s GB</string>
     <string name="feedCrewMemoryHeld">%1$s verlangsamt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryHeldAny">Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryRefused">Mehr Speicher für %1$s abgelehnt: Speichergrenze erreicht</string>

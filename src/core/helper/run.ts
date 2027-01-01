@@ -3,6 +3,7 @@ import { homedir, type NetworkInterfaceInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { AWAKE_ORDER } from "@shared/awake";
 import { CONNECTION_PORT } from "@shared/connection";
+import { SLIM_CONVERSATIONS_ORDER } from "@shared/conversationLimit";
 import { COMPUTER } from "@shared/deviceNames";
 import { type DeviceGrant, PAIRING_LINK_ALSO_MAX } from "@shared/devices";
 import { isFileOrderChannel } from "@shared/files";
@@ -146,6 +147,7 @@ import {
 } from "./runOptions";
 import { startHelperUpdates } from "./runUpdates";
 import type { HeldSignIns } from "./signIns";
+import { slimConversationsHere } from "./slimConversationsHere";
 import { settleWindowsCopies } from "./update";
 import { endTrial, forgetWentBack, readWentBack } from "./updateTrial";
 import { helperWords, homeLabel } from "./words";
@@ -381,6 +383,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     closed: (task) => placedTasks.has(task) && placedTasks.state(task).closed,
     runs: () => loadLine.snapshot().runs,
   });
+  const slimConversations = slimConversationsHere(placedTasks, log);
   const setAsideWords = setAsideWordsOnWork(dataDir, log, {
     terminalFolder: defaultClaudeConfigDir,
   });
@@ -1056,6 +1059,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       }
       if (isHomeMoveOrderChannel(channel)) return homeMove.answer(channel, args);
       if (channel === SET_ASIDE_WORDS_ORDER) return setAsideWords(args);
+      if (channel === SLIM_CONVERSATIONS_ORDER) return slimConversations(args);
       // A kept job's own check or remove, the home's Kept running asks (docs/leftover-programs.md).
       if (channel === KEPT_JOB_ORDER)
         return keptRoots(placedTasks.tasksDir).then((roots) => runKeptJobHere(roots, args));

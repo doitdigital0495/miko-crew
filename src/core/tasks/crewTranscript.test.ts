@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { liveHeap } from "../../../tests/helpers/liveHeap";
 import { longSession } from "../../../tests/helpers/longSession";
+import { claudeConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { renderDirections } from "../knowledge/directions";
@@ -19,10 +20,12 @@ import { EMIT_CARD_TOOL_NAME } from "../pi/cardTool";
 import { NOTE_PROGRESS_TOOL_NAME, REPORT_TOOL_NAME } from "../pi/crewmateTaskTools";
 import { OPEN_CHANGE_TOOL_NAME } from "../pi/forgeTools";
 import { InboxStore } from "../storage/inboxStore";
+import { packConversation } from "../storage/packedSession";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedProject } from "../workspace/seedProject";
+import { slimTask } from "./conversationLimit";
 import {
   CREW_BLOCK_TOOLS,
   CrewLiveText,
@@ -263,6 +266,27 @@ describe("the Crewmate tab's transcript", () => {
       text: "line one\nline two\nline three",
       cut: 0,
     });
+  });
+
+  // INA-792: "Say in the task's conversation view that output was slimmed."
+  it("says output was removed once the conversation was slimmed, and not before", async () => {
+    const { dir, transcripts } = setup();
+    const file = join(dir, `${SESSION}.jsonl`);
+    writeConversation(file, claudeConversation(SESSION, 20));
+    const before = transcripts.of(task(), [], true);
+    expect(before.slimmed).toBeUndefined();
+
+    await packConversation(file, () => true);
+    await slimTask(
+      dir,
+      () => true,
+      () => {},
+    );
+
+    const after = transcripts.of(task(), [], true);
+    expect(after.slimmed).toBe(true);
+    expect(after.revision).not.toBe(before.revision);
+    expect(kinds(after.lines)).toEqual(kinds(before.lines));
   });
 
   it("reads a Pi crewmate's session the same way", () => {

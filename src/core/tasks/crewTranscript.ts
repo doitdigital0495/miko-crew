@@ -44,6 +44,7 @@ import {
   sessionEntryAt,
   sessionFilesIn,
 } from "../storage/sessionReader";
+import { readSlimmed } from "../storage/slimmedMarker";
 import type { TaskEvent, TranscriptMarks } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { CaptainPrompts, entryTimeOf } from "./captainPrompts";
@@ -174,7 +175,9 @@ export class CrewTranscripts {
     servedBrief: (receipt: TaskEvent) => string = (receipt) => receipt.text,
   ): CrewTranscript {
     const sessions = this.files(task).map((path) => ({ path, ...this.follower(path).read() }));
+    const slimmed = readSlimmed(this.options.recordDirOf(task.id)) !== undefined;
     const revision = [
+      ...(slimmed ? ["slimmed"] : []),
       ...sessions.map((session) => `${basename(session.path)}:${session.generation}`),
       ...recordMarks(transcriptMarksOf(events), closed),
     ].join("|");
@@ -193,6 +196,7 @@ export class CrewTranscripts {
       earlier,
       lines: earlier > 0 ? lines.slice(earlier) : lines,
       revision,
+      ...(slimmed ? { slimmed: true as const } : {}),
     };
     this.built.delete(task.id);
     this.built.set(task.id, transcript);

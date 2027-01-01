@@ -168,6 +168,7 @@
   "crewmateRunning": "działa…",
   "crewmateSendsTo": "do członka załogi",
   "crewmateShowCard": "Pokaż kartę",
+  "crewmateSlimmed": "Dane wyjściowe narzędzi i obrazy usunięto, aby oszczędzić miejsce na dysku. Wszystkie słowa i działania zostały zachowane.",
   "crewmateSpentCredits": "dodatkowe użycie u dostawcy {provider} jest wyczerpane do {time}",
   "crewmateSpentLimit": "osobny limit dostawcy {provider} dla {limit} jest wyczerpany do {time}",
   "crewmateSpentMove": "{move}: {spent}",

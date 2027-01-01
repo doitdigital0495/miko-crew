@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "執行中…";
 "crewmateSendsTo" = "給船員";
 "crewmateShowCard" = "顯示卡片";
+"crewmateSlimmed" = "為節省磁碟空間，已移除工具輸出和圖片。所有文字和操作都保留。";
 "crewmateSpentCredits" = "%1$@ 的額外用量已用完，%2$@ 重設";
 "crewmateSpentLimit" = "%2$@ 為 %1$@ 單設的限額已用完，%3$@ 重設";
 "crewmateSpentMove" = "%1$@：%2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "%1$@ 可以重新接工作了。%2$@";
 "feedContainerFinished" = "完成：底下的項目都已結束";
 "feedContainerStopped" = "已停止：底下沒有任何項目繼續進行";
+"feedConversationsOverLimit" = "已儲存的對話超出上限 · %1$@ GB";
 "feedCrewMemoryHeld" = "已減慢 %1$@：達到記憶體上限";
 "feedCrewMemoryHeldAny" = "已減慢此任務的程式：達到記憶體上限";
 "feedCrewMemoryRefused" = "已拒絕為 %1$@ 配置更多記憶體：達到記憶體上限";

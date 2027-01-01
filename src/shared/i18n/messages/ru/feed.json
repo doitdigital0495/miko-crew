@@ -146,6 +146,7 @@
   "feedComputerWorkOn": "Компьютер {name} снова может брать задачи.{where}",
   "feedContainerFinished": "Готово: всё, что в неё входит, завершено",
   "feedContainerStopped": "Остановлена: ничего из того, что в неё входит, не выполнено",
+  "feedConversationsOverLimit": "Сохранённые разговоры превысили лимит · {size} ГБ",
   "feedCrewMemoryHeld": "{program} замедлена: достигнут предел памяти",
   "feedCrewMemoryHeldAny": "Программы этой задачи замедлены: достигнут предел памяти",
   "feedCrewMemoryRefused": "{program} отказано в памяти: достигнут предел памяти",

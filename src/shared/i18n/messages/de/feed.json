@@ -138,6 +138,7 @@
   "feedComputerWorkOn": "{name} kann wieder Arbeit übernehmen.{where}",
   "feedContainerFinished": "Erledigt: Alles darunter ist abgeschlossen",
   "feedContainerStopped": "Gestoppt: Nichts darunter wurde weitergeführt",
+  "feedConversationsOverLimit": "Gespeicherte Unterhaltungen über dem Limit · {size} GB",
   "feedCrewMemoryHeld": "{program} verlangsamt: Speichergrenze erreicht",
   "feedCrewMemoryHeldAny": "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht",
   "feedCrewMemoryRefused": "Mehr Speicher für {program} abgelehnt: Speichergrenze erreicht",

@@ -1821,6 +1821,7 @@
 "crewmateRunning" = "läuft …";
 "crewmateSendsTo" = "an das Crewmitglied";
 "crewmateShowCard" = "Karte anzeigen";
+"crewmateSlimmed" = "Werkzeugausgaben und Bilder wurden entfernt, um Speicherplatz zu sparen. Alle Wörter und Aktionen sind erhalten.";
 "crewmateSpentCredits" = "die zusätzliche Nutzung bei %1$@ ist bis %2$@ aufgebraucht";
 "crewmateSpentLimit" = "das eigene Limit von %2$@ für %1$@ ist bis %3$@ aufgebraucht";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2405,7 @@
 "feedComputerWorkOn" = "%1$@ kann wieder Arbeit übernehmen.%2$@";
 "feedContainerFinished" = "Erledigt: Alles darunter ist abgeschlossen";
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
+"feedConversationsOverLimit" = "Gespeicherte Unterhaltungen über dem Limit · %1$@ GB";
 "feedCrewMemoryHeld" = "%1$@ verlangsamt: Speichergrenze erreicht";
 "feedCrewMemoryHeldAny" = "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht";
 "feedCrewMemoryRefused" = "Mehr Speicher für %1$@ abgelehnt: Speichergrenze erreicht";
