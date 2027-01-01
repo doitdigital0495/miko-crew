@@ -52,7 +52,7 @@ async function home() {
   const over: number[] = [];
   const asked: string[][] = [];
   const pass = async (limitBytes: number) => {
-    let sweep: (() => unknown) | undefined;
+    let sweep: ((at: number) => unknown) | undefined;
     const stop = startPackedConversations({
       paths,
       tasks,
@@ -71,7 +71,7 @@ async function home() {
       limitBytes,
     });
     // The pass the start began answers for this one too.
-    await sweep?.();
+    await sweep?.(now);
     await stop();
   };
   return {

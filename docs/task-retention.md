@@ -8,7 +8,11 @@ when the captain deletes them in Data,
 or (for that provider's data alone) when the captain removes Google,
 an X row,
 or a bank or ClickUp connection ("Words from outside").
-This document is what keeps that durable record honest at scale: what is bounded, what leaves the box on request, which of a closed task's files go on their own, and what is limited without removing a conversation.
+This document is what keeps that durable record honest at scale:
+what is bounded,
+what leaves the box on request,
+which of a closed task's files go on their own,
+and what is limited without removing a conversation.
 
 ## What is bounded
 
@@ -459,9 +463,13 @@ After each packing pass the home adds up their sizes on disk, and past the limit
 - **Checked first.**
   The new file takes the old one's place only while every line's words and calls read the same in both (`slimConversation`).
 - **Never.**
-  An open task's, which includes a failed one that can still resume, one that open work builds on (the holds of "A closed task's leftover files"), one with a session or a move, or the first mate's own conversations.
+  An open task's,
+  which includes a failed one that can still resume,
+  one that open work builds on (the holds of "A closed task's leftover files"),
+  one with a session or a move,
+  or the first mate's own conversations.
 - **Said.**
-  `slimmed.json` in the task's sessions folder records it, and the task's Crewmate tab says output was removed.
+  The task's Crewmate tab says output was removed, and `slimmed.json` in its sessions folder records which files were slimmed.
 - **When it is not enough.**
   The first mate is told to ask the captain, again only once the conversations grew 5 GB further, and the feed says the size.
   Nothing is deleted.
@@ -815,7 +823,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Ordinary timeline events fold past `TIMELINE_CAP` (500) toward `TIMELINE_KEEP` (400) into one `compacted` head that absorbs an earlier fold's counts (counts only, never content; inside the write that crossed the target); R2 provenance events are exempt, so evidence-heavy timelines may exceed the target.
   `task_changed` carries `kind`, `closedReason` and `from` (the status the emitter last saw): the character celebrates a landed/merged transition and is confused by a failed one, keyed on `from !== status` so a later write on a closed row never re-fires (`store.ts`; `task_landed` still flows for the feed and Observe).
   The JSONL export (`pnpm export:tasks`, `src/core/tasks/taskExport.ts`) is the five record tables verbatim, keys in schema order, event ids omitted; `TaskService.archive.importRecords` reloads it through the one writer and refuses before writing on any collision - round-trip tested.
-  `pnpm measure:sessions` (`scripts/measure-session-footprint.ts`) sizes every session file by byte class, read-only; sessions are durable (D2) and none is removed; only the limit on packed conversations takes output out of one.
+  `pnpm measure:sessions` (`scripts/measure-session-footprint.ts`) sizes every session file by byte class,
+  read-only;
+  sessions are durable (D2) and none is removed;
+  only the limit on packed conversations takes output out of one.
   Observe lists every closed task's kept session at one parse per `(path, mtime, size)`.
 
 ## Saved change stories

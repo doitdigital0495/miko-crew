@@ -27,6 +27,16 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest opened frame past two, 8 MB, is dropped from memory; the next read of it opens it from the disk again",
     ),
   },
+  // Closed tasks' packed conversations, the one store that only grows
+  // (docs/task-retention.md, "The limit on packed conversations").
+  "src/core/tasks/conversationLimit.ts": {
+    CONVERSATIONS_LIMIT_BYTES: physical(
+      "the oldest closed tasks' tool output and pictures are removed until the rest fit; where that is not enough the first mate asks the captain, and nothing is deleted",
+    ),
+    REST_MAX_MS: physical(
+      "the pass goes on after five seconds however long the last conversation took; every conversation it may slim is still slimmed",
+    ),
+  },
   "src/core/tasks/packedConversations.ts": {
     REST_MAX_MS: physical(
       "the pass goes on after five seconds however long the last conversation took; every closed task's conversations are still packed",

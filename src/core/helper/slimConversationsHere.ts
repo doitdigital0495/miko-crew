@@ -25,7 +25,8 @@ export function slimConversationsHere(
   return async (args) => {
     const [request] = slimConversationsOrders[SLIM_CONVERSATIONS_ORDER].request.parse(args);
     for (const task of request.tasks) asked.add(task);
-    running ??= work()
+    if (running) return { ok: true };
+    running = work()
       // i18n-exempt: a line in the computer's own log, read in English like its others
       .catch((error) => log(`could not slim conversations here: ${String(error)}`))
       .finally(() => {

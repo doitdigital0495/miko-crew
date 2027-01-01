@@ -16,7 +16,7 @@ import {
   workOrders,
 } from "@shared/work";
 import { PLACED_COPY_CHUNK_BYTES } from "@shared/workIdentity";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   LINK_ROWS,
   outside,
@@ -306,12 +306,12 @@ describe("a slimmed record of a task that goes back to its computer", () => {
     const more = '{"type":"user","text":"now the header"}\n';
     writeConversation(join(sessions, name), first + more);
     // The computer's own marker, which speaks of its files and stays there.
-    writeSlimmed(sessions, { files: {} });
+    await writeSlimmed(sessions, { files: {} });
     await copy.copy();
 
     expect(readKept(join(recordDir, name)).toString("utf8")).toBe(first + more);
     expect(sent).not.toContain("slimmed.json");
-    await vi.waitFor(() => expect(readSlimmed(recordDir)).toEqual({ files: {} }));
+    expect(await readSlimmed(recordDir)).toEqual({ files: {} });
   });
 });
 

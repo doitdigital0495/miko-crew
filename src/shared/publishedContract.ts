@@ -27,6 +27,7 @@ import {
   WORK_DOWNLOAD_SINCE,
   WORK_UPDATE_SINCE,
 } from "./contractFeatures";
+import { SLIM_CONVERSATIONS_CHANGE, slimConversationsOrders } from "./conversationLimit";
 import { FILE_ORDER_CHANNELS, fileOrders } from "./files";
 import { HOME_MOVE_CHANGE, HOME_MOVE_ORDER_CHANNELS, homeMoveOrders } from "./homeMove";
 import {
@@ -40,7 +41,6 @@ import {
   VIEW_FLOOR,
 } from "./ipc";
 import { VIEW_OPEN_LISTS } from "./openLists";
-import { SLIM_CONVERSATIONS_CHANGE, slimConversationsOrders } from "./conversationLimit";
 import { SET_ASIDE_WORDS_CHANGE, setAsideWordsOrders } from "./outsideWordsSetAside";
 import { RESOURCE_OBSERVATIONS_SINCE, resourceOrders } from "./resources";
 import { SIGN_IN_ORDER_CHANNELS, signInOrders } from "./signIns";

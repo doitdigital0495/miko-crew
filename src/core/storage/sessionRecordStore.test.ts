@@ -480,6 +480,6 @@ describe("the slimmed copy of a reopened task", () => {
     appendFileSync(source, more);
     expect((await transcripts.mirror(SESSION, source)).kind).not.toBe("diverged");
     expect(readFileSync(copy, "utf8")).toBe(first + more);
-    expect(readSlimmed(dirname(copy))).toEqual({ files: {} });
+    expect(await readSlimmed(dirname(copy))).toEqual({ files: {} });
   });
 });

@@ -12,7 +12,7 @@ import {
   statSync,
   unlinkSync,
 } from "node:fs";
-import { type FileHandle, open, rm } from "node:fs/promises";
+import { type FileHandle, open, rename, rm, stat } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { constants, zstdCompress, zstdDecompress, zstdDecompressSync } from "node:zlib";
@@ -640,7 +640,7 @@ export function rewritePacked(file: string, may: () => boolean, rewrite: Rewrite
     const allowed = () => !held.has(dir) && may();
     const packed = file + PACKED_SUFFIX;
     // A plain file beside it is the one readers take (`settle`).
-    if (!allowed() || existsSync(file) || !existsSync(packed)) return undefined;
+    if (!allowed() || (await stands(file)) || !(await stands(packed))) return undefined;
     const source = new PackedFile(packed);
     const next = packed + NEXT_SUFFIX;
     try {
@@ -650,7 +650,7 @@ export function rewritePacked(file: string, may: () => boolean, rewrite: Rewrite
         stoppable(rewrite.pieces(apart(source)), allowed),
         facts.mode & 0o777,
       );
-      const after = statSync(next).size;
+      const after = (await stat(next)).size;
       if (after >= facts.size) return { before: facts.size, after: facts.size };
       const written = new PackedFile(next);
       try {
@@ -664,8 +664,9 @@ export function rewritePacked(file: string, may: () => boolean, rewrite: Rewrite
       } finally {
         await stamp.close();
       }
+      // Every writer of the folder takes its turn (`inTurn`), so the file holds still meanwhile.
       if (!allowed() || !unchanged(packed, facts)) return undefined;
-      renameSync(next, packed);
+      await rename(next, packed);
       return { before: facts.size, after };
     } catch (error) {
       if (error === STOPPED) return undefined;
@@ -676,6 +677,12 @@ export function rewritePacked(file: string, may: () => boolean, rewrite: Rewrite
     }
   });
 }
+
+const stands = (file: string) =>
+  stat(file).then(
+    () => true,
+    () => false,
+  );
 
 // i18n-exempt: caught by the pack it stops, never shown to a person
 const STOPPED = new Error("A conversation is needed as it is.");

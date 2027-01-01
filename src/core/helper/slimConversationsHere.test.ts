@@ -31,10 +31,10 @@ describe("a work computer asked to slim the tasks its home slimmed", () => {
 
     await slimConversationsHere(tasks, () => {})([{ tasks: ["open0001", "closed01", "gone0001"] }]);
 
-    await vi.waitFor(() =>
-      expect(Object.keys(readSlimmed(tasks.folders("closed01").sessions)?.files ?? {})).toEqual([
-        `${SESSION}.jsonl`,
-      ]),
+    await vi.waitFor(async () =>
+      expect(
+        Object.keys((await readSlimmed(tasks.folders("closed01").sessions))?.files ?? {}),
+      ).toEqual([`${SESSION}.jsonl`]),
     );
     expect(readKept(file("closed01")).toString("utf8")).not.toContain("checked in");
     expect(readKept(file("open0001")).toString("utf8")).toBe(claudeConversation(SESSION, 20));

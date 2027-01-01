@@ -44,7 +44,7 @@ import {
   sessionEntryAt,
   sessionFilesIn,
 } from "../storage/sessionReader";
-import { readSlimmed } from "../storage/slimmedMarker";
+import { REMOVED_OUTPUT_NOTE } from "../storage/slimLine";
 import type { TaskEvent, TranscriptMarks } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { CaptainPrompts, entryTimeOf } from "./captainPrompts";
@@ -175,9 +175,7 @@ export class CrewTranscripts {
     servedBrief: (receipt: TaskEvent) => string = (receipt) => receipt.text,
   ): CrewTranscript {
     const sessions = this.files(task).map((path) => ({ path, ...this.follower(path).read() }));
-    const slimmed = readSlimmed(this.options.recordDirOf(task.id)) !== undefined;
     const revision = [
-      ...(slimmed ? ["slimmed"] : []),
       ...sessions.map((session) => `${basename(session.path)}:${session.generation}`),
       ...recordMarks(transcriptMarksOf(events), closed),
     ].join("|");
@@ -191,6 +189,10 @@ export class CrewTranscripts {
       servedBrief,
     );
     const earlier = Math.max(0, lines.length - this.linesMax);
+    // Slimming leaves this where a result was (`slimLine`).
+    const slimmed = lines.some(
+      (line) => line.kind === "tool" && line.result?.preview === REMOVED_OUTPUT_NOTE,
+    );
     const transcript: CrewTranscript = {
       taskId: task.id,
       earlier,

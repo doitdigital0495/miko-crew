@@ -37,7 +37,7 @@ Two that differ both stay, and readers take the plain one.
 ## Slimmed conversations
 
 `slimmed.json` beside the conversations is `{ "files": { "<name>.jsonl": <bytes on disk> } }`.
-Its being there says output was removed from this task's conversations, and `files` names those that still stand as slimming left them.
+`files` names each conversation slimmed here, with the size slimming left on disk, or 0 while one is being slimmed.
 A slimmed conversation is the same format as before, so an older version reads it and ignores the marker.
 
 ## Older versions

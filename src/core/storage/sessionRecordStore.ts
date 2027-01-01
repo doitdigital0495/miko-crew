@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { appendFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { linesHolding } from "./lineScan";
@@ -220,8 +220,8 @@ export class SessionRecordStore {
       queue.waiting = undefined;
       return this.copier
         .pass(waiting.source, target)
-        .then((done) =>
-          this.unslim(sessionId, done) ? this.copier.pass(waiting.source, target) : done,
+        .then(async (done) =>
+          (await this.unslim(sessionId, done)) ? this.copier.pass(waiting.source, target) : done,
         );
     });
     const waiting: NonNullable<CopyQueue["waiting"]> = { source, outcome };
@@ -250,7 +250,7 @@ export class SessionRecordStore {
     if (!source) return { kind: "no-source" };
     const target = this.transcriptPath(sessionId);
     const done = this.copier.passWaiting(source, target);
-    return this.unslim(sessionId, done) ? this.copier.passWaiting(source, target) : done;
+    return done;
   }
 
   /**
@@ -258,11 +258,12 @@ export class SessionRecordStore {
    * file, so it is written again from that file, which holds all of it and
    * more. Answers whether it went, for the pass to write it.
    */
-  private unslim(sessionId: string, { kind }: SessionMirrorOutcome): boolean {
+  private async unslim(sessionId: string, { kind }: SessionMirrorOutcome): Promise<boolean> {
     const name = `${sessionId}.jsonl`;
-    if (kind !== "diverged" || readSlimmed(this.dir)?.files[name] === undefined) return false;
-    rmSync(this.transcriptPath(sessionId), { force: true });
-    forgetSlimmed(this.dir, [name]);
+    if (kind !== "diverged") return false;
+    if ((await readSlimmed(this.dir))?.files[name] === undefined) return false;
+    await rm(this.transcriptPath(sessionId), { force: true });
+    await forgetSlimmed(this.dir, [name]);
     return true;
   }
 

@@ -6,7 +6,9 @@
  * No imports: the offline scripts load it through Node's type stripping.
  */
 
+// i18n-exempt: written into the saved conversation, which a resumed model reads
 export const REMOVED_OUTPUT_NOTE = "[Tool output removed to save disk space]";
+// i18n-exempt: written into the saved conversation, which a resumed model reads
 export const REMOVED_PICTURE_NOTE = "[Picture removed to save disk space]";
 
 type Json = Record<string, unknown>;

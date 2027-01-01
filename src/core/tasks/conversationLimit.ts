@@ -48,25 +48,31 @@ export async function slimTask(
   warn: (line: string) => void,
 ): Promise<SlimmedTask> {
   const done: SlimmedTask = { saved: 0, failed: 0 };
-  const slimmed = readSlimmed(dir) ?? { files: {} };
+  const slimmed = (await readSlimmed(dir)) ?? { files: {} };
   for (const { name, bytes } of await conversationsIn(dir)) {
     const own = conversationNameOf(name);
-    if (!isPacked(name) || slimmed.files[own] === bytes || !may()) continue;
-    // Said before the first file changes, so a stop between the two is still told.
-    writeSlimmed(dir, slimmed);
+    const before = slimmed.files[own];
+    if (!isPacked(name) || before === bytes || !may()) continue;
+    // Said before the file changes, so a stop between the two is still known.
+    slimmed.files[own] = 0;
+    await writeSlimmed(dir, slimmed);
     const started = performance.now();
+    let left = before;
     try {
       const result = await slimConversation(join(dir, own), may);
-      if (result) {
+      if (!result) done.failed += 1;
+      else if (result.after < result.before) {
         done.saved += result.before - result.after;
-        slimmed.files[own] = result.after;
-        writeSlimmed(dir, slimmed);
-      } else done.failed += 1;
+        left = result.after;
+      }
     } catch (caught) {
       done.failed += 1;
       // i18n-exempt: a line in the computer's own log, read in English like its others
       warn(`a conversation in ${dir} stays as it is: ${String(caught)}`);
     }
+    if (left === undefined) delete slimmed.files[own];
+    else slimmed.files[own] = left;
+    await writeSlimmed(dir, slimmed);
     // At most half of the time, as packing takes.
     await rest(Math.min(performance.now() - started, REST_MAX_MS), undefined, { ref: false });
   }
@@ -110,7 +116,8 @@ export class ConversationLimit {
       const files = await conversationsIn(dir);
       if (files.length === 0) continue;
       total += files.reduce((sum, { bytes }) => sum + bytes, 0);
-      tasks.push({ id, closedAt, slimmed: readSlimmed(dir) !== undefined });
+      const named = (await readSlimmed(dir))?.files ?? {};
+      tasks.push({ id, closedAt, slimmed: Object.keys(named).length > 0 });
     }
     tasks.sort((a, b) => a.closedAt - b.closedAt);
     let saved = 0;

@@ -222,12 +222,12 @@ export class RecordCopy {
    * rewrote shorter is rewritten from where it differs.
    */
   copy(): Promise<void> {
-    this.copySlimmedWhole();
     this.cancelLive();
     const { task, deviceId, devices } = this.options;
     const recordDir = this.dir;
     const run = this.unpacked(recordDir, async () => {
       this.copiedAt = this.options.now();
+      await this.copySlimmedWhole(recordDir);
       const withoutStaged = await this.dropStaged(recordDir);
       let refresh = speaksRecordRefresh(devices.version(deviceId)?.contract ?? "");
       const limit = this.namesLimit();
@@ -278,18 +278,13 @@ export class RecordCopy {
    * before the next piece of it is asked for (docs/task-retention.md, "The
    * limit on packed conversations").
    */
-  private copySlimmedWhole(): void {
-    const dir = this.dir;
-    const names = Object.keys(readSlimmed(dir)?.files ?? {});
+  private async copySlimmedWhole(recordDir: string): Promise<void> {
+    const names = Object.keys((await readSlimmed(recordDir))?.files ?? {});
     if (names.length === 0) return;
-    void this.copyWhole(names).then(
-      ({ short }) =>
-        forgetSlimmed(
-          dir,
-          names.filter((name) => !short.includes(name)),
-        ),
-      // Said by `copyWhole`; the names stay for the next copy.
-      () => undefined,
+    const { short } = await this.whole(recordDir, names);
+    await forgetSlimmed(
+      recordDir,
+      names.filter((name) => !short.includes(name)),
     );
   }
 
@@ -349,76 +344,84 @@ export class RecordCopy {
    * computer does not hold, and those a drop cut short.
    */
   copyWhole(names: readonly string[]): Promise<{ absent: string[]; short: string[] }> {
-    const { task, deviceId, devices } = this.options;
     const recordDir = this.dir;
+    const run = this.unpacked(recordDir, () => this.whole(recordDir, names));
+    this.copying = run.then(
+      () => undefined,
+      (caught: unknown) =>
+        this.options.log(
+          `could not copy ${this.options.task}'s record home whole: ${errorText(caught)}`,
+        ),
+    );
+    return run;
+  }
+
+  /** `copyWhole`'s work, for a copy that already has its turn. */
+  private async whole(
+    recordDir: string,
+    names: readonly string[],
+  ): Promise<{ absent: string[]; short: string[] }> {
+    const { task, deviceId, devices } = this.options;
     const staging = `${recordDir}.whole`;
     const wanted = new Map(names.map((name) => [name, 0]));
     const whole = new Set<string>();
     const seen = new Set<string>();
-    const run = this.unpacked(recordDir, async () => {
-      rmSync(staging, { recursive: true, force: true });
-      const withoutStaged = await this.dropStaged(recordDir);
-      const limit = this.namesLimit();
-      const naming = new CopyNames(this.skippedFor(recordDir), limit);
-      try {
-        let more = true;
-        while (more) {
-          let named = 0;
-          const answer = await devices.askCopy(deviceId, async () => {
-            const from = naming.from(
-              (await this.held(recordDir)).filter(
-                (file) => !wanted.has(file.name) || whole.has(file.name),
-              ),
-              // A file not yet begun comes from its start whether it is named or not.
-              [...wanted]
-                .filter(([name, offset]) => offset > 0 && !whole.has(name) && !naming.refused(name))
-                .map(([name, offset]) => ({ name, offset })),
-            );
-            named = from.length;
-            return [{ task, from, ...(withoutStaged ? { withoutStaged: true as const } : {}) }];
-          });
-          let nonStaged = false;
-          let advanced = false;
-          for (const file of answer.files) {
-            if (naming.brings(file)) advanced = true;
-            if (naming.skipStaged(file)) continue;
-            nonStaged = true;
-            if (!wanted.has(file.name)) {
-              if (!(await writeAt(recordDir, file))) naming.refuse(file);
-              continue;
-            }
-            if (whole.has(file.name)) continue;
-            seen.add(file.name);
-            if (!(await writeAt(staging, file))) {
-              naming.refuse(file);
-              continue;
-            }
-            const end = file.offset + Buffer.byteLength(file.data, "base64");
-            wanted.set(file.name, end);
-            if (end < file.size) continue;
-            if (!(await moveInside(join(staging, ...file.name.split("/")), recordDir, file.name))) {
-              naming.refuse(file);
-              continue;
-            }
-            whole.add(file.name);
+    rmSync(staging, { recursive: true, force: true });
+    const withoutStaged = await this.dropStaged(recordDir);
+    const limit = this.namesLimit();
+    const naming = new CopyNames(this.skippedFor(recordDir), limit);
+    try {
+      let more = true;
+      while (more) {
+        let named = 0;
+        const answer = await devices.askCopy(deviceId, async () => {
+          const from = naming.from(
+            (await this.held(recordDir)).filter(
+              (file) => !wanted.has(file.name) || whole.has(file.name),
+            ),
+            // A file not yet begun comes from its start whether it is named or not.
+            [...wanted]
+              .filter(([name, offset]) => offset > 0 && !whole.has(name) && !naming.refused(name))
+              .map(([name, offset]) => ({ name, offset })),
+          );
+          named = from.length;
+          return [{ task, from, ...(withoutStaged ? { withoutStaged: true as const } : {}) }];
+        });
+        let nonStaged = false;
+        let advanced = false;
+        for (const file of answer.files) {
+          if (naming.brings(file)) advanced = true;
+          if (naming.skipStaged(file)) continue;
+          nonStaged = true;
+          if (!wanted.has(file.name)) {
+            if (!(await writeAt(recordDir, file))) naming.refuse(file);
+            continue;
           }
-          more = answer.more && answer.files.length > 0 && (nonStaged || named < limit);
-          if (more && !advanced) throw new Error(STALLED);
+          if (whole.has(file.name)) continue;
+          seen.add(file.name);
+          if (!(await writeAt(staging, file))) {
+            naming.refuse(file);
+            continue;
+          }
+          const end = file.offset + Buffer.byteLength(file.data, "base64");
+          wanted.set(file.name, end);
+          if (end < file.size) continue;
+          if (!(await moveInside(join(staging, ...file.name.split("/")), recordDir, file.name))) {
+            naming.refuse(file);
+            continue;
+          }
+          whole.add(file.name);
         }
-      } finally {
-        rmSync(staging, { recursive: true, force: true });
+        more = answer.more && answer.files.length > 0 && (nonStaged || named < limit);
+        if (more && !advanced) throw new Error(STALLED);
       }
-      return {
-        absent: names.filter((name) => !seen.has(name)),
-        short: names.filter((name) => seen.has(name) && !whole.has(name)),
-      };
-    });
-    this.copying = run.then(
-      () => undefined,
-      (caught: unknown) =>
-        this.options.log(`could not copy ${task}'s record home whole: ${errorText(caught)}`),
-    );
-    return run;
+    } finally {
+      rmSync(staging, { recursive: true, force: true });
+    }
+    return {
+      absent: names.filter((name) => !seen.has(name)),
+      short: names.filter((name) => seen.has(name) && !whole.has(name)),
+    };
   }
 
   /**
