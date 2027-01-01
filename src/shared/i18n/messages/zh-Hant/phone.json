@@ -660,7 +660,6 @@
   "phoneSessionUpdateComputer": "請更新 {computer} 上的 Miko Crew 才能進行變更。",
   "phoneSessionUpdatePhone": "請更新這支手機上的 Miko Crew 才能進行變更。",
   "phoneSettingsAbout": "關於",
-  "phoneSettingsAppStore": "App Store 上的 Miko Crew",
   "phoneSettingsAppearance": "外觀",
   "phoneSettingsApprovalCode": "代碼 {code}",
   "phoneSettingsApprovalCodesDiffer": "如果代碼不同，請在那裡選擇「暫時不要」。",

@@ -35,6 +35,14 @@ on:
         description: Run the emulator journeys and the release bundle's launch; off runs only the build, JVM tests and pictures
         type: boolean
         default: true
+      hosted_preflight:
+        description: Check emulator boot, APK installation, and Google Play services before the isolated push journey
+        type: boolean
+        default: false
+      unsigned_proof_head:
+        description: Full reviewed branch commit for two unsigned phone proof APKs beside the hosted preflight; empty skips them
+        type: string
+        default: ''
       base:
         description: Comparison ref for an affected request
         type: string
@@ -89,7 +97,7 @@ jobs:
           selection: ${{ toJSON(inputs) }}
 
   play-pictures:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
+    if: ${{ github.repository == 'infinitary-labs/infinitary-apps' && github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
     name: Manual request · Play listing pictures
     uses: ./.github/workflows/android-play-pictures.yml
     with:
@@ -100,7 +108,7 @@ jobs:
     if: ${{ inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Android build, JVM tests and pictures (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.hosted_preflight && inputs.unsigned_proof_head != '' && 80 || 40 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -172,7 +180,7 @@ jobs:
       # run. Only a request started on this fork's own android workflow keeps it: github.workflow is the caller's name
       # in a called run, so the cache fill, batch checks, contributor checks and Play release checks keep nothing.
       # The hash is written beside it so a copy can be checked after download. android/app/debug.keystore signs it,
-      # the certificate the app's card alerts depend on.
+      # not the private release certificate. This artifact cannot update the released app.
       - name: Keep the installable app and its SHA-256
         if: ${{ github.workflow == 'android' && github.event_name == 'workflow_dispatch' && github.repository == 'doitdigital0495/miko-crew' }}
         run: |
@@ -189,6 +197,42 @@ jobs:
           overwrite: true
           path: ${{ runner.temp }}/android-apk/
           retention-days: 14
+          if-no-files-found: error
+      - name: Build two unsigned phone proof APKs
+        id: unsigned-proof
+        if: &unsigned-proof ${{ github.workflow == 'android' && github.event_name == 'workflow_dispatch' && github.repository == 'doitdigital0495/miko-crew' && github.ref_type == 'branch' && github.ref != 'refs/heads/main' && inputs.hosted_preflight && inputs.unsigned_proof_head != '' }}
+        working-directory: android
+        env:
+          EXPECTED_HEAD: ${{ inputs.unsigned_proof_head }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ || "$EXPECTED_HEAD" != "$(git rev-parse HEAD)" ]]; then
+            echo 'The branch no longer holds the reviewed Android proof version.' >&2
+            exit 1
+          fi
+          apkanalyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          # Use codes above the debug build but below the fork's published builds so a release can update either.
+          for code in 2 3; do
+            ./gradlew --stacktrace :app:assembleRelease "-Pmikocrew.versionCode=$code" "-Pmikocrew.versionName=0.0.0-proof.$code"
+            out="$RUNNER_TEMP/android-unsigned-phone-proof/$code"
+            mkdir -p "$out"
+            cp app/build/outputs/apk/release/app-release-unsigned.apk "$out/unsigned.apk"
+            cp app/build/outputs/mapping/release/mapping.txt "$out/mapping.txt"
+            test -s "$out/mapping.txt"
+            [[ $("$apkanalyzer" manifest application-id "$out/unsigned.apk") == com.mikocrew.app ]]
+            [[ $("$apkanalyzer" manifest version-code "$out/unsigned.apk") == "$code" ]]
+            node ../scripts/android-alignment.ts "$out/unsigned.apk"
+            (cd "$out" && sha256sum unsigned.apk > unsigned.apk.sha256)
+            printf 'com.mikocrew.app, unsigned build code %s\n' "$code"
+          done
+      - name: Upload the unsigned phone proof inputs
+        id: keep-unsigned-proof
+        if: *unsigned-proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-unsigned-phone-proof
+          path: ${{ runner.temp }}/android-unsigned-phone-proof/
+          retention-days: 3
           if-no-files-found: error
       # The emulator jobs never write a cache and restore main's, written by this job, so the fill also builds and
       # downloads what connectedDebugAndroidTest reads beyond the build: the instrumented test APK's libraries and AGP's
@@ -246,7 +290,7 @@ jobs:
       trigger: ${{ inputs.trigger || 'Manual request' }}
 
   request:
-    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
+    if: ${{ (inputs.journeys || inputs.hosted_preflight) && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -350,8 +394,8 @@ jobs:
       - id: choose
         env:
           BASE: ${{ inputs.base || 'origin/main' }}
-          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected }}
-          PARTS: ${{ github.event_name == 'workflow_dispatch' && inputs.parts || '' }}
+          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && !inputs.hosted_preflight }}
+          PARTS: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted_preflight && 'push') || (github.event_name == 'workflow_dispatch' && inputs.parts) || '' }}
         run: |
           if [ "$AFFECTED" = "true" ]; then
             node scripts/affected-android.ts --base "$BASE" --affected --parts "$PARTS"
@@ -486,6 +530,7 @@ jobs:
           CLASSES: ${{ steps.remaining.outputs.classes }}
           ANDROID_SHAPE: ${{ matrix.device }}
           ANDROID_JOURNEY_PASSES: ${{ runner.temp }}/android-journey-passes/passes.json
+          ANDROID_HOSTED_PREFLIGHT: ${{ github.event_name == 'workflow_dispatch' && inputs.hosted_preflight }}
         with:
           api-level: ${{ matrix.api || 36 }}
           target: google_apis

@@ -62,7 +62,10 @@ class ShortcutsJourney : CardLayoutJourney() {
             listOf(PhoneMessages.`phoneShortcutMessageTitle`(), PhoneMessages.`phoneShortcutCheckTitle`(), PhoneMessages.`phoneShortcutOpenTitle`()),
             fixed.map { it.shortLabel.toString() },
         )
-        fixed.forEach { assertEquals(ShortcutActivity::class.java.name, it.intent!!.component!!.className) }
+        val installedActivity = ComponentName(context, ShortcutActivity::class.java)
+        fixed.forEach { shortcut ->
+            assertEquals("Launcher shortcut ${shortcut.id} opens this installation", installedActivity, shortcut.intent?.component)
+        }
         // The panel never asks to show over the lock screen, and only the app's own shortcuts start it.
         val panel = context.packageManager.getActivityInfo(ComponentName(context, ShortcutActivity::class.java), 0)
         assertEquals("The panel never shows over the lock screen", 0, panel.flags and SHOW_WHEN_LOCKED)

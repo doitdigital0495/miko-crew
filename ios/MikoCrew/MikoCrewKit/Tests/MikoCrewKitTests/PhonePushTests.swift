@@ -134,15 +134,16 @@ struct PhonePushTests {
         var glances: [PhoneGlance] = []
 
         func pushes(_ environment: PhonePushEnvironment = .production) -> PhonePushes {
+            let relay = URL(string: PhoneContract.pushRelay)!.deletingLastPathComponent()
             let posted: @Sendable (URL, Data) async -> Int? = { [weak self] url, body in
                 await MainActor.run {
                     let fields = (try? JSONSerialization.jsonObject(with: body)) as? [String: String] ?? [:]
                     guard let self else { return 202 }
-                    if url.absoluteString == "https://push.getinfinitary.com/v1/letter" {
+                    if url == relay.appendingPathComponent("letter") {
                         self.letters.append(fields)
                         return self.letterAnswers.isEmpty ? 204 : self.letterAnswers.removeFirst()
                     }
-                    #expect(url.absoluteString == "https://push.getinfinitary.com/v1/register")
+                    #expect(url == relay.appendingPathComponent("register"))
                     self.posts.append(fields)
                     return 202
                 }

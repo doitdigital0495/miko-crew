@@ -1,6 +1,6 @@
 ---
 title: 安装
-description: 下载适用于 Mac、Linux 或 Windows 的 Miko Crew 稳定版，或在 App Store 获取 iPhone 和 iPad 版。
+description: 在 Mac、Linux、Windows 或 Android 上安装 Miko Crew。
 ---
 
 下载适用于 [Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux) 或 [Windows](https://getinfinitary.com/downloads/#windows) 的 Miko Crew 稳定版。
@@ -43,10 +43,9 @@ Windows 版 Miko Crew 是实验版。
 Miko Crew 让船员们的命令受一个内存上限约束，为应用和桌面留出空间。
 命令在这个上限之外再申请内存时，Windows 会拒绝，命令可能因内存不足的错误而失败，而不是占满你电脑的内存；该命令所属的船员会收到通知，并决定怎么做。
 
-## 在 iPhone 和 iPad 上 {#on-iphone-and-ipad}
+## 在 Android 上 {#on-android}
 
-在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 获取 iPhone 和 iPad 版 Miko Crew。
-如何连接你的电脑，请参阅 [iPhone 和 iPad](/zh-hans/iphone-and-ipad/)。
+[Android 版 Miko Crew](/zh-hans/iphone-and-ipad/)
 
 ## 你需要什么 {#what-you-need}
 

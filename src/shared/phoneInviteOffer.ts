@@ -7,7 +7,7 @@ export function phoneOffer(name: string | null) {
     title: name ? `Connect your ${name}` : "Connect your phone",
     paragraphs: [
       LINK_SAY.phone[0],
-      "Open Devices here. If no phone has joined yet, it first shows the App Store code for an iPhone or iPad; once Miko Crew is on your phone, I have the app shows the code to scan inside it. That link works once, for ten minutes. Only your click can make it, so I never see it.",
+      "Open Devices here. If no phone has joined yet, it first shows a download code to scan with your Android phone; once Miko Crew is on your phone, I have the app shows the code to scan inside it. That link works once, for ten minutes. Only your click can make it, so I never see it.",
     ],
     label: "Show the code",
     decline: "Not now",

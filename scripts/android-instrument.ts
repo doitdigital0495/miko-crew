@@ -12,7 +12,7 @@ export const DEVICE_RUN = "/data/local/tmp/journey";
 export const DEVICE_BRIDGE_APK = "/data/local/tmp/journey-bridge.apk";
 /** The emulator's name for the computer's own loopback, where the test home and the device control listen. */
 export const COMPUTER_FROM_EMULATOR = "10.0.2.2";
-const RUNNER = "com.getinfinitary.app.test/androidx.test.runner.AndroidJUnitRunner";
+const RUNNER = "com.mikocrew.app.test/androidx.test.runner.AndroidJUnitRunner";
 const BRIDGE = "com.getinfinitary.kit.EmulatorLoopbackBridge";
 
 /** One word for the emulator's `sh`, quoted whole. */
@@ -131,7 +131,7 @@ export function readInstrumentOutput(output: string): InstrumentRun {
 
 /** Whether a run passed: it finished, ran a test, and none of its tests errored or failed. */
 export const instrumentPassed = (run: InstrumentRun) =>
-  run.runFailure === undefined && run.tests.length > 0 && run.tests.every((test) => test.code !== -1 && test.code !== -2);
+  run.runFailure === undefined && run.tests.some((test) => test.code === 0) && run.tests.every((test) => test.code !== -1 && test.code !== -2);
 
 const xml = (text: string) =>
   text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!);

@@ -21,8 +21,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 const REPO = resolve(import.meta.dirname, "..");
-export const PACKAGE = "com.getinfinitary.app";
-const ACTIVITY = `${PACKAGE}/.MainActivity`;
+export const PACKAGE = process.env.ANDROID_LAUNCH_PACKAGE ?? "com.getinfinitary.app";
+const ACTIVITY = `${PACKAGE}/com.getinfinitary.app.MainActivity`;
 
 /** The least time between the start and the final reading: WorkManager's start-up work and the first loads run within it. */
 export const HOLD_MS = 30_000;

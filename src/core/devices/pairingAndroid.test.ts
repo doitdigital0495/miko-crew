@@ -21,10 +21,14 @@ afterEach(() => {
   for (const pairing of made.splice(0)) pairing.dispose();
 });
 
-function pairingIn(dir = join(scratchDir("miko-crew-pairing-android-"), "devices")) {
+function pairingIn(
+  dir = join(scratchDir("miko-crew-pairing-android-"), "devices"),
+  androidOnly = false,
+) {
   const problems: string[] = [];
   const pairing = new DevicePairing({
     dir,
+    androidOnly,
     onProblem: (text) => problems.push(text),
     interfaces: () => ({}),
     ownUid: 501,
@@ -61,6 +65,55 @@ const olderSystemsFile = z.strictObject({
       system: z.enum(["macos", "linux", "windows", "ios"]).optional(),
     }),
   ),
+});
+
+// INA-553's Android-only choice leaves old saved registrations readable on rollback but never sends them.
+it("rejects an Apple claim without spending the link and suppresses a kept Apple address", () => {
+  const { pairing: before, dir } = pairingIn();
+  const socketOf = (name: string) => {
+    const identity = createKeyIdentity(name);
+    return {
+      headers: {},
+      socket: {
+        remoteAddress: "192.168.1.31",
+        getPeerX509Certificate: () => new X509Certificate(identity.cert),
+      },
+    } as unknown as IncomingMessage;
+  };
+  const old = before.claim(
+    {
+      code: parsePairingLink(before.invite({ kind: "mac" }).link).code,
+      kind: "mac",
+      name: "Existing iPhone",
+      system: "ios",
+    },
+    socketOf("Existing iPhone"),
+  );
+  if (!old.ok) throw new Error(old.reason);
+  const kept = {
+    token: "0123456789abcdef".repeat(4),
+    environment: "production" as const,
+    grant: `1816979200.${Buffer.alloc(32, 3).toString("base64url")}`,
+    key: Buffer.alloc(32, 7).toString("base64url"),
+  };
+  expect(before.setPush(old.grant.deviceId, kept)).toEqual({ kept: true });
+  const { pairing } = pairingIn(dir, true);
+  expect(pairing.list()).toMatchObject([{ id: old.grant.deviceId, system: "ios" }]);
+  expect(pairing.letterBoxes()).toEqual([]);
+  expect(pairing.pushTargets()).toEqual([]);
+  const code = parsePairingLink(pairing.invite({ kind: "mac" }).link).code;
+  expect(
+    pairing.claim({ code, kind: "mac", name: "New iPhone", system: "ios" }, socketOf("New iPhone")),
+  ).toMatchObject({ ok: false, refused: "kind" });
+  const pixel = pairing.claim(
+    { code, kind: "mac", name: "Test Pixel", system: "android" },
+    socketOf("Test Pixel"),
+  );
+  if (!pixel.ok) throw new Error(pixel.reason);
+  expect(pairing.setPush(pixel.grant.deviceId, kept)).toEqual({ kept: false });
+  const fcm = { ...kept, service: "fcm" as const, token: `fcm:${"abcDEF_123-".repeat(10)}` };
+  expect(pairing.setPush(pixel.grant.deviceId, fcm)).toEqual({ kept: true });
+  expect(pairing.pushTargets()).toEqual([{ deviceId: pixel.grant.deviceId, registration: fcm }]);
 });
 
 describe("an Android phone at pairing", () => {

@@ -1,6 +1,6 @@
 ---
 title: Cài đặt
-description: Tải về Miko Crew bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
+description: Cài Miko Crew trên Mac, Linux, Windows hoặc Android.
 ---
 
 Tải về bản phát hành ổn định của Miko Crew cho [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) hoặc [Windows](https://getinfinitary.com/downloads/#windows).
@@ -43,10 +43,9 @@ Nếu PC của bạn chưa có Git for Windows, Miko Crew sẽ đề nghị cài
 Miko Crew giữ các lệnh của thủy thủ đoàn dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
 Khi một lệnh xin thêm bộ nhớ vượt giới hạn đó, Windows từ chối, và lệnh có thể lỗi vì hết bộ nhớ thay vì lấp đầy bộ nhớ của PC; thủy thủ sở hữu lệnh đó được báo và tự quyết định cần làm gì.
 
-## Trên iPhone và iPad {#on-iphone-and-ipad}
+## Trên Android {#on-android}
 
-Tải Miko Crew cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tính của bạn.
+[Miko Crew trên Android](/vi/iphone-and-ipad/)
 
 ## Những gì bạn cần {#what-you-need}
 

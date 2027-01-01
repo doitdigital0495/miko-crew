@@ -26,9 +26,8 @@
       "phrases": ["phonePushAskLine"]
     },
     {
-      "reason": "iOS and iPadOS name Apple Pencil, iPad, Control Center and the App Store in their own settings and help.",
+      "reason": "iOS and iPadOS name Apple Pencil, iPad and Control Center in their own settings and help.",
       "phrases": [
-        "phoneSettingsAppStore",
         "phoneSettingsFoldSplitScope",
         "phoneSettingsPencilTop",
         "phoneSettingsPencilTopScope",

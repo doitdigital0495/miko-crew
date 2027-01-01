@@ -106,7 +106,7 @@ export const ANDROID_PARTS = [
   { name: "widget", test: "com.getinfinitary.app.journeys.WidgetJourney", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/MikoCrewWidget.kt", "android/app/src/main/res/xml/glance_widget.xml", "android/app/src/main/res/xml-v36/glance_widget.xml", SETTINGS_SCRIPT] },
   // The three app shortcuts, started as the launcher starts them: an Android-only part, as the iPhone's shortcuts have no
   // journey.
-  { name: "shortcuts", test: "com.getinfinitary.app.journeys.ShortcutsJourney", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/ShortcutActivity.kt", "android/app/src/main/kotlin/com/getinfinitary/app/CardShortcuts.kt", "android/app/src/main/res/xml/shortcuts.xml", SETTINGS_SCRIPT] },
+  { name: "shortcuts", test: "com.getinfinitary.app.journeys.ShortcutsJourney", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/ShortcutActivity.kt", "android/app/src/main/kotlin/com/getinfinitary/app/CardShortcuts.kt", "android/app/src/main/shortcuts.xml", SETTINGS_SCRIPT] },
   // The Phase 2 gate (docs/android.md, "The Phase 2 gate"): alerts through the live relay and Firebase to an emulator
   // held idle in Doze. It has no iPhone part, and a request that names it runs it.
   { name: "push-doze", test: "com.getinfinitary.app.journeys.PushDozeJourney", live: true },

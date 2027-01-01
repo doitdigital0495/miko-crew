@@ -666,9 +666,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // A request waiting on a batch takes no place on the project’s runners.
     "windows.yml:wait-for-batch",
     "release.yml:resolve",
-    // The fork release builds the Android app and updates it on an emulator on GitHub-hosted machines.
-    "fork-release.yml:android",
-    "fork-release.yml:android-update",
     "release.yml:notes",
     "release.yml:play",
     "release.yml:phone",
@@ -834,6 +831,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "fork-release.yml:resolve",
     "fork-release.yml:notes",
     "fork-release.yml:go-back",
+    "fork-release.yml:android",
+    "fork-release.yml:android-update",
+    "fork-release.yml:android-sign",
     "fork-release.yml:assemble",
     "fork-release.yml:publish",
     // Outside intake on GitHub, whose agent jobs hold the intake plan's token

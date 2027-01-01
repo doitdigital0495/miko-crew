@@ -1,6 +1,6 @@
 ---
 title: 설치
-description: Mac, Linux 또는 Windows용 Miko Crew 안정 버전을 내려받거나, iPhone과 iPad용을 App Store에서 받으세요.
+description: Mac, Linux, Windows 또는 Android에 Miko Crew를 설치하세요.
 ---
 
 [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) 또는 [Windows](https://getinfinitary.com/downloads/#windows)용 Miko Crew 안정 릴리스를 내려받으세요.
@@ -43,10 +43,9 @@ PC에 Git for Windows가 없으면 선원들에게 필요하기 때문에 Miko C
 Miko Crew는 선원들의 명령을 앱과 데스크톱이 쓸 공간을 남겨 두는 메모리 한도 안에 둡니다.
 명령이 그 한도를 넘어 메모리를 더 요청하면 Windows가 거부하고, 명령은 PC의 메모리를 가득 채우는 대신 메모리 부족 오류로 실패할 수 있습니다. 그 명령의 선원이 이 사실을 듣고 어떻게 할지 정합니다.
 
-## iPhone과 iPad에서 {#on-iphone-and-ipad}
+## Android에서 {#on-android}
 
-iPhone과 iPad용 Miko Crew는 [App Store](https://apps.apple.com/app/infinitary/id6838484382)에서 받을 수 있어요.
-컴퓨터에 연결하는 방법은 [iPhone과 iPad](/ko/iphone-and-ipad/)를 보세요.
+[Android의 Miko Crew](/ko/iphone-and-ipad/)
 
 ## 필요한 것 {#what-you-need}
 

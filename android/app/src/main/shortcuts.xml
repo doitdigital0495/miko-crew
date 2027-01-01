@@ -11,7 +11,7 @@
         android:shortcutLongLabel="@string/phoneShortcutMessageTitle">
         <intent
             android:action="com.getinfinitary.app.shortcut.MESSAGE"
-            android:targetPackage="com.getinfinitary.app"
+            android:targetPackage="@APPLICATION_ID@"
             android:targetClass="com.getinfinitary.app.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -22,7 +22,7 @@
         android:shortcutLongLabel="@string/phoneShortcutCheckTitle">
         <intent
             android:action="com.getinfinitary.app.shortcut.CHECK"
-            android:targetPackage="com.getinfinitary.app"
+            android:targetPackage="@APPLICATION_ID@"
             android:targetClass="com.getinfinitary.app.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -33,7 +33,7 @@
         android:shortcutLongLabel="@string/phoneShortcutOpenTitle">
         <intent
             android:action="com.getinfinitary.app.shortcut.OPEN"
-            android:targetPackage="com.getinfinitary.app"
+            android:targetPackage="@APPLICATION_ID@"
             android:targetClass="com.getinfinitary.app.ShortcutActivity" />
     </shortcut>
 </shortcuts>

@@ -3202,7 +3202,7 @@ export async function startPhoneHome(
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
-        system: "ios",
+        system: "android",
         name: "Settings test phone",
       });
       const client = await startScriptedClient(grant);
@@ -3218,7 +3218,7 @@ export async function startPhoneHome(
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
-        system: "ios",
+        system: "android",
         name: "Contract test phone",
       });
       const client = await startScriptedClient(grant);

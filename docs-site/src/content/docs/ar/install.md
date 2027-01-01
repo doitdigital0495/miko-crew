@@ -1,6 +1,6 @@
 ---
 title: التثبيت
-description: نزّل الإصدار المستقر من Miko Crew لـ Mac أو Linux أو Windows، أو احصل عليه لـ iPhone وiPad من App Store.
+description: ثبّت Miko Crew على Mac أو Linux أو Windows أو Android.
 ---
 
 نزّل الإصدار المستقر من Miko Crew لـ [Mac](https://getinfinitary.com/downloads/#macos) أو [Linux](https://getinfinitary.com/downloads/#linux) أو [Windows](https://getinfinitary.com/downloads/#windows).
@@ -43,10 +43,9 @@ Miko Crew لـ Windows إصدار تجريبي.
 يُبقي Miko Crew أوامر طاقمك تحت حد للذاكرة يترك مساحة للتطبيق ولسطح مكتبك.
 عندما يطلب أمر مزيدًا من الذاكرة بعد هذا الحد، يرفض Windows طلبه، وقد يفشل الأمر بخطأ نفاد الذاكرة بدل أن يملأ ذاكرة حاسوبك؛ ويعلم فرد الطاقم صاحب الأمر بذلك ويقرر ما يفعل.
 
-## على iPhone وiPad {#on-iphone-and-ipad}
+## على Android {#on-android}
 
-احصل على Miko Crew لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-انظر [iPhone وiPad](/ar/iphone-and-ipad/) لتعرف كيف تنضم إلى حاسوبك.
+[Miko Crew على Android](/ar/iphone-and-ipad/)
 
 ## ما تحتاج إليه {#what-you-need}
 

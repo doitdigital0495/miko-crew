@@ -5042,7 +5042,6 @@ public enum PhoneMessages {
     public static func `phoneSessionUpdateComputer`(`computer`: String) -> String { PhoneWords.format("phoneSessionUpdateComputer", [`computer`]) }
     public static func `phoneSessionUpdatePhone`() -> String { PhoneWords.format("phoneSessionUpdatePhone", []) }
     public static func `phoneSettingsAbout`() -> String { PhoneWords.format("phoneSettingsAbout", []) }
-    public static func `phoneSettingsAppStore`() -> String { PhoneWords.format("phoneSettingsAppStore", []) }
     public static func `phoneSettingsAppearance`() -> String { PhoneWords.format("phoneSettingsAppearance", []) }
     public static func `phoneSettingsApprovalCode`(`code`: String) -> String { PhoneWords.format("phoneSettingsApprovalCode", [`code`]) }
     public static func `phoneSettingsApprovalCodesDiffer`() -> String { PhoneWords.format("phoneSettingsApprovalCodesDiffer", []) }
@@ -7767,10 +7766,8 @@ public enum PhoneMessages {
     public static func `settingsDevicesPanelCopyCommand`() -> String { PhoneWords.format("settingsDevicesPanelCopyCommand", []) }
     public static func `settingsDevicesPanelCopyLink`() -> String { PhoneWords.format("settingsDevicesPanelCopyLink", []) }
     public static func `settingsDevicesPanelLinkLabel`() -> String { PhoneWords.format("settingsDevicesPanelLinkLabel", []) }
+    public static func `settingsDevicesPanelPhoneAndroidDownload`() -> String { PhoneWords.format("settingsDevicesPanelPhoneAndroidDownload", []) }
     public static func `settingsDevicesPanelPhoneAppScan`() -> String { PhoneWords.format("settingsDevicesPanelPhoneAppScan", []) }
-    public static func `settingsDevicesPanelPhoneAppScanStores`() -> String { PhoneWords.format("settingsDevicesPanelPhoneAppScanStores", []) }
-    public static func `settingsDevicesPanelPhoneAppStore`() -> String { PhoneWords.format("settingsDevicesPanelPhoneAppStore", []) }
-    public static func `settingsDevicesPanelPhoneGooglePlay`() -> String { PhoneWords.format("settingsDevicesPanelPhoneGooglePlay", []) }
     public static func `settingsDevicesPanelPhoneHaveApp`() -> String { PhoneWords.format("settingsDevicesPanelPhoneHaveApp", []) }
     public static func `settingsDevicesPanelPhoneHaveAppSay`() -> String { PhoneWords.format("settingsDevicesPanelPhoneHaveAppSay", []) }
     public static func `settingsDevicesPanelPhoneLabel`() -> String { PhoneWords.format("settingsDevicesPanelPhoneLabel", []) }
@@ -7784,7 +7781,6 @@ public enum PhoneMessages {
     public static func `settingsDevicesPanelWorkOnly`() -> String { PhoneWords.format("settingsDevicesPanelWorkOnly", []) }
     public static func `settingsDevicesPhoneAppCodeLabel`() -> String { PhoneWords.format("settingsDevicesPhoneAppCodeLabel", []) }
     public static func `settingsDevicesPhoneCodeLabel`() -> String { PhoneWords.format("settingsDevicesPhoneCodeLabel", []) }
-    public static func `settingsDevicesPhonePlayCodeLabel`() -> String { PhoneWords.format("settingsDevicesPhonePlayCodeLabel", []) }
     public static func `settingsDevicesPreferredAddress`() -> String { PhoneWords.format("settingsDevicesPreferredAddress", []) }
     public static func `settingsDevicesReachedTailscaleAs`(`name`: String) -> String { PhoneWords.format("settingsDevicesReachedTailscaleAs", [`name`]) }
     public static func `settingsDevicesRemoveAway`(`device`: String, `state`: String) -> String { PhoneWords.format("settingsDevicesRemoveAway", [`device`, `state`]) }
@@ -16267,7 +16263,6 @@ extension PhoneWords {
         "phoneSessionUpdateComputer": ["computer"],
         "phoneSessionUpdatePhone": [],
         "phoneSettingsAbout": [],
-        "phoneSettingsAppStore": [],
         "phoneSettingsAppearance": [],
         "phoneSettingsApprovalCode": ["code"],
         "phoneSettingsApprovalCodesDiffer": [],
@@ -18992,10 +18987,8 @@ extension PhoneWords {
         "settingsDevicesPanelCopyCommand": [],
         "settingsDevicesPanelCopyLink": [],
         "settingsDevicesPanelLinkLabel": [],
+        "settingsDevicesPanelPhoneAndroidDownload": [],
         "settingsDevicesPanelPhoneAppScan": [],
-        "settingsDevicesPanelPhoneAppScanStores": [],
-        "settingsDevicesPanelPhoneAppStore": [],
-        "settingsDevicesPanelPhoneGooglePlay": [],
         "settingsDevicesPanelPhoneHaveApp": [],
         "settingsDevicesPanelPhoneHaveAppSay": [],
         "settingsDevicesPanelPhoneLabel": [],
@@ -19009,7 +19002,6 @@ extension PhoneWords {
         "settingsDevicesPanelWorkOnly": [],
         "settingsDevicesPhoneAppCodeLabel": [],
         "settingsDevicesPhoneCodeLabel": [],
-        "settingsDevicesPhonePlayCodeLabel": [],
         "settingsDevicesPreferredAddress": [],
         "settingsDevicesReachedTailscaleAs": ["name"],
         "settingsDevicesRemoveAway": ["device", "state"],

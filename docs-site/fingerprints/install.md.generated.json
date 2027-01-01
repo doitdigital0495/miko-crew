@@ -2,7 +2,7 @@
 
   "ar": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -10,7 +10,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -20,7 +20,7 @@
 
   "de": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -28,7 +28,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -38,7 +38,7 @@
 
   "es": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -46,7 +46,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -56,7 +56,7 @@
 
   "fr": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -64,7 +64,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -74,7 +74,7 @@
 
   "ja": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -82,7 +82,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -92,7 +92,7 @@
 
   "ko": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -100,7 +100,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -110,7 +110,7 @@
 
   "pt-br": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -118,7 +118,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -128,7 +128,7 @@
 
   "ru": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -136,7 +136,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -146,7 +146,7 @@
 
   "vi": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -154,7 +154,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -164,7 +164,7 @@
 
   "zh-hans": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -172,7 +172,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 
@@ -182,7 +182,7 @@
 
   "zh-hant": {
 
-    "start": "adb87bda3fb81720",
+    "start": "a5068cc8e3a43efa",
 
     "#on-a-mac": "528be53e1395767f",
 
@@ -190,7 +190,7 @@
 
     "#on-windows": "a0dc2581dbcad09b",
 
-    "#on-iphone-and-ipad": "476cedd0282384ea",
+    "#on-android": "1c48a3f0687b7ddf",
 
     "#what-you-need": "d6255e0fa569bf02",
 

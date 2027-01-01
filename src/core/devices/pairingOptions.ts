@@ -35,6 +35,7 @@ export type DevicePairingOptions = {
   /** `userData/devices`: 0700, every file in it 0600. */
   dir: string;
   remoteAccessDisabled?: () => boolean;
+  androidOnly?: boolean;
   /**
    * Whether the organization's policy leaves a kind of remote connection
    * open (`allowRemoteAccess`, docs/managed-policy.md); every kind while

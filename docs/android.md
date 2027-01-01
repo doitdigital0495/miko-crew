@@ -1,13 +1,14 @@
 # Miko Crew on Android
 
-The Android app is the second phone app beside the iPhone and iPad app (`docs/ios.md`), built from INF-10335's approved plan.
+Android is the fork's supported phone app.
+The retained iOS source serves compatibility work and isolated tests, not the fork's live phone route.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
 Each iPhone check has an Android counterpart in `ANDROID_PARTS`.
 
 Each piece of this work is either an app change, which every Miko Crew user meets, or a repo rule, which changes only how this project is built, checked and released.
 The Android app, the desktop's knowledge of an Android phone and the phone generators' Android outputs are app changes.
-The written rules, the Android lane in CI and the Play release workflow are repo rules.
+The written rules, the Android lane in CI and the private signing workflow are repo rules.
 
 ## The rules both phone apps keep
 
@@ -1277,9 +1278,11 @@ While the computer saves work, the line counts the running tasks it waits for, a
 
 ### Card alerts
 
-A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed end to end as the iPhone's card pushes are (`docs/phone-push.md`, "An Android phone"; `docs/ios.md`, "Card pushes").
+A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed for that phone (`docs/phone-push.md`, "An Android phone").
 The app carries `firebase-messaging` alone, with no Analytics: its public Firebase config is in `res/values/firebase.xml`, as the google-services plugin would write it, so Firebase starts with no network call, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
-The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
+Before cutting a release, restrict the API key to package `com.mikocrew.app`, the private release signing certificate’s SHA-1 fingerprint and the Firebase Installations and FCM Registration APIs.
+The home relay is private to the tailnet; a phone using in-app Tailscale reaches it through its existing SOCKS socket and still verifies HTTPS.
+A development APK with no owned Firebase configuration can join but does not register for alerts.
 
 - **The ask.**
   The first welcome from a computer that takes alerts shows three sentences:
@@ -1452,7 +1455,7 @@ the iPhone's Shortcuts in Android's form (`docs/ios.md`,
 "Shortcuts"):
 Message your first mate,
 Check what's waiting and Open a waiting card,
-declared in `res/xml/shortcuts.xml` with the same words.
+declared in `android/app/src/main/shortcuts.xml` with the same words and built with each variant's package name.
 An app shortcut opens an activity,
 so Message and Check open `ShortcutActivity`,
 a small panel in the app's look over a dimmed screen,
@@ -1925,6 +1928,8 @@ How a task requests it and how its journeys are chosen is `docs/testing.md`'s, "
 
 ## Releases on Google Play
 
+This section describes the upstream Play tooling kept for sync; the fork uses the private APK process below.
+
 `.github/workflows/android-release.yml` is dispatched from merged `main` with a numeric Android `version`, such as `0.1.0`; a dispatch from a branch is refused before anything is built.
 Every job runs on GitHub's free `ubuntu-24.04` runners and checks out the commit the dispatch recorded; none takes a Mac.
 The version code is the workflow's run number, so every upload has a new one, and Play refuses a version code it already holds.
@@ -2008,28 +2013,20 @@ The crew checks each PNG before requesting the move.
 A move refuses missing or over-limit text, incomplete picture sets and foldable sets without a 1:1 inner, 4:3 inner landscape and 10:16 outer portrait image in every language.
 The Android Publisher API does not have a foldable screenshot type.
 The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
-Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
 
 ## Fork releases
 
-This fork carries the app in every release (`docs/alpha.md`, "Fork releases"; repo rule, fork only: no other Miko Crew user's app or release changes).
-Each build's `android` job runs the release type, not debuggable and shrunk by R8, from the release's source commit on `ubuntu-24.04`.
-Its version name is the release's version, such as `0.8.19-alpha.9001`.
-Its version code is `androidVersionCode` in `scripts/fork-release.ts`: major, minor, patch and the fork alpha's place in its range worked into one number, so it rises with every release, 0.8.19-alpha.9001 being 8019001, and stays above the 1 of the first file, which `android.yml` builds.
-Android installs an update only over a lower version code, and the number stays below Google Play's ceiling of 2,100,000,000 up to version 20.99.999.
-The build passes `-Pmikocrew.signWith=debug`, which signs the release type with `android/app/debug.keystore`, the public key every debug build carries, so a phone that joined with the first file updates over it without removing the app, keeps its join and keeps its card alerts, whose API key accepts that one certificate ("Card alerts").
-The cost is that the key is public: anyone could sign an app that installs over this one, so an update comes only from the home's own address.
-A private key of our own would need the phone to remove the app and join again once, and would stop card alerts until the API key lists it.
-Play's upload key signs nothing here, and the file is never uploaded to Play.
+**App change.**
+The home feed serves the privately signed APK at `/android/miko-crew.apk` over the tailnet.
+The Android package is `com.mikocrew.app`.
+It installs beside the older app; join again once in the new app.
+Later APKs install over the new app and keep its join when their package and certificate match and the version code increases.
+Settings → Devices and `infinitary link --phone` offer the same APK.
+The fork does not offer an iPhone join or an App Store link.
 
-Before the file joins the release, the workflow's own copy of `scripts/fork-release.ts check-android` reads it with the SDK's `aapt2` and `apksigner` and the JDK's `keytool`: the package, the version code and name, no `application-debuggable`, one signer whose certificate is the keystore's, and the R8 mapping the build kept.
-`scripts/android-alignment.ts` then checks every native library loads on 16 KB pages.
-`android-checks` calls `android.yml` at the same commit with every journey, so a release that fails the Android check never assembles.
-The journeys run inside the app's own process and call its classes, so they cannot run against the shrunk, non-debuggable release build; `android-update` runs `scripts/android-update-check.ts` instead: it joins a test home with the first file, installs the release build over it, then reads the screen from outside (`uiautomator dump`) for the home and tasks tabs and checks the test home still lists one device.
-The push journey has no release-build run.
-`assemble` adds `infinitary-<version>-android.apk` to `SHA256SUMS`, the manifest and the draft, outside the downloads archive; `infra/home-feed/` serves it at `/android/infinitary.apk`.
+See [Building and proving the fork’s APK](android/fork-releases.md) for the emulator preflight, signing and publication gates.
 
-The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check"): without it a shrunk build dropped its connection when a task waited with a saved reason.
+The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check").
 
 ## The parity ledger
 

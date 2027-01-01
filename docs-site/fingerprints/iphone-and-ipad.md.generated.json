@@ -2,507 +2,89 @@
 
   "ar": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "de": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "es": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "fr": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "ja": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "ko": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "pt-br": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "ru": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "vi": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "zh-hans": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   },
 
   "zh-hant": {
 
-    "start": "c4db6071bf1d9869",
+    "start": "ca1089788d4b8eb8",
 
-    "#getting-it": "6c68b991ec7da02c",
-
-    "#join-your-computer": "b511e9d96b3799fd",
-
-    "#look-around-a-sample": "ca8a739d5700b39e",
-
-    "#more-than-one-computer": "3a759e701433a8cc",
-
-    "#what-it-shows": "d1dac04ffb8c65a6",
-
-    "#read-a-card-with-more-room": "64f3455e02e2f5f7",
-
-    "#swipe-to-decide": "e09f1059c2e57852",
-
-    "#open-a-cards-files": "97fd70c6ffe7b5f2",
-
-    "#a-tasks-files-in-one-place": "d9a763349f0e0c7a",
-
-    "#where-a-tasks-time-went": "f7785ecd38503d70",
-
-    "#your-phones-own-theme": "b10704cf3c14c6e0",
-
-    "#group-the-crew-animation": "7716df78f3cf8f4c",
-
-    "#read-a-card-on-an-open-foldable-iphone": "0294ceb543cf6039",
-
-    "#talk-to-your-first-mate": "2cbf893cf55c3af1",
-
-    "#miko-crew-on-your-home-screen": "14a732dac6b7fd8d",
-
-    "#shortcuts-and-siri": "e2f74154a379ae7e",
-
-    "#settings-on-the-phone": "c9df145f3604fb81",
-
-    "#when-your-computer-is-out-of-reach": "edf5434e794030fd",
-
-    "#tailscale-in-this-app": "98d85eb67f248d9e",
-
-    "#leave-or-remove": "3c0511c00174cc33"
+    "#open-a-cards-files": "fcf63280e13258b7"
 
   }
 

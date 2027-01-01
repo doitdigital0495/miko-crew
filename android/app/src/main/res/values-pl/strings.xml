@@ -5860,7 +5860,6 @@
     <string name="phoneSessionUpdateComputer">Zaktualizuj Miko Crew na komputerze %1$s, aby wprowadzać zmiany.</string>
     <string name="phoneSessionUpdatePhone">Zaktualizuj Miko Crew na tym telefonie, aby wprowadzać zmiany.</string>
     <string name="phoneSettingsAbout">O aplikacji</string>
-    <string name="phoneSettingsAppStore">Miko Crew w App Store</string>
     <string name="phoneSettingsAppearance">Wygląd</string>
     <string name="phoneSettingsApprovalCode">Kod %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">Jeśli kody się różnią, wybierz tam „Nie teraz”.</string>
@@ -9055,10 +9054,8 @@
     <string name="settingsDevicesPanelCopyCommand">Skopiuj polecenie</string>
     <string name="settingsDevicesPanelCopyLink">Skopiuj link</string>
     <string name="settingsDevicesPanelLinkLabel">Nowy link</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Zeskanuj ten kod aparatem telefonu, aby pobrać Miko Crew z App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Zeskanuj kod aparatem telefonu, aby pobrać Miko Crew: App Store dla iPhone’a lub iPada, Google Play dla telefonu z Androidem.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Pobierz Miko Crew na iPhone’a i iPada z App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Pobierz Miko Crew na telefony z Androidem z Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Pobierz Miko Crew na Androida.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Zeskanuj ten kod aparatem telefonu z Androidem, aby pobrać Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">Mam aplikację</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">Jeśli Miko Crew jest już na twoim telefonie, naciśnij „Mam aplikację”.</string>
     <string name="settingsDevicesPanelPhoneLabel">Nowy link · telefon</string>
@@ -9070,9 +9067,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Zaloguj się do systemu Windows jako użytkownik, który ma wykonywać pracę, zainstaluj tam Miko Crew i uruchom to raz w PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Wróć na swoje konto, gdy pojawi się informacja o połączeniu.</string>
     <string name="settingsDevicesPanelWorkOnly">Dodaje komputer, który tylko przyjmuje pracę i nie może sterować twoim pierwszym oficerem.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Zeskanuj ten kod aparatem telefonu, aby otworzyć Miko Crew w App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Zeskanuj ten kod, aby pobrać Miko Crew na Androida</string>
     <string name="settingsDevicesPhoneCodeLabel">Zeskanuj ten kod w aplikacji Miko Crew na telefonie</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Zeskanuj ten kod aparatem telefonu, aby otworzyć Miko Crew w Google Play</string>
     <string name="settingsDevicesPreferredAddress">Preferowany adres</string>
     <string name="settingsDevicesReachedTailscaleAs">osiągalny przez Tailscale pod nazwą %1$s</string>
     <string name="settingsDevicesRemoveAway">Usunąć urządzenie %1$s? Stan: %2$s.</string>

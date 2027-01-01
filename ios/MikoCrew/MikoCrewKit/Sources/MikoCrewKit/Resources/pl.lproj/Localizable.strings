@@ -4873,7 +4873,6 @@
 "phoneSessionUpdateComputer" = "Zaktualizuj Miko Crew na komputerze %1$@, aby wprowadzać zmiany.";
 "phoneSessionUpdatePhone" = "Zaktualizuj Miko Crew na tym telefonie, aby wprowadzać zmiany.";
 "phoneSettingsAbout" = "O aplikacji";
-"phoneSettingsAppStore" = "Miko Crew w App Store";
 "phoneSettingsAppearance" = "Wygląd";
 "phoneSettingsApprovalCode" = "Kod %1$@";
 "phoneSettingsApprovalCodesDiffer" = "Jeśli kody się różnią, wybierz tam „Nie teraz”.";
@@ -7504,10 +7503,8 @@
 "settingsDevicesPanelCopyCommand" = "Skopiuj polecenie";
 "settingsDevicesPanelCopyLink" = "Skopiuj link";
 "settingsDevicesPanelLinkLabel" = "Nowy link";
-"settingsDevicesPanelPhoneAppScan" = "Zeskanuj ten kod aparatem telefonu, aby pobrać Miko Crew z App Store.";
-"settingsDevicesPanelPhoneAppScanStores" = "Zeskanuj kod aparatem telefonu, aby pobrać Miko Crew: App Store dla iPhone’a lub iPada, Google Play dla telefonu z Androidem.";
-"settingsDevicesPanelPhoneAppStore" = "Pobierz Miko Crew na iPhone’a i iPada z App Store.";
-"settingsDevicesPanelPhoneGooglePlay" = "Pobierz Miko Crew na telefony z Androidem z Google Play.";
+"settingsDevicesPanelPhoneAndroidDownload" = "Pobierz Miko Crew na Androida.";
+"settingsDevicesPanelPhoneAppScan" = "Zeskanuj ten kod aparatem telefonu z Androidem, aby pobrać Miko Crew.";
 "settingsDevicesPanelPhoneHaveApp" = "Mam aplikację";
 "settingsDevicesPanelPhoneHaveAppSay" = "Jeśli Miko Crew jest już na twoim telefonie, naciśnij „Mam aplikację”.";
 "settingsDevicesPanelPhoneLabel" = "Nowy link · telefon";
@@ -7519,9 +7516,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "Zaloguj się do systemu Windows jako użytkownik, który ma wykonywać pracę, zainstaluj tam Miko Crew i uruchom to raz w PowerShell.";
 "settingsDevicesPanelUserCommandSwitchBack" = "Wróć na swoje konto, gdy pojawi się informacja o połączeniu.";
 "settingsDevicesPanelWorkOnly" = "Dodaje komputer, który tylko przyjmuje pracę i nie może sterować twoim pierwszym oficerem.";
-"settingsDevicesPhoneAppCodeLabel" = "Zeskanuj ten kod aparatem telefonu, aby otworzyć Miko Crew w App Store";
+"settingsDevicesPhoneAppCodeLabel" = "Zeskanuj ten kod, aby pobrać Miko Crew na Androida";
 "settingsDevicesPhoneCodeLabel" = "Zeskanuj ten kod w aplikacji Miko Crew na telefonie";
-"settingsDevicesPhonePlayCodeLabel" = "Zeskanuj ten kod aparatem telefonu, aby otworzyć Miko Crew w Google Play";
 "settingsDevicesPreferredAddress" = "Preferowany adres";
 "settingsDevicesReachedTailscaleAs" = "osiągalny przez Tailscale pod nazwą %1$@";
 "settingsDevicesRemoveAway" = "Usunąć urządzenie %1$@? Stan: %2$@.";
