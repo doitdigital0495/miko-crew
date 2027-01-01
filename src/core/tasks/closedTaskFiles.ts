@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import type { KeptFilesKeep } from "@shared/keptFiles";
 import { removeStaging } from "../session/stagingFolders";
+import type { ClientCopies } from "./clientCopies";
 import type { KeptWorkingFiles } from "./keptWorkingFiles";
 import { keptLeftoversNote } from "./keptWorkingFiles";
 import { APP_KEPT_PARTS, leftoverNames, removedSaid, removeTaskLeftovers } from "./taskLeftovers";
@@ -20,7 +21,8 @@ import { holdsTemp, TEMP_DIR_NAME } from "./taskTemp";
  * filed from it, waits on it, carries its work on or retries it on a
  * stronger model, directly or through earlier tasks. The parts the app
  * keeps for itself stay, but for its sessions' staged skills, which go then
- * on every computer whatever the person chose to keep (#1997).
+ * on every computer whatever the person chose to keep (#1997). So do the
+ * agent program's own copies of the task's conversations (`ClientCopies`).
  */
 
 export const CLOSED_TASK_FILES_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
@@ -42,6 +44,11 @@ export type ClosedTaskFilesOptions = {
   /** Deletes a folder already moved into the trash, below the UI (`WorkspaceService`). */
   deleteInBackground: (dir: string) => void;
   now: () => number;
+  /**
+   * The agent program's copies of the conversations this computer recorded
+   * for a task; `held` says a session or a move has it now.
+   */
+  clientCopies?: { copies: Pick<ClientCopies, "remove">; held: (taskId: string) => boolean };
   /**
    * A task on another computer: whether that computer is in reach now, and
    * the removal there. Only an acknowledged removal clears the task; one
@@ -265,6 +272,9 @@ export class ClosedTaskFiles {
       // Not working files: they go whatever the Keep working files choice,
       // and while the computer that ran the task is out of reach (#1997).
       await removeStaging(crewmateSessionsDir(this.options.paths, record.id));
+      const copiesLeft = await this.removeClientCopies(record.id);
+      // Asked again by the next pass, whatever happens to the task's other files.
+      if (copiesLeft) this.retry.add(record.id);
       const placed = this.options.placed;
       if (record.deviceId && placed && !placed.inReach(record.deviceId)) {
         this.wait(record.deviceId, record.id);
@@ -310,11 +320,36 @@ export class ClosedTaskFiles {
         await this.remove(record);
         if (tempGone && !(await holdsTemp(join(this.options.paths.crewmatesDir, record.id))))
           this.options.keep?.outsideGone(record.id);
-        this.cleared.add(key);
-        this.retry.delete(record.id);
+        if (!copiesLeft) {
+          this.cleared.add(key);
+          this.retry.delete(record.id);
+        }
       } catch (caught) {
         console.warn(`[tasks] could not remove the leftover files of task ${record.id}:`, caught);
       }
+    }
+  }
+
+  /** True when a copy is still to be removed. */
+  private async removeClientCopies(taskId: string): Promise<boolean> {
+    const copies = this.options.clientCopies;
+    if (!copies) return false;
+    const may = () => {
+      const [record] = this.options.tasks.retentionFields([taskId]);
+      return !!record && TaskService.isClosed(record) && !copies.held(taskId);
+    };
+    try {
+      const { removed, bytes, again } = await copies.copies.remove(
+        crewmateSessionsDir(this.options.paths, taskId),
+        may,
+      );
+      if (removed > 0)
+        // i18n-exempt: a line in the computer's own log, read in English like its others
+        console.info(`[tasks] removed ${removed} client copies (${bytes} bytes) of task ${taskId}`);
+      return again;
+    } catch (caught) {
+      console.warn(`[tasks] could not remove the client copies of task ${taskId}:`, caught);
+      return true;
     }
   }
 

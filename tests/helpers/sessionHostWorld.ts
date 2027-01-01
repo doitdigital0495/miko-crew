@@ -324,6 +324,8 @@ export async function placed(
     toolSignal?: AbortSignal;
     /** Tools of the test's own, in place of the crewmate's; the spec names them too. */
     tools?: readonly CrewmateTool[];
+    /** Removes the client's copies at a closed task's cleanup order (`ClientCopies`). */
+    clientCopies?: SessionHostOptions["clientCopies"];
     /** The close order's sweep of what a task left running (docs/leftover-programs.md). */
     leftovers?: SessionHostOptions["leftovers"];
     /** How long a saved update waits for the home before it lets the save go there. */
@@ -410,6 +412,7 @@ export async function placed(
           tasks: new PlacedTasks(dir, copies?.worktreesDir),
           ...(copies ? { copies } : {}),
           ...(options.leftovers ? { leftovers: options.leftovers } : {}),
+          ...(options.clientCopies ? { clientCopies: options.clientCopies } : {}),
           ...(options.commitName ? { commitName: options.commitName } : {}),
           ...(options.accounts ? { accounts: options.accounts } : {}),
           ...(options.commands ? { commands: options.commands } : {}),

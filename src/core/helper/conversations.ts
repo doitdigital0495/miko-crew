@@ -35,6 +35,7 @@ import { diskPausesAt } from "../placed/diskPauses";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
+import { ClientCopies } from "../tasks/clientCopies";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { startPacking } from "../tasks/packedConversations";
 import { RestingTaskFiles, startRestingTaskFiles } from "../tasks/restingTaskFiles";
@@ -567,6 +568,11 @@ export async function startConversations(options: {
         }
       : {}),
     claudeConfigDirs: claudeFolders.all,
+    clientCopies: new ClientCopies({
+      folders: claudeFolders.all,
+      terminalFolder: defaultClaudeConfigDir(),
+      log,
+    }),
     // What a closed task left running here stops before its folders go
     // (docs/leftover-programs.md, "On a computer that runs work").
     leftovers: placedLeftovers(tasks, { pauses: diskPausesAt(options.dataDir) }),

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "claude-second-copies",
+      "kind": "improvement",
+      "title": "Claude's extra copies of old conversations no longer fill the disk",
+      "body": "A week after a task closes, Miko Crew removes Claude's own copy of its conversation when its saved copy holds every byte of it. Tasks that open work builds on keep theirs. You read the conversation as before.",
+      "area": "tasks",
+      "noPicture": "Files leave the disk in the background; nothing on screen changes.",
+      "noDocsSite": "Nothing to choose or do: it happens on its own and every screen reads the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

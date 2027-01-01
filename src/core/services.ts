@@ -1173,6 +1173,7 @@ async function buildServices(
     ticker,
     settings,
     outsideReads,
+    claudeLoginFolders,
   });
   const stopPacking = startPackedConversations({ paths, tasks, supervisor, ticker });
   let firstmateForSeat: FirstmateAgent | undefined;

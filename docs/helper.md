@@ -1443,7 +1443,11 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   A turn its crewmate carries on by itself ends the same way, as `continuation_ended` with `interrupted`, and with `unexpected` after a crash; the home ends it as cut, as its own quit cuts one, never as a provider's failure, and wakes the crewmate to carry on (`turn-resumed`) when no lane row of its goes again (`continuation-cut`).
   Asked again for the prompt that started it, this Mac answers that turn's number and starts nothing.
 - **Closed** is for good: a closed conversation opens no more.
-  A week after the task closes, the home asks `miko:session:clean-files` to remove its evidence and other leftovers here, unless live work holds them (`docs/task-retention.md`, "A closed task's leftover files").
+  A week after the task closes,
+  the home asks `miko:session:clean-files` to remove its evidence,
+  other leftovers and the Claude client's second copies here,
+  unless live work holds them (`docs/task-retention.md`,
+  "A closed task's leftover files").
   When the task closes, the home asks `miko:session:clean-temp` to remove the provisioned temporary folder and unheld ephemeral session folders (`sessions/staged/`, legacy shared staging folders, and `sessions/antigravity/`, keeping every `.jsonl` transcript), after this conversation is closed, and waits for the answer (`docs/task-retention.md`, "A task's temporary folder").
   A computer older than protocol 7.1 is not reported as cleaned.
   The conversation, card bodies and copies, and protocol state stay; an open conversation refuses cleanup.

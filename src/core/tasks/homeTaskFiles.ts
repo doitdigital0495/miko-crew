@@ -7,6 +7,7 @@ import {
   type KeptFilesView,
 } from "@shared/keptFiles";
 import type { WorkOrderResponse } from "@shared/work";
+import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import type { OutsideReads } from "../integrations/outsideReads";
 import type { Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
@@ -14,6 +15,7 @@ import type { PlacedSessions } from "../placed/placedSessions";
 import type { WorkDevices } from "../placed/workDevices";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { WorkspaceService } from "../workspace/workspaceService";
+import { ClientCopies } from "./clientCopies";
 import { ClosedTaskFiles, type ClosedTaskFilesOptions } from "./closedTaskFiles";
 import { KeptFilesElsewhere } from "./keptFilesElsewhere";
 import { keptGoes } from "./keptFilesStore";
@@ -87,7 +89,12 @@ export function startHomeTaskFiles(
     work: Pick<WorkDevices, "onWorkDevice" | "inReach" | "ask" | "version">;
   },
   homeName: () => string,
-  supervisor: { sessions: { conversationBusy(taskId: string): boolean } },
+  supervisor: {
+    sessions: {
+      conversationBusy(taskId: string): boolean;
+      conversationHeld(taskId: string): boolean;
+    };
+  },
   jobs: { hasRunningJobs(taskId: string): boolean },
   {
     paths,
@@ -98,6 +105,7 @@ export function startHomeTaskFiles(
     ticker,
     settings,
     outsideReads,
+    claudeLoginFolders,
   }: {
     paths: ClosedTaskFilesOptions["paths"] &
       KeptWorkingFilesOptions["paths"] &
@@ -119,6 +127,7 @@ export function startHomeTaskFiles(
       | "setKeptFilesThere"
     >;
     outsideReads: Pick<OutsideReads, "filesOf" | "removed">;
+    claudeLoginFolders: () => readonly string[];
   },
 ): KeptFilesControl {
   const removals = {
@@ -185,6 +194,14 @@ export function startHomeTaskFiles(
     deleteInBackground: (dir) => workspace.deleteInBackground(dir),
     now: ticker.now,
     keep: kept,
+    clientCopies: {
+      copies: new ClientCopies({
+        folders: claudeLoginFolders,
+        terminalFolder: defaultClaudeConfigDir(),
+        log: (line) => console.warn(`[tasks] ${line}`),
+      }),
+      held: (taskId) => supervisor.sessions.conversationHeld(taskId),
+    },
   });
   closedTaskFiles.watch();
   void closedTaskFiles.sweep();
