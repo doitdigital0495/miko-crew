@@ -12,17 +12,15 @@
         "alt": "A card offering four covers, each in its own outlined box with its number and a few words in a heading row above the picture"
       },
       "noDocsSite": "Cards and decisions says how to answer a question and names no layout for pictures, so nothing on it became untrue; the number above each picture explains itself.",
-      "provenance": { "origin": "change" }
-    },
-    {
-      "id": "shared-card-stray-tap",
-      "kind": "fix",
-      "area": "cards",
-      "title": "A tap on a shared card never votes for a second thing",
-      "body": "On the page a shared card's link opens, another person's first note could arrive while your finger was down on an option, and move one of the card's buttons under it. Lifting the finger then voted for both. The tap now counts only for the option you pressed.",
-      "noPicture": "The page looks the same; only what a tap does while the page changes is different.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
-  "exclusions": []
+  "exclusions": [
+    {
+      "id": "shared-card-stray-tap",
+      "reason": "Miko Crew holds this off: sharing a card as a link is not offered, because this project has no service for it."
+    }
+  ]
 }

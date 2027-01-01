@@ -49,8 +49,11 @@ import type { ModelSession } from "./session/session";
 import type { BoundTool } from "./session/tools";
 import { forkChildProcess } from "./sql/forkChildProcess";
 import { InboxStore } from "./storage/inboxStore";
-import { KEPT_LABELS } from "./storage/outsideDataScrub";
+import { KEPT_LABELS } from "./storage/keptLabels";
 import { seedTask } from "./tasks/seedTask";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("./storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /** Every conversation the core opened, for the ending to wait on. */
 const opened = vi.hoisted((): Promise<ModelSession>[] => []);
@@ -253,7 +256,10 @@ describe("the live places that keep Google and X content", () => {
     ]);
     google = await startGoogleStandIn();
     const { MCP_OWN_APP_PORT } = await import("@shared/integrations");
-    x = await serveX({ id: X_CLIENT, redirect: mcpOwnAppReturn(MCP_OWN_APP_PORT) });
+    x = await serveX(
+      { id: X_CLIENT, redirect: mcpOwnAppReturn(MCP_OWN_APP_PORT) },
+      { tokenHere: true },
+    );
     mock = await startMockProvider({ scenarios: [scripted] });
     seedAccountStore(userDataDir, "anthropic-claude", CLAUDE_ACCOUNT);
     seedAccountRegistry(userDataDir, [
@@ -426,7 +432,6 @@ describe("the live places that keep Google and X content", () => {
           title,
           goal: mockSpawnGoal(title),
           user_words: `${SPAWN_PROMPT_MARKER} ${title}`,
-          leave_merging_to_project: true,
           shape: { rigor_ask: "quick", override_model_id: model },
         },
       } as ScriptedCall,

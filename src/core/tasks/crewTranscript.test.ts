@@ -28,7 +28,6 @@ import {
   CREW_BLOCK_TOOLS,
   CrewLiveText,
   CrewTranscripts,
-  diffOf,
   entryNote,
   heldTranscriptRecord,
   inputNote,
@@ -138,6 +137,12 @@ describe("the Crewmate tab's transcript", () => {
     const file = join(dir, `${SESSION}.jsonl`);
     // The recorded calls are cards and reports, whose blocks show no result: the same calls as reads.
     writeFileSync(file, longSession(120).replace(/"name":"mcp__\w+"/g, '"name":"Read"'));
+    // The first reads compile the reader, about 400 KB that no session holds.
+    for (let read = 0; read < 2; read += 1) {
+      const compiling = setup();
+      writeFileSync(join(compiling.dir, `${SESSION}.jsonl`), readFileSync(file));
+      compiling.transcripts.of(task(), [], false);
+    }
     const before = await liveHeap();
     const { lines } = transcripts.of(task(), [], false);
     const held = (await liveHeap()) - before;
@@ -1752,61 +1757,6 @@ describe("the Crewmate tab's transcript", () => {
       card: EMIT_CARD_TOOL_NAME,
       change: OPEN_CHANGE_TOOL_NAME,
     });
-  });
-});
-
-describe("a diff drawn from an edit's own arguments", () => {
-  it("keeps two lines of what it kept around what it took out and put in", () => {
-    const before = ["a", "b", "c", "old", "d", "e", "f"].join("\n");
-    const after = ["a", "b", "c", "new one", "new two", "d", "e", "f"].join("\n");
-    expect(diffOf("Edit", { file_path: "x", old_string: before, new_string: after })).toEqual({
-      added: 2,
-      removed: 1,
-      more: 0,
-      lines: [
-        { kind: "context", text: "b" },
-        { kind: "context", text: "c" },
-        { kind: "removed", text: "old" },
-        { kind: "added", text: "new one" },
-        { kind: "added", text: "new two" },
-        { kind: "context", text: "d" },
-        { kind: "context", text: "e" },
-      ],
-    });
-  });
-
-  it("reads several edits as hunks apart, a Pi edit's own words, and a new file as its lines", () => {
-    const multi = diffOf("MultiEdit", {
-      file_path: "x",
-      edits: [
-        { old_string: "one", new_string: "1" },
-        { old_string: "two", new_string: "2" },
-      ],
-    });
-    expect(multi?.lines.map((line) => line.kind)).toEqual([
-      "removed",
-      "added",
-      "gap",
-      "removed",
-      "added",
-    ]);
-    expect(diffOf("edit", { path: "x", edits: [{ oldText: "a", newText: "b" }] })).toMatchObject({
-      added: 1,
-      removed: 1,
-    });
-    expect(diffOf("Write", { file_path: "x", content: "line 1\nline 2\n" })).toMatchObject({
-      added: 2,
-      removed: 0,
-    });
-    expect(diffOf("Read", { file_path: "x" })).toBeUndefined();
-  });
-
-  it("bounds a long one and counts what it left out", () => {
-    const content = Array.from({ length: 100 }, (_, index) => `line ${index}`).join("\n");
-    const diff = diffOf("Write", { file_path: "x", content });
-    expect(diff?.lines).toHaveLength(80);
-    expect(diff?.more).toBe(20);
-    expect(diff?.added).toBe(100);
   });
 });
 

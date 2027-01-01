@@ -312,6 +312,8 @@ type Pending = {
   sink: GitSink | undefined;
   /** Whether the starter was told to start it: before that, no git ran. */
   sent: boolean;
+  /** Starts the clock of `limitMs` as it is told to, so a wait for the starter is never git's (#2707). */
+  limitFromGo: () => void;
   /** Starts it from this process instead, nothing being able to hold it back. */
   here: () => void;
   /** Set when this run's own time limit is what found the starter stuck. */
@@ -393,6 +395,16 @@ class GitStarter {
         cmd,
         ...deadline,
         sent: false,
+        limitFromGo: () => {
+          // This thread may have been held past the limit: an answer already sent is heard first.
+          if (options.limitMs)
+            clocks.push(
+              setTimeout(
+                () => setImmediate(() => this.stuck(child, id, true)),
+                options.limitMs + STARTER_GRACE_MS,
+              ),
+            );
+        },
         here: () => {
           const failed = { cmd, stdout: "", stderr: "" };
           if (signal?.aborted) {
@@ -432,14 +444,6 @@ class GitStarter {
       });
       signal?.addEventListener("abort", onAbort, { once: true });
       if (options.timeoutMs) answerBy(options.timeoutMs + STARTER_GRACE_MS, true);
-      // This thread may have been held past the limit: an answer already sent is heard first.
-      if (options.limitMs)
-        clocks.push(
-          setTimeout(
-            () => setImmediate(() => this.stuck(child, id, true)),
-            options.limitMs + STARTER_GRACE_MS,
-          ),
-        );
     });
   }
 
@@ -480,6 +484,7 @@ class GitStarter {
         }
       }
       run.sent = true;
+      run.limitFromGo();
       child.process.postMessage({ type: "go", id: message.id } satisfies GitParentMessage);
       return;
     }

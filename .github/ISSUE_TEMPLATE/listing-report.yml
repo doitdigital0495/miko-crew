@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         This reports a panel or runbook listed for others. An automated review reads its files again with your report, and a harmful one is withdrawn. A maintainer looks at a picture you report, and can take it down alone.
-        For a problem in Infinitary itself, use the problem form. For a security problem, write privately to help@getinfinitary.com.
+        For a problem in Miko Crew itself, use the problem form. For a security problem, write privately at https://github.com/doitdigital0495/miko-crew/security/advisories/new.
   - type: input
     id: listing
     attributes:

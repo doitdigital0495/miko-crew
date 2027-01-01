@@ -11,7 +11,8 @@ import { CardService } from "../../src/core/orchestrator/cardService";
 import type { CardServiceHost } from "../../src/core/orchestrator/cardStackTypes";
 import { CardStore } from "../../src/core/storage/cardStore";
 import type { AppDatabase } from "../../src/core/storage/db";
-import { TaskService, type TaskServiceOptions } from "../../src/core/tasks/taskService";
+import { TaskService } from "../../src/core/tasks/taskService";
+import type { TaskServiceOptions } from "../../src/core/tasks/taskServiceOptions";
 import { freshDatabase } from "./database";
 
 const madeIn = new WeakMap<object, WeakRef<CardService>[]>();

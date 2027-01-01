@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { CardAction } from "./cards.ts";
+import { hookSelector } from "./codeNames.ts";
 import { type Said, said, saidSchema, wordSaid, wordSentence } from "./i18n/said.ts";
 import { taskShortTitle } from "./taskTitle.ts";
 
@@ -20,7 +21,7 @@ export const ALLOW_MENU = "allow-menu";
  * both, since its rows and its line above the footer say the same; an older
  * window and the phone apps, which draw the separate buttons, still show them.
  */
-export const ALLOW_LINE = "data-inf-allow-line";
+export const ALLOW_LINE = "data-miko-allow-line";
 
 /**
  * With its whole list of yeses hidden, a card for one secret has nothing left
@@ -31,8 +32,8 @@ export const ALLOW_LINE = "data-inf-allow-line";
 export const ALLOW_LIST_SPACE =
   ".secret-request details + dl.miko-asks-buttons[aria-label] + p { margin-top:var(--space-4); }";
 
-/** The rule a window that draws the menu adds to the body. */
-export const ALLOW_LINES_HIDDEN = `dl.miko-asks-buttons[class], [${ALLOW_LINE}] { display:none !important; } ${ALLOW_LIST_SPACE}`;
+/** The rule a window that draws the menu adds to the body, which an older home may have written in its own spelling. */
+export const ALLOW_LINES_HIDDEN = `dl.miko-asks-buttons[class], ${hookSelector("allow-line")} { display:none !important; } ${ALLOW_LIST_SPACE}`;
 
 /** Every kind of yes, narrowest first, which is the menu's order. */
 export const ALLOW_KINDS = [

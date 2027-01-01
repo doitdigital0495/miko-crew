@@ -126,4 +126,17 @@ describe("the branch of a batch under a project's own name", () => {
     expect(branches()).not.toContain(second);
     expect(saved()).toBeUndefined();
   });
+
+  // Intent: INA-807, 1 January 2027: with leftover looks held, a name whose branch the app
+  // deleted itself stayed in the record for good.
+  it("leaves the record with its branch when the app deletes it itself", async () => {
+    const at = host();
+    const app = await home(at, { now: AT });
+    app.repos.recordBatchNames(REPO, { inUse: "acme/batch-" });
+    await app.start(change(at, PARSER));
+    const branch = app.record().open?.branch as string;
+    expect(app.record().ownBranches).toEqual([expect.objectContaining({ branch })]);
+    await app.withdraw(PARSER.taskId);
+    expect(app.record().ownBranches).toBeUndefined();
+  });
 });

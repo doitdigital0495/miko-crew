@@ -15,6 +15,13 @@ import {
   moreBy,
   searchListed,
 } from "../../src/core/plugins/listingSearch";
+import { freshHome } from "./freshHome";
+
+/** A new home that says it has a public list (`src/shared/sharedList.ts`). */
+export const homeWithList = () => ({
+  ...freshHome(),
+  "miko:devices:this-mac": { role: "home" as const, left: null, sharedList: true as const },
+});
 
 /** The public list as a home holds it, with what it knows of this person's copies. */
 export type SharedList = {

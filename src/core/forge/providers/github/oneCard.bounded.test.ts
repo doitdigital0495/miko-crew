@@ -248,7 +248,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   };
 
   async function worldOf(crew: (typeof MODES)[number]) {
-    const world = await oneCard();
+    const world = await oneCard(true, undefined, true);
     const row = world.integrations.view().integrations[0];
     // Actions that start off are turned on: this check is about who is asked, not what is off.
     world.integrations.configure(row?.id ?? "", {
@@ -265,7 +265,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   it("names the tool's call exactly where the tool makes it at once, explains a path no host takes, asks for the rest, and never sends", async () => {
     let cases = 0;
     let made = 0;
-    const off = await (await oneCard()).integrations
+    const off = await (await oneCard(true, undefined, true)).integrations
       .forTask("task-1")
       .call("GitHub", "write", CALLS["a removal"], undefined, REASON);
     expect(off.text).toContain("GitHub's action delete_comment is off.");

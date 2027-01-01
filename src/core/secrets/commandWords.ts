@@ -245,10 +245,14 @@ export const SECRETS_COPY_WORDS = {
     "Only the search path, home folder, user name, language, time zone, temporary folder, terminal and the app's git folder reach the run, with Windows' own folders on a Windows PC; your shell's other variables never do.",
   // i18n-exempt: served to the asking agent, which reads English
   firstInPlace:
+    "If the captain presses Allow for this task on its card, this run and later runs of this program with these secrets start where they are, beside their files.",
+  /** The same while a yes may cover more (`ProtectedSecretsOptions.widerApprovals`). */
+  // i18n-exempt: served to the asking agent, which reads English
+  firstInPlaceWider:
     "If the captain presses Allow for this task or Allow for this project on its card, this run and the later runs that yes covers, of any program, start where they are, beside their files.",
 } as const;
 
-export function checkWords(check: UseCheck): string {
+export function checkWords(check: UseCheck, wider = false): string {
   if ("problem" in check) return SECRETS_CHECK_WORDS.problem[check.problem];
   const words =
     check.allowedBy === "setting"
@@ -262,7 +266,9 @@ export function checkWords(check: UseCheck): string {
   return [
     words,
     ...(check.copies ?? []).map((slot) => SECRETS_COPY_WORDS.slot[slot]),
-    ...(check.firstInPlace ? [SECRETS_COPY_WORDS.firstInPlace] : []),
+    ...(check.firstInPlace
+      ? [SECRETS_COPY_WORDS[wider ? "firstInPlaceWider" : "firstInPlace"]]
+      : []),
     ...(check.privateCopy ? [SECRETS_FILES_WORDS.check] : []),
     SECRETS_COPY_WORDS.environment,
   ].join(" ");

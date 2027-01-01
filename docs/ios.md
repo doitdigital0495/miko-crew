@@ -10,7 +10,13 @@ The visual rules live in the design skill's `components/devices/PhoneView.prompt
 
 ## Joining and trust
 
-Settings → Devices → **A phone** on the Mac opens a panel in two steps, one locally generated QR code at a time: **Get the app**, a code the phone's camera opens the App Store listing with (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), beside one for Google Play once Miko Crew is listed there (`GOOGLE_PLAY_PAGE`), then **Join**, the same one-use computer link's code, Copy link and Stop it.
+Settings → Devices → **A phone** on the Mac opens a panel in two steps,
+one locally generated QR code at a time:
+**Get the app**,
+a code the phone's camera opens the App Store listing with (`APP_STORE_PAGE` in `src/shared/sitePages.ts`),
+then **Join**,
+the same one-use computer link's code,
+Copy link and Stop it.
 Get the app names the phone each code is for and says that a phone already holding Miko Crew goes on with **I have the app**, since a phone app reads a store's code as a damaged link; an Android phone, while Google Play does not list the app (`GOOGLE_PLAY_PAGE`), goes straight on to Join.
 The panel opens at Get the app, or at Join when the computer's list already holds a phone, whether from + A phone or the first mate's Connect your phone card; Join makes the link, so its ten minutes start there, and going back stops it.
 Every build of the Mac app offers **A phone**, installed and development alike (`docs/devices.md`, "Settings -> Devices").
@@ -2837,7 +2843,8 @@ projects and runbooks (`tests/helpers/phoneSettings.ts`).
 
 ## Community
 
-Community is the last row under First mate, with a switch at the top: Find, Added and Mine, as on the computer (`docs/personal-panels.md`, "In Community").
+Without `shared-list` in the computer's welcome, as in Miko Crew (`docs/fork-brand.md`), Community shows Added and the project's links alone.
+With it, Community is the last row under First mate, with a switch at the top: Find, Added and Mine, as on the computer (`docs/personal-panels.md`, "In Community").
 Its rows and words come from the same script as the pages above (`phoneCommunityPage.ts`), which reads them from the words the desktop tabs share (`communityWords.ts`).
 `PhoneCommunity` (the kit) holds what each side last read, the words searched for and what each press answered; the view only draws the page and passes presses on.
 

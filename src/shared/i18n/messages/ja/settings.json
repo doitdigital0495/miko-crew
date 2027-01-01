@@ -3445,7 +3445,6 @@
   "settingsVideoGenerationSaveFailed": "動画生成のリストを保存できませんでした。もう一度お試しください。",
   "settingsWebLoginAdd": "ログインを追加",
   "settingsWebLoginCancel": "キャンセル",
-  "settingsWebLoginFailed": "{place} は現在そのログインを保管できませんでした。",
   "settingsWebLoginHeading": "Web サイトのログイン",
   "settingsWebLoginHint": "Secrets に保管され、タスクのブラウザがサイト自身のサインインフォームに入力します。どのクルーも読めません。",
   "settingsWebLoginKeep": "ログインを保管",

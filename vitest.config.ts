@@ -90,7 +90,6 @@ const isolatedUnit = [
   "src/core/homeMove/outsideWordsSetAside.test.ts",
   "src/core/homeMove/setAsidePanels.bounded.test.ts",
   "src/core/homeMove/setAsideRecords.bounded.test.ts",
-  "src/core/integrations/leftCopies.bounded.test.ts",
   "src/core/integrations/outsideDataPieces.bounded.test.ts",
   "src/core/integrations/savedOutsideFiles.bounded.test.ts",
   "src/core/personal/panelLeftovers.bounded.test.ts",
@@ -488,6 +487,11 @@ const isolatedUnit = [
   "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
   "src/core/orchestrator/firstmateOwnTurns.bounded.test.ts",
   "src/core/orchestrator/firstmateRefusedModel.test.ts",
+  "src/core/storage/placeQuestionsMigration.test.ts",
+  "src/core/integrations/keptOutsideThere.bounded.test.ts",
+  "src/core/integrations/programStore.bounded.test.ts",
+  "src/core/integrations/homeSavedOutsideData.test.ts",
+  "src/core/integrations/programStore.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

@@ -25,7 +25,7 @@ import type { SaidPart } from "../../shared/i18n/said";
 import type { AnswerReading, InsideLoopback } from "../browser/pageAnswers";
 import { environmentGitRoute } from "../hostEnv";
 import { KeyedTurns } from "../keyedTurns";
-import type { TaskLoad } from "../placed/loadLine";
+import type { TaskLoad } from "../placed/taskLoad";
 import { hostPlatform } from "../platform";
 import type { LeftoverSweep } from "../tasks/leftoverPrograms";
 import {

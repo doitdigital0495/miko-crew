@@ -53,9 +53,10 @@ export type PhoneCommunitySide = "find" | "added" | "mine";
 /**
  * What stands between the phone and one side: `ready`, nothing; `away`, its
  * computer is out of reach; `older`, that computer's Miko Crew cannot
- * answer it; `sample`, there is no computer.
+ * answer it; `none`, it has no public list, so Find and Mine stay away;
+ * `sample`, there is no computer.
  */
-export type PhoneCommunityReach = "ready" | "away" | "older" | "sample";
+export type PhoneCommunityReach = "ready" | "away" | "older" | "none" | "sample";
 
 /** `state` stands in the place of a button, and `error` says what is wrong or why its last press came to nothing. */
 export type PhoneCommunityRow = PhoneCommunityStands & {
@@ -103,7 +104,11 @@ export type PhoneCommunity = {
 export type PhoneCommunityInput = {
   side: PhoneCommunitySide;
   /** Find's reach, that of Added and Mine, and that of an item's page, each of which a computer learned to answer on its own. */
-  reach: { find: PhoneCommunityReach; own: PhoneCommunityReach; items: PhoneCommunityReach };
+  reach: {
+    find: PhoneCommunityReach;
+    own: PhoneCommunityReach;
+    items: Exclude<PhoneCommunityReach, "none">;
+  };
   /** Whether the side shown waits for its answer. */
   asking: boolean;
   /** Whether the computer refused a side's last read. */
@@ -134,6 +139,8 @@ export function communityPage(input: PhoneCommunityInput): PhoneCommunity {
     rows: communityLinks(input.starred),
   };
   if (input.reach.find === "sample") return { summary: links.label, sections: [], links };
+  if (input.reach.find === "none")
+    return { summary: m.settingsAddedPanels(), ...addedSide(input), links };
   const drawn =
     side === "find" ? findSide(input) : side === "added" ? addedSide(input) : mineSide(input);
   const sides = {
@@ -301,7 +308,7 @@ function addedSide(input: PhoneCommunityInput): Side {
       ...(policyBlocked ? { state: m.settingsPolicyBlocked() } : {}),
       ...(wrong ? { error: wrong } : {}),
       // Only an item added by its listing has a page.
-      ...(added.commit === undefined
+      ...(added.commit === undefined || input.reach.find === "none"
         ? {}
         : { open: { id: added.id, kind: item, name: title, author: added.author } }),
       ...pressError(said[id]),

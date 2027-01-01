@@ -114,7 +114,8 @@ export class SessionHostOutside {
    * holds them and nothing of them stays in memory, and opened again from
    * them as the home opened it. The Antigravity program's own store goes
    * whole when the home or the conversation's text says it holds some; that
-   * conversation is left for its home to open anew.
+   * conversation is left for its home to open anew. With the switch off, the
+   * conversation's own record and files alone.
    */
   private async replaceWords(held: Held, asked: Asked): Promise<Answer> {
     const folders = this.options.tasks.folders(held.task);
@@ -127,10 +128,14 @@ export class SessionHostOutside {
       claude ? await ClaudeFiles.list(claude) : undefined,
     );
     // No conversation holds these: a command or this app wrote each, beside it.
-    const outputs = new Set([
-      ...(await savedOutputs(folders.root)),
-      ...(await keptOutputs(keptTaskFolders(this.options.tasks.kept.dir).get(held.task))),
-    ]);
+    const outputs = new Set(
+      WIDER_OUTSIDE_DELETION
+        ? [
+            ...(await savedOutputs(folders.root)),
+            ...(await keptOutputs(keptTaskFolders(this.options.tasks.kept.dir).get(held.task))),
+          ]
+        : [],
+    );
     const cleared = this.unfinished.get(held.task) ?? new ClearedFiles();
     this.unfinished.set(held.task, cleared);
     const {
@@ -142,9 +147,9 @@ export class SessionHostOutside {
       asked,
       undefined,
     );
-    await removeNamedFiles(this.handedOverTo(held), named, asked.files);
+    if (WIDER_OUTSIDE_DELETION) await removeNamedFiles(this.handedOverTo(held), named, asked.files);
     const { store, due } =
-      asked.store === undefined
+      !WIDER_OUTSIDE_DELETION || asked.store === undefined
         ? { due: found }
         : await storeDue(folders.sessions, found, asked.store, outputs);
     // i18n-exempt: a line in this computer's own log, read in English like its others
@@ -231,6 +236,7 @@ export class SessionHostOutside {
     held: Held,
     rule: ScrubRule,
   ): Promise<{ replaced: number; finished: boolean }> {
+    if (!WIDER_OUTSIDE_DELETION) return { replaced: 0, finished: true };
     const scrub = (value: unknown, at: number) => scrubValue(value, rule, at);
     const events = await this.host.outbox.replaceDue(held, scrub);
     const jobs = this.options.tasks.replaceInJobs(held.task, scrub);

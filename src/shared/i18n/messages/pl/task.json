@@ -375,7 +375,6 @@
   "taskTagsRemovedByYou": "Etykiety zdjęte przez ciebie z tego zadania: {tags}.",
   "taskTagsTagRemoved": "Etykietę {tag} usunięto z tego projektu, więc to zadanie już jej nie ma.",
   "taskTempKept": "zachowano pliki tymczasowe: {reason}",
-  "taskTempMovedRemoved": "usunięto pliki tymczasowe pozostałe sprzed przeniesienia, {size}",
   "taskTempOtherAccounts": "pliki w środku należą do innych kont, jak to bywa w magazynie kontenerów, i nie udało się ich odzyskać",
   "taskTimeDaysHours": "{days} d {hours} godz.",
   "taskTimeHoursMinutes": "{hours} godz. {minutes} min",

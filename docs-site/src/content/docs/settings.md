@@ -37,7 +37,7 @@ Words such as inbox, theme or spending find the setting even where its name lack
 | **Integrations** | Your GitHub, GitLab and Bitbucket sign-ins, services you connect such as Google, and what each may do without asking you | [Integrations](/integrations/) |
 | **Secrets** | Values your crew uses but never sees, and the sites you signed in to in a task's browser | [Secrets](/secrets/) |
 | **Devices** | Your other computers and phones, and how they find the computer where your first mate lives | [Your other computers](/your-other-computers/), [iPhone and iPad](/iphone-and-ipad/) |
-| **Community** | Runbooks and panels people share, and the project on GitHub | [Below](#community) |
+| **Community** | Runbooks and panels you added, and the project on GitHub | [Below](#community) |
 
 On a computer that controls your first mate from elsewhere, Appearance, Keyboard and Panels belong to that computer, and the other sections to the computer where your first mate lives.
 See [Your other computers](/your-other-computers/).
@@ -47,6 +47,7 @@ See [Your other computers](/your-other-computers/).
 - **Start at login** starts your first mate when you sign in to the computer where it lives.
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
+  It covers only your computers: phones and tablets follow their own notification settings.
   Miko Crew's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
 - **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
   Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
@@ -177,27 +178,9 @@ See [Runbooks](/runbooks/).
 
 ## Community
 
-Community has four tabs, and opens on the one you used last until you close the window.
+Community has two tabs, and opens on the one you used last until you close the window.
 
-- **Find** lists the runbooks and panels people share.
-  It opens on the newest of each, and **Show all** opens the whole list of runbooks or of panels.
-  Type in **Find a runbook or panel** to search both lists, best match first.
-  **Order** puts the newest, the most added or the most recently updated first.
-  Each one, here, on its page and in **Mine**, says how many times it was added, or that it was fewer than 10.
-  Each panel is shown as a picture of itself, which Miko Crew draws from made-up data when it is shared.
-  Press one to open its page, which says what is in it, read from its own files: when a runbook is used and by whom, its skills and every file, or what a panel reads, uses and changes.
-  The page also has its versions, license and repository, **Report**, and more by the same person; its back button or Esc returns you to where you were in the list.
-  **Add** opens the same card as asking your first mate, and nothing is added until you press **Add it** there.
-- **Added** lists every runbook and panel you added from elsewhere, with **Remove**, and **Update** when a newer version is listed.
-  What the new version brings, in its author's words, stands beside **Update** and on the item's page.
-- **Mine** lists every runbook and panel you made, and whether each is shared.
-  A shared one says which copy changed since you last shared it: yours, the one on GitHub, or both.
-  **What changed** tells it in the words of your crew's reports and of the changes on GitHub, and **Keep to myself** leaves a change of yours out of later versions.
-  **Share**, **Share new version** and **Take back** each start a crewmate, and nothing is public or taken back before you press the button on its card.
-  When a crewmate finishes a change to one you shared, the card that tells you about it also has **Share new version**; its **Got it** works as before.
-  A new version starts from the copy on GitHub as it is now and adds what changed in yours, so it undoes nobody's change there; its card says in words what changed, what it keeps from GitHub and what it leaves out.
-  **Bring it in** adds what changed on GitHub to your own copy, and **Bring together** does it when both copies changed.
-  A crewmate's card says in words what those changes do and whether they read or change more than before, and your copy stays as it is until you choose there to bring them in, or to bring them in and share the result as a new version.
+- **Added** lists every runbook and panel you added from elsewhere, with **Remove**.
 - **GitHub** has the project's page on GitHub.
   Its button opens the page in your browser.
 

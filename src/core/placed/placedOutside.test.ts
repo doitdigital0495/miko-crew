@@ -1446,6 +1446,7 @@ describe("Google content on a computer that runs work", () => {
   // INF-17915: "Google or X content past its days, or deleted by the person,
   // also goes from the long command output ... saved in live places".
   it("goes from the output a long command there saved, on the captain's delete, with the rest of that output kept", async () => {
+    wider.on = true;
     const { google, at, home, outsideData } = await withGoogle();
     const id = google.deliver(LENA);
     await runThere(
@@ -1467,6 +1468,7 @@ describe("Google content on a computer that runs work", () => {
   // keeps Google or X content ... and one check fails when such content is left
   // in a live place the list does not name". Both computers are searched whole.
   it("is saved there and here only in places on the one list, and in none of them after the captain's delete", async () => {
+    wider.on = true;
     const { google, at, home, outsideData } = await withGoogle();
     const words = ["zqthere", "zqattached"];
     const id = google.deliver({

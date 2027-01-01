@@ -83,7 +83,7 @@ const EXCEPTIONS: readonly Exception[] = [
   [".github/workflows/intake-thank-yous.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
 ];
 const allowed = new Set(EXCEPTIONS.map(([path, address]) => `${path}:${address}`));
-const scope = /^(?:src\/|scripts\/|infra\/|packaging\/|android\/|ios\/|\.github\/(?:workflows|actions)\/|\.infinitary\/|electron(?:-builder|\.vite)|package\.json$)/;
+const scope = /^(?:src\/|scripts\/|infra\/|packaging\/|android\/|ios\/|\.github\/(?:workflows|actions|ISSUE_TEMPLATE)\/|\.infinitary\/|electron(?:-builder|\.vite)|package\.json$)/;
 const executable = /\.(?:[cm]?[jt]sx?|ya?ml|json|sh|ps1|py|rb|kt|kts|swift|xml|txt|nsi|nsh|go|toml|gradle|html|desktop|plist|conf)$/;
 const nonProduct = /(?:^|\/)(?:[Tt]ests?|androidTest|testFixtures|fixtures|vendor|contract-revisions)\/|\.(?:test|spec)\./;
 

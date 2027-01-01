@@ -5,8 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, button, gone, held, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { foundIn, type SharedList } from "./sharedList";
+import { foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -83,7 +82,7 @@ const scrollerOf = (inside: HTMLElement): HTMLElement => {
 const focused = () => active().closest<HTMLElement>("[data-shared-item]")?.dataset.sharedItem;
 
 test("Community lists what people share, in every state the list can be in", async () => {
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   let reading = held<SharedList>();
   bridge.answer("miko:settings:listings:find", async (ask) => foundIn(await reading.promise, ask));
   await openSize();

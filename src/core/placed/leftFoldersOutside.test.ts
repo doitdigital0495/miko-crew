@@ -30,7 +30,19 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { READ_HOUR_MS } from "../integrations";
 import { crewmateSessionsDir, crewmateTempDir } from "../paths";
 
-/** INF-20701: Delete and expiry leave moved-away folders alone until removal. */
+// The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).
+const wider = vi.hoisted(() => ({ on: false }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+
+/**
+ * Delete and expiry reach the folders a task left behind, as they did before
+ * INF-20701, which leaves them to their own removal: the fork keeps its
+ * deletion as it was (`widerOutsideDeletion.ts`).
+ */
 
 // Integration budget (docs/test-cohorts.md, "Budgets"): one or two moves over a real connection.
 vi.setConfig({ testTimeout: 20_000 });
@@ -46,6 +58,7 @@ placedWorldHooks({
   now: () => Date.now() + ahead,
   reset: () => {
     ahead = 0;
+    wider.on = false;
   },
 });
 
@@ -169,7 +182,7 @@ it.each([
   ["once it is past its days", pastItsDays],
   ["on the captain's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
 ] as const)(
-  "leaves a saved attachment in the folder a task left on the first mate's computer when it moved, %s",
+  "removes a saved attachment from the folder a task left on the first mate's computer when it moved, %s",
   async (_when, due) => {
     const world = await answeredLena("here");
     const { at, home, handoverHere } = world;
@@ -183,9 +196,7 @@ it.each([
 
     await due(world);
 
-    expect(readdirSync(handoverHere).sort()).toEqual(
-      ["00112233445566aa-brief.pdf", invoice].sort(),
-    );
+    expect(readdirSync(handoverHere)).toEqual(["00112233445566aa-brief.pdf"]);
   },
 );
 
@@ -204,7 +215,7 @@ it.each(["in reach", "out of reach"] as const)(
     await expect.poll(() => home.tasks.get(TASK)?.shape?.home_copy?.sha).toBeDefined();
     if (reach === "in reach") await outsideData.deleteNow();
     else await pastItsDays(world);
-    expect(existsSync(join(handoverHere, invoice))).toBe(true);
+    expect(existsSync(join(handoverHere, invoice))).toBe(false);
     expect(existsSync(join(handoverThere, invoice))).toBe(false);
 
     if (reach === "out of reach") await movedHomeWhileAway(world);
@@ -226,7 +237,7 @@ it.each([
   ["once it is past its days", pastItsDays],
   ["on the captain's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
 ] as const)(
-  "stays in the copy a task left on a computer out of reach, once that computer is back, %s",
+  "goes from the copy a task left on a computer out of reach, once that computer is back, %s",
   async (_when, due) => {
     const world = await answeredLena("there");
     const { there, handoverThere } = world;
@@ -237,29 +248,30 @@ it.each([
 
     await due(world);
 
-    expect(filesHolding(there, LENA.subject)).not.toEqual([]);
-    expect(filesHolding(there, NOTE)).toEqual([]);
+    expect(filesHolding(there, LENA.subject)).toEqual([]);
+    expect(filesHolding(there, NOTE)).not.toEqual([]);
     expect(filesHolding(there, ANSWERED)).not.toEqual([]);
-    expect(readdirSync(handoverThere)).toHaveLength(1);
+    expect(readdirSync(handoverThere)).toEqual([]);
   },
 );
 
-it("only counts the live record when the computer with an old copy is out of reach", async () => {
+it("says a delete follows on the computer out of reach a task left its copy on, and deletes there once it is back", async () => {
   const world = await answeredLena("there");
   const { outsideData, here, there, handoverThere } = world;
   await movedHomeWhileAway(world);
 
   expect(await outsideData.deleteNow()).toEqual({
-    conversations: 1,
+    conversations: 0,
     waiting: 0,
+    elsewhere: [{ computer: "Mac mini", conversations: 1, until: "reach" }],
   });
   expect(filesHolding(here, LENA.subject)).toEqual([]);
 
   await computerIsBack(world);
   await outsideData.sweep();
-  expect(filesHolding(there, LENA.subject)).not.toEqual([]);
-  expect(filesHolding(there, NOTE)).toEqual([]);
-  expect(readdirSync(handoverThere)).toHaveLength(1);
+  expect(filesHolding(there, LENA.subject)).toEqual([]);
+  expect(filesHolding(there, NOTE)).not.toEqual([]);
+  expect(readdirSync(handoverThere)).toEqual([]);
 });
 
 it("brings the record of a copy left there home without the words deleted meanwhile, and with what was written there since", async () => {
@@ -284,6 +296,7 @@ it("brings the record of a copy left there home without the words deleted meanwh
 });
 
 it("scrubs a last line cut short before returning a disconnected worker's record", async () => {
+  wider.on = true;
   const world = await answeredLena("there");
   const { home, outsideData, here, there } = world;
   await movedHomeWhileAway(world);

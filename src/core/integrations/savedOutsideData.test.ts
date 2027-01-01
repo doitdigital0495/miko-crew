@@ -21,7 +21,7 @@ import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { frameServedInput } from "@shared/servedFrame";
 import { X_CONTENT, X_DATA_FENCE } from "@shared/x";
 import { Type } from "typebox";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { outsidePlaces } from "../../../tests/helpers/outsidePlaces";
 import {
   CALL_REASON,
@@ -49,7 +49,11 @@ import { FIRSTMATE_READER, SavedOutsideData } from ".";
 import { GMAIL_MESSAGE_EVENT } from "./providers/google/gmail";
 
 // The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).
-const wider = vi.hoisted(() => ({ on: false }));
+const wider = vi.hoisted(() => {
+  // The worker's setup already loaded the scrubber with the real switch, which this file's stand-in must reach.
+  vi.resetModules();
+  return { on: false };
+});
 vi.mock("../storage/widerOutsideDeletion", () => ({
   get WIDER_OUTSIDE_DELETION() {
     return wider.on;
@@ -255,6 +259,7 @@ describe("words from outside in saved conversations", () => {
   // INF-19921: a takeover's ledger may list no file at all, so the answer that saved one is all that
   // says it is there: "a pass that replaces that answer can remove the file it names".
   it("wait with a saved attachment no ledger lists until both can go", async () => {
+    wider.on = true;
     const w = await world();
     const folder = join(crewmateTempDir(w.paths, "task-1"), HANDOVER_IN_DIR_NAME);
     const attachment = join(folder, "0123456789abcdef-invoice-2214.pdf");
@@ -297,6 +302,7 @@ describe("words from outside in saved conversations", () => {
   ])(
     "leave an attachment saved again its newer days, where only $says tells of them",
     async ({ listed }) => {
+      wider.on = true;
       const w = await world();
       const bytes = randomBytes(4_096);
       const answers = async () => {
@@ -1291,6 +1297,25 @@ describe("words from outside in saved conversations", () => {
       });
       return join(w.paths.keptFilesDir, "INV-2", "temp", output);
     }
+
+    beforeEach(() => {
+      wider.on = true;
+    });
+
+    // Intent: INA-804, 1 January 2027: while the wider deletion is held, every file the previous
+    // version left alone stays as it is.
+    it.each(PLACES)("stay in %s while the wider deletion is off", async (place) => {
+      wider.on = false;
+      const w = await world();
+      const file = await saveOutput(w, place);
+      const saved = readFileSync(file, "utf8");
+      expect(saved).toContain("Payment is due by Nov 4");
+      w.clock.now += 31 * DAY;
+      await w.saved.sweep();
+      expect(readFileSync(file, "utf8")).toBe(saved);
+      await w.saved.deleteNow();
+      expect(readFileSync(file, "utf8")).toBe(saved);
+    });
 
     it.each(PLACES)(
       "go 30 days after they were read from %s, and nothing around them",

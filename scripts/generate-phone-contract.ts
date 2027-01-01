@@ -319,9 +319,11 @@ try {
   // The phone finds shared runbooks and panels, and adds one, only through a home that lists the first; it reads what the
   // person added and made, and changes either, only through one that lists the second; it asks for an item's page only a
   // home that lists the third, and for a panel's picture only one that lists the fourth.
+  // Find and Mine are there only while the home lists the fifth, which says it has a public list.
   const communityFindChange = "community-find", communityTabsChange = "community-tabs";
   const communityItemPagesChange = "community-item-pages", listedPicturesChange = "listed-pictures";
-  for (const change of [communityFindChange, communityTabsChange, communityItemPagesChange, listedPicturesChange])
+  const sharedListChange = "shared-list";
+  for (const change of [communityFindChange, communityTabsChange, communityItemPagesChange, listedPicturesChange, sharedListChange])
     if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   // The phone lists it, so its home sends the rules a repository's own files declare, with Apply (docs/project-files.md).
   const projectFileRulesChange = "project-file-rules";
@@ -504,7 +506,7 @@ public enum PhoneContract {
     public static let privacyPolicyPage = ${JSON.stringify(PRIVACY_POLICY_PAGE)}
     public static let downloadsPage = ${JSON.stringify(DOWNLOADS_PAGE)}
     public static let appStorePage = ${JSON.stringify(APP_STORE_PAGE)}
-    public static let googlePlayPage = ${JSON.stringify(GOOGLE_PLAY_PAGE)}
+    public static let googlePlayPage: String? = ${GOOGLE_PLAY_PAGE === null ? "nil" : JSON.stringify(GOOGLE_PLAY_PAGE)}
     public static let getAppPage = ${JSON.stringify(GET_APP_PAGE)}
     public static let messagesWhileReading = ${JSON.stringify(MESSAGES_WHILE_READING)}
     public static let homeUpdate = ${JSON.stringify(HOME_UPDATE)}
@@ -540,6 +542,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     public static let automationLabels = ${JSON.stringify(automationLabelsChange)}
     public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}
     public static let communityFind = ${JSON.stringify(communityFindChange)}
+    public static let sharedList = ${JSON.stringify(sharedListChange)}
     public static let communityTabs = ${JSON.stringify(communityTabsChange)}
     public static let communityItemPages = ${JSON.stringify(communityItemPagesChange)}
     public static let listedPictures = ${JSON.stringify(listedPicturesChange)}
@@ -825,9 +828,10 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
       phoneTailscale: PHONE_TAILSCALE_CHANGE, homeMoveReachPhone: homeMoveReachPhoneChange, homeAddedAddresses: homeAddedAddressesChange,
       pushRelay: PHONE_PUSH_RELAY,
       privacyPolicyPage: PRIVACY_POLICY_PAGE, downloadsPage: DOWNLOADS_PAGE, appStorePage: APP_STORE_PAGE,
-      googlePlayPage: GOOGLE_PLAY_PAGE, getAppPage: GET_APP_PAGE,
+      getAppPage: GET_APP_PAGE,
       messagesWhileReading: MESSAGES_WHILE_READING, homeUpdate: HOME_UPDATE, homeUpdateChecks: HOME_UPDATE_CHECKS,
     }).map(([name, value]) => ktConst(name, value)),
+    `    val googlePlayPage: String? = ${GOOGLE_PLAY_PAGE === null ? "null" : JSON.stringify(GOOGLE_PLAY_PAGE)}`,
     ktConst("homeUpdateFolded", HOME_UPDATE_FOLDED),
     ...Object.entries(browserFacts).map(([name, value]) => ktConst(name, value)),
     ktConst("homeUpdateSaveMinutes", UPDATE_SAVE_LIMIT_MS / 60_000),
@@ -837,7 +841,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
       callVoiceHeldPresses: callVoiceHeldPressesChange, callOutput: callOutputChange, callVoiceCardIds: callVoiceCardIdsChange, callVoiceSections: callVoiceSectionsChange, callBetweenParts: callBetweenPartsChange, cardsDelta: cardsDeltaChange, changedCards: CARDS_DELTA_CHANNEL, callTurns: callTurnsChange, callElsewhere: callElsewhereChange, callTurnsKept: CALL_TURNS_KEPT, callEndLimited: callEndLimitedChange, callLive, firstmateTurn, callAudioInRate: CALL_AUDIO_IN_RATE, callAudioOutRate: CALL_AUDIO_OUT_RATE,
       takeBackMessage: takeBackChange, ownThemesWorked: ownThemesChange, themeLooks: themeLooksChange, crewGrouping: crewGroupingChange, crewGroupingNone: crewGroupingNoneChange,
       automationSeveralTimes: automationSeveralTimesChange, automationLabels: automationLabelsChange, automationPreviewRule: automationPreviewRuleChange,
-      communityFind: communityFindChange, communityTabs: communityTabsChange,
+      sharedList: sharedListChange, communityFind: communityFindChange, communityTabs: communityTabsChange,
       communityItemPages: communityItemPagesChange, listedPictures: listedPicturesChange,
       projectFileRules: projectFileRulesChange, integrationUseOn: integrationUseOnChange, automationEventFact: automationEventFactChange,
       sentPictures: sentPicturesChange, sentFiles: sentFilesChange,

@@ -91,7 +91,7 @@ if [ ! -x "$curl" ]; then
   esac
 fi
 # infinitary-axi is the person's own command, not a task's
-# (docs/axi-commands.md, "Infinitary from your terminal"): any program of
+# (docs/axi-commands.md, "Miko Crew from your terminal"): any program of
 # this user runs it, from any shell, through the app's local door - the
 # folder the running app writes its loopback address, its certificate's pin
 # and its key into, under the data folder INFINITARY_DATA names or the
@@ -259,8 +259,11 @@ if [ "$load_operation" = receipt ]; then
     [ "$transport" = starting ] || finish_receipt
   }
   trap cancel_receipt TERM INT HUP
-  output=$(mktemp) || exit 1
+  # mktemp ignores the stop and the stop waits for the file's name, which a
+  # run's stop would otherwise lose with the file already made.
   transport=starting
+  output=$(trap '' TERM INT HUP; exec mktemp) || exit 1
+  [ -z "$canceled" ] || finish_receipt
   "$curl" -q --silent --show-error --noproxy '*' --max-time 120 \
     -H @"$key" --data-urlencode "tool=$tool" --data-urlencode "bin=$0" \
     --data-urlencode "cwd=$cwd" --data-urlencode "cap=$cap" \

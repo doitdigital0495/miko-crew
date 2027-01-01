@@ -1,6 +1,8 @@
 import { mkdirSync } from "node:fs";
 import { appendFile, readFile, rename, stat, truncate, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import type { LoadDemand } from "@shared/load";
+import type { PeakBasis } from "./loadRunCalls";
 
 /** The journal keeps its newest lines within this size; the oldest half drops. */
 export const JOURNAL_MAX_BYTES = 1024 * 1024;
@@ -104,3 +106,57 @@ async function sizeOf(file: string): Promise<number> {
     throw error;
   }
 }
+
+/** A journal line about the whole line, naming no run: it stopped, and why, or it saved again. */
+export type LineJournalEntry = { at: string; event: "stopped" | "resumed"; why: string };
+
+/** One journal line: what the line did, to which run, and what it compared against. */
+export type LoadJournalEntry = {
+  at: string;
+  event: "wait" | "admit" | "blocked" | "exited" | "lapse" | "release" | "refuse" | "unread";
+  taskId: string;
+  hold?: string;
+  demand?: LoadDemand;
+  /** What the line had left to give when it compared, or null without a fresh normal reading. */
+  capacity?: LoadDemand | null;
+  /**
+   * installed: judged against installed memory with nothing running; override: a recorded
+   * override passed it; scheduler-off: the computer's System resource scheduler is off, so
+   * the line compared nothing and admitted it at its claim.
+   */
+  basis?: "capacity" | "installed" | "override" | "scheduler-off";
+  /** Blocked front's passing rule: window while smaller runs may pass (PASSING_WINDOW_MS), closed after it. */
+  passing?: "window" | "closed";
+  pressure?: string;
+  /** A run held because its task's disk read this many free bytes, under the floor. */
+  diskFreeBytes?: number;
+  running?: number;
+  ahead?: number;
+  /** The run's task priority when it is not normal (2): 0 urgent, 1 high, 3 low. */
+  priority?: number;
+  /** Its task's owed rebuild of an approved change ranked it before high (`LoadRun.rebuild`). */
+  rebuild?: true;
+  /** A passing admission: the hold first in line that it started ahead of. */
+  passed?: string;
+  residentBytes?: number;
+  /** The most a running hold's programs held together over the readings that measured it. */
+  peakBytes?: number;
+  /** The peak counts graphics and compressed memory (`LoadEndedRun.peakFootprint`). */
+  peakFootprint?: true;
+  /**
+   * What the table pass that set the peak rested on: proportional when every living program of
+   * the run had its figure read, estimate when some had none. Absent when no pass measured the
+   * run's tree. `estimatedReadings` counts the passes that measured the tree without
+   * proportional figures (one every 2 seconds, not programs); a pass with no tree measure is in
+   * neither figure and not in `readings`.
+   */
+  peakBasis?: PeakBasis;
+  estimatedReadings?: number;
+  /** The peak is committed memory (`LoadEndedRun.peakCommitted`). */
+  peakCommitted?: true;
+  /** How many readings measured the running hold; 0 when the run ended before the first. */
+  readings?: number;
+  /** The app restarted while the hold ran, so its readings, and a peak taken from them, count only since. */
+  countedSinceRestart?: true;
+  why?: string;
+};

@@ -724,7 +724,7 @@ function PhonePanel({
   );
 }
 
-/** Get the app's one code, whose page sends each phone to its own store (`GET_APP_PAGE`). */
+/** Get the app's one code, the App Store's for an iPhone or iPad (`GET_APP_PAGE`): the fork has no Google Play listing. */
 export function PhoneGetApp() {
   return (
     <>

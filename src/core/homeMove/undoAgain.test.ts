@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { HOME_ABANDON_ORDER, HOME_ARRIVE_ORDER, type HomeMoveOrderChannel } from "@shared/homeMove";
+import { HELP_ADDRESS } from "@shared/sitePages";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   destination,
@@ -216,7 +217,7 @@ describe("an undo on the computer a move was going to", () => {
       const said = () => progress.filter((each) => each.text.includes(damaged.file || "not yet"));
       await vi.waitFor(() => expect(said().length).toBeGreaterThanOrEqual(2), { timeout: 10_000 });
       expect(said().at(-1)?.text).toBe(
-        `Mac mini has not dropped the move yet, so your first mate stays stopped on this computer and asks again. The computer the move went to cannot read ${damaged.file}, which says how far the move went, so it cannot take back what the move changed by itself. Leave that file where it is, and write to help@getinfinitary.com for help.`,
+        `Mac mini has not dropped the move yet, so your first mate stays stopped on this computer and asks again. The computer the move went to cannot read ${damaged.file}, which says how far the move went, so it cannot take back what the move changed by itself. Leave that file where it is, and write to ${HELP_ADDRESS} for help.`,
       );
       expect(existsSync(held)).toBe(true);
       expect(readFileSync(damaged.file, "utf8")).toBe("");

@@ -71,7 +71,7 @@ import {
   settleRepair,
   withdrawFixAnswer,
 } from "./heldAnswers";
-import { LeftoverBranches, type removeLeftovers, withOwnBranch } from "./leftovers";
+import { endBatchBranch, LeftoverBranches, type removeLeftovers, withOwnBranch } from "./leftovers";
 import {
   awaitedJoins,
   carried,
@@ -1213,8 +1213,8 @@ export class Batches {
     if (sent && open.unconfirmed?.result) return record;
     if (pull.state === "closed") {
       // Closed where the project lives without a merge: the changes go back in line.
-      await forge.deleteBranch?.(open.branch).catch(() => {});
-      const saved = this.save(repo.id, reopened(record, this.options.now()));
+      const ended = await endBatchBranch(forge, repo.origin, open.branch);
+      const saved = this.save(repo.id, ended(reopened(record, this.options.now())));
       this.rebuilds.settleTold(saved, open.branch);
       return saved;
     }

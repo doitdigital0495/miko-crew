@@ -32,6 +32,14 @@ export const TASK_SEARCH_SOURCES = [
 export type TaskSearchSource = (typeof TASK_SEARCH_SOURCES)[number];
 
 /**
+ * The parts a crewmate's word search looks in while the person's words are the
+ * first mate's alone (`CREW_READS_CONVERSATION`): what the fleet wrote, never
+ * a message, a reply, an answer or a card. A source added later stays out
+ * until it is named here.
+ */
+export const CREW_SEARCH_SOURCES: readonly TaskSearchSource[] = ["title", "goal", "report"];
+
+/**
  * How much a part's score counts by where it sits: the plan's weights, as its
  * replay of the crews' searches used them (INF-8383).
  */

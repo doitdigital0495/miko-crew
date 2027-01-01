@@ -20,7 +20,7 @@ import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
 import type { MarkerMatch } from "../storage/taskMarkerStore";
 import type { TaskDelivery, TaskGate, TaskRecord, TaskStatus } from "../storage/taskRecords";
 import type { TaskMatch } from "../storage/taskSearch";
-import type { TaskSelection, TaskSelectionInput } from "../storage/taskSelection";
+import type { TaskMatchesInput, TaskSelection, TaskSelectionInput } from "../storage/taskSelection";
 import type { WindowUsage, WindowUsageInput } from "../storage/windowUsage";
 import { atOneMoment, inTurns, type TurnOptions } from "../turnParts";
 import type { TagReader } from "../workspace/tagReader";
@@ -155,7 +155,7 @@ export type TaskTimeRead = { events: readonly TaskEvent[] } & Partial<TaskReadAh
 export type TaskQueryReach = {
   select?: (input: TaskSelectionInput) => Promise<TaskSelection>;
   /** Where a later page of a kept text search's rows matched, read off the main thread. */
-  matches?: (input: { ids: string[]; text: string }) => Promise<Record<string, TaskMatch>>;
+  matches?: (input: TaskMatchesInput) => Promise<Record<string, TaskMatch>>;
   pendingResponses?: (taskId: string) => import("@shared/crewResponses").ResponseRequest[];
   timeline?: AgentTimelineReader;
   /** A project's folder on the computer where the first mate lives. */

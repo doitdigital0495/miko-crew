@@ -43,6 +43,7 @@
     ".github/workflows/verify.yml",
     ".github/workflows/windows-feasibility.yml",
     ".github/workflows/windows.yml",
+    ".github/workflows/worker-environments.yml",
     ".github/workflows/wsl.yml"
   ],
   "variables": {

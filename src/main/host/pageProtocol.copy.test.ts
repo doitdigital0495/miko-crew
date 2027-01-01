@@ -1,7 +1,7 @@
 import type { HostBrowserInput, HostPageEvents } from "@core/host";
 import { describe, expect, it, vi } from "vitest";
+import { AskGrants } from "./askGrants";
 import {
-  AskGrants,
   type PageClipboard,
   type ProtocolPage,
   protocolCommands,

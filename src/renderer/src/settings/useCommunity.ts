@@ -1,5 +1,6 @@
 import type { ThisMac } from "@shared/devices";
 import type { CopiesView } from "@shared/sharedCopies";
+import { sharedListShown } from "@shared/sharedList";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { followPolicyChanges } from "../app/followPolicy";
 import { useShellStore } from "../app/store";
@@ -25,9 +26,11 @@ const lacksTabs = (thisMac: ThisMac | null) =>
 export function useCommunity() {
   const thisMac = useShellStore((s) => s.thisMac);
   const computer = isView(thisMac) ? thisMac.name : null;
+  const offered = useShellStore((s) => sharedListShown(s.thisMac));
   const listsOlder = isView(thisMac) && thisMac.communityNeedsUpdateThere === true;
   const tabsOlder = lacksTabs(thisMac);
-  const find = useFound(listsOlder);
+  // With no public list there is nothing to ask, as on a first mate too old to answer.
+  const find = useFound(listsOlder || !offered);
   const { look, refresh } = find;
   const [mine, setMine] = useState(lastMine);
   const [mineFailed, setMineFailed] = useState(false);
@@ -35,6 +38,7 @@ export function useCommunity() {
 
   const askMine = useCallback(
     async (fresh: boolean): Promise<CopiesView | "older" | "failed"> => {
+      if (!sharedListShown(useShellStore.getState().thisMac)) return "older";
       // A reading that began before the window heard which home it shows ends after it.
       if (tabsOlder || lacksTabs(useShellStore.getState().thisMac)) return "older";
       const { listings } = window.mikocrew;
@@ -90,7 +94,7 @@ export function useCommunity() {
   useEffect(() => {
     // The kept answer draws Mine at once; the newer list may take as long as the network does.
     void readMine();
-    if (!listsOlder) void read.current();
+    if (!listsOlder && offered) void read.current();
     // What is blocked follows the policy, and a link that came back asks again.
     const stops = [
       followPolicyChanges(() => void look()),
@@ -100,7 +104,7 @@ export function useCommunity() {
       newestMine.current += 1;
       for (const stop of stops) stop();
     };
-  }, [listsOlder, look, readMine]);
+  }, [listsOlder, offered, look, readMine]);
 
   // A share task that starts or closes changes how its item stands, as does a panel the person makes.
   const liveTasks = useShellStore((s) => Object.keys(s.crewActivity).sort().join(" "));

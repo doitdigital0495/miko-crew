@@ -1,7 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  LOAD_ORDER,
   type LoadDemand,
   type LoadEndedRun,
   type LoadEnding,
@@ -10,7 +9,6 @@ import {
   type LoadSnapshot,
   type LoadStopped,
   type LoadSuggestion,
-  loadOrders,
   loadPriority,
   NORMAL_PRIORITY,
   runsNoCommand,
@@ -22,7 +20,6 @@ import {
 } from "@shared/resources";
 import { z } from "zod";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
-import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
 import { appGroupsOf, type GroupOwners, NEVER_A_TASKS_WHY, neverATasks } from "./groupOwners";
 import { addProgram, groupSize, type MemorySize } from "./heldMemory";
@@ -40,7 +37,12 @@ import {
 import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
 import { LoadFront, PASSING_WINDOW_MS } from "./loadFront";
 import { type LoadJobs, loadGroupExists, programExited, stopLoadGroup } from "./loadGroup";
-import { JOURNAL_FILE, LoadJournal } from "./loadJournal";
+import {
+  JOURNAL_FILE,
+  type LineJournalEntry,
+  LoadJournal,
+  type LoadJournalEntry,
+} from "./loadJournal";
 import { LoadKinds, passingWindowMs } from "./loadKinds";
 import {
   addReading,
@@ -64,13 +66,11 @@ import {
   type LoadReceipt,
   LoadRunCalls,
   PEAK_WAIT_MS,
-  type PeakBasis,
   type RunPeak,
   shownTheTasks,
 } from "./loadRunCalls";
 import { LoadSaves } from "./loadSaves";
 import { LoadStoreFailure, messageOf, refusalOf, STOP_WORDS, stopCauseOf } from "./loadStopped";
-import { SUGGESTIONS_FILE, SuggestionCache } from "./loadSuggestions";
 import { awaitsLinux, memoryUsedBytes } from "./memoryUsed";
 import { memoryAsDeclared } from "./overAsk";
 import { type ProcessReading, readProcesses, trackProportional } from "./processResources";
@@ -79,7 +79,7 @@ import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./reso
 import type { CpuWindow, ProcessWindow } from "./resourceSampler";
 import { heldGroups, RunStretches } from "./runStretches";
 import { RunTree, runMeasure } from "./runTree";
-import type { LoadClaim, LoadClaimAnswer, LoadLarge } from "./taskLoad";
+import type { LoadClaim, LoadClaimAnswer, LoadLarge, TaskLoad } from "./taskLoad";
 import { windowsJobs } from "./windowsProcesses";
 
 export { LARGE_MEMORY_PASSING_WINDOW_MS, PASSING_WINDOW_MS } from "./loadFront";
@@ -102,82 +102,6 @@ export const UNCOLLECTED_MS = 2 * 60_000;
  * to read (`peak`), which asks as soon as its program ends. In memory only.
  */
 export const ENDED_KEPT_MS = 2 * 60_000;
-
-/** A journal line about the whole line, naming no run: it stopped, and why, or it saved again. */
-export type LineJournalEntry = { at: string; event: "stopped" | "resumed"; why: string };
-
-/** One journal line: what the line did, to which run, and what it compared against. */
-export type LoadJournalEntry = {
-  at: string;
-  event: "wait" | "admit" | "blocked" | "exited" | "lapse" | "release" | "refuse" | "unread";
-  taskId: string;
-  hold?: string;
-  demand?: LoadDemand;
-  /** What the line had left to give when it compared, or null without a fresh normal reading. */
-  capacity?: LoadDemand | null;
-  /**
-   * installed: judged against installed memory with nothing running; override: a recorded
-   * override passed it; scheduler-off: the computer's System resource scheduler is off, so
-   * the line compared nothing and admitted it at its claim.
-   */
-  basis?: "capacity" | "installed" | "override" | "scheduler-off";
-  /** Blocked front's passing rule: window while smaller runs may pass (PASSING_WINDOW_MS), closed after it. */
-  passing?: "window" | "closed";
-  pressure?: string;
-  /** A run held because its task's disk read this many free bytes, under the floor. */
-  diskFreeBytes?: number;
-  running?: number;
-  ahead?: number;
-  /** The run's task priority when it is not normal (2): 0 urgent, 1 high, 3 low. */
-  priority?: number;
-  /** Its task's owed rebuild of an approved change ranked it before high (`LoadRun.rebuild`). */
-  rebuild?: true;
-  /** A passing admission: the hold first in line that it started ahead of. */
-  passed?: string;
-  residentBytes?: number;
-  /** The most a running hold's programs held together over the readings that measured it. */
-  peakBytes?: number;
-  /** The peak counts graphics and compressed memory (`LoadEndedRun.peakFootprint`). */
-  peakFootprint?: true;
-  /**
-   * What the table pass that set the peak rested on: proportional when every living program of
-   * the run had its figure read, estimate when some had none. Absent when no pass measured the
-   * run's tree. `estimatedReadings` counts the passes that measured the tree without
-   * proportional figures (one every 2 seconds, not programs); a pass with no tree measure is in
-   * neither figure and not in `readings`.
-   */
-  peakBasis?: PeakBasis;
-  estimatedReadings?: number;
-  /** The peak is committed memory (`LoadEndedRun.peakCommitted`). */
-  peakCommitted?: true;
-  /** How many readings measured the running hold; 0 when the run ended before the first. */
-  readings?: number;
-  /** The app restarted while the hold ran, so its readings, and a peak taken from them, count only since. */
-  countedSinceRestart?: true;
-  why?: string;
-};
-/** A task's own run as its shell finds it: its hold, state and group leader's process number. */
-export type LoadGroup = { id: string; state: "waiting" | "running"; pid: number };
-export type TaskLoad = {
-  receipt: (input: LoadReceipt, permitted?: () => boolean) => Promise<void>;
-  claim: (input: LoadClaim, hold?: ClaimHold) => Promise<LoadClaimAnswer>;
-  read: () => LoadSnapshot;
-  groups: () => LoadGroup[];
-  cancel: (hold: string) => Promise<LoadCancel>;
-  /** The peak of this task's run whose recorded caller is this live process. */
-  peak: (caller: number) => Promise<LoadPeak>;
-  /** Learned memory suggestion for a named run kind on this computer, capped to its max; undefined when fewer than 5 runs exist. */
-  suggest?: (kind: string) => (LoadSuggestion & { capped?: boolean }) | undefined;
-  /** Marks holds of this task in the given verified process groups as cancelled before a background-job stop signals them. */
-  markCancelledGroups?: (groups: readonly { id: number; started?: string }[]) => void;
-  /**
-   * Stops one of this task's own background jobs by its id
-   * (`JobManager.stopOwned`), on the computer whose shell runs it; none
-   * when the job is another task's or has ended. Absent where no job
-   * manager runs this task's shell.
-   */
-  stopJob?: (jobId: string) => Promise<JobStop | undefined>;
-};
 export { type LoadJobs, loadGroupExists } from "./loadGroup";
 export type { LoadClaim, LoadClaimAnswer, LoadLarge };
 export {
@@ -644,15 +568,18 @@ export class LoadLine {
    * sampler's can still show the earlier program. An unchanged plain wait keeps
    * the sampler's (INF-8835).
    */
-  private async readAgain(held: Held | undefined, input: LoadClaim): Promise<void> {
-    if (!held || input.parent) return;
+  private readAgain(held: Held | undefined, input: LoadClaim): Promise<void> | undefined {
+    if (!held || input.parent) return undefined;
     const stale =
       held.kind !== undefined ||
       held.kind !== input.kind ||
       (held.state === "running" && this.granted.has(held.id)) ||
       held.demand.cpu !== input.demand?.cpu ||
       (input.caller !== undefined && held.caller !== undefined && held.caller.pid !== input.caller);
-    if (!stale) return;
+    return stale ? this.readTable() : undefined;
+  }
+
+  private async readTable(): Promise<void> {
     const at = this.now();
     const rows = await (this.options.processes ?? readProcesses)();
     this.table = rows ? { rows, at } : undefined;
@@ -1848,77 +1775,5 @@ function oncePerTask<T>(read: (taskId: string) => T): (taskId: string) => T {
     const value = read(taskId);
     known.set(taskId, value);
     return value;
-  };
-}
-
-/**
- * The line of a computer that runs work, which keeps the overrides, moving
- * tasks, task priorities and owed rebuilds its home sent in the last `miko:computer:load` order and answers that
- * order with its line facts (src/core/helper/run.ts).
- */
-export function workLoadLine(
-  options: Omit<
-    ConstructorParameters<typeof LoadLine>[0],
-    "overridden" | "moving" | "priority" | "rebuildOwed" | "scheduler" | "suggest"
-  >,
-): {
-  line: LoadLine;
-  answer: (args: unknown) => LoadSnapshot & {
-    ended?: LoadEndedRun[];
-    placed?: string[];
-    os?: string;
-  };
-} {
-  let overrides = new Set<string>();
-  let moving = new Set<string>();
-  let priorities = new Map<string, number>();
-  const cache = new SuggestionCache(
-    options.suggestionsFile ?? join(dirname(options.stateFile), SUGGESTIONS_FILE),
-  );
-  let rebuilds = new Set<string>();
-  // On until the home's order says otherwise: an older home, which sends no
-  // switch, keeps the line every computer had before the switch.
-  let scheduler = true;
-  const line = new LoadLine({
-    ...options,
-    scheduler: () => scheduler,
-    overridden: (taskId) => overrides.has(taskId),
-    moving: () => moving,
-    priority: (taskId) => priorities.get(taskId),
-    suggest: (taskId, kind) => cache.get(taskId, kind),
-    projectOf: (taskId) => cache.projectOf(taskId),
-    rebuildOwed: (taskId) => rebuilds.has(taskId),
-  });
-  return {
-    line,
-    answer: (args) => {
-      const [request] = loadOrders[LOAD_ORDER].request.parse(args);
-      overrides = new Set(request.overrides);
-      // A home without the moving list sends none: nothing moves off here for it.
-      moving = new Set(request.moving);
-      // A home without priorities sends none: every task here reads as normal.
-      priorities = new Map(Object.entries(request.priorities ?? {}));
-      if (request.suggestions !== undefined || request.taskProjects !== undefined) {
-        cache.update(request.suggestions, request.taskProjects);
-      }
-      // A home without owed rebuilds sends none: every task ranks by its priority.
-      rebuilds = new Set(request.rebuilds);
-      scheduler = request.scheduler !== false;
-      line.levelsArrived();
-      // A home that keeps ended runs always sends endedKept, even empty; an older
-      // home sends none and gets none, so they wait for a home that keeps them
-      // instead of riding every two-second answer to it.
-      if (request.endedKept) line.endedKept(request.endedKept);
-      // After the moving list: a place comes only once its task's move ended.
-      const placed = request.places ? line.takePlaces(request.places) : undefined;
-      line.reconsider();
-      return {
-        ...line.reading(),
-        os: hostPlatform(),
-        ...(line.holdsRun() ? { holds: true as const } : {}),
-        ...(request.endedKept ? { ended: line.endedRuns() } : {}),
-        ...(placed ? { placed } : {}),
-      };
-    },
   };
 }

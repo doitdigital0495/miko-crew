@@ -187,7 +187,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     file: "android-soak.yml",
     trigger,
     scenario: {
-      github: { event_name, repository: releaseConfig.repository, ref: "refs/heads/main" },
+      github: { event_name, repository: "infinitary-labs/infinitary-apps", ref: "refs/heads/main" },
     },
   })),
   // The App Store step's read-only preflight (app-store-preflight.yml, docs/ios.md "The preflight").
@@ -659,7 +659,16 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
           ...pass,
           outputs: { base: "b".repeat(40), journeys: "tests/e2e/critical-path.spec.ts" },
         },
-        "choose-journeys": { ...pass, outputs: { count: "1", "linux-count": "0" } },
+        "choose-journeys": {
+          ...pass,
+          outputs: {
+            count: "1",
+            mac: JSON.stringify([
+              { part: "1/1", files: "tests/e2e/critical-path.spec.ts", projectMac: false },
+            ]),
+            "linux-count": "0",
+          },
+        },
       },
     },
   },
@@ -947,7 +956,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     file: "intake-thank-yous.yml",
     trigger,
     scenario: {
-      github: { ...github, repository: releaseConfig.repository, ref: "refs/heads/main" },
+      github: { ...github, repository: "infinitary-labs/infinitary-apps", ref: "refs/heads/main" },
     },
   })),
   // The start of reviewed outside checks (outside-start.yml, docs/public-ci.md

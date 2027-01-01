@@ -99,9 +99,6 @@ Du kannst ein eigenes Panel bestellen.
 Sag deinem ersten Offizier, was es zeigen soll, zum Beispiel „Bau mir ein Panel, das das Wetter in Tokio zeigt“.
 Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von Miko Crew.
 
-Vielleicht hat es schon jemand gebaut: Sieh die Panels, die andere teilen, unter Einstellungen → **Community** durch oder bitte deinen ersten Offizier, für dich zu suchen.
-Die Karte für ein solches Panel nennt das GitHub-Konto des Autors und was das Panel liest, und nichts wird hinzugefügt, bevor du **Hinzufügen** drückst.
-
 Nachdem deine Crew drei Aufgaben abgeschlossen hat, erscheint oben auf der linken Leiste ein leerer Kasten **Eigenes Panel erstellen**.
 Klick darauf, um die Bitte im Nachrichtenfeld zu beginnen.
 Mit **Ausblenden** darin räumst du ihn für immer weg.
@@ -152,9 +149,7 @@ Ein Panel, das du hinzugefügt hast, steht unter **Hinzugefügt** in **Einstellu
 Jede Zeile nennt den Autor, die Herkunft und die Version, mit **Entfernen**.
 Nennt ein Panel aus deinem eigenen Ordner keinen Autor oder keine Version, lässt die Zeile das weg.
 
-Miko Crew prüft, ob es neuere Versionen von dem gibt, was du aus der öffentlichen Liste hinzugefügt hast, wenn du **Community** in den Einstellungen öffnest oder etwas daraus hinzufügen möchtest.
-Gibt es eine, sagt Aktivität das einmal, und die Zeile zeigt **Aktualisieren**.
-Nichts wird aktualisiert, bevor du es drückst oder deinen ersten Offizier darum bittest.
+Um eines zu aktualisieren, bitte deinen ersten Offizier.
 
 - Das Update eines Leitfadens zeigt eine Karte mit jeder geänderten Datei vorher und nachher, und **Aktualisieren** darauf übernimmt die neue Version.
 - Das Update eines Panels wird sofort übernommen, wenn gleich bleibt, was es lesen und tun kann, und fragt sonst zuerst auf einer Karte.

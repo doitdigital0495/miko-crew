@@ -30,7 +30,6 @@ export const memoryCommand = (pidFile: string): Scenario => {
                 goal: "The harbour charts are packed.",
                 user_words: words,
                 shape: { runs_on_ask: "Studio Mac" },
-                leave_merging_to_project: true,
               },
             },
           ],

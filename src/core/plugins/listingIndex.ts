@@ -18,7 +18,8 @@ export const LISTINGS_URL = `https://raw.githubusercontent.com/${STAR_PROJECT}/r
 export const LISTINGS_REFRESH_MS = 24 * 60 * 60 * 1000;
 /**
  * Miko Crew reads the list only when a person asks for it: by opening it or by
- * adding from it. The read at start and the daily one stay here, unused.
+ * adding from it. The read at start, the daily one and the one after a share
+ * ended stay here, unused.
  */
 export const DAILY_LISTING_READ_HELD: boolean = true;
 
@@ -85,6 +86,11 @@ export class ListingIndex {
     if (fresh) await this.file.askNow();
     else await this.refreshDaily();
     return this.keptView();
+  }
+
+  /** Asks again once a share ended, whoever looks: a read of the app's own, held with the daily one. */
+  async readAfterShare(): Promise<void> {
+    if (!DAILY_LISTING_READ_HELD) await this.file.askNow();
   }
 
   /** The listings as last read, asking for nothing, with how that reading went. */

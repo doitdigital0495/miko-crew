@@ -1,6 +1,7 @@
 import type { HostPageEvents } from "@core/host";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
+import { AskGrants } from "./askGrants";
+import { type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
 
 /**
  * A press lands in the document under the pointer. Intent: on a busy hosted

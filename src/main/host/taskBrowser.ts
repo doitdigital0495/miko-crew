@@ -39,6 +39,7 @@ import {
   webFrameMain,
 } from "electron";
 import { deferCoreDisposal } from "../lifecycle";
+import { AskGrants, type AskPermission } from "./askGrants";
 import {
   type ChromeEngine,
   ChromeUnavailable,
@@ -54,8 +55,6 @@ import { OpeningWindows } from "./openingWindows";
 import { systemClipboard } from "./pageClipboard";
 import { givePagePrompt } from "./pagePrompt";
 import {
-  AskGrants,
-  type AskPermission,
   cookieUrl,
   endAsks,
   firstFrame,

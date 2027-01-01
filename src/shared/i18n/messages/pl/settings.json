@@ -3691,7 +3691,6 @@
   "settingsVideoGenerationSaveFailed": "Nie udało się zapisać listy „Generowanie filmów”. Spróbuj ponownie.",
   "settingsWebLoginAdd": "Dodaj logowanie",
   "settingsWebLoginCancel": "Anuluj",
-  "settingsWebLoginFailed": "Nie udało się teraz zachować tego logowania ({place}).",
   "settingsWebLoginHeading": "Logowanie na stronie",
   "settingsWebLoginHint": "Przechowywane w Sekretach i wpisywane przez przeglądarkę zadania we własnym formularzu logowania strony. Żaden członek załogi nie czyta żadnego z nich.",
   "settingsWebLoginKeep": "Zachowaj logowanie",

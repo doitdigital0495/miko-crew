@@ -29,6 +29,7 @@ import type { JoinAtAnswer, JoinAtOptions } from "@shared/joinByAddress";
 import { REMOTE_ACCESS_DISABLED, remoteRefusal } from "@shared/managedPolicy";
 import type { PanelFiles, PanelFilesRequest, PanelLibrary } from "@shared/personal/panelFiles";
 import { remoteAllowed } from "@shared/remoteAccess";
+import { sharedListOffered } from "@shared/sharedList";
 import { VIEW_PUSHES } from "@shared/viewPushes";
 import type { WorkSetupReport } from "@shared/workSetup";
 import { Attendance } from "./attendance";
@@ -394,6 +395,7 @@ export class Shell {
       ...(this.homeLinkBack ? { linkBack: this.homeLinkBack } : {}),
       ...(command ? { command } : {}),
       ...(beside ? { byCommand: true as const } : {}),
+      ...(sharedListOffered() ? { sharedList: true as const } : {}),
     };
   }
 

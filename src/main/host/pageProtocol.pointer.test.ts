@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HostBrowserFrame, HostPageEvents } from "@core/host";
 import { describe, expect, it } from "vitest";
+import { AskGrants } from "./askGrants";
 import {
-  AskGrants,
   type ProtocolPage,
   pageDrawn,
   protocolCommands,

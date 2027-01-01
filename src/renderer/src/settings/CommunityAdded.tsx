@@ -22,7 +22,8 @@ export function CommunityAdded({
   onOpen,
 }: {
   community: Community;
-  onOpen: (item: OpenedItem) => void;
+  /** Opens an item's page, where the list its words come from is. */
+  onOpen: ((item: OpenedItem) => void) | undefined;
 }) {
   const { tabsOlder, runbooks, panels, mine } = community;
   if (tabsOlder !== null)
@@ -80,7 +81,7 @@ function AddedKind({
 }: {
   kind: "runbook" | "panel";
   mine: Community["mine"];
-  onOpen: (item: OpenedItem) => void;
+  onOpen: ((item: OpenedItem) => void) | undefined;
   /** Undefined until they are read. */
   rows: readonly AddedRow[] | undefined;
   empty: string;
@@ -90,7 +91,7 @@ function AddedKind({
   /** Only an item added by its listing has a page. */
   const door = (id: string) => {
     const row = rows?.find(({ added }) => added.id === id);
-    if (row?.added.commit === undefined) return undefined;
+    if (row?.added.commit === undefined || !onOpen) return undefined;
     const { title, added } = row;
     return () => onOpen({ id, kind, name: title, author: added.author, added });
   };

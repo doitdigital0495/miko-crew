@@ -4,8 +4,8 @@
       "id": "listed-updates",
       "kind": "feature",
       "area": "firstmate",
-      "title": "See when something you added has a newer version, and remove it in Settings",
-      "body": "A panel or runbook you added from the public list now shows Update in Settings when a newer version is listed. A runbook's card shows each changed file before and after, and nothing updates until you press it. Anything you added has Remove on its row, and one withdrawn as harmful stops until you turn it back on.",
+      "title": "Remove what you added from elsewhere in Settings",
+      "body": "Every panel and runbook you added from elsewhere now has Remove on its row in Settings, Community. Ask your first mate to update a runbook, and its card shows each changed file before and after.",
       "picture": {
         "dark": "listed-updates-dark.webp",
         "light": "listed-updates-light.webp",

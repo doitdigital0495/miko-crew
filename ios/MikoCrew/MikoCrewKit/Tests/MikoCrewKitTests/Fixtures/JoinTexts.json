@@ -28,18 +28,18 @@
     },
     {
       "text": "https://getinfinitary.com/mobile/",
-      "read": "download",
-      "is": "the code Get the app shows"
+      "read": "other",
+      "is": "another app's page for phones, whose code Get the app never shows"
     },
     {
       "text": "https://apps.apple.com/app/infinitary/id6838484382",
       "read": "download",
-      "is": "the App Store listing, whose code earlier versions of Get the app show"
+      "is": "the App Store listing, whose code Get the app shows"
     },
     {
       "text": "https://play.google.com/store/apps/details?id=com.getinfinitary.app",
-      "read": "download",
-      "is": "the Google Play listing"
+      "read": "other",
+      "is": "another app's Google Play listing: Miko Crew has none"
     },
     {
       "text": "https://github.com/doitdigital0495/miko-crew/releases/",

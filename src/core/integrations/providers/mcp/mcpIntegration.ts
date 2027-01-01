@@ -863,6 +863,7 @@ export function mcpIntegration(
       challenge: challenge ?? (id === undefined ? undefined : challenges.get(id)) ?? {},
       signal: AbortSignal.timeout(SIGN_IN_REQUEST_MS),
       restrictLoopback: restrict(),
+      ...(options.splitTokenHosts ? { splitTokenHosts: true } : {}),
       ...(options.resolve ? { resolve: options.resolve } : {}),
     });
     return { ...to, network: under };

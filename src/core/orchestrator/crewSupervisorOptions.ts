@@ -384,10 +384,9 @@ export type CrewSupervisorOptions = {
    */
   cardSlices?: import("../storage/cardSearch").CardSliceRead;
   /** Where a later page of a kept text search's rows matched, from the same process. */
-  taskMatches?: (input: {
-    ids: string[];
-    text: string;
-  }) => Promise<Record<string, import("../storage/taskSearch").TaskMatch>>;
+  taskMatches?: (
+    input: import("../storage/taskSelection").TaskMatchesInput,
+  ) => Promise<Record<string, import("../storage/taskSearch").TaskMatch>>;
   automaticPlacement?: AutomaticPlacement;
   /**
    * What the end of a computer's own work hours reads (`HoursEnd`,
@@ -1022,7 +1021,7 @@ export type CrewSupervisorOptions = {
   typefaceProbe?: TypefaceProbe;
   /** The computer's declared-run owner and its advertised command capability. */
   load?: {
-    forTask: (taskId: string) => import("../placed/loadLine").TaskLoad;
+    forTask: (taskId: string) => import("../placed/taskLoad").TaskLoad;
     available: (machine: string) => boolean;
     /**
      * Whether that computer's System resource scheduler is on, so its crewmate
@@ -1058,7 +1057,7 @@ export type CrewSupervisorOptions = {
         browser?: CrewmateBrowser;
         integrations?: TaskIntegrations;
         secrets?: SecretsCommand;
-        load?: import("../placed/loadLine").TaskLoad;
+        load?: import("../placed/taskLoad").TaskLoad;
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;

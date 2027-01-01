@@ -3527,7 +3527,6 @@
   "settingsVideoGenerationSaveFailed": "The Video generation list could not be saved. Try again.",
   "settingsWebLoginAdd": "Add a login",
   "settingsWebLoginCancel": "Cancel",
-  "settingsWebLoginFailed": "{place} could not keep that login right now.",
   "settingsWebLoginHeading": "Website login",
   "settingsWebLoginHint": "Kept in Secrets and typed into the site's own sign-in form by a task's browser. No crewmate reads either.",
   "settingsWebLoginKeep": "Keep login",

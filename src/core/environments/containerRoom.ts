@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import type { LoadDemand } from "@shared/load";
 import { hostEnv } from "../hostEnv";
-import type { TaskLoad } from "../placed/loadLine";
 import { processRoots } from "../placed/processRoots";
+import type { TaskLoad } from "../placed/taskLoad";
 
 /** How often a claim the line could not check asks again, as the line's own wrapper does. */
 const AGAIN_MS = 2_000;

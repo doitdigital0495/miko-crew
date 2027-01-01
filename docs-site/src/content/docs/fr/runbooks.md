@@ -83,9 +83,6 @@ Sept restent désactivées jusqu’à ce que vous les activiez : **Demandes de 
   Voir [Migrer depuis kunchenguid/firstmate](/fr/from-firstmate/).
 - **Avis** : tapez `/feedback` et quelques mots dans n’importe quelle zone de message, et un équipier rédige un ticket pour le créateur de Miko Crew, que vous lisez et publiez vous-même.
   Il contient des faits sur l’app et votre système, jamais vos noms, chemins ou projets.
-- **Partager** : appuyez sur **Partager** sur un panneau ou une procédure que vous avez créés, ou demandez à votre second, et un équipier les prépare pour que chacun puisse les ajouter.
-  Une carte montre chaque fichier et la fiche tels qu’ils seront publics, et rien n’est envoyé avant que vous appuyiez sur **Partager publiquement**.
-  Un panneau n’est partagé qu’avec deux images de lui, sombre et claire, que Miko Crew dessine à partir de données inventées ; s’il ne peut pas les dessiner, la carte dit pourquoi et rien n’est partagé.
 - **Architecture avancée** : cartographie les parties d’un projet et leurs liens, et montre ce qu’une modification déplace sur cette carte.
   C’est une expérimentation.
 - **Vérification formelle** : quand une modification crée ou change une règle qui doit tenir dans tous les cas, comme qui peut faire quoi ou dans quel ordre les choses peuvent arriver, un membre d’équipage vérifie cette règle sur le vrai code de votre projet, avec la méthode la plus forte qui convient : une preuve, une vérification de chaque ordre d’événements ou de chaque cas jusqu’à une limite, ou sinon à travers de nombreux cas générés, et sa carte de fusion nomme la règle, la manière dont elle a été vérifiée et ce qui reste non vérifié.
@@ -148,10 +145,6 @@ Pour revenir en arrière, désactivez votre copie et activez la procédure inté
 ## Ajouter une procédure que quelqu’un a partagée {#add-a-runbook-someone-shared}
 
 Demandez à votre second d’ajouter une procédure depuis une adresse web ou un dossier, par exemple « Ajoute la procédure à l’adresse web ou dans le dossier que quelqu’un a partagé. »
-
-Vous pouvez aussi en demander une de la liste publique des procédures que les gens partagent, par exemple « Trouve une procédure pour les notes de standup. »
-Votre second propose ce qu’il trouve, et la carte indique alors le compte GitHub de l’auteur et la version répertoriée.
-Réglages → **Communauté** montre la même liste, avec **Ajouter** à côté de chaque élément.
 
 Rien n’est ajouté tant que vous n’avez pas répondu à sa carte, intitulée du nom de la procédure, comme « Ajouter Notes de version ? ».
 La carte indique d’où vient la procédure, qui l’a créée, ce à quoi elle accède et toute procédure intégrée qu’elle désactive.

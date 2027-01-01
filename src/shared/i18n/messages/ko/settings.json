@@ -3439,7 +3439,6 @@
   "settingsVideoGenerationSaveFailed": "동영상 생성 목록을 저장하지 못했어요. 다시 시도해 주세요.",
   "settingsWebLoginAdd": "로그인 추가",
   "settingsWebLoginCancel": "취소",
-  "settingsWebLoginFailed": "{place}에서 지금 그 로그인을 보관할 수 없었어요.",
   "settingsWebLoginHeading": "웹사이트 로그인",
   "settingsWebLoginHint": "Secrets에 보관되며 작업의 브라우저가 사이트의 로그인 양식에 직접 입력합니다. 어떤 크루도 둘 다 읽지 못합니다.",
   "settingsWebLoginKeep": "로그인 보관",

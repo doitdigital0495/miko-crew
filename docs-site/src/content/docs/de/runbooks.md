@@ -83,9 +83,6 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
   Siehe [Von kunchenguid/firstmate umziehen](/de/from-firstmate/).
 - **Feedback**: Tippe `/feedback` und ein paar Worte in ein beliebiges Nachrichtenfeld, und ein Crewmitglied entwirft ein Issue für den Macher von Miko Crew, das du liest und selbst veröffentlichst.
   Es enthält Fakten über die App und dein System, nie deine Namen, Pfade oder Projekte.
-- **Teilen**: Drück **Teilen** bei einem Panel oder Leitfaden, den du gemacht hast, oder bitte deinen ersten Offizier darum, und ein Crewmitglied bereitet ihn vor, damit alle ihn hinzufügen können.
-  Eine Karte zeigt jede Datei und den Eintrag so, wie sie öffentlich werden, und nichts wird gesendet, bevor du **Öffentlich teilen** drückst.
-  Ein Panel wird nur mit zwei Bildern davon geteilt, dunkel und hell, die Miko Crew aus erfundenen Daten zeichnet; kann es sie nicht zeichnen, sagt die Karte, warum, und nichts wird geteilt.
 - **Erweiterte Architektur**: zeichnet die Teile eines Projekts und ihre Verbindungen und zeigt, was eine Änderung auf dieser Karte verschiebt.
   Sie ist ein Experiment.
 - **Formale Verifikation**: Wenn eine Änderung eine Regel schafft oder ändert, die in jedem Fall gelten muss, etwa wer was darf oder in welcher Reihenfolge Dinge geschehen dürfen, prüft ein Crewmitglied diese Regel am echten Code deines Projekts, mit der stärksten Methode, die passt: einem Beweis, einer Prüfung jeder Reihenfolge von Ereignissen oder jedes Falls bis zu einer Grenze, sonst über viele erzeugte Fälle, und seine Merge-Karte nennt die Regel, wie sie geprüft wurde und was ungeprüft blieb.
@@ -148,10 +145,6 @@ Um zurückzugehen, schalte deine Kopie aus und den mitgelieferten wieder ein.
 ## Einen Leitfaden hinzufügen, den jemand geteilt hat {#add-a-runbook-someone-shared}
 
 Bitte deinen ersten Offizier, einen Leitfaden von einer Webadresse oder aus einem Ordner hinzuzufügen, etwa „Füge den Leitfaden unter einer Webadresse oder in einem Ordner hinzu, den jemand geteilt hat.“
-
-Du kannst auch um einen aus der öffentlichen Liste geteilter Leitfäden bitten, etwa „Such einen Leitfaden für Standup-Notizen.“
-Dein erster Offizier bietet an, was er findet, und die Karte nennt dann das GitHub-Konto des Autors und die gelistete Version.
-Einstellungen → **Community** zeigt dieselbe Liste, mit **Hinzufügen** neben jedem Eintrag.
 
 Nichts wird hinzugefügt, bevor du die Karte beantwortest, die den Namen des Leitfadens im Titel trägt, etwa „Release-Notes hinzufügen?“.
 Die Karte nennt, woher der Leitfaden kommt, wer ihn erstellt hat, worauf er zugreift und welchen mitgelieferten Leitfaden er ausschaltet.

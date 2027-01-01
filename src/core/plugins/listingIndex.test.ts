@@ -42,6 +42,13 @@ async function served(first: unknown) {
 const ids = (view: { listings: { id: string }[] }) => view.listings.map((one) => one.id);
 
 describe("the public list", () => {
+  // Intent: INA-807, 1 January 2027: the app reads the list only when a person asks for it.
+  it("is not read by itself once a share ended, while the app's own reads are held", async () => {
+    const { asked, open } = await served({ version: 1, listings: [clock] });
+    await open().readAfterShare();
+    expect(asked).toHaveLength(0);
+  });
+
   it("is asked for once a day and whenever asked fresh, by a GET that says nothing of who asks", async () => {
     const { asked, at, open } = await served({ version: 1, listings: [clock] });
     const index = open();

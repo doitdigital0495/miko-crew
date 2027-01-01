@@ -14,6 +14,7 @@ import {
   wordMatch,
   wordTier,
 } from "./taskSearch";
+import type { TaskSearchSource } from "./taskSearchParts";
 import { searchPhrases } from "./taskSearchWords";
 
 /**
@@ -32,6 +33,8 @@ export type TaskSelectionInput = Pick<
 > & {
   projectId?: string;
   parentId?: string;
+  /** The only parts of a task a word search looks in; absent, all of them. */
+  sources?: readonly TaskSearchSource[];
   limit: number;
   skip: number;
 };
@@ -174,7 +177,11 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
   const key = typedKey(db, needle, filter);
   const today = matches.map((row) => row.id).filter((id) => id !== key);
   const first = key ? [key, ...today] : today;
-  const ranked = wordTier(db, () => rankTasks(db, needle, filter, new Set(first)), []);
+  const ranked = wordTier(
+    db,
+    () => rankTasks(db, needle, filter, new Set(first), input.sources),
+    [],
+  );
   const order = [...first, ...ranked.map((task) => task.id)];
   const length = Math.min(input.limit, Math.max(TASK_SEARCH_MIN_ROWS, first.length - input.skip));
   const ids = order.slice(input.skip, input.skip + length);
@@ -199,15 +206,18 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
   };
 }
 
+/** A later page of a kept text search, in the same parts its first page looked in. */
+export type TaskMatchesInput = Pick<TaskSelectionInput, "sources"> & {
+  ids: string[];
+  text: string;
+};
+
 /**
  * The matches of a later page of a kept text search's order: each task's
  * place found again as the first page found it, the typed key, then the
  * title and goal, then its best part.
  */
-export function matchTasks(
-  db: AppDatabase,
-  input: { ids: string[]; text: string },
-): Record<string, TaskMatch> {
+export function matchTasks(db: AppDatabase, input: TaskMatchesInput): Record<string, TaskMatch> {
   registerTaskSearch(db);
   const needle = input.text.trim();
   const found: Record<string, TaskMatch> = {};
@@ -222,7 +232,10 @@ export function matchTasks(
   const rest = new Set(input.ids.filter((id) => id !== key));
   if (key) found[key] = { in: "key" };
   const ranked = new Map(
-    wordTier(db, () => rankTasks(db, needle, wanted, new Set()), []).map((task) => [task.id, task]),
+    wordTier(db, () => rankTasks(db, needle, wanted, new Set(), input.sources), []).map((task) => [
+      task.id,
+      task,
+    ]),
   );
   for (const id of rest) {
     const word = ranked.get(id);

@@ -5,9 +5,8 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { button, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
 import { panel, picture, recorded, shot, tile } from "./listedPictures";
-import { aboutIn, foundIn, type SharedList } from "./sharedList";
+import { aboutIn, foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -24,7 +23,7 @@ test("a picture that could not be read is asked for again by Try again, in Find 
   };
   const reached = new Set<string>();
   const png = shot("#332211", 460);
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   bridge.answer("miko:settings:listings:find", (ask) => foundIn(list, ask));
   bridge.answer("miko:settings:listings:look", (id) => ({
     state: "refused",

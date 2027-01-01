@@ -18,6 +18,9 @@ import { KeptFilesElsewhere } from "../tasks/keptFilesElsewhere";
 import { KeptFilesStore } from "../tasks/keptFilesStore";
 import { seedTask } from "../tasks/seedTask";
 
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
+
 // INF-22990: content in kept working files a left first mate's computer brought into its
 // own list "is removed when its 30 days end, and by Delete Google content and Delete X
 // content". The task ran while that computer was the home, so its record names none.

@@ -8,7 +8,8 @@ import {
 } from "@shared/automation";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
-import { outsideMarkIn, type RowScrub } from "./outsideDataScrub";
+import { outsideMarkIn } from "./keptLabels";
+import type { RowScrub } from "./outsideDataScrub";
 import { SettingsStore } from "./settingsStore";
 import { prepared } from "./statements";
 

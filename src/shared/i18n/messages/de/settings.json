@@ -3527,7 +3527,6 @@
   "settingsVideoGenerationSaveFailed": "Die Liste für die Videoerzeugung konnte nicht gespeichert werden. Versuch es noch einmal.",
   "settingsWebLoginAdd": "Anmeldung hinzufügen",
   "settingsWebLoginCancel": "Abbrechen",
-  "settingsWebLoginFailed": "{place} konnte diese Anmeldung gerade nicht speichern.",
   "settingsWebLoginHeading": "Website-Anmeldung",
   "settingsWebLoginHint": "In Secrets aufbewahrt und vom Browser einer Aufgabe in das Anmeldeformular der Website getippt. Kein Crewmitglied liest eines von beiden.",
   "settingsWebLoginKeep": "Anmeldung speichern",

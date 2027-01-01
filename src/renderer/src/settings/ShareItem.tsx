@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { ShareAskKind, ShareItem, ShareStart } from "@shared/listingShare";
+import { sharedListShown } from "@shared/sharedList";
 import { useCallback, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
@@ -29,7 +30,7 @@ function lineOf(answer: ShareStart, ask: ShareAskKind): ShareLine {
 /** Whether the first mate this window works with starts a share, and each row's press, a share or a take back, and line. */
 export function useShare() {
   const thisMac = useShellStore((s) => s.thisMac);
-  const offered = !isView(thisMac) || thisMac.sharesListings === true;
+  const offered = sharedListShown(thisMac) && (!isView(thisMac) || thisMac.sharesListings === true);
   const [pending, setPending] = useState<string | null>(null);
   const [lines, setLines] = useState<ReadonlyMap<string, ShareLine>>(new Map());
   const share = useCallback(async (item: ShareItem, ask: ShareAskKind = "share") => {

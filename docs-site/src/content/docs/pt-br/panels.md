@@ -99,9 +99,6 @@ Você pode pedir um painel só seu.
 Diga ao seu imediato o que ele deve mostrar, como “Crie um painel que mostre o tempo em Tóquio”.
 Um tripulante o cria com as próprias peças do app, então ele fica com a mesma cara do resto do Miko Crew.
 
-Talvez alguém já tenha feito: veja os painéis que as pessoas compartilham em Ajustes → **Comunidade**, ou peça ao seu imediato para procurar por você.
-O cartão de um deles diz a conta do GitHub do autor e o que o painel lê, e nada é adicionado até você pressionar **Adicionar**.
-
 Depois que sua tripulação termina três tarefas, uma caixa vazia **Crie seu próprio painel** aparece no alto da barra lateral esquerda.
 Clique nela para começar o pedido na caixa de mensagem.
 Clique em **Ocultar** nela para tirá-la de vez.
@@ -152,9 +149,7 @@ Um painel que você adicionou aparece em **Adicionados**, em **Ajustes**, **Pain
 Cada linha diz o autor, de onde veio e a versão, com **Remover**.
 Se um painel da sua própria pasta não nomeia autor ou versão, a linha deixa isso de fora.
 
-O Miko Crew verifica se há versões mais novas do que você adicionou da lista pública quando você abre **Comunidade** em Ajustes ou pede para adicionar algo dela.
-Quando há uma, Atividade diz isso uma vez, e a linha mostra **Atualizar**.
-Nada é atualizado até você pressionar ou pedir ao seu imediato.
+Para atualizar um deles, peça ao seu imediato.
 
 - A atualização de um manual mostra um cartão com cada arquivo alterado antes e depois, e **Atualizar** traz a versão nova.
 - A atualização de um painel entra na hora quando o que ele pode ler e fazer não muda, e, se não, pergunta antes em um cartão.

@@ -2,9 +2,9 @@ import { EventEmitter } from "node:events";
 import type { HostPageEvents } from "@core/host";
 import type { BrowserWindow } from "electron";
 import { describe, expect, it } from "vitest";
+import { AskGrants } from "./askGrants";
 import { OpeningWindows } from "./openingWindows";
 import {
-  AskGrants,
   type ProtocolPage,
   prepareProtocolPage,
   protocolMessage,

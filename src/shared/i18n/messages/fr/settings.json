@@ -3609,7 +3609,6 @@
   "settingsVideoGenerationSaveFailed": "La liste de génération de vidéos n’a pas pu être enregistrée. Réessayez.",
   "settingsWebLoginAdd": "Ajouter une connexion",
   "settingsWebLoginCancel": "Annuler",
-  "settingsWebLoginFailed": "{place} n’a pas pu garder cette connexion pour l’instant.",
   "settingsWebLoginHeading": "Connexion à un site web",
   "settingsWebLoginHint": "Gardés dans Secrets et saisis par le navigateur d’une tâche dans le formulaire de connexion du site. Aucun équipier ne lit l’un ni l’autre.",
   "settingsWebLoginKeep": "Garder la connexion",

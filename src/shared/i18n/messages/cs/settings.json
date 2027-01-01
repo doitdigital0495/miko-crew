@@ -3691,7 +3691,6 @@
   "settingsVideoGenerationSaveFailed": "Seznam „Generování videí“ se nepodařilo uložit. Zkuste to znovu.",
   "settingsWebLoginAdd": "Přidat přihlášení",
   "settingsWebLoginCancel": "Zrušit",
-  "settingsWebLoginFailed": "{place} teď toto přihlášení nedokáže uložit.",
   "settingsWebLoginHeading": "Přihlášení k webu",
   "settingsWebLoginHint": "Uchovává se v Tajných údajích a prohlížeč úkolu ho vyplní do přihlašovacího formuláře samotného webu. Žádný člen posádky nečte ani jeden z údajů.",
   "settingsWebLoginKeep": "Uložit přihlášení",

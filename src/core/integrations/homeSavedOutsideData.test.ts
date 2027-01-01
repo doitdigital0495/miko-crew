@@ -10,6 +10,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { handOverWork } from "../homeMove/handOver";
 import { HandOverJournal } from "../homeMove/handOverJournal";
+import { appendOverflow, JOB_OUTPUT_TAG, overflowFilePath } from "../overflow";
 import { type AppPaths, appPathsFor } from "../paths";
 import { openDatabase, openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
@@ -50,6 +51,7 @@ function passOver({
     integrations: {
       kept: () => [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
       legacyCalls: () => [],
+      bank: { clearCache: () => {}, pruneExpiredCache: () => {} },
     },
     claudeLoginFolders: () => [],
     firstmate: { conversationBusy: () => false },
@@ -86,6 +88,7 @@ function passOver({
 // longer than a week". What was saved before the pass read such files is
 // named by no ledger, so the pass the app composes finds it by its tasks.
 it("reads once the outputs of each task that can still hold some, those in kept working files here and on another computer included", async () => {
+  wider.on = true;
   const paths = appPathsFor(join(scratchDir("miko-crew-outputs-owed-"), "userData"));
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
@@ -261,6 +264,7 @@ it.each([
 ])(
   "reads the outputs a hand-over brings once more only when $says",
   async ({ outputsRead, goes }) => {
+    wider.on = true;
     const at = arrival({ outputsRead });
     const now = Date.now();
     const answer = ["temp", "answers", "read-message-7f3a.txt"];
@@ -284,6 +288,7 @@ it.each([
 // copy, so an hour or a saved file the first mate before it noted after that copy is in no ledger
 // here, while the computers that kept working hold both.
 it("reads each task open at a takeover once more when everything read before it is due, and removes the file its words name", async () => {
+  wider.on = true;
   const at = arrival({ outputsRead: ["", COMPUTER] });
   const tookOver = Date.now();
   const invoice = ["temp", "handover", "0123456789abcdef-invoice-2214.pdf"];
@@ -394,6 +399,7 @@ it.each([
       integrations: {
         kept: () => [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
         legacyCalls: () => [{ label: GOOGLE_DATA_FENCE, names: ["Google"] }],
+        bank: { clearCache: () => {}, pruneExpiredCache: () => {} },
       },
     });
     for (const days of [0, GOOGLE_DATA_KEPT.days - 2]) {
@@ -411,6 +417,7 @@ it.each([
 // crewmate on the first mate's computer, at the first pass after its days, whether or not the first
 // mate itself read anything due in that hour." So the ledger here names nothing.
 it("cleans waiting messages, timelines and kept asks at the first pass after their days, though no conversation read anything due", async () => {
+  wider.on = true;
   const paths = appPathsFor(join(scratchDir("miko-crew-rows-owed-"), "userData"));
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
@@ -478,3 +485,64 @@ it("cleans waiting messages, timelines and kept asks at the first pass after the
   // An open card draws its question from the ask, so the captain's screens hear that it went.
   expect(redrawn).toBe(1);
 });
+
+// Intent: INA-804, 1 January 2027: held, the app's own rows go from the waiting messages alone, as
+// in the previous version; the timeline, the kept asks and the long outputs stay.
+it.each([false, true])(
+  "touches the timeline, a kept ask and overflow/ only with the wider deletion on: %s",
+  async (on) => {
+    wider.on = on;
+    const paths = appPathsFor(join(scratchDir("miko-crew-own-rows-"), "userData"));
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db, strict: true });
+    const inbox = new InboxStore(db);
+    const readAt = Date.UTC(2026, 9, 28, 17, 30);
+    const words = fencedAnswer("Payment is due by Nov 4.", {
+      label: GOOGLE_DATA_FENCE,
+      value: "8c70499a67b71008",
+      at: readAt,
+    });
+    seedTask(tasks, { id: "t-1", title: "Answer Lena", status: "idle" });
+    tasks.note("t-1", `Gmail said ${words}`, { news: false, feed: true, actor: "host" });
+    seedDelivery(tasks, "t-1", {
+      writeAsks: [
+        {
+          id: "ia-1",
+          kind: "integration",
+          integration: "google",
+          connection: "google#1",
+          place: "Google",
+          action: "send_message",
+          label: "Send an email",
+          effect: "sends",
+          signature: "send_message:sends",
+          reason: "To answer Lena.",
+          input: "{}",
+          at: readAt,
+          confirm: { message: words, options: [], state: "{}" },
+        },
+      ],
+    });
+    inbox.enqueue("firstmate", `A rule read ${words}`);
+    mkdirSync(paths.overflowDir, { recursive: true });
+    const file = overflowFilePath(JOB_OUTPUT_TAG, "3f9a1c07", paths.overflowDir);
+    appendOverflow(file, `${words}\n`);
+
+    const tick = passOver({
+      paths,
+      tasks,
+      settings: new SettingsStore(db),
+      inbox,
+      now: () => readAt + 40 * DAY,
+    });
+    await tick();
+
+    const kept = (held: string) => held.includes("Payment is due by Nov 4.");
+    expect({
+      waiting: kept(JSON.stringify(inbox.allFor("firstmate"))),
+      timeline: kept(JSON.stringify(tasks.timeline("t-1"))),
+      ask: kept(JSON.stringify(tasks.get("t-1")?.delivery?.writeAsks)),
+      overflow: kept(readFileSync(file, "utf8")),
+    }).toEqual({ waiting: false, timeline: !on, ask: !on, overflow: !on });
+  },
+);

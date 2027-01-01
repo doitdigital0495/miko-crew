@@ -66,7 +66,7 @@ jobs:
     # A publish builds nothing: every job behind this one is skipped with it.
     if: ${{ inputs.mode != 'publish' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     outputs:
       version: ${{ steps.resolve.outputs.version }}
       tag: ${{ steps.resolve.outputs.tag }}
@@ -92,7 +92,57 @@ jobs:
           fi
 
       - name: Check out fork main with full history
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 10
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: &wait-for-token |
+          # A checkout stopped at its time limit leaves its git running on Linux and
+          # a Mac, where the runner ends only the program it started. End that git
+          # first, or it writes into the folder the next checkout fills.
+          for pid in $(pgrep '^git' 2> /dev/null || true); do
+            folder="$({ readlink "/proc/$pid/cwd" || lsof -a -p "$pid" -d cwd -Fn | sed -n 's/^n//p'; } 2> /dev/null || true)"
+            if [[ "$folder/" == "$(cd "$GITHUB_WORKSPACE" && pwd -P)/"* ]]; then
+              echo "Ending git process $pid, which the stopped checkout left running"
+              kill "$pid" 2> /dev/null || true
+            fi
+          done
+          # Asks the address the checkout's fetch reads, with the job's token
+          # as the checkout sends it, every 15 seconds for up to 10 minutes,
+          # then lets the checkout try once more. A failure GitHub's token did
+          # not cause, such as a hung fetch or a missing commit, is tried again
+          # at once.
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/info/refs?service=git-upload-pack"
+          patience="${CHECKOUT_PATIENCE_SECONDS:-600}"
+          pause="${CHECKOUT_PAUSE_SECONDS:-15}"
+          started=$SECONDS
+          while :; do
+            # The token reaches curl on its input, never on its command line.
+            answer="$(printf 'user = "x-access-token:%s"\n' "$TOKEN" |
+              curl --silent --location --output /dev/null --write-out '%{http_code}' \
+                --connect-timeout 30 --max-time 60 --config - --url "$url")" || true
+            if [[ "$answer" == 2?? ]]; then exit 0; fi
+            waited=$((SECONDS - started))
+            if ((waited >= patience)); then
+              echo "::warning title=GitHub still refuses the job's token::It answered $answer after ${waited}s; the checkout tries once more."
+              exit 0
+            fi
+            echo "GitHub answered $answer to the job's token after ${waited}s; asking again in ${pause}s"
+            sleep "$pause"
+          done
+      - name: Check out fork main with full history again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 10
         with:
           ref: main
           fetch-depth: 0
@@ -182,10 +232,27 @@ jobs:
     name: Manual request · Build fork release notes catalog
     needs: resolve
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Check out pinned commit with full history
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 10
+        with:
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out pinned commit with full history again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 10
         with:
           ref: ${{ needs.resolve.outputs.source_commit }}
           fetch-depth: 0
@@ -228,10 +295,27 @@ jobs:
     name: Manual request · Prove going back to the previous release
     needs: [resolve]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Check out pinned commit with full history
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 10
+        with:
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out pinned commit with full history again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 10
         with:
           ref: ${{ needs.resolve.outputs.source_commit }}
           fetch-depth: 0
@@ -273,6 +357,9 @@ jobs:
       # machines never join (docs/alpha.md, "Fork releases").
       release_source_unreachable: true
       stand_in_release_tag: ${{ needs.resolve.outputs.rollback_tag }}
+      # Every fork release is an alpha, whose failed check runs once more on a
+      # new machine (docs/alpha.md, "Failed alpha checks").
+      second_try: true
 
   windows:
     name: Manual request · Windows installer
@@ -316,13 +403,54 @@ jobs:
       VERSION: ${{ needs.resolve.outputs.version }}
     steps:
       - name: Check out pinned commit
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out pinned commit again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ needs.resolve.outputs.source_commit }}
           persist-credentials: false
 
       - name: Check out workflow release tooling
+        id: tooling
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          path: .release-tooling
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            android/app/debug.keystore
+            scripts/android-alignment.ts
+            scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
+            src/shared/semver.ts
+            src/shared/brand.ts
+            packaging/brand.json
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out workflow release tooling again
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ github.sha }}
           path: .release-tooling
@@ -422,7 +550,22 @@ jobs:
       VERSION: ${{ needs.resolve.outputs.version }}
     steps:
       - name: Check out pinned commit
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out pinned commit again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ needs.resolve.outputs.source_commit }}
           persist-credentials: false
@@ -514,6 +657,7 @@ jobs:
       trigger: Manual request
       ref: ${{ needs.resolve.outputs.source_commit }}
       journeys: true
+      older_android: true
 
   assemble:
     name: Manual request · Assemble fork release bundle
@@ -522,12 +666,30 @@ jobs:
     # Windows 11 runner; a skipped need would otherwise skip this job too.
     if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.go-back.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.android-update.result == 'success' && needs.android-checks.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.windows-update.result) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
       - name: Check out pinned commit release source
+        id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            packaging/release-source.json
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out pinned commit release source again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ needs.resolve.outputs.source_commit }}
           persist-credentials: false
@@ -536,7 +698,33 @@ jobs:
             packaging/release-source.json
 
       - name: Check out workflow release tooling
+        id: tooling
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          path: .release-tooling
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/linux-packages/
+            scripts/linux-package-sums.ts
+            scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
+            src/shared/semver.ts
+            src/shared/brand.ts
+            packaging/brand.json
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out workflow release tooling again
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ github.sha }}
           path: .release-tooling
@@ -797,7 +985,31 @@ jobs:
           fi
 
       - name: Check out workflow release tooling
+        id: tooling
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          path: .release-tooling
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
+            src/shared/semver.ts
+            src/shared/brand.ts
+            packaging/brand.json
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out workflow release tooling again
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
         with:
           ref: ${{ github.sha }}
           path: .release-tooling
@@ -874,6 +1086,7 @@ jobs:
             echo "Build run ${BUILD_RUN_ID} has no fork-release-sums artifact to download."
           fi
           node "$TOOL" verify-checks \
+            --version "$VERSION" \
             --run "$WORK/build-run.json" \
             --jobs "$WORK/build-jobs.ndjson" \
             --repository "$REPOSITORY" \

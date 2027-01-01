@@ -17,7 +17,8 @@ import type {
   InstalledBrowser,
 } from "@core/host";
 import { processRoots } from "@core/placed/processRoots";
-import { AskGrants, type ComputerClipboard, cookieUrl, type OwnClipboard } from "../pageProtocol";
+import { AskGrants } from "../askGrants";
+import { type ComputerClipboard, cookieUrl, type OwnClipboard } from "../pageProtocol";
 import { CdpPipe } from "./cdpPipe";
 import { chromeArguments, windowless } from "./chromeArguments";
 import { type ChromeDock, createChromeDock } from "./chromeDock";

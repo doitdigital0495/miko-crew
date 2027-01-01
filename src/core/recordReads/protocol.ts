@@ -12,6 +12,7 @@ import type { TaskMatch } from "../storage/taskSearch";
 import type {
   ClosedTaskSearch,
   ClosedTaskSearchInput,
+  TaskMatchesInput,
   TaskSelection,
   TaskSelectionInput,
 } from "../storage/taskSelection";
@@ -55,7 +56,7 @@ export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
   | { kind: "cards"; input: CardSearchSlice }
-  | { kind: "taskMatches"; input: { ids: string[]; text: string } }
+  | { kind: "taskMatches"; input: TaskMatchesInput }
   | { kind: "placed"; input: PlacedWorkRead }
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }

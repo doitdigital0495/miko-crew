@@ -60,17 +60,24 @@ export type RankedTask = {
  * then by the strongest match - the best bm25 score one of their parts gets
  * for one search word, times that part's source weight - then newer first and
  * by key. `filter` is the caller's SQL over `tasks t` with its parameters.
+ * `sources` leaves every other part out before the ranking, so a reader who
+ * may not see one learns nothing of it from a hit, its place or the order.
  */
 export function rankTasks(
   db: AppDatabase,
   typed: string,
   filter: { where: string[]; params: unknown[] },
   except: ReadonlySet<string>,
+  sources?: readonly TaskSearchSource[],
 ): RankedTask[] {
   const phrases = searchPhrases(typed);
   if (phrases.length === 0) return [];
   // i18n-exempt: SQL, never shown to a person
   const weight = `CASE p.source ${TASK_SEARCH_SOURCES.map((source) => `WHEN '${source}' THEN ${TASK_SEARCH_WEIGHTS[source]}`).join(" ")} ELSE 1 END`;
+  // i18n-exempt: SQL, never shown to a person
+  const within = sources ? ["p.source IN (SELECT value FROM json_each(?))"] : [];
+  const where = [...within, ...filter.where];
+  const params = [...(sources ? [JSON.stringify(sources)] : []), ...filter.params];
   // FTS5's bm25 is lower for a better match and answers only in the query that
   // matches the table, so a materialized step scores each part first.
   // i18n-exempt: SQL, never shown to a person
@@ -78,11 +85,11 @@ export function rankTasks(
     SELECT p.task_id AS id, p.source AS source, p.ref AS ref, MAX(-matched.b * ${weight}) AS score,
       t.key AS key, t.created_at AS createdAt
     FROM matched JOIN task_search_parts p ON p.id = matched.id JOIN tasks t ON t.id = p.task_id
-    ${filter.where.length ? `WHERE ${filter.where.join(" AND ")}` : ""}
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     GROUP BY p.task_id`;
   const found = new Map<string, RankedTask>();
   for (const phrase of phrases) {
-    const rows = prepared(db, sql).all(phrase, ...filter.params) as Omit<RankedTask, "held">[];
+    const rows = prepared(db, sql).all(phrase, ...params) as Omit<RankedTask, "held">[];
     for (const row of rows) {
       if (except.has(row.id)) continue;
       const kept = found.get(row.id);

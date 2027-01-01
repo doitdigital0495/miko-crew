@@ -1,6 +1,7 @@
 import { communityHasAll } from "@shared/community";
 import * as m from "@shared/i18n/messages.generated";
 import type { ListedRow } from "@shared/listings";
+import { sharedListShown } from "@shared/sharedList";
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -30,11 +31,13 @@ const panelDomId = (tab: string) => `community-panel-${tab}`;
 /**
  * Settings → Community in tabs (docs/personal-panels.md, "In Community"):
  * Find, what other people share; Added, what this person took; Mine, what
- * they made; and the project's own pages.
+ * they made; and the project's own pages. Find and Mine show only where
+ * there is a public list (`@shared/sharedList`).
  */
 export function CommunityTab() {
   const community = useCommunity();
   const shown = useCommunityTab();
+  const offered = useShellStore((s) => sharedListShown(s.thisMac));
   const {
     openMine,
     find: { look },
@@ -45,9 +48,9 @@ export function CommunityTab() {
     if (shown === "mine") void openMine();
   }, [shown, look, openMine]);
   const tabs = [
-    { id: "find", label: m.communityTabFind() },
+    ...(offered ? [{ id: "find" as const, label: m.communityTabFind() }] : []),
     { id: "added", label: m.settingsAddedPanels() },
-    { id: "mine", label: m.communityTabMine() },
+    ...(offered ? [{ id: "mine" as const, label: m.communityTabMine() }] : []),
     // The group's words name GitHub, Discord and X together (`@shared/community`).
     {
       id: "links",
@@ -84,12 +87,16 @@ export function CommunityTab() {
           data="community-tab"
         />
         <div style={{ marginTop: "var(--space-5)" }}>
+          {offered &&
+            panel(
+              "find",
+              <CommunityLists community={community} onOpen={(row) => page.open(openedRow(row))} />,
+            )}
           {panel(
-            "find",
-            <CommunityLists community={community} onOpen={(row) => page.open(openedRow(row))} />,
+            "added",
+            <CommunityAdded community={community} onOpen={offered ? page.open : undefined} />,
           )}
-          {panel("added", <CommunityAdded community={community} onOpen={page.open} />)}
-          {panel("mine", <CommunityMine community={community} onOpen={page.open} />)}
+          {offered && panel("mine", <CommunityMine community={community} onOpen={page.open} />)}
           {panel("links", <CommunityLinks />)}
         </div>
       </div>

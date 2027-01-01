@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import type { CostLimit } from "@shared/costLimit";
+import { CREW_READS_CONVERSATION } from "@shared/crewReads";
 import { HOME } from "@shared/deviceNames";
 import { DIRECTIONS_DECIDE_MERGES, withoutDirectionInputs } from "@shared/directionsDecideMerges";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
@@ -1177,14 +1178,22 @@ export const TASKS_QUERY_TOOL_NAME = "tasks";
  * readable by every agent, the way every engineer can read the tracker),
  * over Pi and over Claude's tool server alike.
  */
-export const TASKS_QUERY_TOOL_DESCRIPTION = [
-  "Beyond context: a list row is key, status, title, waiting line, hold and closing reason; a key read gives the rest.",
-  "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
-  "Resolution is facts; HANDOFF governs authorization.",
-  "A key read names long fields with their length, one field read away; card_words is the newest card's words, card its markup; a closing body is its words, its markup in field: resolution.",
-  "field: timeline or reports gives entries newest first, limit of them or what fits a short read; its next gives the older ones.",
-  "A text search lists a typed key, title or goal substrings, then tasks ranked by words in reports, cards, answers, messages and replies; rows add match: its place (in), ref and a snippet.",
-].join(" ");
+const tasksQueryDescription = (searched: string) =>
+  [
+    "Beyond context: a list row is key, status, title, waiting line, hold and closing reason; a key read gives the rest.",
+    "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
+    "Resolution is facts; HANDOFF governs authorization.",
+    "A key read names long fields with their length, one field read away; card_words is the newest card's words, card its markup; a closing body is its words, its markup in field: resolution.",
+    "field: timeline or reports gives entries newest first, limit of them or what fits a short read; its next gives the older ones.",
+    `A text search lists a typed key, title or goal substrings, then tasks ranked by words in ${searched}; rows add match: its place (in), ref and a snippet.`,
+  ].join(" ");
+export const TASKS_QUERY_TOOL_DESCRIPTION = tasksQueryDescription(
+  "reports, cards, answers, messages and replies",
+);
+/** A crewmate's word search leaves out what the person said and pressed (`CREW_SEARCH_SOURCES`). */
+const CREW_TASKS_QUERY_DESCRIPTION = CREW_READS_CONVERSATION
+  ? TASKS_QUERY_TOOL_DESCRIPTION
+  : tasksQueryDescription("reports");
 
 /**
  * INF-8684 fix 3: a by-key read keeps each field up to this many characters
@@ -1703,7 +1712,7 @@ const tasksQueryTool = (overview: OverviewForm) =>
   crewmateTool({
     name: TASKS_QUERY_TOOL_NAME,
     label: "Tasks",
-    description: TASKS_QUERY_TOOL_DESCRIPTION,
+    description: overview === "full" ? CREW_TASKS_QUERY_DESCRIPTION : TASKS_QUERY_TOOL_DESCRIPTION,
     parameters: Type.Object({
       ...TASKS_QUERY_PARAMETERS,
       projects: PROJECTS_PARAMETER,

@@ -1,6 +1,7 @@
 import type { HostBrowserInput, HostPageEvents } from "@core/host";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
+import { AskGrants } from "./askGrants";
+import { type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
 
 /**
  * One rule of docs/task-browser.md, "Pictures for a small view", over every

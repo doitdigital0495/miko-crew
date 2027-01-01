@@ -5,7 +5,7 @@ import {
   startBrowserDoor,
 } from "@core/connection/browserDoor";
 import { type ConnectionOptions, startConnection } from "@core/connection/connection";
-import { CONTRACT_CHANGES, changeLists } from "@core/connection/contractChanges";
+import { changeLists, offeredChanges } from "@core/connection/contractChanges";
 import type { Core } from "@core/index";
 import { loopbackCaller } from "@core/placed/loopbackCaller";
 import { LOCAL_YES_CALLER_UNREAD, LOCAL_YES_CREW_REFUSED } from "@core/policy/localYesDoor";
@@ -106,7 +106,7 @@ export function openHomeConnection(
         facts: () => ({
           protocolVersion: connectionOptions.protocolVersion ?? PROTOCOL_VERSION,
           appVersion: connectionOptions.appVersion ?? "0.0.0",
-          ...changeLists(connectionOptions.changes ?? CONTRACT_CHANGES.names),
+          ...changeLists(connectionOptions.changes ?? offeredChanges()),
         }),
       })
     : null;

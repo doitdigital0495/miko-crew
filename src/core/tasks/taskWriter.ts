@@ -25,7 +25,7 @@ import type { TaskReferenceStore } from "../storage/taskReferenceStore";
 import { TaskSessionStore } from "../storage/taskSessionStore";
 import { closedIn } from "./taskCloses";
 import type { BlockingEdge } from "./taskGraph";
-import type { TaskServiceOptions } from "./taskService";
+import type { TaskServiceOptions } from "./taskServiceOptions";
 import { compactTimeline } from "./timelineCompaction";
 
 /**

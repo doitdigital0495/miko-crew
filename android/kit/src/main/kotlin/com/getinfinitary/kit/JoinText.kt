@@ -18,7 +18,7 @@ enum class JoinText {
             val head = trimmed.take(SCHEME.length).map { if (it in 'A'..'Z') it + ('a' - 'A') else it }.joinToString("")
             if (head == SCHEME) return Link
             val address = trimmed.removeSuffix("/")
-            val downloads = listOf(PhoneContract.getAppPage, PhoneContract.appStorePage, PhoneContract.googlePlayPage, PhoneContract.downloadsPage)
+            val downloads = listOfNotNull(PhoneContract.getAppPage, PhoneContract.appStorePage, PhoneContract.googlePlayPage, PhoneContract.downloadsPage)
             return if (downloads.any { it.removeSuffix("/") == address }) Download else Other
         }
     }

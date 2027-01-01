@@ -86,7 +86,7 @@ class PhoneCommunityTest {
         private var counted = 0
 
         fun reach(one: Case) = reach(one.access, listOfNotNull(
-            PhoneContract.communityFind.takeIf { one.finds }, PhoneContract.communityTabs.takeIf { one.keeps },
+            PhoneContract.sharedList, PhoneContract.communityFind.takeIf { one.finds }, PhoneContract.communityTabs.takeIf { one.keeps },
         ))
 
         fun reach(access: String, answers: List<String>) {
@@ -155,6 +155,20 @@ class PhoneCommunityTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /** A computer with no public list (docs/fork-brand.md, "What Miko Crew holds back"): Community shows Added, and never asks for the others. */
+    @Test fun aComputerWithNoPublicListShowsOnlyAdded() = runTest {
+        val h = Harness(this)
+        h.reach("full", listOf(PhoneContract.communityFind, PhoneContract.communityTabs))
+        h.answering {
+            h.community.build()
+            h.community.choose(PhoneCommunity.Side.Mine)
+            h.community.read(fresh = true)
+        }
+        assertEquals(PhoneCommunity.Side.Added, h.community.side.value)
+        val asked = h.computer.invokes.map { it["channel"].text }
+        assertEquals(emptyList<String>(), asked.filter { it == PhoneRequest.`listingFind`.raw || it == PhoneRequest.`listingsMine`.raw })
+    }
+
     private data class ItemCase(val access: String, val inReach: Boolean, val items: Boolean, val pictures: Boolean, val read: Boolean)
 
     /**
@@ -173,7 +187,7 @@ class PhoneCommunityTest {
         for (one in cases) runTest {
             val h = Harness(this)
             h.reach(one.access, listOfNotNull(
-                PhoneContract.communityFind, PhoneContract.communityItemPages.takeIf { one.items }, PhoneContract.listedPictures.takeIf { one.pictures },
+                PhoneContract.sharedList, PhoneContract.communityFind, PhoneContract.communityItemPages.takeIf { one.items }, PhoneContract.listedPictures.takeIf { one.pictures },
             ))
             if (one.read) h.answering { h.community.open(item); h.community.picture("print", "item"); h.community.back() }
             h.taken()

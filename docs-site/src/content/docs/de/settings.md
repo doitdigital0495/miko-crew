@@ -37,7 +37,7 @@ Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn 
 | **Integrationen** | Deine Anmeldungen bei GitHub, GitLab und Bitbucket, Dienste, die du verbindest, etwa Google, und was jeder ohne Rückfrage darf | [Integrationen](/de/integrations/) |
 | **Geheimnisse** | Werte, die deine Crew nutzt, aber nie sieht, und die Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast | [Geheimnisse](/de/secrets/) |
 | **Geräte** | Deine anderen Computer und Telefone und wie sie den Computer finden, auf dem dein erster Offizier lebt | [Deine anderen Computer](/de/your-other-computers/), [iPhone und iPad](/de/iphone-and-ipad/) |
-| **Community** | Leitfäden und Panels, die andere teilen, und das Projekt auf GitHub | [Unten](#community) |
+| **Community** | Leitfäden und Panels, die du hinzugefügt hast, und das Projekt auf GitHub | [Unten](#community) |
 
 Auf einem Computer, der deinen ersten Offizier von anderswo steuert, gehören Erscheinungsbild, Tastatur und Panels zu diesem Computer, die anderen Bereiche zu dem Computer, auf dem dein erster Offizier lebt.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
@@ -47,6 +47,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Bei Anmeldung starten** startet deinen ersten Offizier, wenn du dich am Computer anmeldest, auf dem er lebt.
 - **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
+  Er gilt nur für deine Computer: Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.
   Miko Crews eigene Notizen, etwa „Neu in Miko Crew“ nach einem Update, benachrichtigen beim Erscheinen auf keinem Gerät; eine Antwort auf deine Rückmeldung darunter schon.
 - **Persönliche Angaben zeigen** ist von Anfang an aus, also erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, und du kannst deinen Bildschirm teilen, aufnehmen oder streamen, ohne sie zu zeigen.
   Zeig auf einen Balken, um zu sehen, was er verbirgt, und klick darauf oder drück darauf Return, um ihn zu zeigen; Esc verbirgt ihn wieder.
@@ -179,27 +180,9 @@ Siehe [Leitfäden](/de/runbooks/).
 
 ## Community {#community}
 
-Community hat vier Tabs und öffnet sich auf dem zuletzt genutzten, bis du das Fenster schließt.
+Community hat zwei Tabs und öffnet sich auf dem zuletzt genutzten, bis du das Fenster schließt.
 
-- **Suchen** listet die Leitfäden und Panels auf, die andere teilen.
-  Es öffnet sich mit den neuesten von beiden, und **Alle … anzeigen** öffnet die ganze Liste der Leitfäden oder der Panels.
-  Gib etwas in **Leitfaden oder Panel suchen** ein, um beide Listen zu durchsuchen, beste Treffer zuerst.
-  **Reihenfolge** stellt die neuesten, die am häufigsten hinzugefügten oder die kürzlich aktualisierten nach vorn.
-  Bei jedem Eintrag steht hier, auf seiner Seite und unter **Von mir**, wie oft er hinzugefügt wurde oder dass es weniger als 10-mal war.
-  Jedes Panel erscheint als Bild, das Miko Crew beim Teilen aus erfundenen Daten zeichnet.
-  Drück auf einen Eintrag, um seine Seite zu öffnen. Sie zeigt, was darin ist, gelesen aus den eigenen Dateien: wann und von wem ein Leitfaden genutzt wird, seine Skills und alle Dateien, oder was ein Panel liest, nutzt und ändert.
-  Dort stehen auch Versionen, Lizenz und Repository, **Melden** und mehr von derselben Person; die Zurück-Schaltfläche oder Esc bringt dich an deine Stelle in der Liste zurück.
-  **Hinzufügen** öffnet dieselbe Karte wie eine Bitte an deinen ersten Offizier, und nichts wird hinzugefügt, bevor du dort **Hinzufügen** drückst.
-- **Hinzugefügt** listet jeden Leitfaden und jedes Panel auf, die du von anderswo hinzugefügt hast, mit **Entfernen** und mit **Aktualisieren**, sobald eine neuere Version gelistet ist.
-  Was die neue Version bringt, steht in den Worten der Person, die sie teilt, neben **Aktualisieren** und auf der Seite des Eintrags.
-- **Von mir** listet jeden Leitfaden und jedes Panel auf, die du gemacht hast, und ob sie geteilt sind.
-  Bei einem geteilten Eintrag steht, welche Kopie sich seit dem letzten Teilen geändert hat: deine, die auf GitHub oder beide.
-  **Was sich geändert hat** beschreibt es mit den Worten der Berichte deiner Crew und der Änderungen auf GitHub, und **Für mich behalten** lässt eine Änderung von dir aus späteren Versionen heraus.
-  **Teilen**, **Neue Version teilen** und **Zurücknehmen** setzen jeweils ein Crewmitglied an, und nichts wird öffentlich oder zurückgenommen, bevor du die Schaltfläche auf dessen Karte drückst.
-  Wenn ein Crewmitglied eine Änderung an etwas abschließt, das du geteilt hast, hat die Karte, die dir davon berichtet, auch **Neue Version teilen**; ihr **Verstanden** funktioniert wie bisher.
-  Eine neue Version geht von der Kopie auf GitHub aus, wie sie jetzt ist, und ergänzt, was sich in deiner geändert hat, sodass sie dort niemandes Änderung rückgängig macht; ihre Karte sagt in Worten, was sich geändert hat, was sie von GitHub behält und was sie weglässt.
-  **Übernehmen** ergänzt deine eigene Kopie um das, was sich auf GitHub geändert hat, und **Zusammenführen** tut das, wenn sich beide Kopien geändert haben.
-  Die Karte eines Crewmitglieds sagt in Worten, was diese Änderungen tun und ob sie mehr lesen oder ändern als vorher, und deine Kopie bleibt, wie sie ist, bis du dort wählst, sie zu übernehmen oder sie zu übernehmen und das Ergebnis als neue Version zu teilen.
+- **Hinzugefügt** listet jeden Leitfaden und jedes Panel auf, die du von anderswo hinzugefügt hast, mit **Entfernen**.
 - **GitHub** enthält die Seite des Projekts auf GitHub.
   Die Schaltfläche öffnet die Seite in deinem Browser.
 

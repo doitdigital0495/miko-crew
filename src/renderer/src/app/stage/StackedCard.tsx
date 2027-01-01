@@ -30,6 +30,7 @@ import type { Theme } from "@shared/preferences";
 import { hasModelMenu } from "@shared/reviewModels";
 import { secretBringRows } from "@shared/secretBring";
 import { secretKeepFields } from "@shared/secrets";
+import { sharedListShown } from "@shared/sharedList";
 import { welcomeStarter, wordedTitle } from "@shared/welcome";
 import {
   type CSSProperties,
@@ -264,6 +265,7 @@ export function StackedCard({
   // sections, or hands the captain a task's browser - says so on rest,
   // before the click; the click sends nothing (`actOnCard`).
   const thisMac = useShellStore((s) => s.thisMac);
+  const sharesVersions = sharedListShown(thisMac);
   const thereWords = (action: CardAction) =>
     isView(thisMac) ? doneThereWords(thisMac, action) : null;
   const noticeCovers = useConnectionNoticeCovers(offWords);
@@ -1155,7 +1157,7 @@ export function StackedCard({
             (card.answerDone && !card.noteDone) ||
             card.attachment ||
             card.files?.length ||
-            card.newVersions?.length ||
+            (card.newVersions?.length && sharesVersions) ||
             sound ||
             secretAsk ||
             secretBring) ? (
@@ -1194,7 +1196,7 @@ export function StackedCard({
                 />
               ) : null}
               {card.attachment && <CardAttachment cardId={card.id} attachment={card.attachment} />}
-              {card.newVersions?.length ? (
+              {card.newVersions?.length && sharesVersions ? (
                 <CardNewVersions cardId={card.id} versions={card.newVersions} />
               ) : null}
             </>

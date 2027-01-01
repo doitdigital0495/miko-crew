@@ -955,6 +955,8 @@ function controlVariable(name: string): boolean {
 /** Closed command facade. Context is for organization only, never authority. */
 export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" | "cancel"> & {
   inject: (input: Injection) => Promise<InjectAnswer>;
+  /** What a yes on a run's card may cover (`ProtectedSecretsOptions.widerApprovals`), for the check's words. */
+  widerApprovals?: () => boolean;
   /** Searches the 1Password vaults shared with the crew (docs/secrets.md, "The crew's vault search"). */
   find?: (input: { words: string } | { item: string }) => Promise<VaultFind>;
   /** A lazy native owner may need to read its durable receipts before answering. */

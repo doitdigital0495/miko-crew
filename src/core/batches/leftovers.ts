@@ -1,5 +1,6 @@
 import { BATCH_BRANCH_PREFIX, type BatchPushing, type BatchRecord } from "@shared/batches";
 import type { RepoView } from "@shared/repos";
+import type { Forge } from "../forge";
 import { git, REMOTE_TIMEOUT_MS } from "../workspace/git";
 import type { BatchesOptions } from "./batches";
 
@@ -75,6 +76,30 @@ export function withOwnBranch(record: BatchRecord, pushing: BatchPushing): Batch
   const own = record.ownBranches ?? [];
   if (own.some((entry) => entry.branch === branch && entry.origin === origin)) return record;
   return { ...record, ownBranches: [...own, { branch, origin, at }] };
+}
+
+/**
+ * Deletes the branch of a batch that ended, and answers what the record then drops: a saved name
+ * goes only with its branch, so one the host kept stays listed, and with leftover looks held
+ * (`LEFTOVER_REMOVAL_HELD`) nothing else would ever take it off.
+ */
+export async function endBatchBranch(
+  forge: Forge,
+  origin: string | null | undefined,
+  branch: string,
+): Promise<(record: BatchRecord) => BatchRecord> {
+  const gone = forge.deleteBranch
+    ? await forge.deleteBranch(branch).then(
+        () => true,
+        () => false,
+      )
+    : false;
+  return (record) => {
+    if (!gone || !record.ownBranches) return record;
+    const { ownBranches, ...rest } = record;
+    const left = ownBranches.filter((own) => own.branch !== branch || own.origin !== origin);
+    return { ...rest, ...(left.length ? { ownBranches: left } : {}) };
+  };
 }
 
 /** What a look removed, and which of `LeftoverInput.own` the host no longer has. */

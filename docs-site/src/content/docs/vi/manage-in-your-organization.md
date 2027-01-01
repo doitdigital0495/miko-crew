@@ -15,7 +15,7 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | --- | --- |
 | `disableBrowser` | Trình duyệt của thủy thủ đoàn. Không tác vụ nào mở trang web trong trình duyệt riêng của nó, và tác vụ không có thẻ mục **Trình duyệt**. Trình duyệt đang mở sẽ đóng lại. |
 | `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính được quản lý tới được thuyền phó của nó. |
-| `disableDiagnostics` | Chẩn đoán. Miko Crew không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. Nó cũng không tính lượt thêm nào từ **Cộng đồng**. |
+| `disableDiagnostics` | Chẩn đoán. Miko Crew không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
 | `disableCardSharing` | Chia sẻ thẻ dưới dạng liên kết, tính năng Miko Crew không cung cấp. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
 | `disableSecretsWithoutAsking` | **Luôn cho phép** cho các bí mật được giữ. Cài đặt → **Bí mật** hiện lựa chọn này ở trạng thái tắt, thẻ của bí mật không có **Luôn cho phép**, và mọi bí mật ở Luôn cho phép lại hỏi trước mỗi lần dùng. Cài đặt vẫn được lưu và áp dụng lại khi chính sách được gỡ. |

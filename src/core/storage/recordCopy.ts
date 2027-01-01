@@ -364,3 +364,10 @@ export async function noteUpdateFinished(dataDir: string): Promise<void> {
     await writeFile(join(kept, UPDATE_FINISHED), "", { mode: 0o600 });
   }
 }
+
+/** This version has started in full, so the next update copies the record afresh. */
+export async function noteStartedInFull(dataDir: string): Promise<void> {
+  await noteUpdateFinished(dataDir).catch((error: Error) =>
+    console.warn(`[data folder] could not note the finished update: ${error.message}`),
+  );
+}

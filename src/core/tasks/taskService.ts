@@ -27,7 +27,6 @@ import { recordsCopy } from "../computers/recordsCopy";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { BatchedReads } from "../storage/batchedReads";
 import { isHostRaisedShape } from "../storage/changeStore";
-import type { AppDatabase } from "../storage/db";
 import type { KeptKeyOf, KeptNoteKey } from "../storage/keptLines";
 import type { RowScrub } from "../storage/outsideDataScrub";
 import { withPresentationReads } from "../storage/presentationReads";
@@ -69,6 +68,7 @@ import {
   matchTasks,
   selectClosedTasks,
   selectTasks,
+  type TaskMatchesInput,
   type TaskSelectionInput,
 } from "../storage/taskSelection";
 import type { Parts } from "../turnParts";
@@ -107,6 +107,7 @@ import { TaskGraph, TaskGraphRefusal } from "./taskGraph";
 import { liveBlocker } from "./taskHolds";
 import { type MarkersSet, replaceTaskMarkers } from "./taskMarkers";
 import { TaskPlacement } from "./taskPlacement";
+import type { TaskServiceOptions } from "./taskServiceOptions";
 import { TaskStarts } from "./taskStarts";
 import {
   changeProjectTags,
@@ -305,33 +306,6 @@ export type CreateTaskInput = {
   deviceId?: string | null;
   actor?: TaskEventActor;
   createdAt?: number;
-};
-
-export type TaskServiceOptions = {
-  db: AppDatabase;
-  /** Share the host's read-only facts alongside one synchronous task projection. */
-  readFacts?<T>(read: () => T): T;
-  /** Delivery posture lookup for delivery facts; absent means local-only. */
-  repos?: {
-    get(
-      id: string,
-    ):
-      | (PolicyRepo &
-          Partial<
-            Pick<
-              RepoView,
-              "name" | "origin" | "kind" | "runsIn" | "runsOn" | "batchBranch" | "batchNames"
-            >
-          >)
-      | undefined;
-  };
-  now?: () => number;
-  /**
-   * Dev boot assertion (design section 5): the migrated record columns
-   * SQLite could not make NOT NULL are checked here instead. On in a dev
-   * build; a packaged app logs and continues.
-   */
-  strict?: boolean;
 };
 
 /**
@@ -600,7 +574,7 @@ export class TaskService {
   }
 
   /** Where a later page of a kept text search's rows matched. */
-  matches(input: { ids: string[]; text: string }) {
+  matches(input: TaskMatchesInput) {
     this.searchIndex?.catchUpForSearch();
     return matchTasks(this.options.db, input);
   }

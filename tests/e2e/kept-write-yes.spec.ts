@@ -12,7 +12,6 @@ import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { cardReaderWritesTitle, cardStandingYes } from "../../src/shared/i18n/messages.generated";
-import { sendWriteWords } from "../../src/shared/vocabulary";
 import type { ForgeWriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -266,10 +265,7 @@ test("a side-effect task's reply that names no yes waits for the captain's click
 
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-card.png") });
-  await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
-    "Enter",
-  );
+  await pressKey(page.getByRole("button", { name: "Send it to GitHub", exact: true }), "Enter");
   await expect
     .poll(() => github?.commentsOn(STUB_OPEN_ISSUE), { timeout: 20_000 })
     .toEqual([KEPT_REPLY]);
@@ -357,10 +353,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   const first = await rowTitled(page, SEND_ON_CLICK.title);
   await expect(shownCard(page, KEPT_REPLY_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("button", { name: cardStandingYes(), exact: true })).toHaveCount(0);
-  await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
-    "Enter",
-  );
+  await pressKey(page.getByRole("button", { name: "Send it to GitHub", exact: true }), "Enter");
   await expect
     .poll(() => keptAsks(userDataDir, first.id), { timeout: 20_000 })
     .toMatchObject([{ outcome: { kind: "answered", status: 201 } }]);

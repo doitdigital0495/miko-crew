@@ -636,3 +636,36 @@ it("fails a stuck run at its limit, without waiting for the starter to exit", as
   vi.advanceTimersByTime(1_000 + STARTER_GRACE_MS);
   await expect(failure).resolves.toMatchObject({ killed: true, interrupted: true });
 });
+
+// Intent: outside issue #2707 and INA-804, 1 January 2027: the limit is git's own, so a wait for
+// the process that starts it, on a busy computer, never ends the run.
+it("counts a limit of git's own from its start, never from the wait for the starter", async () => {
+  let started: (goOn: () => void) => void = () => {};
+  const asked = new Promise<() => void>((resolve) => {
+    started = resolve;
+  });
+  installGitStarter(
+    {
+      spawn: () => {
+        const child = spawner.spawn();
+        return {
+          ...child,
+          onMessage: (listener) =>
+            child.onMessage((message) => {
+              if ((message as { type: string }).type === "started")
+                started(() => listener(message));
+              else listener(message);
+            }),
+        };
+      },
+    },
+    gate,
+  );
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const answer = run(["--version"], { limitMs: 1_000 });
+  const goOn = await asked;
+  vi.advanceTimersByTime(1_000 + STARTER_GRACE_MS + 1);
+  await new Promise((resolve) => setImmediate(resolve));
+  goOn();
+  await expect(answer).resolves.toMatch(/^git version /);
+});

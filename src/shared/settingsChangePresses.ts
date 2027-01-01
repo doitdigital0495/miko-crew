@@ -153,6 +153,7 @@ export const SETTINGS_CHANGE_PRESSES = {
   "miko:forges:sign-out": SIGN_IN,
   "miko:quota:refresh": HOME_ASKS,
   "miko:quota:opened": NOTED,
+  "miko:browser:sign-ins:add-login": NEEDS_CONFIRMING,
   "miko:browser:sign-ins:automatic": SAVED_VIEW,
   "miko:browser:sign-ins:remove": SAVED_VIEW,
   "miko:browser:sign-ins:remove-all": working(
@@ -164,6 +165,7 @@ export const SETTINGS_CHANGE_PRESSES = {
   // Integrations
   "miko:integrations:configure": SAVED_VIEW,
   "miko:integrations:rule": SAVED_VIEW,
+  "miko:integrations:rules": HOME_ASKS,
   "miko:integrations:group-rule": SAVED_VIEW,
   "miko:integrations:forget-place": SAVED_VIEW,
   "miko:integrations:remove": SAVED_VIEW,
@@ -177,6 +179,14 @@ export const SETTINGS_CHANGE_PRESSES = {
     "Only the first mate's computer can remove the file and its secret, and it refuses while Secrets is locked",
   ),
   "miko:integrations:add": CHECKED_FIRST,
+  "miko:integrations:clickup:connect": CHECKED_FIRST,
+  "miko:integrations:onepassword:connect": CHECKED_FIRST,
+  "miko:integrations:eboekhouden:connect": CHECKED_FIRST,
+  "miko:integrations:bank:prepare": HOME_ASKS,
+  "miko:integrations:bank:app": CHECKED_FIRST,
+  "miko:integrations:bank:link-start": SIGN_IN,
+  "miko:integrations:bank:link-finish": SIGN_IN,
+  "miko:integrations:bank:link-cancel": SIGN_IN,
   "miko:integrations:inbox-link": HOME_ASKS,
   "miko:integrations:sign-in": SIGN_IN,
   "miko:integrations:sign-in-again": SIGN_IN,
@@ -270,6 +280,7 @@ export const SETTINGS_CHANGE_PRESSES = {
   "miko:secrets:entry": NEEDS_CONFIRMING,
   "miko:secrets:keep": NEEDS_CONFIRMING,
   "miko:secrets:bring": NEEDS_CONFIRMING,
+  "miko:secrets:link": NEEDS_CONFIRMING,
   "miko:secrets:enroll": APP_ITSELF,
   "miko:secrets:enroll-confirm": APP_ITSELF,
   "miko:secrets:paired-copy": APP_ITSELF,
@@ -277,6 +288,7 @@ export const SETTINGS_CHANGE_PRESSES = {
 
   // Automation
   "miko:automation:save": SAVED_VIEW,
+  "miko:automation:labels": HOME_ASKS,
   "miko:automation:state": SAVED_VIEW,
   "miko:automation:pause-all": SAVED_VIEW,
   "miko:automation:delete": SAVED_VIEW,

@@ -12,7 +12,7 @@ import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { type PlacedSpec, placedTaskFolders } from "@shared/work";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { scriptedClaudeWorld } from "../../../tests/helpers/scriptedClaudeContract";
 import { model, placed, sessionHostHooks, TASK } from "../../../tests/helpers/sessionHostWorld";
 import type { RunningOutput } from "../jobs/jobManager";
@@ -20,6 +20,17 @@ import { appendOverflow, JOB_OUTPUT_TAG, overflowFilePath } from "../overflow";
 import { serveAnswerFiles } from "../session/answerFiles";
 import type { BoundTool } from "../session/tools";
 import { PlacedTasks } from "./placedTasks";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`); a test of what then stays turns it off.
+const wider = vi.hoisted(() => ({ on: true }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = true;
+});
 
 /**
  * Words from outside a computer that runs work saved apart from a
@@ -139,6 +150,18 @@ const PLACES: Record<string, (at: World) => Promise<string>> = {
 };
 
 describe("words from outside saved apart from a conversation on a computer that runs work", () => {
+  // Intent: INA-804, 1 January 2027: while the wider deletion is held, a computer that runs work
+  // leaves every file the previous version left alone.
+  it.each(Object.keys(PLACES))("stay in %s while the wider deletion is off", async (place) => {
+    wider.on = false;
+    const at = await rested();
+    const file = (await PLACES[place]?.(at)) ?? "missing";
+    const saved = readFileSync(file, "utf8");
+    expect(saved).toContain("Payment is due by Nov 4");
+    await deleteOutside(at, READ + 31 * DAY, 1);
+    expect(readFileSync(file, "utf8")).toBe(saved);
+  });
+
   // INF-17915: "Google or X content past its days, or deleted by the person,
   // also goes from the long command output and long answers saved in live
   // places", and "Delete only expired or deleted passages, never the text

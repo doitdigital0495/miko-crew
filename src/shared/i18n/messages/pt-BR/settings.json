@@ -3609,7 +3609,6 @@
   "settingsVideoGenerationSaveFailed": "Não foi possível salvar a lista de geração de vídeos. Tente de novo.",
   "settingsWebLoginAdd": "Adicionar um login",
   "settingsWebLoginCancel": "Cancelar",
-  "settingsWebLoginFailed": "{place} não conseguiu guardar esse login agora.",
   "settingsWebLoginHeading": "Login em um site",
   "settingsWebLoginHint": "Guardados em Secrets e digitados pelo navegador de uma tarefa no formulário de login do próprio site. Nenhum tripulante lê nenhum dos dois.",
   "settingsWebLoginKeep": "Guardar login",

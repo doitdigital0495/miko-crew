@@ -12,7 +12,7 @@ import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { EARLIER_DELETED_NOTES, outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { X_CONTENT, X_DATA_FENCE, X_DATA_KEPT_DAYS } from "@shared/x";
 import Database from "better-sqlite3";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { outsidePlaces } from "../../../tests/helpers/outsidePlaces";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { RunningOutput } from "../jobs/jobManager";
@@ -22,6 +22,17 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { OutsideReads } from "./outsideReads";
 import { type PlacedOutsideVisit, SavedOutsideData } from "./savedOutsideData";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`); a test of what then stays turns it off.
+const wider = vi.hoisted(() => ({ on: true }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = true;
+});
 
 /**
  * INF-17920: "Google or X content past its days, or deleted by the person,
@@ -163,6 +174,20 @@ describe("the Antigravity program's store of an open task", () => {
     expect(readFileSync(at.record, "utf8")).toContain(NOTE);
     expect(readFileSync(at.record, "utf8")).toContain(REPLY);
     expect(w.released).toEqual(["t-lena"]);
+  });
+
+  // Intent: INA-804, 1 January 2027: the previous version never touched this store.
+  it("stays whole while the wider deletion is off, past its days and on the person's delete", async () => {
+    wider.on = false;
+    const w = world();
+    const at = w.conversation(google());
+    w.reads.note("t-lena", READ_AT, GOOGLE_DATA_FENCE);
+    const store = readFileSync(at.store);
+    w.clock.now = READ_AT + 30 * DAY + HOUR;
+    await w.saved.sweep();
+    await w.saved.deleteNow();
+    expect(readFileSync(at.store)).toEqual(store);
+    expect(readFileSync(at.record, "utf8")).toContain(NOTE);
   });
 
   it("goes at once when the person deletes the words, of one kind or of all, and is counted", async () => {

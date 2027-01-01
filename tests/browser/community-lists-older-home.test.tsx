@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
+import { homeWithList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -17,6 +17,7 @@ import { openSize, openWindow } from "./window";
 
 const UNHEARD: ThisMac = {
   role: "view",
+  sharedList: true,
   deviceId: "air",
   name: "Mac mini",
   address: "192.168.1.20",
@@ -28,7 +29,7 @@ const UNHEARD: ThisMac = {
 };
 
 test("only a computer known to run an older Miko Crew is asked to update for the lists", async () => {
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   bridge.answer("miko:devices:this-mac", UNHEARD);
   bridge.answer("miko:settings:listings:find", () => {
     throw new Error("Mac mini is out of reach.");

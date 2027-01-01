@@ -5,7 +5,7 @@ import {
   type CloudProvider,
   cloudProviderSchema,
 } from "@shared/cloudSandboxes";
-import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
+import { DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
@@ -14,7 +14,6 @@ import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
   INTEGRATION_NOTICES,
-  INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_MCP_WORDS,
   INTEGRATIONS_SIGN_IN_HOST,
   INTEGRATIONS_WORDS,
@@ -26,7 +25,6 @@ import {
   type IntegrationsView,
   type IntegrationView,
   integrationGroupsSettable,
-  integrationRenameWords,
   MCP_SIGN_IN_PICKS,
   NOTICE_ACCEPTED,
 } from "@shared/integrations";
@@ -35,12 +33,11 @@ import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import type { ThisMac } from "@shared/thisMac";
-import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME, X_OFFERED } from "@shared/x";
+import { isXAddress, X_NAME, X_OFFERED } from "@shared/x";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
-import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName } from "../devices/useFirstMatePlace";
 import { googleUpdateThereWords, isView } from "../devices/viewWords";
@@ -57,20 +54,15 @@ import { CommitsAs } from "./CommitsAs";
 import { ComputerGroup } from "./ComputerGroup";
 import { cloudRows, drawFirst, drawLimits, isCloudRow } from "./cloudConnections";
 import { landOnForge } from "./forgeLanding";
-import { IntegrationActions } from "./IntegrationActions";
 import { InboxSection } from "./IntegrationInbox";
 import { IntegrationKeys } from "./IntegrationKeys";
 import { IntegrationRow, type IntegrationRowPlace } from "./IntegrationRow";
 import { IntegrationNoticeAside, ReturnPaste } from "./IntegrationSignInAsides";
 import { IntegrationsData } from "./IntegrationsData";
 import {
-  drawEnabled,
-  drawForgotten,
-  drawGroupRule,
   drawNotNow,
   drawPaused,
   drawRemoved,
-  drawRule,
   drawUseOn,
   drawYou,
   INBOX_AT,
@@ -98,7 +90,7 @@ import {
 } from "./GoogleRowAsides";
 import { IntegrationRename } from "./IntegrationRename";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
-import { type McpLeftover, mcpLeftover, mcpLeftoverWords } from "./mcpLeftover";
+import { type McpLeftover, mcpLeftover } from "./mcpLeftover";
 import { OnePasswordRowDetail } from "./OnePasswordRowDetail";
 import { OnePasswordSetup } from "./OnePasswordSetup";
 import { OutlookAreasEditor } from "./OutlookAreasEditor";
@@ -107,13 +99,21 @@ import { OutlookSetup } from "./OutlookSetup";
 import { PrivateSitesSection } from "./PrivateSitesSection";
 import { ReadyServerChips } from "./ReadyServerChips";
 import { SlackSetup } from "./SlackSetup";
-import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { LABEL_GAP, ROW_GAP, SettingError } from "./settingRows";
 import { allSaid, rowAt, type SettingDraw } from "./settingSave";
 import { useEboekhoudenForm } from "./useEboekhoudenForm";
 import { useSettingSave } from "./useSettingSave";
 import { XSetup } from "./XSetup";
 import "../accounts/connectChips.css";
 import "./forges.css";
+import { IntegrationRowActions } from "./IntegrationRowActions";
+import {
+  BrowserSignInAside,
+  IntegrationRemovedNotes,
+  IntegrationRowNotes,
+} from "./IntegrationRowNotes";
+import { IntegrationSetupChip } from "./IntegrationSetupChip";
+import { namedIn, useIntegrationArrival } from "./integrationArrival";
 
 /**
  * Settings -> Integrations (docs/integrations.md; design skill
@@ -656,45 +656,20 @@ export function IntegrationsTab({
   };
 
   // A card's Discord (`settingsItem` "discord") opens Discord's setup; nothing starts before Connect.
-  const discordArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^discord(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!discordArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    openDiscordSetup();
-  }, [discordArrival, loaded, openDiscordSetup]);
+  useIntegrationArrival("discord", loaded, openDiscordSetup);
   // A card's cloud sandbox provider (`settingsItem` "cloud-sandboxes?provider=…") opens its form.
-  const cloudArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^cloud-sandboxes(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!cloudArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    const asked = new URLSearchParams(cloudArrival.slice("cloud-sandboxes".length));
+  useIntegrationArrival("cloud-sandboxes", loaded, (asked) => {
     const provider = cloudProviderSchema.safeParse(asked.get("provider"));
     if (provider.success) openCloudSetup(provider.data);
-  }, [cloudArrival, loaded, openCloudSetup]);
+  });
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
   // filled in; connecting stays the captain's press.
-  const mcpArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^mcp(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!mcpArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    const asked = new URLSearchParams(mcpArrival.slice("mcp".length));
+  useIntegrationArrival("mcp", loaded, (asked) => {
     openMcpForm({
       server: { name: asked.get("name") ?? "", runs: asked.get("runs") ?? "" },
       go: false,
     });
-  }, [mcpArrival, loaded, openMcpForm]);
+  });
   const closeSetups = useCallback(() => {
     setError(null);
     setAdding(false);
@@ -713,52 +688,18 @@ export function IntegrationsTab({
     setView: take,
   });
   // A card's Bank (`settingsItem` "bank") opens Bank's setup; linking stays the captain's press.
-  const bankArrival = useShellStore(
-    (s) => s.settingsItem?.section === "integrations" && s.settingsItem.item === "bank",
-  );
-  useEffect(() => {
-    if (!bankArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
+  useIntegrationArrival("bank", loaded, () => {
     closeSetups();
     setBankOpen(true);
-  }, [bankArrival, loaded, closeSetups]);
+  });
   // A card's Slack (`settingsItem` "slack?name=…") opens Slack's setup; nothing starts before Connect.
-  const slackArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^slack(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!slackArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    const name = new URLSearchParams(slackArrival.slice("slack".length)).get("name");
-    openSlackSetup(name ? { name } : {});
-  }, [slackArrival, loaded, openSlackSetup]);
+  useIntegrationArrival("slack", loaded, (asked) => openSlackSetup(namedIn(asked)));
   // A card's Outlook (`settingsItem` "outlook?name=…") opens Outlook's setup; nothing starts before Connect.
-  const outlookArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^outlook(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!outlookArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    const name = new URLSearchParams(outlookArrival.slice("outlook".length)).get("name");
-    openOutlookSetup(name ? { name } : {});
-  }, [outlookArrival, loaded, openOutlookSetup]);
+  useIntegrationArrival("outlook", loaded, (asked) => openOutlookSetup(namedIn(asked)));
   // A card's X (`settingsItem` "x?name=…") opens X's setup; nothing starts before Connect.
-  const xArrival = useShellStore((s) =>
-    s.settingsItem?.section === "integrations" && /^x(\?|$)/.test(s.settingsItem.item)
-      ? s.settingsItem.item
-      : null,
-  );
-  useEffect(() => {
-    if (!xArrival || !loaded) return;
-    useShellStore.getState().clearSettingsItem();
-    if (!X_OFFERED) return;
-    const name = new URLSearchParams(xArrival.slice("x".length)).get("name");
-    openXSetup(name ? { name } : {});
-  }, [xArrival, loaded, openXSetup]);
+  useIntegrationArrival("x", loaded, (asked) => {
+    if (X_OFFERED) openXSetup(namedIn(asked));
+  });
 
   // A card's "Sign in to GitHub" lands here with the sign-in to start, so
   // the code is on screen when the tab opens; a card's Google sign-in opens
@@ -861,30 +802,18 @@ export function IntegrationsTab({
     />
   );
   const browserAside = browser && (
-    <div className="fm-connect-aside fm-forges-aside" data-integration-signing-in={browser}>
-      <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(INTEGRATION_KIND_NAMES[browser])}
-      </div>
-      {browser === "google" && googleClient?.kept && (
-        <div
-          data-integration-sign-in-hint=""
-          style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}
-        >
-          {m.integrationsGoogleSignInHint()}
-        </div>
-      )}
-      {returning && !returning.caught && (
-        <ReturnPaste key={returning.id} {...returning} name={INTEGRATION_KIND_NAMES[browser]} />
-      )}
-      <div className="fm-forges-aside-actions">
-        <Button variant="secondary" size="sm" onClick={() => signInAgain(browser)}>
-          {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.again}
-        </Button>
-        <Button variant="ghost" size="sm" onClick={cancelBrowser}>
-          {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.cancel}
-        </Button>
-      </div>
-    </div>
+    <BrowserSignInAside
+      kind={browser}
+      kept={googleClient?.kept === true}
+      paste={
+        returning &&
+        !returning.caught && (
+          <ReturnPaste key={returning.id} {...returning} name={INTEGRATION_KIND_NAMES[browser]} />
+        )
+      }
+      onAgain={() => signInAgain(browser)}
+      onCancel={cancelBrowser}
+    />
   );
   const noticeRow = view.integrations.find((row) => row.id === googleAt.place);
   const clientChangeable =
@@ -1206,48 +1135,11 @@ export function IntegrationsTab({
             }}
           />
         )}
-        {integration.outOfCredits && (
-          <p className="fm-integrations-renamed" data-integration-out-of-credits={integration.id}>
-            {m.integrationsXOutOfCredits()}{" "}
-            <Button
-              variant="ghost"
-              size="sm"
-              data-integration-x-billing={integration.id}
-              onClick={() => void window.mikocrew.app.openExternal(X_CONSOLE_PAGE)}
-            >
-              {m.integrationsXSetupOpenPage()}
-            </Button>
-          </p>
-        )}
-        {(integration.held || integration.blocked) && (
-          <p className="fm-integrations-renamed" data-integration-held={integration.id}>
-            {!integration.blocked
-              ? m.integrationsMcpHeldDetail()
-              : integration.kind === "google"
-                ? m.integrationsGoogleBlockedDetail()
-                : m.integrationsMcpBlockedDetail()}
-          </p>
-        )}
-        {integration.renamed && (
-          <p className="fm-integrations-renamed" data-integration-renamed={integration.id}>
-            {integrationRenameWords(integration.renamed)}
-          </p>
-        )}
-        {client && (
-          <p className="fm-integrations-renamed" data-integration-client-detail={integration.id}>
-            {(returning ? googleReturn.detail : undefined) ?? client.detail}
-          </p>
-        )}
-        {integration.kind === "google" && (
-          <p
-            className="fm-integrations-renamed"
-            role="status"
-            aria-live="polite"
-            data-integration-client-cleared={integration.id}
-          >
-            {returning ? googleReturn.cleared : ""}
-          </p>
-        )}
+        <IntegrationRowNotes
+          integration={integration}
+          client={client}
+          returned={returning ? googleReturn : undefined}
+        />
         {integration.kind === "clickup" && clickup.open === integration.id && (
           <ClickUpSetup
             key={`replace-${integration.id}`}
@@ -1329,66 +1221,13 @@ export function IntegrationsTab({
           />
         )}
         {open === integration.id && integration.kind !== "onepassword" && (
-          <IntegrationActions
+          <IntegrationRowActions
             integration={integration}
             places={places}
-            onForget={(action, scope) =>
-              void savedPlaces.save(
-                () => window.mikocrew.integrations.forgetPlace(integration.id, action, scope),
-                drawForgotten(integration.id, action, scope),
-                rowAt(integration.id, `forget/${action}/${scope}`),
-              )
-            }
-            onRule={(name, allowed) =>
-              void save(
-                () =>
-                  window.mikocrew.integrations.rule(
-                    integration.id,
-                    name,
-                    allowed,
-                    // An action's own consent token where it has one (Mollie), else the server's command revision.
-                    integration.actions.find((action) => action.name === name)?.tool ??
-                      integration.runsRevision,
-                  ),
-                drawRule(integration.id, name, allowed),
-                rowAt(integration.id, `rule/${name}`),
-              )
-            }
-            onRules={
-              integrationGroupsSettable(thisMac)
-                ? (choice) =>
-                    void save(
-                      () => window.mikocrew.integrations.rules(integration.id, choice),
-                      undefined,
-                      rowAt(integration.id, "rules"),
-                    )
-                : undefined
-            }
-            onAction={(name, enabled) => {
-              const tool = integration.actions.find((action) => action.name === name)?.tool;
-              void configure(
-                integration.id,
-                {
-                  actions: { [name]: enabled },
-                  ...(tool ? { actionTools: { [name]: tool } } : {}),
-                },
-                drawEnabled(integration.id, name, enabled),
-                rowAt(integration.id, `on/${name}`),
-              );
-            }}
-            onGroupRule={(effect, allowed) =>
-              void save(
-                () =>
-                  window.mikocrew.integrations.groupRule(
-                    integration.id,
-                    effect,
-                    allowed,
-                    integration.runsRevision,
-                  ),
-                drawGroupRule(integration.id, effect, allowed),
-                rowAt(integration.id, `group/${effect}`),
-              )
-            }
+            grouped={integrationGroupsSettable(thisMac)}
+            save={save}
+            savePlaces={savedPlaces.save}
+            configure={configure}
           />
         )}
         {open === integration.id && forge?.way === "cli" && (
@@ -1595,41 +1434,7 @@ export function IntegrationsTab({
           )}
         </div>
         {others.map((integration) => connectionBlock(integration, { where: homeWhere }))}
-        {discordRemoved && (
-          <p className="fm-integrations-renamed" role="status" data-integration-discord-removed="">
-            {m.integrationsDiscordRemoved()}{" "}
-            <Button
-              variant="ghost"
-              size="sm"
-              data-integration-discord-portal-removed=""
-              onClick={() => void window.mikocrew.app.openExternal(DISCORD_APPLICATIONS_PAGE)}
-            >
-              {m.integrationsDiscordOpenPortal()}
-            </Button>
-          </p>
-        )}
-        {xRemoved && (
-          <p className="fm-integrations-renamed" role="status" data-integration-x-removed="">
-            {m.integrationsXRemoved()}{" "}
-            <Button
-              variant="ghost"
-              size="sm"
-              data-integration-x-connected-apps=""
-              onClick={() => void window.mikocrew.app.openExternal(X_CONNECTED_APPS_PAGE)}
-            >
-              {m.integrationsXOpenConnectedApps()}
-            </Button>
-          </p>
-        )}
-        {leftover && (
-          <p
-            className="fm-integrations-renamed"
-            role="status"
-            data-integration-mcp-leftover={leftover.after}
-          >
-            {mcpLeftoverWords(leftover)}
-          </p>
-        )}
+        <IntegrationRemovedNotes discord={discordRemoved} x={xRemoved} leftover={leftover} />
         {connectionsFootOpen && (
           <div className="fm-forges-add">
             {(connectionKinds.length > 0 || discordAddable) && (
@@ -1733,33 +1538,23 @@ export function IntegrationsTab({
                 )}
                 {/* Slack signs in only with the team's own app; a second workspace adds another row. */}
                 {mcpAddable && (!isView(thisMac) || thisMac.mcpOwnApps === true) && (
-                  <button
-                    ref={slackChip}
-                    type="button"
-                    className="fm-connect-chip"
-                    data-integration-slack=""
-                    aria-label={m.integrationsMcpAdd({ name: SLACK_NAME })}
-                    aria-expanded={adding && slackSetup !== null}
-                    onClick={() => openSlackSetup({})}
-                  >
-                    {plusIcon}
-                    <span>{SLACK_NAME}</span>
-                  </button>
+                  <IntegrationSetupChip
+                    chip={slackChip}
+                    kind="slack"
+                    name={SLACK_NAME}
+                    open={adding && slackSetup !== null}
+                    onOpen={() => openSlackSetup({})}
+                  />
                 )}
                 {/* Built-in local Outlook connector (docs/integrations.md, "Outlook"). */}
                 {mcpAddable && (!isView(thisMac) || thisMac.outlookConnector === true) && (
-                  <button
-                    ref={outlookChip}
-                    type="button"
-                    className="fm-connect-chip"
-                    data-integration-outlook=""
-                    aria-label={m.integrationsMcpAdd({ name: OUTLOOK_NAME })}
-                    aria-expanded={adding && outlookSetup !== null}
-                    onClick={() => openOutlookSetup({})}
-                  >
-                    {plusIcon}
-                    <span>{OUTLOOK_NAME}</span>
-                  </button>
+                  <IntegrationSetupChip
+                    chip={outlookChip}
+                    kind="outlook"
+                    name={OUTLOOK_NAME}
+                    open={adding && outlookSetup !== null}
+                    onOpen={() => openOutlookSetup({})}
+                  />
                 )}
                 {!onePasswordConnected && (
                   <button
@@ -1782,33 +1577,24 @@ export function IntegrationsTab({
                 )}
                 {/* X signs in only with the person's own app; another account adds another row. */}
                 {mcpAddable && xOffered && (
-                  <button
-                    ref={xChip}
-                    type="button"
-                    className="fm-connect-chip"
-                    data-integration-x=""
-                    aria-label={m.integrationsMcpAdd({ name: X_NAME })}
-                    aria-expanded={adding && xSetup !== null}
-                    onClick={() => openXSetup({})}
-                  >
-                    {plusIcon}
-                    <span>{X_NAME}</span>
-                  </button>
+                  <IntegrationSetupChip
+                    chip={xChip}
+                    kind="x"
+                    name={X_NAME}
+                    open={adding && xSetup !== null}
+                    onOpen={() => openXSetup({})}
+                  />
                 )}
                 {/* Discord connects a bot of the person's own; another bot adds another row. */}
                 {discordAddable && (
-                  <button
-                    ref={discordChip}
-                    type="button"
-                    className="fm-connect-chip"
-                    data-integration-discord=""
-                    aria-label={m.integrationsMcpAdd({ name: DISCORD_NAME })}
-                    aria-expanded={adding && discordSetup !== null}
-                    onClick={openDiscordSetup}
-                  >
-                    {plusIcon}
-                    <span>{m.integrationsDiscordChip()}</span>
-                  </button>
+                  <IntegrationSetupChip
+                    chip={discordChip}
+                    kind="discord"
+                    name={DISCORD_NAME}
+                    label={m.integrationsDiscordChip()}
+                    open={adding && discordSetup !== null}
+                    onOpen={openDiscordSetup}
+                  />
                 )}
               </div>
             )}

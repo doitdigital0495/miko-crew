@@ -2,7 +2,7 @@
 
   "ar": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -10,7 +10,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -28,7 +28,7 @@
 
   "de": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -36,7 +36,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -54,7 +54,7 @@
 
   "es": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -62,7 +62,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -80,7 +80,7 @@
 
   "fr": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -88,7 +88,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -106,7 +106,7 @@
 
   "ja": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -114,7 +114,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -132,7 +132,7 @@
 
   "ko": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -140,7 +140,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -158,7 +158,7 @@
 
   "pt-br": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -166,7 +166,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -184,7 +184,7 @@
 
   "ru": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -192,7 +192,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -210,7 +210,7 @@
 
   "vi": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -218,7 +218,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -236,7 +236,7 @@
 
   "zh-hans": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -244,7 +244,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 
@@ -262,7 +262,7 @@
 
   "zh-hant": {
 
-    "start": "4467a90431a8b51d",
+    "start": "8ece29cde6fe2fa1",
 
     "#when-a-new-version-is-out": "60c47aa26b5e9584",
 
@@ -270,7 +270,7 @@
 
     "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
 
-    "#linux": "75bb3bfdfc7007aa",
+    "#linux": "46518fbe0b07ffb5",
 
     "#windows": "98fb1f93516bb77f",
 

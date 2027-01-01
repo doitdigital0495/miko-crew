@@ -83,9 +83,6 @@ Sete começam desativados até você ativá-los: **Batched pull requests**, **Pu
   Veja [Migrar do kunchenguid/firstmate](/pt-br/from-firstmate/).
 - **Feedback**: digite `/feedback` e algumas palavras em qualquer caixa de mensagem, e um tripulante redige uma issue para o criador do Miko Crew que você lê e publica.
   Ela leva fatos sobre o app e o seu sistema, nunca seus nomes, caminhos ou projetos.
-- **Compartilhar**: pressione **Compartilhar** em um painel ou manual que você fez, ou peça ao seu imediato, e um tripulante o prepara para qualquer pessoa adicionar.
-  Um cartão mostra cada arquivo e a ficha como ficarão públicos, e nada é enviado antes de você pressionar **Compartilhar publicamente**.
-  Um painel só é compartilhado com duas imagens dele, escura e clara, que o Miko Crew desenha com dados inventados; quando não consegue desenhá-las, o cartão diz por quê e nada é compartilhado.
 - **Advanced architecture**: mapeia as partes de um projeto e como elas se conectam, e mostra o que uma mudança mexe nesse mapa.
   É um experimento.
 - **Formal verification**: quando uma mudança cria ou altera uma regra que precisa valer em todos os casos, como quem pode fazer o quê ou em que ordem as coisas podem acontecer, um tripulante verifica essa regra no código real do seu projeto, com o método mais forte que servir: uma prova, uma verificação de cada ordem de eventos ou de cada caso até um limite, ou então em muitos casos gerados, e o cartão de merge dele nomeia a regra, como ela foi verificada e o que ficou sem verificar.
@@ -148,10 +145,6 @@ Para voltar atrás, desative sua cópia e ative o incluído.
 ## Adicionar um manual que alguém compartilhou {#add-a-runbook-someone-shared}
 
 Peça ao seu imediato para adicionar um manual de um endereço da web ou de uma pasta, como “Adicione o manual do endereço da web ou da pasta que alguém compartilhou.”
-
-Você também pode pedir um da lista pública de manuais que as pessoas compartilham, como “Encontre um manual para notas de standup.”
-Seu imediato oferece o que encontrar, e o cartão então diz a conta do GitHub do autor e a versão listada.
-Ajustes → **Comunidade** mostra a mesma lista, com **Adicionar** ao lado de cada item.
 
 Nada é adicionado até você responder ao cartão dele, que tem o nome do manual como título, como “Adicionar Release notes?”.
 O cartão diz de onde o manual vem, quem o criou, o que ele alcança e qualquer manual incluído que ele desativa.

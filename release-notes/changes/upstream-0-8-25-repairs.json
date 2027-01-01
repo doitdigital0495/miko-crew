@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "upstream-0-8-25-repairs",
+      "reason": "Repairs to the merge of the upstream 0.8.25 release, which the notes of its own changes already describe. Nothing that Miko Crew released before behaves differently because of them."
+    }
+  ]
+}

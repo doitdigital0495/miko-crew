@@ -83,9 +83,6 @@ Bảy quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật
   Xem [Chuyển từ kunchenguid/firstmate](/vi/from-firstmate/).
 - **Phản hồi**: gõ `/feedback` và vài từ vào bất kỳ ô tin nhắn nào, và một thủy thủ sẽ soạn một vấn đề (issue) gửi người làm ra Miko Crew để bạn đọc và tự đăng.
   Nó mang thông tin về ứng dụng và hệ thống của bạn, không bao giờ có tên, đường dẫn hay dự án của bạn.
-- **Chia sẻ**: nhấn **Chia sẻ** ở một bảng hoặc quy trình do bạn tạo, hoặc nhờ thuyền phó, và một thủy thủ sẽ chuẩn bị để ai cũng có thể thêm.
-  Một thẻ cho thấy mọi tệp và mục đăng đúng như khi được công khai, và không có gì được gửi trước khi bạn nhấn **Chia sẻ công khai**.
-  Một bảng chỉ được chia sẻ khi có đủ hai hình ảnh của nó, tối và sáng, do Miko Crew vẽ từ dữ liệu bịa ra; khi không vẽ được, thẻ nói rõ lý do và không có gì được chia sẻ.
 - **Kiến trúc nâng cao**: vẽ sơ đồ các phần của một dự án và cách chúng kết nối, và cho thấy một thay đổi dịch chuyển những gì trên sơ đồ đó.
   Đây là một tính năng thử nghiệm.
 - **Kiểm chứng hình thức**: khi một thay đổi tạo ra hoặc thay đổi một quy tắc phải đúng trong mọi trường hợp, chẳng hạn ai được làm gì hay mọi việc được xảy ra theo thứ tự nào, một thủy thủ kiểm tra quy tắc đó với mã thực của dự án bạn, bằng phương pháp mạnh nhất phù hợp: một chứng minh, một lần kiểm tra mọi thứ tự sự kiện hoặc mọi trường hợp đến một giới hạn, hoặc nếu không thì nhiều trường hợp được tạo tự động, và thẻ gộp của nó nêu quy tắc, cách quy tắc được kiểm tra và những gì chưa được kiểm tra.
@@ -148,10 +145,6 @@ Quy trình tích hợp sẵn vẫn giữ nguyên như cũ.
 ## Thêm một quy trình người khác đã chia sẻ {#add-a-runbook-someone-shared}
 
 Hãy nhờ thuyền phó thêm một quy trình từ một địa chỉ web hoặc một thư mục, chẳng hạn “Thêm quy trình ở địa chỉ web hoặc thư mục mà ai đó đã chia sẻ.”
-
-Bạn cũng có thể nhờ tìm một quy trình trong danh sách công khai mà mọi người chia sẻ, chẳng hạn “Tìm một quy trình cho ghi chú standup.”
-Thuyền phó đề xuất những gì tìm được, rồi thẻ nêu tài khoản GitHub của tác giả và phiên bản trong danh sách.
-Cài đặt → **Cộng đồng** hiện cùng danh sách đó, với **Thêm** bên cạnh mỗi mục.
 
 Không có gì được thêm cho đến khi bạn trả lời thẻ của nó, có tiêu đề theo tên quy trình, chẳng hạn “Thêm Ghi chú phát hành?”.
 Thẻ nêu quy trình đến từ đâu, ai tạo ra nó, nó chạm tới những gì, và bất kỳ quy trình tích hợp sẵn nào nó sẽ tắt.

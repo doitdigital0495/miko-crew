@@ -22,7 +22,7 @@ async function search(
 ) {
   const view = async () => ({ state, readAt: NOW, listings });
   const lists = communityLists({
-    listings: { view, keptView: view, held: async () => listings },
+    listings: { view, keptView: view, readAfterShare: async () => {}, held: async () => listings },
     facts: {
       refresh: async () => {},
       held: async () => ({

@@ -6,8 +6,7 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { gone, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { aboutIn, foundIn, type SharedList } from "./sharedList";
+import { aboutIn, foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -99,7 +98,7 @@ const NEWEST = ["garden-log", "standup-notes", "study-coach", "receipt-filer"];
 
 test("Find's Order puts the most added or the last updated first, with each item's adds beside it", async () => {
   let list = LISTED;
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   bridge.answer("miko:settings:listings:find", (ask) => foundIn(list, ask));
   bridge.answer(
     "miko:settings:listings:look",

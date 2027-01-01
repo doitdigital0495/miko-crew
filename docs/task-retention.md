@@ -719,6 +719,13 @@ So nothing edits or reads them,
 and words from outside leave them only with the whole folder (`removeStore`).
 The app's own record of the conversation, `sessions/<id>.jsonl`, always stays.
 
+**Held in Miko Crew.**
+`WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`) is off,
+so only a closed task's folder goes, as the first point below says.
+An open task's folder stays with the words in it, whatever days they have or whoever presses Delete, and so does every folder nothing opens,
+those a move or a join set aside among them,
+of which only the sign-in goes (`removeSetAsideSignIns`).
+
 - A closed task's goes at the close,
   once the task's programs have ended,
   with the sign-in it holds or links to:
@@ -931,6 +938,25 @@ Every place the crew uses now that keeps words or files from outside is named on
 The pass at the end of the days, both deletes and a removal work from that list, on the first mate's computer and on each computer that runs work.
 A place no conversation keeps must be given a pass of its own, or the app does not compile (`OutsidePlaces`, `src/core/integrations/outsidePlaces.ts`).
 
+**Held in Miko Crew.**
+While `WIDER_OUTSIDE_DELETION` is off,
+words and files go only from `crew-conversation`,
+`claude-transcript` (the transcript,
+not the outputs beside it),
+`firstmate-conversation`,
+`saved-file`,
+`waiting-messages`,
+`rule-runs` and `panels` (the store's entries).
+They stay in the command outputs and long answers saved apart from a conversation,
+the outputs in kept working files,
+what two computers keep to answer each other,
+the first mate's `overflow/`,
+timeline lines,
+kept asks and the questions in earlier cards,
+a file only an answer names,
+and the Antigravity program's folder.
+With the switch on, every place in the table goes as its row says.
+
 | Place | What it keeps | When its words go |
 | --- | --- | --- |
 | `crew-conversation` | A crewmate's saved conversation, `crewmates/<taskId>/sessions/`. | With its task's visit. |
@@ -1105,7 +1131,7 @@ The person removes what a move or a join set aside in Settings → General (`doc
 Neither the age-based pass nor a Delete row changes what an old copy holds.
 A task moved off a computer that was out of reach leaves its folder there until the task moves back or closes ([Helper](helper.md#moving-a-task-off-a-computer-that-is-out-of-reach)).
 When the copy goes, its conversation history comes back to the live record, where words already due are replaced.
-The Antigravity program's own folders, with their conversations and sign-ins, still go whole at startup ("The Antigravity program's own conversations").
+The sign-ins in the Antigravity program's own folders there go at startup; its conversations stay with the copy while `WIDER_OUTSIDE_DELETION` is off ("The Antigravity program's own conversations").
 A work computer still answers [the published old-copy order](helper/words-from-outside-set-aside.md) if an earlier first mate sends it.
 
 ## Notes moved from AGENTS.md

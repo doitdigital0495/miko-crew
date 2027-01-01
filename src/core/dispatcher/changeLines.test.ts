@@ -1,11 +1,12 @@
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { FIRSTMATE_TOOL_TIMEOUT_MS } from "../orchestrator/boundedFirstmateTools";
 import { CommandWaits, commandStore } from "../orchestrator/commandWaits";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
 import { InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
-import { ChangeLines } from "./changeLines";
+import { CHANGE_LINE_LIMIT_MS, ChangeLines } from "./changeLines";
 
 // Intent: outside issue #2549, whose reporter read that the model had run out of time while an
 // unanswered computer held the line: the first mate says what its command waits for.
@@ -56,12 +57,13 @@ it("names the earlier change a command waits behind", async () => {
   const rename = changesOnStudio();
   void rename("One");
   void rename("Two");
-  const third = rename("Three");
-  // The first let its line go at two minutes, when all three left their turns.
+  void rename("Three");
+  const fourth = rename("Four");
+  // The first two each let their line go after a minute; at two minutes all four left their turns.
   await vi.advanceTimersByTimeAsync(COMMAND_WAIT_MS);
-  await third;
+  await fourth;
   await vi.advanceTimersByTimeAsync(30_000);
-  expect((await rename("Three")).text).toContain(
+  expect((await rename("Four")).text).toContain(
     "It has changed nothing yet: it waits its turn behind an earlier change, account-rename on Studio, which has had no answer for 30 seconds.",
   );
 });
@@ -85,3 +87,9 @@ it.each<[CoreInvokeChannel, unknown[]]>([
     expect(saved).toBe(true);
   },
 );
+
+// Intent: INA-804, 1 January 2027, and this fork's earlier limit: a first mate's call that waits
+// behind a stuck change is answered before its own time runs out.
+it("lets the next change start before a first mate's call gives up", () => {
+  expect(CHANGE_LINE_LIMIT_MS).toBeLessThan(FIRSTMATE_TOOL_TIMEOUT_MS);
+});

@@ -10,7 +10,7 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/firstmateHarness";
-import { firstmateSeat, firstmateTools } from "../../../tests/helpers/firstmateTools";
+import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { readTaskQueryText } from "../../../tests/helpers/taskQueryText";
@@ -23,7 +23,7 @@ import { FIRSTMATE_TOOLS } from "../session/tools";
 import { CardStore } from "../storage/cardStore";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { queryTasks } from "../tasks/taskQuery";
-import { formatFlagshipError } from "./firstmateSeat";
+import { formatFlagshipError } from "./flagshipError";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).

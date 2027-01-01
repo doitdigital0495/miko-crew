@@ -3,6 +3,7 @@ import { createServer, type Server } from "node:http";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { type IntegrationsView, mcpOwnAppReturn } from "@shared/integrations";
+import { X_MCP_ADDRESS } from "@shared/x";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedPort } from "../../../../../tests/helpers/claimedPort";
 import { deferred } from "../../../../../tests/helpers/deferred";
@@ -135,6 +136,7 @@ async function ownAppWorld(
   );
   return {
     service: integrations,
+    binding,
     root,
     port,
     secrets,
@@ -316,6 +318,36 @@ describe("an MCP server that signs in only with the person's own app", () => {
     await world.add();
     expect(world.row()?.health).toBe("ok");
     expect(await labels()).toEqual(["Notes sign-in", "Notes sign-in app"]);
+  });
+
+  // Intent: INA-802, 1 January 2027: the form refuses such a sign-in, and a kept secret given on a
+  // card reached the same token address.
+  it("sends no kept secret to a token address on another host than the page", async () => {
+    const world = await ownAppWorld({
+      secret: APP_SECRET,
+      clientAuth: "client_secret_post",
+      tokenElsewhere: true,
+    });
+    const { keyField } = world.binding;
+    const at = { client: APP_ID, address: world.standIn.url };
+    const page = new URL(world.standIn.issuer).host;
+    const token = new URL(world.standIn.tokenAddress).host;
+    expect(await keyField?.target(undefined, at)).toEqual({
+      refused: m.integrationsMcpOwnAppOtherSite({
+        name: new URL(world.standIn.url).host,
+        page,
+        token,
+      }),
+    });
+    expect(world.standIn.tokenHosts).toEqual([]);
+  });
+
+  // Intent: INA-807, 1 January 2027: Miko Crew offers no X connection, by the form or by a card.
+  it("takes no kept secret for X while X is not offered", async () => {
+    const { binding } = await ownAppWorld();
+    expect(
+      await binding.keyField?.target(undefined, { client: APP_ID, address: X_MCP_ADDRESS }),
+    ).toEqual({ refused: expect.stringContaining("cannot be connected in this version") });
   });
 
   // The captain's answer to question 1 of the X integration plan: "Any pair;

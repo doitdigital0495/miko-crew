@@ -3,8 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, held, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { foundIn, type SharedList } from "./sharedList";
+import { foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -41,7 +40,7 @@ const ids = () =>
   );
 
 test("Find draws what was typed last, whichever answer comes last", async () => {
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   const late = held<void>();
   bridge.answer("miko:settings:listings:find", async (ask) => {
     if (ask.words === "notes") await late.promise;

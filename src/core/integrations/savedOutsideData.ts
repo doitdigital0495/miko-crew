@@ -413,6 +413,8 @@ export class SavedOutsideData {
   /** Puts in line, once for each computer, the tasks whose saved outputs no pass ever read. */
   private oweOutputs(): void {
     const { outputs, reads } = this.options;
+    // Marked as read only once a pass replaces them, or none would after the switch goes on.
+    if (!WIDER_OUTSIDE_DELETION) return;
     const owed = outputs?.computers().filter((computer) => !reads.outputsWereRead(computer));
     if (!outputs || !owed?.length) return;
     const tasks = outputs.tasks();
@@ -815,7 +817,8 @@ export class SavedOutsideData {
       return { filesStay: staysHere.length > 0 };
     }
     // Its conversation is on the computer that runs it: that computer replaces it there.
-    const store = wordsDue && this.options.reads.mayBeInStore(reader, due.kinds);
+    const store =
+      WIDER_OUTSIDE_DELETION && wordsDue && this.options.reads.mayBeInStore(reader, due.kinds);
     await this.options.reads.rememberFilesDueOnReturn(reader, this.handedOverTo(record.id), here);
     const answer = await this.options.placed(record, { ...due, store }, files, !wordsDue);
     // Not asked yet, so the files are still there.
@@ -839,9 +842,10 @@ export class SavedOutsideData {
   }
 
   /** The hand-over files due words name go first, but for those the ledger lists, which have days of their own. */
-  private removeNamed(taskId: string, named: readonly string[]): Promise<void> {
+  private async removeNamed(taskId: string, named: readonly string[]): Promise<void> {
+    if (!WIDER_OUTSIDE_DELETION) return;
     const listed = this.options.reads.filesOf(taskId).map(({ file }) => file);
-    return removeNamedFiles(this.handedOverTo(taskId), named, listed);
+    await removeNamedFiles(this.handedOverTo(taskId), named, listed);
   }
 
   /** The words due in the files a conversation is saved in on this computer: a task's, or the first mate's without one. */
@@ -878,14 +882,15 @@ export class SavedOutsideData {
     this.unfinished.set(reader, cleared);
     const { due: found, unread, named } = await cleared.dueIn(files, { ...due, noWriter }, since);
     if (record) await this.removeNamed(record.id, named);
-    const { store, due: dueFiles } = record
-      ? await storeDue(
-          crewmateSessionsDir(this.options.paths, record.id),
-          found,
-          reads.mayBeInStore(reader, due.kinds),
-          outputs,
-        )
-      : { due: found };
+    const { store, due: dueFiles } =
+      record && WIDER_OUTSIDE_DELETION
+        ? await storeDue(
+            crewmateSessionsDir(this.options.paths, record.id),
+            found,
+            reads.mayBeInStore(reader, due.kinds),
+            outputs,
+          )
+        : { due: found };
     let changed = 0;
     if (store || dueFiles.length > 0) {
       // The first mate keeps every conversation it ever had, and words read
@@ -933,12 +938,13 @@ export class SavedOutsideData {
     if (await dueInRunning(this.options.running?.(reader) ?? [], rule, legacy, this.options.now()))
       return "waiting";
     // Without a store now, one it begins later holds none of what is due.
-    if (reads.mayBeInStore(reader, due.kinds)) reads.storeWent(reader);
+    if (WIDER_OUTSIDE_DELETION && reads.mayBeInStore(reader, due.kinds)) reads.storeWent(reader);
     return changed ? "changed" : "unchanged";
   }
 
   /** The outputs a task saved here apart from its conversation, its kept working files' included. */
   private async outputsHere({ reader, kept }: Visiting): Promise<string[]> {
+    if (!WIDER_OUTSIDE_DELETION) return [];
     return [
       ...(await savedOutputs(join(this.options.paths.crewmatesDir, reader))),
       ...(await keptOutputs(kept.get(reader))),
@@ -950,6 +956,7 @@ export class SavedOutsideData {
    * before it moved there replaced too: nothing of it runs here to write them.
    */
   private async withLeftHere(there: Exclude<Visit, "gone">, visiting: Visiting): Promise<Visit> {
+    if (!WIDER_OUTSIDE_DELETION) return there;
     const { kinds, legacy } = visiting.due;
     const rule = dueRule(kinds);
     const { due, unread, named } = await dueAmong(await this.outputsHere(visiting), rule, legacy);

@@ -1,7 +1,7 @@
 import type { BrowserNode } from "../../src/core/browser/outline";
 import type { HostPageEvents } from "../../src/core/host";
+import { AskGrants } from "../../src/main/host/askGrants";
 import {
-  AskGrants,
   type ProtocolPage,
   protocolCommands,
   protocolState,

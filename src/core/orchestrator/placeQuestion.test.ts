@@ -145,7 +145,9 @@ describe("a note on a place's question", () => {
     expectNoWords(note);
     // It shows on the question in the card drawn and in the card saved.
     expect(note && noteTarget(parts, note)?.start).toBe(question);
-    expect(note && noteTarget(cardNoteParts(body), note)?.start).toBe(body.indexOf("<p data-inf"));
+    expect(note && noteTarget(cardNoteParts(body), note)?.start).toBe(
+      body.indexOf("<p data-miko-place-question"),
+    );
     expect(note && withoutQuestionWords(body, note)).toEqual(note);
   });
 
@@ -170,7 +172,9 @@ describe("a note on a place's question", () => {
       const kept = withoutQuestionWords(body, sent);
       expectNoWords(kept);
       expect(kept.comment).toBe(own.comment);
-      expect(noteTarget(cardNoteParts(body), kept)?.start).toBe(body.indexOf("<p data-inf"));
+      expect(noteTarget(cardNoteParts(body), kept)?.start).toBe(
+        body.indexOf("<p data-miko-place-question"),
+      );
     }
   });
 

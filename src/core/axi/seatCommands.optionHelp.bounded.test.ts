@@ -79,9 +79,7 @@ describe("help for one of the first mate's options", () => {
       (decode(await run(line)) as One).options.map(({ flag }) => flag);
     expect(await flagsOf(`${update} --help --full --hold`)).toEqual(["--hold"]);
     expect(await flagsOf(`${update} --help start_plan --full`)).toEqual(["--start-plan"]);
-    expect(await flagsOf("infinitary-crew-axi spawn --help leave_merging_to_project")).toEqual([
-      "--leave-merging-to-project",
-    ]);
+    expect(await flagsOf("infinitary-crew-axi spawn --help user_words")).toEqual(["--user-words"]);
     const several = decode(await run(`${update} --help --full --hold --no-such-option`)) as One;
     expect(several.not_options).toBe("--no-such-option");
   });

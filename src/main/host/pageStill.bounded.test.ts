@@ -1,8 +1,8 @@
 import { PageFeed } from "@core/browser/pagePictures";
 import type { HostPageEvents } from "@core/host";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { AskGrants } from "./askGrants";
 import {
-  AskGrants,
   type ProtocolPage,
   protocolCommands,
   protocolMessage,

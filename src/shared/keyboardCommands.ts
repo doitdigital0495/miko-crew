@@ -1,32 +1,10 @@
 import { communityHasAll } from "./community";
 import * as m from "./i18n/messages.generated.ts";
 
-import {
-  type CommandRisk,
-  type CommandScope,
-  type CommandSection,
-  type CommandSections,
-  isBrowserCommand,
-  type KeyBinding,
-  type KeyboardCommand,
-  type KeyChord,
-  searchWords,
-  type WindowCommandRunner,
-} from "./keyboardCommandShape.ts";
+import { type KeyboardCommand, searchWords } from "./keyboardCommandShape.ts";
 import { MESSAGE_FIELD_COMMANDS } from "./keyboardMessageCommands.ts";
 
-export {
-  type CommandRisk,
-  type CommandScope,
-  type CommandSection,
-  type CommandSections,
-  isBrowserCommand,
-  type KeyBinding,
-  type KeyboardCommand,
-  type KeyChord,
-  searchWords,
-  type WindowCommandRunner,
-};
+export * from "./keyboardCommandShape.ts";
 
 /**
  * Every command a key runs. An id is stable: it is how a changed key is

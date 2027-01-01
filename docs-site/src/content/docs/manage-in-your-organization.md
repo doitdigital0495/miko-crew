@@ -15,7 +15,7 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | --- | --- |
 | `disableBrowser` | The crew's browser. No task opens a web page in a browser of its own, and a task has no **Browser** tab. A browser already open closes. |
 | `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only the managed computer's own window and command line reach its first mate. |
-| `disableDiagnostics` | Diagnostics. Miko Crew keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. It also counts no add from **Community**. |
+| `disableDiagnostics` | Diagnostics. Miko Crew keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
 | `disableCardSharing` | Sharing cards as links, which Miko Crew does not offer. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
 | `disableSecretsWithoutAsking` | **Always allowed** for kept secrets. Settings → **Secrets** shows the choice off, a secret's card offers no **Always allow**, and every secret set to Always allowed asks before each use again. The setting stays saved, and applies again when the policy is lifted. |

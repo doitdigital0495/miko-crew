@@ -138,3 +138,16 @@ it("finds a row by its words in the window's language and by its English ones", 
     "inbox",
   );
 });
+
+// docs/fork-brand.md, "What Miko Crew holds back": no public list, so no way into one.
+it("names Community's lists only for a first mate that has a public list", () => {
+  const lists = ["community-runbooks", "community-panels"];
+  const found = (thisMac: ThisMac) =>
+    settingSearchRows("community", facts({ thisMac }))
+      .map((row) => row.setting.item)
+      .filter((item) => item !== undefined && lists.includes(item));
+  for (const mac of [HOME, VIEW]) {
+    expect(found(mac), mac.role).toEqual([]);
+    expect(found({ ...mac, sharedList: true }), mac.role).toEqual(lists);
+  }
+});

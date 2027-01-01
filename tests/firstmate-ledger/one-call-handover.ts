@@ -15,7 +15,7 @@ export default [
   {
     rule: "a met direction starts no work of its own, and an unmet trigger is no task",
     home: "core",
-    says: "Unmet or unknown triggers stay directions, not tasks; fulfilled ones apply only to authorized work.",
+    says: "Unmet or unknown triggers stay directions, not tasks. Fulfilled rules apply only to authorized work.",
   },
   {
     rule: "a skill for every crewmate is a runbook a crewmate writes",

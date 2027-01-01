@@ -36,7 +36,8 @@ val PhoneSession.communityHome: CommunityHome
         override val canChange get() = this@communityHome.canChange
         override val name get() = mac.value.name
         override fun reach(side: PhoneCommunity.Side) =
-            reach(if (side == PhoneCommunity.Side.Find) homeFindsShared else homeKeepsOwn)
+            if (side != PhoneCommunity.Side.Added && !isSample && !homeHasSharedList) PhoneCommunity.Reach.None
+            else reach(if (side == PhoneCommunity.Side.Find) homeFindsShared else homeKeepsOwn)
         override val itemsReach get() = reach(homeShowsItems)
         override val picturesReach get() = reach(homeDrawsPictures)
         private fun reach(answers: Boolean) = when {
@@ -61,7 +62,7 @@ class PhoneCommunity(
     private val now: () -> Long = System::currentTimeMillis,
 ) {
     enum class Side(val word: String) { Find("find"), Added("added"), Mine("mine") }
-    enum class Reach(val word: String) { Ready("ready"), Away("away"), Older("older"), Sample("sample") }
+    enum class Reach(val word: String) { Ready("ready"), Away("away"), Older("older"), None("none"), Sample("sample") }
 
     /**
      * What Find is asked: the words typed, and one kind and an order when the person chose them. With no order the newest
@@ -140,12 +141,18 @@ class PhoneCommunity(
      */
     val canPress: Boolean get() = home.canChange && home.reach(_side.value) == Reach.Ready
 
+    /** With no public list on the computer, Added is the only side. */
+    private fun showAdded() {
+        if (home.reach(Side.Find) == Reach.None) _side.value = Side.Added
+    }
+
     suspend fun build() {
         val script = script ?: return
+        showAdded()
         val turn = ++built
         val input = PhoneJson.obj(
             "side" to JsonPrimitive(_side.value.word),
-            "reach" to PhoneJson.obj("find" to JsonPrimitive(home.reach(Side.Find).word), "own" to JsonPrimitive(home.reach(Side.Mine).word), "items" to JsonPrimitive(home.itemsReach.word)),
+            "reach" to PhoneJson.obj("find" to JsonPrimitive(home.reach(Side.Find).word), "own" to JsonPrimitive(home.reach(Side.Added).word), "items" to JsonPrimitive(home.itemsReach.word)),
             "item" to (opened?.let { PhoneJson.obj("opened" to it.json, "look" to look) } ?: JsonNull),
             "asking" to JsonPrimitive(asking), "failed" to JsonObject(Side.entries.associate { it.word to JsonPrimitive(it in failed) }),
             "question" to question.json,
@@ -167,6 +174,7 @@ class PhoneCommunity(
 
     /** Reads the side shown. `fresh` has the computer ask for the public list again first rather than read its kept copy. */
     suspend fun read(fresh: Boolean) {
+        showAdded()
         if (home.reach(_side.value) != Reach.Ready) { build(); return }
         val turn = ++reading
         asking = true

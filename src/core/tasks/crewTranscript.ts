@@ -717,8 +717,7 @@ export class EntryLines {
     JsonRecord,
     { session: unknown; prompt: { text: string; held: string[]; notes: string[] } | null }
   >();
-  private readonly results = new WeakMap<JsonRecord, { ref: string; result: CrewResult }>();
-  private readonly answered = new WeakMap<Call, { result: CrewResult; line: Call }>();
+  private readonly answered = new WeakMap<JsonRecord, { call: Call; line: Call }>();
 
   /** An assistant entry's lines. */
   assistant(
@@ -740,7 +739,7 @@ export class EntryLines {
     ) {
       return held.lines;
     }
-    const lines = build();
+    const lines = fitted(build());
     this.said.set(message, {
       content: message.content,
       stopReason: message.stopReason,
@@ -790,34 +789,39 @@ export class EntryLines {
     // Every steer the prompt shows is kept, one an earlier prompt showed too: the retry's lines
     // stay warm when that earlier prompt goes, and then it is the one that delivers the steer.
     const shown: number[] = [];
-    const lines = build({
+    const built = build({
       add: (steer) => {
         shown.push(steer);
         delivered.add(steer);
       },
       has: (steer) => delivered.has(steer),
     });
-    this.sent.set(entry, { id, at, context, lines, delivered: shown });
+    const lines = fitted(built);
+    this.sent.set(entry, { id, at, context, lines, delivered: fitted(shown) });
     return lines;
   }
 
-  /** A tool result entry's result, by the ref its call's line carries. */
-  result(message: JsonRecord, ref: string, build: (ref: string) => CrewResult): CrewResult {
-    const held = this.results.get(message);
-    if (held?.ref === ref) return held.result;
-    const result = build(ref);
-    this.results.set(message, { ref, result });
-    return result;
-  }
-
-  /** A call's line with its result. */
-  withResult(call: Call, result: CrewResult): Call {
-    const held = this.answered.get(call);
-    if (held?.result === result) return held.line;
-    const line = { ...call, result };
-    this.answered.set(call, { result, line });
+  /** A call's line with the result its tool result entry holds, by the ref the line carries. */
+  withResult(
+    call: Call,
+    message: JsonRecord,
+    ref: string,
+    build: (ref: string) => CrewResult,
+  ): Call {
+    const held = this.answered.get(message);
+    if (held?.call === call && held.line.result?.ref === ref) return held.line;
+    const line = { ...call, result: build(ref) };
+    this.answered.set(message, { call, line });
     return line;
   }
+}
+
+/**
+ * A copy with no spare room: V8 gives an array its first push made room for
+ * seventeen, over 100 bytes for each entry a long session keeps.
+ */
+function fitted<T>(grown: readonly T[]): T[] {
+  return grown.slice();
 }
 
 /**
@@ -958,12 +962,7 @@ export function transcriptLines(
         if (place === undefined) return;
         const call = lines[place];
         if (call?.kind !== "tool") return;
-        lines[place] = kept.withResult(
-          call,
-          kept.result(message, `${file}#${entryIdOf(entry, index)}`, (ref) =>
-            resultOf(marks, message, ref),
-          ),
-        );
+        lines[place] = kept.withResult(call, message, id, (ref) => resultOf(marks, message, ref));
       }
     });
   }

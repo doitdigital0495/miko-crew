@@ -1557,6 +1557,7 @@ export class SecretsSettings {
    */
   commandFor(context: { task: string }): SecretsCommand {
     return {
+      widerApprovals: () => this.owner?.protected.widerApprovals === true,
       receipts: () =>
         (this.owner?.requests.receipts() ?? []).filter((receipt) =>
           this.requesters.names(receipt.request, context.task),

@@ -13,6 +13,7 @@ import type { TaskMatch } from "../storage/taskSearch";
 import type {
   ClosedTaskSearch,
   ClosedTaskSearchInput,
+  TaskMatchesInput,
   TaskSelection,
   TaskSelectionInput,
 } from "../storage/taskSelection";
@@ -112,7 +113,7 @@ export class RecordReader {
   }
 
   /** Where a later page of a kept text search's rows matched (`matchTasks`). */
-  taskMatches(input: { ids: string[]; text: string }): Promise<Record<string, TaskMatch>> {
+  taskMatches(input: TaskMatchesInput): Promise<Record<string, TaskMatch>> {
     return (
       this.read({ kind: "taskMatches", input }) as Promise<{ matches: Record<string, TaskMatch> }>
     ).then((answer) => answer.matches);

@@ -125,6 +125,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * quitting closes only the window, and Settings → General offers Stop.
      */
     byCommand: z.literal(true).optional(),
+    /** The first mate has a public list to find in and share to (`./sharedList.ts`); absent, Find and Share stay away. */
+    sharedList: z.literal(true).optional(),
   }),
   z.strictObject({
     role: z.literal("view"),
@@ -182,6 +184,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     homeSettings: z.literal(true).optional(),
     /** The first mate there starts sharing a panel or runbook (`miko:settings:share`, docs/listing-share.md). */
     sharesListings: z.literal(true).optional(),
+    /** The first mate has a public list to find in and share to (`./sharedList.ts`); absent, Find and Share stay away. */
+    sharedList: z.literal(true).optional(),
     /** The first mate there says how an item and its shared copy stand (`miko:settings:listings:copies`). */
     linksCopies: z.literal(true).optional(),
     /** A new version made there starts from GitHub's copy, so it may be asked for while both copies changed. */

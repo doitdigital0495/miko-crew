@@ -79,7 +79,7 @@ import {
   type PairedDevice,
   type RunningDeviceVersion,
 } from "./connectionTypes";
-import { CONTRACT_CHANGES, changeLists, contractChange, listsChange } from "./contractChanges";
+import { changeLists, contractChange, listsChange, offeredChanges } from "./contractChanges";
 import * as controlOff from "./controlOff";
 import { ConversationNotOpenError } from "./conversationNotOpen";
 import { bindConnectionListener } from "./deviceListener";
@@ -346,7 +346,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     options.onCatchUp ?? ((catchUp) => console.info(`[connection] ${describeCatchUp(catchUp)}`));
   const homeVersion = options.protocolVersion ?? PROTOCOL_VERSION;
   const viewFloor = options.viewFloor ?? VIEW_FLOOR;
-  const homeChanges = options.changes ?? CONTRACT_CHANGES.names;
+  const homeChanges = options.changes ?? offeredChanges();
   const speaks = options.speaks ?? OWN_SPELLING;
   let run: Run | null = null;
   let closed = false;

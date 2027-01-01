@@ -14,6 +14,7 @@ export const HOME_TAKES_BY_NAME = {
   homeResets: "home-reset",
   homeSettings: "home-settings",
   sharesListings: "share-listings",
+  sharedList: "shared-list",
   linksCopies: "linked-copies",
   versionsKeepGitHub: "new-version-keeps-github",
   bringsShared: "bring-shared-changes",

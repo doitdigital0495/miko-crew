@@ -684,6 +684,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(menu?.without.map(({ kind }) => kind)).toEqual(["task", "always"]);
     const allow = w.pass(SECRETS_WORDS.task, card);
     expect(await mac.act(allow.card, allow.action)).toEqual({
+      reason: "older",
       refusal: SECRET_MAC_WORDS.saveOnHome("MacBook Pro"),
     });
     expect(w.macConfirms()).toBe(0);

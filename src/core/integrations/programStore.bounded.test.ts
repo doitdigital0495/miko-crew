@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { X_CONTENT, X_DATA_FENCE, X_DATA_KEPT_DAYS } from "@shared/x";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { outsidePlaces } from "../../../tests/helpers/outsidePlaces";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appPathsFor, crewmateSessionsDir } from "../paths";
@@ -12,6 +12,9 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { OutsideReads } from "./outsideReads";
 import { SavedOutsideData } from "./savedOutsideData";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-17920: "Google or X content past its days, or deleted by the person,

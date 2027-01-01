@@ -429,7 +429,6 @@ so less is read again at each of its steps.
   folder and consent rules ("Guides a crewmate opens"),
   each command's `--help` how it is called,
   and the captain's reply how a reply is answered (`THREAD_STEER_PREAMBLE`).
-  The standing directions it is served name the risk radar guide (`withRadarMoment`), since only a direction asks for a reading.
   A few rules are left to its judgment: briefing itself, recording an acceptance plan and accounting for everything open.
 - **What is not added.**
   Miko Crew's own source facts go only to a builder whose project is Miko Crew (`withoutSource`).
@@ -452,8 +451,7 @@ part 4):
 `infinitary-task-axi guide <name>` answers `cards`,
 `consent`,
 `demos`,
-`evidence`,
-`keychain` or `risk-radar`.
+`evidence` or `keychain`.
 
 - **One author.**
   `src/core/prompts/crewGuides.ts` holds each text and the one sentence that stands in its place in the prompt, which names the moment and the whole command.

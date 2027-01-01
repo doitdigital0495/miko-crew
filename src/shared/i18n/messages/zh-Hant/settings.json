@@ -3445,7 +3445,6 @@
   "settingsVideoGenerationSaveFailed": "無法儲存影片生成清單。請再試一次。",
   "settingsWebLoginAdd": "新增登入",
   "settingsWebLoginCancel": "取消",
-  "settingsWebLoginFailed": "{place} 目前無法保存該登入。",
   "settingsWebLoginHeading": "網站登入",
   "settingsWebLoginHint": "保存在 Secrets 中，由任務的瀏覽器輸入到網站自己的登入表單。沒有任何船員能讀取它們。",
   "settingsWebLoginKeep": "保存登入",

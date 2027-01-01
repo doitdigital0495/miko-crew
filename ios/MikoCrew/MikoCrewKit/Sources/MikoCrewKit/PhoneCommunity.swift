@@ -8,7 +8,7 @@ import Observation
 /// side only while that side shows, since the ask may reach the public list on GitHub.
 @MainActor @Observable public final class PhoneCommunity {
     public enum Side: String, CaseIterable, Sendable { case find, added, mine }
-    public enum Reach: String, CaseIterable, Sendable { case ready, away, older, sample }
+    public enum Reach: String, CaseIterable, Sendable { case ready, away, older, none, sample }
 
     /// What Find is asked: the words typed, and one kind and an order when the person chose them.
     private struct Question: Equatable {
@@ -91,7 +91,8 @@ import Observation
 
     /// What stands between this phone and a side. A computer out of reach has not said whether it has one.
     public func reach(_ side: Side) -> Reach {
-        reach(side == .find ? session.homeFindsShared : session.homeKeepsOwn)
+        if side != .added, !session.isSample, !session.homeHasSharedList { return .none }
+        return reach(side == .find ? session.homeFindsShared : session.homeKeepsOwn)
     }
 
     /// What stands between this phone and an item's own page.
@@ -103,11 +104,17 @@ import Observation
         return answers ? .ready : .older
     }
 
+    /// With no public list on the computer, Added is the only side.
+    private func showAdded() {
+        if reach(.find) == Reach.none { side = .added }
+    }
+
     public func build() {
         guard let script else { return }
+        showAdded()
         page = (try? script.page("community", [
             "side": .string(side.rawValue),
-            "reach": .object(["find": .string(reach(.find).rawValue), "own": .string(reach(.mine).rawValue), "items": .string(itemsReach.rawValue)]),
+            "reach": .object(["find": .string(reach(.find).rawValue), "own": .string(reach(.added).rawValue), "items": .string(itemsReach.rawValue)]),
             "asking": .bool(asking),
             "failed": .object(Dictionary(uniqueKeysWithValues: Side.allCases.map { ($0.rawValue, .bool(failed.contains($0))) })),
             "question": question.json,
@@ -122,6 +129,7 @@ import Observation
 
     /// Reads the side shown. `fresh` has the computer ask for the public list again first rather than read its kept copy.
     public func read(fresh: Bool) async {
+        showAdded()
         guard reach(side) == .ready else { build(); return }
         reading += 1
         let turn = reading

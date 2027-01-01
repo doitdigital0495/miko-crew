@@ -3855,7 +3855,6 @@
   "settingsVideoGenerationSaveFailed": "تعذّر حفظ قائمة إنشاء الفيديو. حاول مرة أخرى.",
   "settingsWebLoginAdd": "إضافة تسجيل دخول",
   "settingsWebLoginCancel": "إلغاء",
-  "settingsWebLoginFailed": "تعذّر على {place} حفظ تسجيل الدخول هذا الآن.",
   "settingsWebLoginHeading": "تسجيل الدخول إلى موقع",
   "settingsWebLoginHint": "يُحفظان في Secrets ويكتبهما متصفح المهمة في نموذج تسجيل الدخول الخاص بالموقع. لا يقرأ أي من أفراد الطاقم أيًا منهما.",
   "settingsWebLoginKeep": "حفظ تسجيل الدخول",

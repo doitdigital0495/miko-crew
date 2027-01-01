@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fenced } from "@shared/outsideData";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { codexThere, rerouted, SOL, starterLeft } from "../../../tests/helpers/placedCodex";
 import type { PlacedHome } from "../../../tests/helpers/placedHome";
 import {
@@ -22,6 +22,17 @@ import {
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
 import { PlacedSession } from "./placedSession";
+
+// The test that sets this checks what ships switched off (`widerOutsideDeletion.ts`).
+const wider = vi.hoisted(() => ({ on: false }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = false;
+});
 
 // An older or current computer's cleanup of words from outside reopens the
 // task's conversation there: it opens routed and checked, and no words go to
@@ -144,6 +155,7 @@ describe("reopening after a work computer restarts, when the task's model left e
   ])(
     "removes the program's store on a $computer computer, or waits for its update",
     async ({ changes, words, cut }) => {
+      wider.on = true;
       const at = await world(undefined, changes ? { changes } : {});
       const taskId = "t-store";
       model([
@@ -204,6 +216,38 @@ describe("reopening after a work computer restarts, when the task's model left e
 
       await home.supervisor.steer.steerCrewmate(taskId, "What did it say?", "captain");
       await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("It was answered.");
+    },
+  );
+
+  // Intent: INA-807, 1 January 2027: held, neither computer's store goes, and a cleanup there
+  // waits for no update it does not need.
+  it.each([
+    { computer: "current", changes: undefined },
+    { computer: "older", changes: BEFORE_STORE_GOES },
+  ])(
+    "leaves the program's store on a $computer computer while the wider deletion is off",
+    async ({ changes }) => {
+      const at = await world(undefined, changes ? { changes } : {});
+      const taskId = "t-store";
+      model([{ text: `Read: ${fenced(SECRET, OLD_READ)}` }]);
+      await at.start(taskId);
+      const home = at.home();
+      await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
+      const stores = [at.folders(taskId).sessions, crewmateSessionsDir(home.paths, taskId)].map(
+        (sessions) => join(sessions, "antigravity/antigravity-cli/conversations/c1.db"),
+      );
+      for (const store of stores) {
+        mkdirSync(dirname(store), { recursive: true });
+        writeFileSync(store, "made-up bytes");
+      }
+      const record = home.tasks.get(taskId);
+      if (!record) throw new Error("no task record");
+      expect(await home.placed.deleteOutside(record, { ...DUE, store: true })).toBe("changed");
+      expect(stores.map((store) => readFileSync(store, "utf8"))).toEqual([
+        "made-up bytes",
+        "made-up bytes",
+      ]);
+      expect(filesHolding(crewmateSessionsDir(home.paths, taskId), SECRET)).toEqual([]);
     },
   );
 

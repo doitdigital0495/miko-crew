@@ -35,9 +35,11 @@ export const EMULATOR_PACKAGES = [
 
 /** The same install list for an older Android version's emulator. */
 export const emulatorPackages = (api: number): string[] =>
-  EMULATOR_PACKAGES.map((name) =>
-    name === SYSTEM_IMAGE ? systemImage(api) : name.startsWith("platforms;") ? `platforms;android-${api}` : name,
-  );
+  [...new Set(
+    EMULATOR_PACKAGES.map((name) =>
+      name.startsWith("system-images;") ? systemImage(api) : name.startsWith("platforms;") ? `platforms;android-${api}` : name,
+    ),
+  )];
 
 /** A corrupt download has come one at a time, once in a run of 20 jobs; three tries cost at most two more downloads. */
 export const TRIES = 3;

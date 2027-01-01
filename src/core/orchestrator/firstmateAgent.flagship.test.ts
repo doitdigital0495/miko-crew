@@ -36,7 +36,7 @@ import { inSeatCommands } from "../axi/appToolWords";
 import { parseCodexUsage } from "../quota/providers/codex";
 import type { SessionSpec } from "../session/session";
 import { DELIVERY_COMPLETE } from "./contextDelivery";
-import { formatFlagshipError } from "./firstmateSeat";
+import { formatFlagshipError } from "./flagshipError";
 import { idleStallWays } from "./holds";
 import { FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS } from "./hostCards";
 import { digestEntry } from "./seatDigest";

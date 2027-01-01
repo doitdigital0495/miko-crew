@@ -34,9 +34,9 @@ import { renderSignInRefusal, SignInRequiredError } from "../forge";
 import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/captainOverrides";
 import { boundTool, stringEnum } from "../session/tools";
 import {
-  APP_READ_NAMES,
   type AppReadName,
   appReadList,
+  appReadNames,
   type ReadHost,
   runAppRead,
   windowComputer,
@@ -436,7 +436,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             throw new Error(
               "Reads answer the first mate's computer; computer names a window only for a window's own setting.",
             );
-          if (!APP_READ_NAMES.includes(params.read as AppReadName))
+          if (!appReadNames().includes(params.read as AppReadName))
             return {
               text: `${inSeatCommands(await runAppRead(delegate.dispatch, params.read, undefined))} ${oneActionPointer()}`,
             };

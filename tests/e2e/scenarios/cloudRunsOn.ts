@@ -23,7 +23,6 @@ export const cloudTask: Scenario =
             goal: title,
             user_words: `${CLOUD_TASK_MARKER} ${title}`,
             repo_id: project,
-            leave_merging_to_project: true,
             shape: { rigor_ask: "quick", runs_on_ask: "cloud" },
           },
         },

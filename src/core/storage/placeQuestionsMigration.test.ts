@@ -5,7 +5,7 @@ import { said } from "@shared/i18n/said";
 import { fencedSpans, GOOGLE_DATA_FENCE, spansLeftOut } from "@shared/outsideData";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { X_DATA_FENCE } from "@shared/x";
-import { describe, expect, it, onTestFinished } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { withPlaceQuestion } from "../orchestrator/placeQuestion";
@@ -16,6 +16,21 @@ import { type AppDatabase, openDatabase } from "./db";
 import { InboxStore } from "./inboxStore";
 import { migration as placeQuestions } from "./migration-steps/place-questions";
 import { MIGRATIONS } from "./migrations";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`); a test of what then stays turns it off.
+// Another file of this worker may hold the steps already, read with the switch as it ships.
+const wider = vi.hoisted(() => {
+  vi.resetModules();
+  return { on: true };
+});
+vi.mock("./widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = true;
+});
 
 const ASKED_AT = Date.parse("2026-12-15T10:00:00.000Z");
 const MESSAGE = "**Send** `Paid <invoice 2214>` to $& lena?";
@@ -149,6 +164,31 @@ it("marks each question kept before it with the day it was asked, and takes its 
   } finally {
     db.close();
   }
+});
+
+// Intent: INA-801, 1 January 2027: the step that rewrites earlier cards would take words out of
+// saved data that the previous version kept, so it is held with the rest.
+it("leaves every card, question, note and reason as it was while the wider deletion is off", () => {
+  wider.on = false;
+  const body = `${SAVED}${SAVED_QUESTION}${REST}`;
+  let before = "";
+  const everything = (db: AppDatabase, tasks: TaskService) =>
+    JSON.stringify([
+      everywhere(db),
+      tasks.get("t-1")?.delivery?.writeAsks,
+      // Opening the home notes that the task's start did not finish.
+      tasks.timeline("t-1").filter((event) => event.actor !== "host"),
+    ]);
+  const db = updated((old, tasks) => {
+    seedDelivery(tasks, "t-1", { writeAsks: [ask("ia-1", QUESTION)] });
+    const cards = new CardStore(old);
+    cards.upsert(card("integration-ask-ia-1", body));
+    offer(cards, "integration-ask-ia-1", body);
+    before = everything(old, tasks);
+  });
+  expect(before).toContain("invoice 2214");
+  const tasks = new TaskService({ db, strict: true });
+  expect(everything(db, tasks)).toBe(before);
 });
 
 /** The profile as a version before the migration left it, once `fill` saved what that version did. */

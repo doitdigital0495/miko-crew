@@ -3609,7 +3609,6 @@
   "settingsVideoGenerationSaveFailed": "No se pudo guardar la lista de generación de vídeos. Inténtalo de nuevo.",
   "settingsWebLoginAdd": "Agregar un inicio de sesión",
   "settingsWebLoginCancel": "Cancelar",
-  "settingsWebLoginFailed": "{place} no pudo guardar ese inicio de sesión en este momento.",
   "settingsWebLoginHeading": "Inicio de sesión en un sitio web",
   "settingsWebLoginHint": "Se guarda en Secrets y el navegador de una tarea lo escribe en el formulario de inicio de sesión del propio sitio. Ningún tripulante lee ninguno de los dos.",
   "settingsWebLoginKeep": "Guardar inicio de sesión",

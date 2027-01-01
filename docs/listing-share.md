@@ -6,6 +6,9 @@ A pull request lists it on the `registry` branch of Miko Crew's public project, 
 Nothing leaves the computer before the person's click on one card that shows every file and the listing.
 The app says share, listing and take back to people, never registry, plugin or extension.
 
+Held in Miko Crew (`SHARED_LIST_OFFERED`, `src/shared/sharedList.ts`; `docs/fork-brand.md`): that branch does not exist, so nothing below is offered.
+No row has Share, the Share runbook is not among the built-ins, no crewmate has the share command and a request to start one is refused.
+
 ## Where it starts
 
 - Share in the ⋯ menu of a row of the person's own in Settings → Panels, or S on the focused row, and Share on a runbook under Yours in Settings → Runbooks (`src/renderer/src/settings/ShareItem.tsx`).

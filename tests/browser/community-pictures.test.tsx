@@ -6,9 +6,8 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
 import { panel, picture, recorded, shot, tile } from "./listedPictures";
-import { aboutIn, foundIn, type SharedList } from "./sharedList";
+import { aboutIn, foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -49,7 +48,7 @@ test("panels are a grid of their pictures for this theme, and one with none says
     ["2".repeat(64)]: shot("#ddeeff", 1200),
     ["7".repeat(64)]: shot("#223311", 460),
   };
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(homeWithList());
   bridge.answer("miko:settings:listings:find", (ask) => foundIn(LIST, ask));
   bridge.answer("miko:settings:listings:look", (id) => ({
     state: "refused",

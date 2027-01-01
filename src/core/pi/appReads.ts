@@ -24,6 +24,7 @@ import type { KeySystem } from "@shared/platform";
 import { type ReadName, readCatalog } from "@shared/reads";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { ComputerResourcesView } from "@shared/resources";
+import { sharedListOffered } from "@shared/sharedList";
 import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import { DEFAULT_USAGE_WRAPPED_QUERY } from "@shared/usageWrapped";
 import { z } from "zod";
@@ -399,7 +400,11 @@ export const APP_READS = {
 } satisfies Record<string, AppRead>;
 
 export type AppReadName = keyof typeof APP_READS;
-export const APP_READ_NAMES = Object.keys(APP_READS) as AppReadName[];
+/** The reads this home answers: the public list's only while it has one. */
+export const appReadNames = (): AppReadName[] =>
+  (Object.keys(APP_READS) as AppReadName[]).filter(
+    (name) => name !== LISTINGS_READ || sharedListOffered(),
+  );
 
 /**
  * The reads, as `app_state` answers `area: "reads"`: a line for each, with its
@@ -408,7 +413,7 @@ export const APP_READ_NAMES = Object.keys(APP_READS) as AppReadName[];
  * carries.
  */
 export function appReadList(): string {
-  const reads = APP_READ_NAMES.map((name) => {
+  const reads = appReadNames().map((name) => {
     const read: AppRead = APP_READS[name];
     const schema = read.args.toJSONSchema() as JsonSchema;
     const rules = collectFieldDescriptions(schema).map(
@@ -440,7 +445,8 @@ export async function runAppRead(
   host: ReadHost = {},
 ): Promise<string> {
   // i18n-exempt: served to the first mate, a model, never shown
-  if (!Object.hasOwn(APP_READS, name)) return `No read "${name}". Reads:\n${appReadList()}`;
+  if (!appReadNames().includes(name as AppReadName))
+    return `No read "${name}". Reads:\n${appReadList()}`;
   const read: AppRead = APP_READS[name as AppReadName];
   // Only args left out read as Settings opens them; args that are not one
   // object are refused before any default is merged, never read as none.

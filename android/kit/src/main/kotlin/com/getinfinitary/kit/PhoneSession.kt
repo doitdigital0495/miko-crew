@@ -347,6 +347,8 @@ class PhoneSession(
      * how the person's own stand in it (`community-tabs`); Community asks an older one for neither.
      */
     var homeFindsShared = false; private set
+    /** The computer has a public list of shared panels and runbooks. */
+    var homeHasSharedList = false; private set
     var homeKeepsOwn = false; private set
     /** Whether the computer answers a shared item's own page, and a shared panel's picture; Community asks an older one for neither. */
     var homeShowsItems = false; private set
@@ -1001,6 +1003,7 @@ class PhoneSession(
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
         homeFindsShared = PhoneContract.communityFind in changes
+        homeHasSharedList = PhoneContract.sharedList in changes
         homeKeepsOwn = PhoneContract.communityTabs in changes
         homeShowsItems = PhoneContract.communityItemPages in changes
         homeDrawsPictures = PhoneContract.listedPictures in changes

@@ -59,7 +59,7 @@ function script({ terminal, user }: AdminStep, password: boolean, id: string): s
 type Outcome = { result: AdminResult; exit: number | null };
 
 /** How one connection asks to be let in. */
-type SignIn = { options: readonly string[]; askpass?: ReturnType<typeof writeAskpass> };
+type SignIn = { options: readonly string[]; askpass?: Awaited<ReturnType<typeof writeAskpass>> };
 
 /** What a connection that never signed in says about why, read from SSH's own fixed messages. */
 function unanswered(ran: SshResult): AdminResult {
@@ -254,7 +254,7 @@ export async function sshStep(
     if (!secret.length || hostPlatform() === "win32") return ended("refused");
     const outcome = await connect({
       options: passwordSshOptions(methods),
-      askpass: writeAskpass(dir),
+      askpass: await writeAskpass(dir),
     });
     if ("result" in outcome && outcome.result !== "offline") return outcome;
     // Never asked for it, or reachable only through the proxy a typed password never takes.

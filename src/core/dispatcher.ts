@@ -27,7 +27,6 @@ import { panelSettingsNow } from "@shared/panelSettings";
 import { type PanelRead, panelNamed } from "@shared/panelSignIns";
 import { type AuthPromptView, providerServesRole } from "@shared/providers";
 import { releaseNoteToShow } from "@shared/releaseTracking";
-import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
@@ -38,10 +37,9 @@ import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browser
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
+import { contractChange, offeredChanges } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
-import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
@@ -70,10 +68,12 @@ import {
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
+import { refusalAsAnswer } from "./dispatcher/remoteLoginRefusal";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import type { CoreEventSink } from "./events";
 import { blockedProjectError, SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -125,28 +125,6 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
 
 /**
- * Remote Login refusals always carry their typed kind and lines; other failures reject.
- * `uncertain` goes only to a caller that sent a field of the same contract change
- * (`joined-ubuntu-update`), since an older view's strict reader refuses it.
- */
-async function refusalAsAnswer<T>(
-  run: () => Promise<T>,
-  readsUncertain = false,
-): Promise<T | RemoteLoginRefusedAnswer> {
-  try {
-    return await run();
-  } catch (caught) {
-    if (caught instanceof RemoteLoginRefusedError)
-      return {
-        refused: caught.refusal,
-        lines: [...caught.lines],
-        ...(readsUncertain && caught.uncertain ? { uncertain: true as const } : {}),
-      };
-    throw caught;
-  }
-}
-
-/**
  * The core's inbound side (daemon study D1): one transport-agnostic entry
  * point for every `surface: "core"` channel in the contract.
  *
@@ -168,41 +146,6 @@ export type CoreDispatch = <C extends CoreInvokeChannel>(
    */
   viewer?: BrowserViewer,
 ) => Promise<InvokeResponse<C>>;
-
-/**
- * The requests that need to know who watches: the pictures go to it alone.
- * Only a window asks them, so `infinitary-axi` reaches none (`commandReaches`).
- */
-export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "miko:browser:watch",
-  "miko:browser:unwatch",
-  "miko:browser:size",
-  // This computer's window, named by its own connection: it says it is
-  // open, and holds the crew's saved work while it installs an update.
-  "miko:own-window:here",
-  "miko:update:hold",
-  // It says whether it holds words not yet sent, on that same connection.
-  "miko:own-window:unsent-words",
-  // A Copy value's value goes to the window that was asked to write it, alone.
-  "miko:own-window:secret-copy",
-  // A window in a program of its own, named by its connection, says whether it is in front
-  // and whether someone is at its computer.
-  "miko:window:front",
-  "miko:window:someone-here",
-  // A call is the window's that started it: its voice and state go back there alone.
-  "miko:call:start",
-  "miko:call:audio",
-  "miko:call:card",
-  "miko:call:moved",
-  "miko:call:output",
-  "miko:call:end",
-  // A paired browser's frames are its own: its key, and the mounts it made (docs/browser-door.md, "Frames").
-  "miko:browsers:frame-mount",
-  "miko:browsers:frame-unmount",
-  // Its notifications too: the subscription is the asking browser's (docs/browser-door.md, "Notifications").
-  "miko:browsers:push-key",
-  "miko:browsers:push",
-]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
 const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
@@ -415,7 +358,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       platform: host.app.platform,
       protocolVersion: PROTOCOL_VERSION,
       capabilities: [...HOME_CAPABILITIES],
-      changes: [...CONTRACT_CHANGES.names],
+      changes: [...offeredChanges()],
     }),
     "miko:converse": async (turn) => {
       // Acceptance (including thread replies) stamps first-run state inside Firstmate.

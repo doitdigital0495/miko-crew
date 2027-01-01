@@ -1,5 +1,6 @@
 import type { CustomNetworkMode } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
+import { isXAddress, X_OFFERED } from "@shared/x";
 import type { GivenKey, KeyPlaceRefused } from "../../../secrets/keyPlaces";
 import type { IntegrationKeyField, IntegrationKeyTarget } from "../../binding";
 import type { McpGivenApps } from "./givenApps";
@@ -119,6 +120,9 @@ export function mcpOwnAppPlace(deps: {
     const held = deps.held(runs, server);
     if (held) return { refused: held };
     const name = server?.name ?? new URL(address).host;
+    if (isXAddress(address) && !X_OFFERED)
+      // i18n-exempt: served to the asking agent, which reads English
+      return { refused: `${name} cannot be connected in this version of the app.` };
     let to: Awaited<ReturnType<typeof deps.destination>>;
     try {
       to = await deps.destination({

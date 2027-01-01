@@ -4,6 +4,7 @@ import type { FmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import { newestListed } from "@shared/newestListed";
 import type { PanelRemoveAnswer } from "@shared/personal/panelRemoval";
+import { sharedListOffered } from "@shared/sharedList";
 import { BUILTIN_SURFACES } from "@shared/surfaces";
 import { versionNote } from "@shared/versionNotes";
 import type { ItemLink } from "../listings/madeItems";
@@ -138,7 +139,7 @@ export async function startHomePlugins({
   // click on it (a host effect only his click on the card's controls runs).
   const pluginInstaller = new PluginInstaller({
     records: pluginRecords,
-    listings,
+    ...(sharedListOffered() ? { listings } : {}),
     counted: addsCounted({ counter: sharing.counter, login: sharing.made.login }),
     ...(pluginRecords.policy ? { policy: pluginRecords.policy } : {}),
     runbooks,

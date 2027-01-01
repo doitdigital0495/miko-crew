@@ -240,7 +240,7 @@ the merge takes the captain's click or their own words for that task,
 and a repair that changed approved work takes a new click.
 A direction can still leave a merge to the captain.
 No crewmate or first mate guidance reads a direction against the risk radar to change a task's care:
-there is no `radar.md` section,
+there is no `radar.md` section and no `risk-radar` guide,
 the Rigor levels guide says nothing of it,
 and the `risk` parameter does not point at directions.
 Only the person's own request changes a task's care.

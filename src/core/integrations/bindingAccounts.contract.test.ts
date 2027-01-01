@@ -6,6 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { cloudSandboxes } from "../environments/cloudSandboxes";
 import { hostEnv } from "../hostEnv";
 import { openInMemoryDatabase } from "../storage/db";
+import { KEPT_LABELS } from "../storage/keptLabels";
 import type { IntegrationBinding } from "./binding";
 import { INFINITARY_COMMAND } from "./commandWords";
 import {
@@ -22,6 +23,7 @@ import {
   panelOffersIntegration,
   standInIntegration,
 } from "./index";
+import { keptOutsideKinds } from "./outsideDataInventory";
 import { cloudIntegration } from "./providers/cloud/cloudIntegration";
 import { eboekhoudenIntegration } from "./providers/eboekhouden/eboekhoudenIntegration";
 import { standInOnePasswordClient } from "./providers/onepassword/client";
@@ -172,4 +174,12 @@ describe("every integration takes several accounts unless its binding says why n
     // Google's and GitHub's accounts each got a sign-in of their own in its parts 2 and 3.
     expect(held.sort()).toEqual(["inbox", "onepassword", "stand-in"]);
   });
+});
+
+// Intent: INA-807, 1 January 2027: the record found rows of Gmail and X alone, so the days of a
+// bank's, ClickUp's and e-Boekhouden's words passed with the words still in a waiting message.
+it("finds rows holding the words of every integration that keeps them for some days", () => {
+  const kept = keptOutsideKinds(Object.values(registered())).map(({ label }) => label);
+  expect(kept.length).toBeGreaterThan(0);
+  expect([...KEPT_LABELS].sort()).toEqual(kept.sort());
 });

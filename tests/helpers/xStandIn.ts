@@ -416,14 +416,17 @@ function answerApi(
  * X's MCP server and its sign-in, which takes only the app `ownApp` names:
  * a Native App with no secret, or a confidential one whose secret comes as
  * Basic, as the binding picks from X's methods. The app declares the scopes
- * an X row asks for; X's document lists all of X's.
+ * an X row asks for; X's document lists all of X's. X gives its token on
+ * another host than its page; `tokenHere` keeps both on one, for a test that
+ * needs a connected X from a core that refuses two hosts.
  */
 export function serveX(
   ownApp: Omit<NonNullable<SignInStandInOptions["ownApp"]>, "scopes">,
+  { tokenHere = false } = {},
 ): Promise<XStandIn> {
   return serveSignIn(serveXMcp, {
     register: false,
-    tokenElsewhere: true,
+    tokenElsewhere: !tokenHere,
     ...(ownApp.secret ? { clientAuth: "client_secret_basic" as const } : {}),
     ownApp: { ...ownApp, scopes: X_SCOPES },
     listed: X_LISTED_SCOPES,

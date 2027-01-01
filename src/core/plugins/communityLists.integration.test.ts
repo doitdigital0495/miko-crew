@@ -3,8 +3,9 @@ import { existsSync, readdirSync } from "node:fs";
 import type { ListedAdds, ListedFound } from "@shared/listings";
 import { type ManagedPolicy, UNMANAGED } from "@shared/managedPolicy";
 import { newestListed } from "@shared/newestListed";
+import { offerSharedList } from "@shared/sharedList";
 import { versionNote } from "@shared/versionNotes";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   authorDesk,
   DESK,
@@ -96,6 +97,26 @@ const stands = ({ rows }: ListedFound) =>
   Object.fromEntries(
     rows.map(({ id, added, blocked, mine, update }) => [id, { added, blocked, mine, update }]),
   );
+
+beforeEach(() => offerSharedList(true));
+afterEach(() => offerSharedList(false));
+
+// docs/fork-brand.md, "What Miko Crew holds back": with no public list, no request leaves for one.
+describe("Community with no public list", () => {
+  it("asks for no list, however it is opened", async () => {
+    const { h, lists } = await community();
+    try {
+      h.list(listed("panel", "tokyo-clock", [["1.0.0", "a".repeat(40)]]));
+      offerSharedList(false);
+      expect((await lists.view(true)).listings).toEqual([]);
+      expect((await lists.find({ words: "", read: "newest" })).rows).toEqual([]);
+      offerSharedList(true);
+      expect((await lists.view(true)).listings.map((one) => one.id)).toEqual(["tokyo-clock"]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+});
 
 describe("Community's lists", () => {
   it("shows a runbook's files as text and what a panel's files reach, and keeps nothing", async () => {

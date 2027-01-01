@@ -5,11 +5,12 @@ import { saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
+import { offerSharedList } from "@shared/sharedList";
 import { BOARD_RECENT_MS } from "@shared/tasks";
 import { closeInterruptedSetups } from "./accounts/clientSetup";
-import { startHomeAccountCards } from "./accounts/homeAccountCards";
-import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
+import { startHomeAccountWork } from "./accounts/homeAccountWork";
 import { initAttachmentsDir } from "./attachments";
+import { axiBinDirOf } from "./axi/axiBinDir";
 import { afterDueTimers, recoverAtBoot, sweepAtBoot } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
@@ -17,8 +18,8 @@ import { startPairedBrowsers } from "./browsers/startPairedBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
 import { homeCallCardDoors } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
-import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
-import { claudeCrewMode } from "./claude/claudePermissionMode";
+import { resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
+import { readClaudeCrewMode } from "./claude/claudeCrewModeRead";
 import type { Computer } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { bindHomeFolders } from "./computers/homeFolders";
@@ -38,11 +39,10 @@ import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
-import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { sweepHomeContainers } from "./homeMove/joinedContainers";
 import { clearHomeSignIns } from "./homeMove/ownSignIns";
-import { cleanSetAsideStores } from "./homeMove/setAsideTasks";
+import { cleanSetAsideStoresAtStart } from "./homeMove/setAsideAtStart";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
@@ -81,7 +81,7 @@ import { printSlowPass } from "./orchestrator/ticker";
 import type { TypedWake } from "./orchestrator/wakes";
 import { WatchGate } from "./orchestrator/watchGate";
 import { initOverflowDir } from "./overflow";
-import { appPathsFor, crewmateCardPicturesDir, crewmateSessionsDir } from "./paths";
+import { appPathsFor, crewmateCardPicturesDir } from "./paths";
 import { watchHomeLaunch } from "./personal/homeLaunchWatch";
 import { homePanelFiles, startHomePersonal } from "./personal/homePersonal";
 import { PanelOutsideData } from "./personal/panelOutsideData";
@@ -94,9 +94,9 @@ import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
 import { startHomeComputerWatches } from "./placed/homeComputerWatches";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
+import { clearInterruptedReturns } from "./placed/interruptedReturns";
 import type { LowDiskTasks } from "./placed/lowDiskTasks";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
-import { removeInterruptedReturns } from "./placed/recordCopy";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -106,7 +106,7 @@ import { startHomePolicy } from "./policy/homePolicy";
 import { startLocalYes } from "./policy/localYesWiring";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
 import { type BudgetCopy, budgetCopiesOf } from "./quota/budgetRows";
-import { lateHomeCredits, startHomeCredits } from "./quota/homeCredits";
+import { lateHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf } from "./quota/homeQuota";
 import { startHomeQuotaReadings } from "./quota/homeQuotaReadings";
 import { RecordReader } from "./recordReads/recordReader";
@@ -114,6 +114,7 @@ import { restClock } from "./restClock";
 import { startHomeRouting } from "./routing/homeRouting";
 import { PlacedWorkScores } from "./routing/placedWork";
 import { startHomeRunbooks } from "./runbooks/homeRunbooks";
+import { attachHomeSecrets } from "./secrets/attachHomeSecrets";
 import { startHomeSecrets } from "./secrets/homeSecrets";
 import { lateSecretKeys } from "./secrets/lateSecretKeys";
 import type { SecretsSettings } from "./secrets/settings";
@@ -122,20 +123,22 @@ import { readSelfSource, readSelfSourceIdentity, resolveSelfSourceDir } from "./
 import { SessionBinder } from "./session/binding";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
+import { homeOutputReports } from "./sharing/homeOutputReports";
 import { startHomeSharing } from "./sharing/homeSharing";
-import { newestProvider, OutputReports } from "./sharing/outputReport";
 import { startHomeSql } from "./sql/homeSql";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
 import { StartTimings } from "./startTimings";
 import { ActivityStore } from "./storage/activityStore";
+import { appCostLimit } from "./storage/appCostLimit";
 import { type CardResolution, CardStore } from "./storage/cardStore";
 import { assertSavedDataCompatible, openDatabaseForStart } from "./storage/db";
 import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { OnDisk } from "./storage/onDisk";
-import { keepRecordBeforeUpdate, noteUpdateFinished } from "./storage/recordCopy";
+import { readTogether } from "./storage/readTogether";
+import { keepRecordBeforeUpdate, noteStartedInFull } from "./storage/recordCopy";
 import { finishGoBack } from "./storage/recordGoBack";
 import { tasksWithPendingAwayCopies } from "./storage/savedWork";
 import { startReadsAhead } from "./storage/startReads";
@@ -154,6 +157,7 @@ import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { startHomeUpdateChecker } from "./update/homeUpdateChecker";
 import { UnsentWords } from "./update/unsentWords";
 import { adoptBundledGit } from "./workspace/bundledGit";
+import { taskBranchesOf } from "./workspace/repoTaskBranches";
 import { sshHostName } from "./workspace/sshHostName";
 
 /**
@@ -201,6 +205,7 @@ async function buildServices(
   // packaged app reads none of them (standIns.ts).
   const standIns = readStandIns(host.app.packaged, process.env);
   if (standIns.comingSoonRuns) runComingSoonProviders(true);
+  if (standIns.listingsUrl) offerSharedList(true);
   if (standIns.antigravityMultiAccount) runAntigravityMultiAccount(true);
   // The administrator's policy, read whole before any browser or listener
   // below starts, and followed from here on (docs/managed-policy.md).
@@ -348,14 +353,7 @@ async function buildServices(
     readFacts: (read) => readTaskFacts(read),
   });
   // A project's batch branch name takes no name one of its tasks' branches has.
-  repos.knowTaskBranches((repoId) =>
-    tasks
-      .listLive()
-      .filter((task) => task.repoId === repoId)
-      .flatMap(
-        (task) => [task.branch, task.shape?.branch].filter((branch) => !!branch) as string[],
-      ),
-  );
+  repos.knowTaskBranches((repoId) => taskBranchesOf(tasks.listLive(), repoId));
   attachHomeProjectGit(gitRoute, tasks, repos);
   // Before the crew below can open any Antigravity program.
   await clearHomeSignIns(paths, tasks);
@@ -599,29 +597,14 @@ async function buildServices(
   });
   paired.pairedBrowsers.attachBuiltIn(tailscale);
   readTaskFacts = (read) =>
-    settings.readProjection(() =>
-      repos.readProjection(() =>
-        devices.readProjection(() =>
-          deviceSignIns.readProjection(() =>
-            computerLoads.readProjection(() =>
-              inbox.readProjection(() => knowledge.directions.readProjection(read)),
-            ),
-          ),
-        ),
-      ),
+    readTogether(
+      [settings, repos, devices, deviceSignIns, computerLoads, inbox, knowledge.directions],
+      read,
     );
   // The browsers of tasks there, composed below with this Mac's own.
   let browsersThere: PlacedBrowsers | undefined;
   const homeOwn = openHomeHooks(settings, paths.userData, repos, ticker.now, policy);
-  try {
-    await removeInterruptedReturns(
-      tasksWithPendingAwayCopies(db).map((taskId) => crewmateSessionsDir(paths, taskId)),
-      (error) =>
-        console.warn("[record copy] could not remove interrupted returning history:", error),
-    );
-  } catch (error) {
-    console.warn("[record copy] could not find interrupted returns:", error);
-  }
+  await clearInterruptedReturns(db, paths);
   const placed = startHomePlacedSessions({
     tasks,
     paths,
@@ -721,9 +704,7 @@ async function buildServices(
   const panelFiles = homePanelFiles(host, paths);
   const panelOutside = new PanelOutsideData(paths.integrationsDir, personalStore, panelFiles);
   // The app's own task commands, the inbox's among them (docs/axi-commands.md).
-  const axiBinDir = host.app.packaged
-    ? join(host.app.resourcesDir, "axi-bin")
-    : join(host.app.appDir, "resources", "axi-bin");
+  const axiBinDir = axiBinDirOf(host.app);
   // Secrets is built after the crew it raises cards through, so these keys reach it late.
   let integrationSecrets: SecretsSettings | undefined;
   const secretKeys = lateSecretKeys(() => host.secrets !== undefined);
@@ -1119,24 +1100,17 @@ async function buildServices(
     rules: () => automationScheduler?.rules(),
   });
   integrationSecrets = secrets;
-  secretKeys.attach(secrets);
-  secrets.registerLinkedSource(onepassword.linkedSource);
-  secrets.setOnePasswordConnected(() => onepassword.status().connected);
-  secrets.setLinkedTargetResolver(async (target) => {
-    const verified = await onepassword.verifyTarget(target);
-    return { source: "onepassword", ...verified };
+  attachHomeSecrets({
+    secrets,
+    secretKeys,
+    onepassword,
+    moveIntegrationKeys,
+    moveDecisionKeys,
+    nativeStore: host.secrets,
+    forgeSignIns,
+    integrationKeys,
+    paused: !!options.paused,
   });
-  // The keys an earlier version kept outside Secrets, a Google sign-in's, an
-  // MCP server's or a decision model's, move into it now, and the integration
-  // keys an earlier run was still ending leave it.
-  void moveIntegrationKeys();
-  void moveDecisionKeys();
-  // Each sign-in where projects live keeps its token in Secrets from now on,
-  // and one an earlier version kept in its own file moves in at an unpaused
-  // start (`startHomeSignIns` says why a paused one waits). With no native
-  // store each file keeps its own token (docs/forge.md, "Where a sign-in is kept").
-  if (host.secrets)
-    startHomeSignIns(forgeSignIns, integrationKeys, host.secrets.standbyLock, !!options.paused);
   // Connection calls and looks made since the panels started waited for this.
   keysReady.open();
   taskFacts.workPosture = (record) => supervisor.postures.workPosture(record);
@@ -1476,14 +1450,7 @@ async function buildServices(
     ticker,
     broadcast: broadcastEvent,
   });
-  void cleanSetAsideStores(
-    paths.userData,
-    (id) => {
-      const record = tasks.get(id);
-      return record !== undefined && TaskService.isClosed(record);
-    },
-    (line) => console.warn(`[infinitary] ${line}`),
-  );
+  void cleanSetAsideStoresAtStart(paths, tasks);
   const savedOutsideData = startHomeSavedOutsideData({
     paths,
     outsideReads,
@@ -1544,62 +1511,40 @@ async function buildServices(
             broadcastEvent,
           }),
       });
-  const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({
-    deviceSignIns,
-    computerPort,
-    homeRouting,
-    tasks,
-    placed,
-    supervisor,
-    ticker,
-    broadcastEvent,
-    offerAnswers,
-    vault,
-    homeQuota,
-    firstmate,
-    scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
-    accountsChanged: () => emit("miko:models:changed", { ok: true }),
-  });
-  const accountUpkeep = startHomeAccountUpkeep({
+  const { claudeCards, accountUpkeep, sweeps } = startHomeAccountWork({
     own,
     deviceSignIns,
     computerPort,
+    homeRouting,
+    homeDevices,
+    homeQuota,
+    quota,
+    vault,
     slots,
     flagship,
-    broadcastEvent,
-    homeDevices,
+    tasks,
+    placed,
     placedWork,
-    onDeviceCredits: credits.onDeviceCredits,
-    scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
     supervisor,
-    deviceSetup,
-    syncClaudeCards,
-    syncSignInAgain,
-    claudeCards,
-    ticker,
-    quota,
     firstmate,
-    reconcileFirstRun: () => reconcileFirstRun(),
-    step,
-  });
-  workComputers = () => deviceSignIns.deviceIds().map((deviceId) => computerPort.at(deviceId));
-  crewTools.attachComputers((machineId) => computerPort.atMachine(machineId));
-  firstmate.startDeliveryAtBoot();
-  const homeCredits = startHomeCredits({
-    homeQuota,
-    vault,
-    quota,
-    deviceSignIns,
-    computerPort,
-    cards: supervisor.cards.hostCards,
+    ticker,
+    offerAnswers,
+    deviceSetup,
+    credits,
     models: decisions,
     version: host.app.version,
     broadcastEvent,
-    offerAnswers,
+    step,
+    scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
+    accountsChanged: () => emit("miko:models:changed", { ok: true }),
+    reconcileFirstRun: () => reconcileFirstRun(),
+    beforeCredits: () => {
+      workComputers = () => deviceSignIns.deviceIds().map((id) => computerPort.at(id));
+      crewTools.attachComputers((machineId) => computerPort.atMachine(machineId));
+      firstmate.startDeliveryAtBoot();
+    },
   });
-  credits.attach(homeCredits);
   modelNews = accountUpkeep.modelNews;
-  const sweeps = accountUpkeep.startSweeps(homeCredits);
   onQuotaRefreshed = sweeps.onQuotaRefreshed;
   onCatalogSettled = sweeps.onCatalogSettled;
   // The first launch and the startup note (firstLaunch.ts).
@@ -1668,10 +1613,7 @@ async function buildServices(
   presentation.startEnded();
   startTimings.mark("firstmate-wiring");
   startTimings.finish();
-  // This version has started in full, so the next update copies the record afresh.
-  await noteUpdateFinished(paths.userData).catch((error: Error) =>
-    console.warn(`[data folder] could not note the finished update: ${error.message}`),
-  );
+  await noteStartedInFull(paths.userData);
   return {
     paths,
     containerApps: (deviceId, guests) =>
@@ -1713,10 +1655,7 @@ async function buildServices(
     localYes: yesAtHome.localYes,
     hooks: homeOwn.homeHooks,
     saidPolicies,
-    claudePolicy: async () => {
-      const read = await readClaudeWorkSettings(claudeWorkSettings).catch(() => undefined);
-      return read ? claudeCrewMode(read) : null;
-    },
+    claudePolicy: () => readClaudeCrewMode(claudeWorkSettings),
     availableModels,
     slots,
     servedModels: served,
@@ -1765,13 +1704,7 @@ async function buildServices(
     observe,
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
-    costLimit: {
-      view: () => appCostLimitView(),
-      set: async (limit) => {
-        settings.setTaskCostLimit(limit);
-        return appCostLimitView();
-      },
-    },
+    costLimit: appCostLimit(settings, appCostLimitView),
     pluginFetch: createMediatedFetch(),
     sql,
     agentSqlService,
@@ -1847,11 +1780,7 @@ async function buildServices(
     preferences,
     notificationsSwitched: () => notifier.switched(),
     sharing,
-    reports: new OutputReports(sharing, {
-      card: (cardId) => cardStore.get(cardId) ?? cardStore.past(cardId) ?? null,
-      taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
-      firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
-    }),
+    reports: homeOutputReports({ sharing, cardStore, tasks, firstmate }),
     cardLinks,
     cardLinkInput,
     activity,

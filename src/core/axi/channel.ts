@@ -37,9 +37,10 @@ import { JOB_ID } from "../jobs/jobManager";
 import type { ShareAnswer, TaskShare } from "../listings/shareCommand";
 import { errorText } from "../personal/errorText";
 import { windowsBash } from "../pi/windowsBash";
-import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
+import type { LoadClaim, LoadReceipt } from "../placed/loadLine";
 import { loadDiskWords, loadLargeWords, loadWaitWords } from "../placed/loadWords";
 import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
+import type { TaskLoad } from "../placed/taskLoad";
 import { hostPlatform } from "../platform";
 import type { SecretAskInput } from "../secrets/asks";
 import type { SecretBringRequest } from "../secrets/bring";
@@ -1558,7 +1559,7 @@ export class AxiChannel {
             undefined,
             signal,
           );
-          return { check, help: checkWords(check) };
+          return { check, help: checkWords(check, secrets.widerApprovals?.()) };
         }
         case "secrets.inject": {
           // The shell's working folder, as its launcher reported it: where relative

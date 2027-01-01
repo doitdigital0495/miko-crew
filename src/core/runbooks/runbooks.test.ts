@@ -1620,6 +1620,16 @@ describe("runbooks over existing prompt and skill doors", () => {
 // handed its thread on only when the captain named a stronger crewmate, and
 // its brief carried a limit narrower than its kind's; the served sequences
 // now tell the first mate to start a handed-back reply's work at once.
+// docs/fork-brand.md, "What Miko Crew holds back": with no public list the Share runbook is not among the built-ins.
+it("leaves a withheld built-in out of every list, and the rest as they were", () => {
+  const { books } = fixture();
+  const before = books.list().map((book) => book.id);
+  expect(before).toContain("share");
+  books.withhold("share");
+  expect(books.list().map((book) => book.id)).toEqual(before.filter((id) => id !== "share"));
+  expect(books.builtins().map((book) => book.id)).not.toContain("share");
+});
+
 describe("the first mate's explainer rules for a quick answer's replies", () => {
   it("serves the hand-off start and the no-narrower-limit rule to the first mate", () => {
     const served = runbookGuidesRead(fixture().books).replace(/\s+/g, " ");

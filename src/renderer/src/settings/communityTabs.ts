@@ -1,3 +1,4 @@
+import { sharedListShown } from "@shared/sharedList";
 import { useEffect, useSyncExternalStore } from "react";
 import { useShellStore } from "../app/store";
 
@@ -42,9 +43,12 @@ const subscribe = (listener: () => void) => {
 export function useCommunityTab(): CommunityTabId {
   const chosen = useSyncExternalStore(subscribe, () => shown);
   const landing = useShellStore((s) => s.settingsLanding);
+  const offered = useShellStore((s) => sharedListShown(s.thisMac));
   const landed = landing?.section === "community" ? TAB_OF[landing.item] : undefined;
   useEffect(() => {
     if (landed) showCommunityTab(landed);
   }, [landed]);
-  return landed ?? chosen;
+  const tab = landed ?? chosen;
+  // Where there is no public list, Added is the first tab and Find and Mine are not there.
+  return offered || tab === "links" ? tab : "added";
 }

@@ -99,9 +99,6 @@ Bạn có thể yêu cầu một bảng của riêng mình.
 Hãy nói với thuyền phó bảng đó nên hiển thị gì, chẳng hạn “Hãy làm cho tôi một bảng hiển thị thời tiết ở Tokyo”.
 Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của Miko Crew.
 
-Có thể ai đó đã làm sẵn: hãy xem các bảng mà mọi người chia sẻ trong Cài đặt → **Cộng đồng**, hoặc nhờ thuyền phó tìm giúp bạn.
-Thẻ của một bảng như vậy nêu tài khoản GitHub của tác giả và những gì bảng đọc, và không có gì được thêm cho đến khi bạn nhấn **Thêm**.
-
 Sau khi thủy thủ đoàn của bạn đã hoàn thành ba tác vụ, một ô trống **Tạo bảng của riêng bạn** xuất hiện ở đầu thanh bên trái.
 Nhấp vào đó để bắt đầu lời yêu cầu trong ô tin nhắn.
 Nhấp vào **Ẩn** của nó để cất nó đi vĩnh viễn.
@@ -152,9 +149,7 @@ Một bảng bạn đã thêm nằm dưới **Đã thêm** trong **Cài đặt**
 Mỗi hàng nêu tác giả, nơi nó đến và phiên bản, cùng nút **Gỡ bỏ**.
 Nếu một bảng từ thư mục của bạn không ghi tác giả hoặc phiên bản, hàng sẽ bỏ phần đó.
 
-Miko Crew kiểm tra xem những gì bạn đã thêm từ danh sách công khai có phiên bản mới hơn không khi bạn mở **Cộng đồng** trong Cài đặt hoặc yêu cầu thêm một mục từ danh sách.
-Khi có, Hoạt động báo một lần, và hàng đó hiện **Cập nhật**.
-Không có gì được cập nhật cho đến khi bạn nhấn nút đó hoặc nhờ thuyền phó.
+Để cập nhật một mục, hãy nhờ thuyền phó.
 
 - Bản cập nhật của một quy trình hiện một thẻ với từng tệp đã đổi, trước và sau, và **Cập nhật** trên thẻ lấy phiên bản mới.
 - Bản cập nhật của một bảng được áp dụng ngay khi những gì bảng có thể đọc và làm không đổi, còn không thì hỏi trước trên một thẻ.

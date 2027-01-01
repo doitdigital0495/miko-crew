@@ -18,6 +18,7 @@ import {
   assembleForkBundle,
   expectedAssetNames,
   FORK_RELEASE_FRESH_WINDOWS_JOBS,
+  FORK_RELEASE_LATER_REQUIRED_JOBS,
   FORK_RELEASE_NOT_STARTED_JOBS,
   FORK_RELEASE_REQUIRED_JOBS,
   type ForkDraft,
@@ -315,8 +316,15 @@ describe("fork-release.yml publish mode, read as GitHub does", () => {
     // The workflow's own group queues every run, a publish included, one at a time.
     expect(workflow.concurrency).toEqual({ group: "fork-release", "cancel-in-progress": false });
     expect(jobs.publish?.concurrency).toBeUndefined();
-    // A step with no condition runs only when every step before it passed.
-    for (const step of steps.slice(0, (order.at(-1) ?? -1) + 1)) {
+    // A step with no condition runs only when every step before it passed. The tooling's checkout alone may
+    // fail once, and its second try stops the job (tests/workflow-hygiene.test.ts, "bounds every checkout").
+    const verifying = steps.slice(0, (order.at(-1) ?? -1) + 1);
+    const checkout = verifying.findIndex(
+      (step) => step.name === "Check out workflow release tooling",
+    );
+    expect(verifying[checkout + 2]?.name).toBe("Check out workflow release tooling again");
+    expect(verifying[checkout + 2]?.["continue-on-error"]).toBeUndefined();
+    for (const step of verifying.filter((_, index) => index < checkout || index > checkout + 2)) {
       expect(step.if, step.name).toBeUndefined();
       expect(step["continue-on-error"], step.name).toBeUndefined();
     }
@@ -519,6 +527,7 @@ describe("the publish gate on a build run's checks", () => {
     overrides: Partial<Parameters<typeof forkBuildChecksProblems>[0]> = {},
   ) =>
     forkBuildChecksProblems({
+      version: FORK_VERSION,
       run: realBuild.run,
       jobs,
       repository: FORK_REPOSITORY,
@@ -588,17 +597,52 @@ describe("the publish gate on a build run's checks", () => {
         run_attempt: "1",
         sha: "a",
       },
-      needs: { build: passed, check: passed, "build-arm64": passed, "check-arm64": passed },
+      needs: {
+        build: passed,
+        check: passed,
+        "build-arm64": passed,
+        "check-arm64": passed,
+        request: { result: "success", outputs: { count: "9" } },
+        // Each called check passed, so no second try has a failed one to run.
+        "read-first-tries": {
+          result: "success",
+          outputs: { "linux-x64": "[]", "linux-arm64": "[]" },
+        },
+      },
     });
     const status = { success: true, failure: false, always: true, cancelled: false };
+    // A merge once brought called jobs that only other callers ask for: a build skips them, and a publish then
+    // refuses its draft. GitHub lists a skipped job's format() name with each `{n}` as the expression behind it.
+    const listedLabel = (name: string) => {
+      const [, template = "", args = ""] =
+        /^\$\{\{ format\('\{0\} · (.*?)', (.*)\) \}\}$/.exec(name) ?? [];
+      return template ? template.replace("{1}", `\${{ ${args.split(", ")[1]} }}`) : name;
+    };
+    for (const [id, called] of Object.entries(workflows)) {
+      if (id === "windows-update") continue;
+      for (const [key, job] of Object.entries(called.jobs)) {
+        const inputs = calls.jobs[id]?.with ?? {};
+        if (job.if === undefined || jobStarts(job.if, contexts(inputs), status)) continue;
+        const label = listedLabel(job.name ?? key);
+        if (label.includes("(fresh Windows")) continue;
+        expect(
+          FORK_RELEASE_NOT_STARTED_JOBS.filter(
+            (name) => name.startsWith(`${calls.jobs[id]?.name} / `) && name.endsWith(label),
+          ),
+          `${id}: ${key}`,
+        ).toHaveLength(1);
+      }
+    }
     const calledNames = FORK_RELEASE_NOT_STARTED_JOBS.filter((name) => name.includes(" / "));
-    expect(calledNames).toHaveLength(3);
+    expect(calledNames).toHaveLength(4);
     for (const name of calledNames) {
       const [call = "", listed = ""] = name.split(" / ");
       const label = listed.slice(listed.lastIndexOf(" · "));
       const id = Object.keys(workflows).find((job) => calls.jobs[job]?.name === call) ?? "";
       const job = Object.values(workflows[id]?.jobs ?? {}).find((candidate) =>
-        candidate.name?.includes(label),
+        ` · ${listedLabel(candidate.name ?? "")
+          .split(" · ")
+          .at(-1)}`.endsWith(label),
       );
       expect(job?.if, name).toBeDefined();
       expect(jobStarts(job?.if ?? "true", contexts(calls.jobs[id]?.with ?? {}), status), name).toBe(
@@ -618,7 +662,9 @@ describe("the publish gate on a build run's checks", () => {
       )
       .map((job) => job.name);
     expect(recorded).toHaveLength(5);
-    expect([...FORK_RELEASE_NOT_STARTED_JOBS].sort()).toEqual([...recorded].sort());
+    // That build ran before its Linux tests had a second try; an upstream release's run lists theirs so.
+    const secondTries = `${forkRelease.jobs.linux?.name} / \${{ ((inputs.trigger || 'Manual request')) }} · Second try: Install and run \${{ matrix.label }}`;
+    expect([...FORK_RELEASE_NOT_STARTED_JOBS].sort()).toEqual([...recorded, secondTries].sort());
   });
 
   it("passes a new hosted-only build, whose publish job is skipped, and refuses it once a Linux test is missing or a fresh job is not listed", () => {
@@ -670,6 +716,54 @@ describe("the publish gate on a build run's checks", () => {
       `${stable.job} ended failure.`,
       `Build run 50304474747 attempt 1 did not pass ${stable.check} ("${stable.job}").`,
     ]);
+  });
+
+  describe("from version 0.8.25 on", () => {
+    const version = "0.8.25-alpha.9001";
+    const build = () => [
+      ...newBuildJobs(),
+      ...FORK_RELEASE_LATER_REQUIRED_JOBS.map(({ job }) => ran(job)),
+    ];
+    const test = "Manual request · Install and run package (Fedora; latest image)";
+    const first = `${forkRelease.jobs.linux?.name} / ${test}`;
+    const second = first.replace("· Install", "· Second try: Install");
+    const failed = () =>
+      build().map((job) => (job.name === first ? { ...job, conclusion: "failure" } : job));
+
+    it("asks for the joins on older Android and the reading of failed Linux tests under the names their workflows give them", () => {
+      const androidMatrix = (
+        androidWorkflow.jobs["older-android"] as { strategy?: { matrix: { api: number[] } } }
+      ).strategy?.matrix.api;
+      const linuxJobs = (
+        loadYamlFile(".github/workflows/linux-packages.yml") as {
+          jobs: Record<string, { name?: string }>;
+        }
+      ).jobs;
+      expect(FORK_RELEASE_LATER_REQUIRED_JOBS.map(({ job }) => job)).toEqual([
+        `${forkRelease.jobs.linux?.name} / ${workflowString(linuxJobs["read-first-tries"]?.name ?? "", { inputs: { trigger: androidTrigger } })}`,
+        ...(androidMatrix ?? []).map((api) => androidCalled("older-android", { matrix: { api } })),
+      ]);
+      expect(check(build(), { version })).toEqual([]);
+      for (const { check: what, job } of FORK_RELEASE_LATER_REQUIRED_JOBS) {
+        expect(check(withoutJob(build(), job), { version })).toEqual([
+          `Build run 50304474747 attempt 1 never ran ${what} ("${job}").`,
+        ]);
+      }
+    });
+
+    it("passes a Linux test that failed once and passed its second try, and refuses one that did not", () => {
+      expect(check([...failed(), ran(second)], { version })).toEqual([]);
+      const refused = [
+        `${first} ended failure.`,
+        `Build run 50304474747 attempt 1 did not pass the Linux test Install and run package (Fedora; latest image) ("${first}").`,
+      ];
+      expect(check(failed(), { version })).toEqual(refused);
+      expect(check([...failed(), { ...ran(second), conclusion: "failure" }], { version })).toEqual([
+        refused[0],
+        `${second} ended failure.`,
+        refused[1],
+      ]);
+    });
   });
 
   it("refuses a build that skipped or never ran a package lane or the installer build", () => {
@@ -1115,7 +1209,9 @@ describe("the publish gate on a draft's files", () => {
     const publishSteps = publishJob.steps
       .filter((step): step is Required<Step> => Boolean(step.run))
       // The summary step writes to a file only GitHub's runner provides.
-      .filter((step) => step.name !== "Write run summary");
+      .filter((step) => step.name !== "Write run summary")
+      // Runs only once the checkout failed, and asks GitHub for up to ten minutes.
+      .filter((step) => step.name !== "Wait until GitHub takes the job's token");
 
     const publishRun = (options: {
       branch?: string;

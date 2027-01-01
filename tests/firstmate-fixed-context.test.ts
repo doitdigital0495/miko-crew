@@ -1,4 +1,6 @@
 import { join } from "node:path";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
+import { SHARED_LIST_OFFERED } from "@shared/sharedList";
 import { describe, expect, it } from "vitest";
 import { entries } from "../scripts/entries";
 import { inSeatCommands } from "../src/core/axi/appToolWords";
@@ -12,7 +14,7 @@ import {
   FIRSTMATE_CARD_AUTHORING,
   FIRSTMATE_HANDOFF,
 } from "../src/core/prompts/cardContract";
-import { FIRSTMATE_GUIDES, type FirstmateGuideName } from "../src/core/prompts/firstmateGuides";
+import { FIRSTMATE_GUIDES } from "../src/core/prompts/firstmateGuides";
 import { Runbooks } from "../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../src/core/storage/db";
 import { SettingsStore } from "../src/core/storage/settingsStore";
@@ -149,7 +151,26 @@ const GUIDE_HOMES: Record<string, Home> = {
     guide: "conditions",
   },
   "a filing answering one of several read wakes names it": { guide: "task-fields" },
+  "a met direction starts no work of its own, and an unmet trigger is no task": {
+    guide: "conditions",
+  },
+  "a reply under a crewmate's card is the crewmate's to answer": { guide: "conditions" },
 };
+/**
+ * Upstream's rules for what Miko Crew keeps switched off (docs/fork-brand.md): each is served only
+ * with its switch, so until then the first mate must not be told it.
+ */
+const HELD: { rules: readonly string[]; on: boolean }[] = [
+  {
+    on: DIRECTIONS_DECIDE_MERGES,
+    rules: [
+      "passing soft holds or applying a merge direction at start reads delivery",
+      "without a direction for this change, merging stays with the project and merge offer",
+      "a start direction takes only the kind it can know at start, subject to later exceptions",
+    ],
+  },
+  { on: SHARED_LIST_OFFERED, rules: ["where an added panel may come from"] },
+];
 /** The rules that move itself moved. */
 const GUIDE_MOVES: LedgerEntry[] = [
   {
@@ -190,12 +211,12 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a pasted or attached file keeps its preview and full-text pointer",
     home: { guide: "conditions" },
-    says: "Keep each pasted or attached file preview",
+    says: "keep each file preview",
   },
   {
     rule: "a reply under a crewmate's card reaches that crewmate directly",
     home: { guide: "conditions" },
-    says: "What the captain types under a crewmate's card reaches that crewmate directly; you are not woken.",
+    says: "What the captain types under a crewmate's card reaches that crewmate directly, to answer itself; you are not woken.",
   },
   {
     rule: "a quit, restart or update pauses turns and steers nothing",
@@ -205,7 +226,7 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a runbook's card voice, length, layout, opening and button names override core author guidance",
     home: { guide: "card-writing" },
-    says: "A runbook's card voice, length, layout, opening and button names override core author guidance",
+    says: "A runbook's card voice, length, layout, opening and button names override core guidance too, within the fixed card shape.",
   },
   {
     rule: "a personal panel or runbook is app_change for placement and a crewmate for a new panel",
@@ -280,12 +301,12 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a pull request by its number is a link to its page",
     home: { guide: "card-writing" },
-    says: "A pull request a body names by its number is a link to its page",
+    says: "A pull request named by number links to its page",
   },
   {
     rule: "a card that confirms reworded guidance marks the change",
     home: { guide: "card-writing" },
-    says: "A card that asks to confirm a change to wording already in force",
+    says: "A card asking to confirm a change to wording in force",
   },
   {
     rule: "a create_task doer is firstmate, for work only it can do",
@@ -553,7 +574,8 @@ describe("every rule the trim took out of one text is still served (contract v4.
     const missing = LEDGER.filter(({ home, says }) => !flat(textOf(home)).includes(says)).map(
       ({ rule }) => rule,
     );
-    expect(missing, "a rule the Firstmate is no longer told").toEqual([]);
+    const held = HELD.flatMap(({ on, rules }) => (on ? [] : rules));
+    expect(missing.sort(), "the rules the Firstmate is not told").toEqual(held.sort());
   });
 
   it("serves each home's text whole to the seat", async () => {

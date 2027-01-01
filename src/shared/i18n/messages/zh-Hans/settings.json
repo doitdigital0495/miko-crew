@@ -3445,7 +3445,6 @@
   "settingsVideoGenerationSaveFailed": "无法保存视频生成列表。请重试。",
   "settingsWebLoginAdd": "添加登录",
   "settingsWebLoginCancel": "取消",
-  "settingsWebLoginFailed": "{place} 暂时无法保存该登录。",
   "settingsWebLoginHeading": "网站登录",
   "settingsWebLoginHint": "保存在 Secrets 中，由任务的浏览器输入到网站自己的登录表单。没有任何船员能读取它们。",
   "settingsWebLoginKeep": "保存登录",

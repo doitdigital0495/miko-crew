@@ -12,6 +12,7 @@ import {
   sameLogin,
 } from "@shared/listings";
 import type { ManagedPolicy } from "@shared/managedPolicy";
+import { sharedListOffered } from "@shared/sharedList";
 import { type ItemLink, ownListing } from "../listings/madeItems";
 import type { ShareHost } from "../listings/shareCommand";
 import { gitSourceOf, judgeSource, limitsSources } from "./installSources";
@@ -32,6 +33,7 @@ import type { PluginRecords } from "./pluginRecords";
 export type CommunityLists = {
   /** The whole list, as windows and phones from before `find` read it. */
   view: (fresh: boolean) => Promise<ListingsView>;
+  readAfterShare: () => Promise<void>;
   /** A page of what a question finds, each row with how it stands here. */
   find: (ask: ListedAsk) => Promise<ListedFound>;
   /** The listings as last read, asking for nothing, or null when none ever were. */
@@ -54,7 +56,7 @@ export function communityLists({
   made,
   policy,
 }: {
-  listings: Pick<ListingIndex, "view" | "keptView" | "held">;
+  listings: Pick<ListingIndex, "view" | "keptView" | "held" | "readAfterShare">;
   facts: Pick<ListingFacts, "refresh" | "held">;
   pictures: Pick<ListingPictures, "refresh" | "recorded" | "read">;
   notes: Pick<ListingNotes, "changes">;
@@ -110,8 +112,9 @@ export function communityLists({
     });
   };
   return {
+    readAfterShare: () => listings.readAfterShare(),
     async view(fresh) {
-      const view = await listings.view(fresh);
+      const view = await (sharedListOffered() ? listings.view(fresh) : listings.keptView());
       const ids = (rows: ListingsView["listings"]) => rows.map((one) => one.id);
       return {
         ...view,
@@ -119,7 +122,8 @@ export function communityLists({
         blocked: ids(view.listings.filter(blocks())),
       };
     },
-    async find({ read, ...ask }) {
+    async find({ read: asked, ...ask }) {
+      const read = sharedListOffered() ? asked : undefined;
       const [{ state, readAt, listings: all }] = await Promise.all([
         read === undefined ? listings.keptView() : listings.view(read === "newest"),
         read === undefined ? undefined : facts.refresh(read === "newest" ? "now" : "daily"),

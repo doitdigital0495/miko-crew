@@ -154,7 +154,7 @@ import Testing
         #expect(Case.all.count * Self.presses.count == 256)
         for one in Case.all {
             var computers: [Computer] = []
-            let answers = (one.finds ? [PhoneContract.communityFind] : []) + (one.keeps ? [PhoneContract.communityTabs] : [])
+            let answers = [PhoneContract.sharedList] + (one.finds ? [PhoneContract.communityFind] : []) + (one.keeps ? [PhoneContract.communityTabs] : [])
             let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
                                           phone: nil, sampleHome: nil, dialer: {
                 let computer = Computer(access: one.access, answers: answers, silent: !computers.isEmpty)
@@ -184,6 +184,20 @@ import Testing
         }
     }
 
+    /// A computer with no public list (docs/fork-brand.md, "What Miko Crew holds back"): Community shows Added, and its other sides stay away.
+    @Test func aComputerWithNoPublicListShowsOnlyAdded() async throws {
+        let computer = Computer(answers: [PhoneContract.communityFind, PhoneContract.communityTabs])
+        let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
+                                      phone: nil, sampleHome: nil, dialer: { computer })
+        let community = PhoneCommunity(session: session, script: nil)
+        session.start()
+        defer { session.stop() }
+        try await until("the first board") { session.readsCurrent }
+        await community.choose(.mine)
+        #expect(community.side == .added)
+        #expect(PhoneCommunity.Side.allCases.map { community.reach($0) } == [PhoneCommunity.Reach.none, .ready, PhoneCommunity.Reach.none])
+    }
+
     private struct ItemCase: CustomStringConvertible {
         let access: String, inReach: Bool, items: Bool, pictures: Bool, read: Bool
         var description: String {
@@ -210,7 +224,7 @@ import Testing
         let page = "\(PhoneRequest.listingLook.rawValue) item", picture = "\(PhoneRequest.listingPicture.rawValue) item"
         for one in ItemCase.all {
             var computers: [Computer] = []
-            let answers = [PhoneContract.communityFind] + (one.items ? [PhoneContract.communityItemPages] : []) + (one.pictures ? [PhoneContract.listedPictures] : [])
+            let answers = [PhoneContract.sharedList, PhoneContract.communityFind] + (one.items ? [PhoneContract.communityItemPages] : []) + (one.pictures ? [PhoneContract.listedPictures] : [])
             let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
                                           phone: nil, sampleHome: nil, dialer: {
                 let computer = Computer(access: one.access, answers: answers, silent: !computers.isEmpty)
@@ -243,7 +257,7 @@ import Testing
     /// INF-21991: a panel shared under another name ("computers, listed as infinitary-panel-computers") opens its listing's
     /// page from Mine, and that page follows its row as an item shared under its own name does.
     @Test func aRenamedItemsPageFollowsItsRowInMine() async throws {
-        let computer = Computer(answers: [PhoneContract.communityFind, PhoneContract.communityTabs, PhoneContract.communityItemPages],
+        let computer = Computer(answers: [PhoneContract.sharedList, PhoneContract.communityFind, PhoneContract.communityTabs, PhoneContract.communityItemPages],
                                 look: ["state": "panel"])
         let row = ["kind": "panel", "id": "computers", "name": "Computers", "listing": "infinitary-panel-computers", "stands": "shared", "version": "1.0.0"]
         computer.holds(mine: [row])
@@ -273,7 +287,7 @@ import Testing
     /// the computer answering the oldest or the newest look it holds, 625 orders, on the real session. The rule: an item's page
     /// shows only what was answered for the opening it stands for, whatever order the answers come in.
     @Test func aLateLookNeverCoversTheItemOpenedSince() async throws {
-        let computer = Computer(answers: [PhoneContract.communityFind, PhoneContract.communityItemPages], holdsLooks: true)
+        let computer = Computer(answers: [PhoneContract.sharedList, PhoneContract.communityFind, PhoneContract.communityItemPages], holdsLooks: true)
         let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
                                       phone: nil, sampleHome: nil, dialer: { computer })
         let community = PhoneCommunity(session: session, script: nil)

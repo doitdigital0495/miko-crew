@@ -17,7 +17,7 @@ public enum JoinText: Equatable, Sendable {
         }
         if head == Self.scheme { self = .link; return }
         let address = Self.bare(trimmed)
-        let downloads = [PhoneContract.getAppPage, PhoneContract.appStorePage, PhoneContract.googlePlayPage, PhoneContract.downloadsPage]
+        let downloads = [PhoneContract.getAppPage, PhoneContract.appStorePage, PhoneContract.googlePlayPage, PhoneContract.downloadsPage].compactMap { $0 }
         self = downloads.contains { Self.bare($0) == address } ? .download : .other
     }
 

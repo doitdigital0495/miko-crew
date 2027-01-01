@@ -351,6 +351,7 @@ export const REQUEST_COPY = {
   "miko:home-update:later": { fallback: m.devicesUpdateLaterFailed(), prefix: "" },
   "miko:projects:tag-check": SETTING_SAVE,
   "miko:app:reset": SETTING_SAVE,
+  "miko:browser:sign-ins:add-login": SETTING_SAVE,
   "miko:browser:sign-ins:automatic": SETTING_SAVE,
   "miko:browser:sign-ins:remove": SETTING_SAVE,
   "miko:browser:sign-ins:remove-all": SETTING_SAVE,

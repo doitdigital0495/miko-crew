@@ -69,7 +69,14 @@ Before publishing a release that changes saved data,
 also rehearse the way back with the packaged programs on a throwaway profile (`docs/saved-data/before-update-copy.md`,
 "Rehearsing a release's way back");
 going back means restoring that copy as well as installing the previous version.
-Its `android` job builds the Android app's release type on `ubuntu-24.04` beside them, and its `android-checks` job calls `android.yml` with every emulator journey, and its `android-update` job installs the first file on an emulator, joins a test home, then updates it to the release build, so each fork release carries an app that passed the Android check and keeps a phone joined (`docs/android.md`, "Fork releases"); `assemble` waits for all three.
+Its `android` job builds the Android app's release type on `ubuntu-24.04` beside them,
+and its `android-checks` job calls `android.yml` with every emulator journey and a join on each older Android version,
+and its `android-update` job installs the first file on an emulator,
+joins a test home,
+then updates it to the release build,
+so each fork release carries an app that passed the Android check and keeps a phone joined (`docs/android.md`,
+"Fork releases");
+`assemble` waits for all three.
 `dry-run` assembles `infinitary-builds.json`, `infinitary-<version>-downloads.tar.gz` (`feeds/` and `releases/v<version>/` with `.sha256` sidecars), `infinitary-<version>-android.apk` (a file of its own, never inside the archive), `fork-release-manifest.json` (which names the run and attempt that built it), and `SHA256SUMS`, and uploads the `fork-release-bundle` artifact, keeping that `SHA256SUMS` alone as the `fork-release-sums` artifact for 90 days, without creating a release.
 The bundle's installer and zip carry the app's name, `Miko-Crew-<version>-windows-x64-setup.exe` and `Miko-Crew-<version>-windows-x64.zip`, and the `.deb` keeps `infinitary-<version>-linux-amd64.deb` because the Linux updater builds that name, as the AppImage keeps `infinitary-<version>-linux-x86_64.AppImage`, the name an installed home asks for; a release made before the rename keeps its `Miko Crew-` Windows names, and verifying and mirroring accept both sets (`docs/fork-brand.md`).
 `build` does the same and saves a draft prerelease on the fork after checking under `contents: write` that no draft or published release already uses the tag.
@@ -83,12 +90,13 @@ The workflow's own `fork-release` concurrency group queues its runs one at a tim
 It finds exactly one draft prerelease for the tag holding exactly the nine files a build attaches, and reads only the two small files first: `SHA256SUMS` must list exactly the files a build checksums, and it and the manifest must match GitHub's digest of each and each other, with the manifest naming the repository, the version, the draft's target commit and the build run and attempt.
 It then reads that attempt:
 a dispatched `fork-release.yml` run of the fork from the default branch that passed,
-with no failed job,
+with no failed job but a Linux install test whose second try passed,
 no skipped job outside the fresh Windows 11 desktop checks,
 the publish job and the update-check call that a build never starts,
 and the called workflows' jobs that start only in a run of their own (`FORK_RELEASE_NOT_STARTED_JOBS`:
 replacing an older Android request,
-the Play listing pictures and the Linux packages mark),
+the Play listing pictures and the Linux packages mark,
+and the second tries when no Linux install test failed),
 the wait for Windows 11 places that a draft built before windows.yml dropped it still lists,
 and the release inputs,
 the proof of going back,
@@ -99,6 +107,7 @@ every Linux install test,
 the Android release build,
 the Android update check on an emulator and the Android check's build and chooser,
 and the assembly passed by name (`FORK_RELEASE_REQUIRED_JOBS`),
+for version 0.8.25 and later also the reading of which Linux tests failed and the join on each older Android (`FORK_RELEASE_LATER_REQUIRED_JOBS`),
 and whose `fork-release-sums` equals the draft's `SHA256SUMS` byte for byte.
 The manifest says which Windows path the build took, from the update-check job's own result: `fresh` when the fresh Windows 11 checks ran (`WINDOWS_CLEAN_RUNNER` was set), and then the install check, the card overlay's check and the update check on Alpha and on Stable must each have passed (`FORK_RELEASE_FRESH_WINDOWS_JOBS`), and `hosted` when they were skipped, which publishes without them as the fork chose.
 A fresh Windows 11 job that ran under `hosted`, or one that is missing under `fresh`, refuses.
@@ -707,7 +716,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   the signed Mac test copies or the published-alpha update check that fails once in an alpha cut or rehearsal gets a second try instead:
   the whole job runs once more on a new machine,
   inside its own workflow (`linux-packages.yml`, `mac-installer.yml`, `mac-update.yml`),
-  which `release.yml` asks for with `second_try`.
+  which `release.yml` asks for with `second_try`, as `fork-release.yml` does for its Linux packages.
   Their first tries end with the failure tolerated,
   so the workflow's `read-first-tries` job reads how each really ended (`scripts/cut-second-try.mjs`) and starts the second tries of the failed ones,
   and a second try that fails fails the cut.

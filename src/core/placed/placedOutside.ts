@@ -12,6 +12,7 @@ import {
 } from "../integrations";
 import { errorText } from "../personal/errorText";
 import type { TaskRecord } from "../storage/taskRecords";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { type PlacedHost, REATTACH_ONLY_OPEN } from "./crewMachines";
 import type { PlacedSession } from "./placedSession";
 import { heldSession, type Placed } from "./placedState";
@@ -131,9 +132,10 @@ export async function deleteOutside(
       throw caught;
     }
   }
-  const storeGoes = reach.listsChange(deviceId, ANTIGRAVITY_STORE_GOES);
+  const storeGoes = WIDER_OUTSIDE_DELETION && reach.listsChange(deviceId, ANTIGRAVITY_STORE_GOES);
   const storeHere = crewStore(placed.record.dir);
-  if (!storeGoes && (await standsStore(storeHere))) return { computer, until: "update" };
+  if (WIDER_OUTSIDE_DELETION && !storeGoes && (await standsStore(storeHere)))
+    return { computer, until: "update" };
   // An open there unanswered, or one here not yet accepted (still refused), is not to let go.
   const [live, refused] = [heldSession(placed), reach.refusedHeld(placed.task)];
   if (placed.asking > 0 || placed.adopting || placed.cleaning || (live && refused))
@@ -194,7 +196,7 @@ export async function deleteOutside(
     return staying("waiting", answer.stays, storeWent);
   try {
     // This Mac's copy of the store, from before that computer left it out of what it sends.
-    const stood = await removeStore(storeHere);
+    const stood = WIDER_OUTSIDE_DELETION && (await removeStore(storeHere));
     const copied = await placed.record.replaceDue(answer.files, rule, due.legacy);
     if (answer.status === "waiting" || copied.short)
       return staying("waiting", answer.stays, storeWent);

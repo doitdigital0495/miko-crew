@@ -18,6 +18,7 @@ import type { BatchesOptions } from "./batches";
 import { landedCommits, missingCredit } from "./combine";
 import { batchList } from "./description";
 import { failedRead } from "./failedRead";
+import { endBatchBranch } from "./leftovers";
 import {
   abandoned,
   declarationsOf,
@@ -203,8 +204,8 @@ export class BatchMerges {
       return "ended";
     }
     if (pull.state !== "closed") return "still-open";
-    await forge.deleteBranch?.(open.branch).catch(() => {});
-    const saved = this.host.save(repo.id, after(this.host.options.now()));
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
+    const saved = this.host.save(repo.id, ended(after(this.host.options.now())));
     this.host.settleTold(saved, open.branch);
     return saved;
   }
@@ -596,7 +597,7 @@ export class BatchMerges {
           console.warn(`[batches] closing ${member.branch}'s pull request: ${String(caught)}`),
         );
     }
-    await forge.deleteBranch?.(open.branch).catch(() => {});
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
     // A change left out of this batch whose crewmate was told to rebuild on it, and whose
     // rebuild does not stand since the batch merged without a change it was told about, reads
     // its place again: its left-out reason stands alone.
@@ -609,7 +610,9 @@ export class BatchMerges {
             !saved.leftOut.some((left) => left.taskId === taskId && rebuildStands(saved, left)),
         ),
     ]);
-    return saved;
+    // Read again: the deletion reached the host while the line could change.
+    const now = this.host.record(repo.id);
+    return now.ownBranches ? this.host.save(repo.id, ended(now)) : saved;
   }
 
   /** Every member was withdrawn: close the pull request and drop the branch. */
@@ -623,8 +626,8 @@ export class BatchMerges {
         headSha: open.head,
         url: open.url ?? null,
       });
-    await forge.deleteBranch?.(open.branch).catch(() => {});
-    const saved = this.host.save(repo.id, abandoned(record, this.host.options.now()));
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
+    const saved = this.host.save(repo.id, ended(abandoned(record, this.host.options.now())));
     this.host.settleTold(saved, open.branch);
     return saved;
   }

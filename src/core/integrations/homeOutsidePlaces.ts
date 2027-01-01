@@ -3,8 +3,14 @@ import type { AppPaths } from "../paths";
 import type { PanelOutsideData } from "../personal/panelOutsideData";
 import type { InboxStore } from "../storage/inboxStore";
 import type { ScheduleStore } from "../storage/scheduleStore";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import type { TaskService } from "../tasks/taskService";
-import { type OutsidePlaces, ROWS_READ_EVERY_MS, rowPlace } from "./outsidePlaces";
+import {
+  type OutsidePlace,
+  type OutsidePlaces,
+  ROWS_READ_EVERY_MS,
+  rowPlace,
+} from "./outsidePlaces";
 import { FIRSTMATE_READER, type OutsideReads } from "./outsideReads";
 import { OverflowWords } from "./overflowWords";
 import type { OutsideDue } from "./savedOutsideData";
@@ -25,6 +31,10 @@ export type HomePlaces = {
   log: (line: string) => void;
 };
 
+/** A place only the wider deletion reaches: with the switch off, its words stay. */
+const wider = (place: OutsidePlace): OutsidePlace =>
+  WIDER_OUTSIDE_DELETION ? place : { sweep: async () => {}, delete: async () => new Set() };
+
 /** The pass of each place on the first mate's computer that no conversation keeps. */
 export function homeOutsidePlaces(home: HomePlaces): OutsidePlaces {
   const { now, log } = home;
@@ -37,13 +47,13 @@ export function homeOutsidePlaces(home: HomePlaces): OutsidePlaces {
   });
   const cutoffs = (due: OutsideDue) => new Map(due.kinds.map((kind) => [kind.label, kind.until]));
   return {
-    overflow: {
+    overflow: wider({
       sweep: (due) => overflow.sweep(due),
       delete: async (due) => {
         await overflow.delete(due);
         return new Set();
       },
-    },
+    }),
     panels: {
       sweep: (due) => home.panelOutside.sweep(cutoffs(due)),
       delete: async (due, every) => {
@@ -59,19 +69,23 @@ export function homeOutsidePlaces(home: HomePlaces): OutsidePlaces {
       rewrite: (scrub) =>
         new Set(home.scheduleStore.rewriteRuns(scrub) > 0 ? [FIRSTMATE_READER] : []),
     }),
-    timeline: rowPlace({
-      now,
-      everyMs: ROWS_READ_EVERY_MS,
-      rewrite: (scrub) => home.tasks.rewriteOutsideEvents(scrub),
-    }),
-    "kept-asks": rowPlace({
-      now,
-      everyMs: ROWS_READ_EVERY_MS,
-      rewrite: (scrub) => {
-        const changed = home.tasks.delivery.rewriteOutsideAsks(scrub);
-        if (changed?.size) home.asksChanged();
-        return changed;
-      },
-    }),
+    timeline: wider(
+      rowPlace({
+        now,
+        everyMs: ROWS_READ_EVERY_MS,
+        rewrite: (scrub) => home.tasks.rewriteOutsideEvents(scrub),
+      }),
+    ),
+    "kept-asks": wider(
+      rowPlace({
+        now,
+        everyMs: ROWS_READ_EVERY_MS,
+        rewrite: (scrub) => {
+          const changed = home.tasks.delivery.rewriteOutsideAsks(scrub);
+          if (changed?.size) home.asksChanged();
+          return changed;
+        },
+      }),
+    ),
   };
 }

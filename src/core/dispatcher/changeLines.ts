@@ -7,10 +7,11 @@ import { changeThere, requestTarget } from "./accountHandlers";
 
 /**
  * How long one change keeps its line from the next while it has no answer: a
- * physical limit. It matches how long a command keeps the first mate's turn,
- * and a change that is only slow still finishes and saves.
+ * physical limit. It stays below the longest wait of a first mate's tool call
+ * (`FIRSTMATE_TOOL_TIMEOUT_MS`), so a call waiting behind a stuck change is
+ * still answered. A change that is only slow still finishes and saves.
  */
-export const CHANGE_LINE_LIMIT_MS = 2 * 60_000;
+export const CHANGE_LINE_LIMIT_MS = 60_000;
 
 /** Runs that ask a provider or other computers and save no setting: they wait in no line. */
 const SAVES_NO_SETTING: ReadonlySet<string> = new Set<CoreInvokeChannel>([

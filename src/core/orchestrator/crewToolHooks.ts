@@ -59,6 +59,7 @@ import type { PersistentSelection } from "../session/session";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { wrapToolSlots } from "../session/toolCrossing";
 import type { SecretUsesElsewhere } from "../session/tools";
+import { CREW_SEARCH_SOURCES } from "../storage/taskSearchParts";
 import {
   queryTasksAsync,
   type TaskQueryInput,
@@ -1224,17 +1225,26 @@ export class CrewToolHooks {
   /**
    * The crewmate's read-only `tasks` query (cards/tasks/agents P0, WI-4):
    * the same query the Firstmate and supervision read, so a crewmate can
-   * search the backlog before filing a follow-up.
+   * search the backlog before filing a follow-up. Its word search looks only
+   * in the parts a crewmate may read (`CREW_SEARCH_SOURCES`), on whichever
+   * computer it runs, since every crewmate's read is answered here.
    */
   private queryTasks(input: TaskQueryInput): Promise<TaskQueryResult> {
+    const tasks = this.core.options.tasks;
+    const reach = this.taskQueryReach();
+    const within = CREW_READS_CONVERSATION ? {} : { sources: CREW_SEARCH_SOURCES };
     return queryTasksAsync(
-      this.core.options.tasks,
+      tasks,
       input,
       (repoId) => this.core.options.repos.get(repoId)?.name,
       (taskId) => servedNewestBody(this.core.cards, taskId),
       (taskId) => servedResolutionForTask(this.core.cards, taskId),
       {
-        ...this.taskQueryReach(),
+        ...reach,
+        select: async (asked) =>
+          (reach.select ?? tasks.select.bind(tasks))({ ...asked, ...within }),
+        matches: async (asked) =>
+          (reach.matches ?? tasks.matches.bind(tasks))({ ...asked, ...within }),
         // INF-14038: crew reads held 44.7 s of alpha.202's stalls, which the
         // pass record could not time; tallied, since crews read many a minute.
         step: (run) =>

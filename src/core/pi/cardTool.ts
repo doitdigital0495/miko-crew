@@ -23,18 +23,13 @@ import {
   declaredRequiredActionsSchema,
   type RequiredAction,
 } from "@shared/requiredActions";
-import {
-  RISK_DIMENSIONS,
-  RISK_WHY_MAX,
-  type RiskDeclaration,
-  riskDeclarationSchema,
-} from "@shared/risk";
+import type { RiskDeclaration } from "@shared/risk";
 import { settingsPlaceRefusal } from "@shared/settingsPlaces";
 import { isPublishedView, SQL_VIEWS } from "@shared/sql";
 import { TASK_BROWSER_REQUEST_MAX } from "@shared/taskBrowser";
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS, TASK_TITLE_MAX } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
-import { parseWithZodRefusal, zodRefusal } from "@shared/zodRefusal";
+import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { type Static, type TSchema, Type } from "typebox";
 import { appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
@@ -83,6 +78,7 @@ import {
   type FirstmateCardFolders,
   verifyCardImages,
 } from "./cardImages";
+import { RISK_MISSING_REFUSAL, riskDeclarationOf } from "./riskDeclaration";
 
 /**
  * The card surface (decision D-9): a custom Pi tool through which an agent
@@ -1147,39 +1143,7 @@ const crewmateBrowserCardParams = Type.Object({
   browser_sign_in: Type.Optional(Type.Boolean({ description: BROWSER_SIGN_IN_DESCRIPTION })),
 });
 
-/** The refusal for a merge card of the task's own change that declares no risk. */
-export const RISK_MISSING_REFUSAL = `a merge card carries risk: give each of ${RISK_DIMENSIONS.join(", ")} a level (low, medium or high) and why, one line of at most ${RISK_WHY_MAX} characters, and emit it again.`;
-
 export const RISK_ELSEWHERE_REFUSAL = "risk rides only on a merge card: drop it from this card.";
-
-/**
- * A crewmate's declared risk, read again whatever its runtime's schema let
- * through: every dimension, a level from the three and a line of words. A
- * line's spaces are folded, so a line the model wrapped reads as one.
- * Refused in words that name what to fix.
- */
-export function riskDeclarationOf(raw: unknown): RiskDeclaration {
-  const folded =
-    raw && typeof raw === "object"
-      ? Object.fromEntries(
-          Object.entries(raw as Record<string, unknown>).map(([dimension, rating]) => [
-            dimension,
-            rating && typeof rating === "object"
-              ? {
-                  ...(rating as Record<string, unknown>),
-                  ...(typeof (rating as { why?: unknown }).why === "string"
-                    ? { why: (rating as { why: string }).why.replace(/\s+/g, " ").trim() }
-                    : {}),
-                }
-              : rating,
-          ]),
-        )
-      : raw;
-  const parsed = riskDeclarationSchema.safeParse(folded);
-  if (parsed.success) return parsed.data;
-  const text = `${zodRefusal(parsed.error, { input: folded, prefix: "risk" })} ${RISK_MISSING_REFUSAL}`;
-  throw new CardRefusedError(`Card refused: ${text}`, "shape", text);
-}
 
 /**
  * Why a saved-story merge card is refused: its story is the saved

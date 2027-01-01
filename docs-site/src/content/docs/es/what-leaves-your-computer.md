@@ -155,16 +155,8 @@ Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/).
 
 ## Paneles y manuales compartidos {#shared-panels-and-runbooks}
 
-Miko Crew lee la lista pública de paneles y manuales que la gente comparte, un solo archivo en GitHub, cuando abres **Comunidad** en Configuración o pides agregar uno.
-La solicitud indica la versión de la lista que ya tiene, así que una lista sin cambios no se envía de nuevo.
-No lleva cuenta, ID ni recuento, ni nada sobre ti, tu trabajo o lo que buscas.
-GitHub ve la dirección de internet de la que proviene, como cualquier sitio web.
-Cuando abres uno en la lista o pides agregarlo, sus archivos vienen del repositorio público de su autor en GitHub.
-Otros dos archivos junto a la lista, cuántas veces se agregó cada elemento y qué contiene cada manual, se leen de la misma manera.
-En **Comunidad**, la imagen de un panel también viene del repositorio de su autor cuando te desplazas hasta él, y el segundo de esos archivos dice además cuál es la imagen correcta.
-Cuando agregas uno con **Diagnósticos** activado, se le indica a Infinitary Labs cuál fue, con su ID público y nada más, para poder mostrar su total a todos.
-No se cuenta nada mientras **Diagnósticos** está desactivado, y un recuento que no llega se descarta.
-La tarjeta desde la que lo agregas dice cuándo se contará.
+Miko Crew no tiene una lista pública de paneles y manuales compartidos, así que no lee ninguna ni cuenta lo que agregas.
+Cuando pides agregar un panel o un manual desde una dirección web, sus archivos vienen de esa dirección, que ve la dirección de internet de la que sale la solicitud, como cualquier sitio web.
 
 ## Dictado {#dictation}
 
@@ -215,7 +207,6 @@ Cada evento lleva la versión de la app y un identificador de instalación aleat
 El identificador no está ligado a nada sobre ti ni sobre tu computadora, y se reemplaza cada vez que Diagnósticos se desactiva y se vuelve a activar.
 No se envía ningún texto que hayas escrito, ningún nombre ni ninguna ruta: nunca una conversación, código ni una tarjeta.
 Tu teléfono no envía nada por sí mismo; tu computadora envía sus eventos bajo el mismo interruptor.
-El mismo interruptor abarca el recuento de lo que se agrega desde **Comunidad**; consulta [Paneles y manuales compartidos](#shared-panels-and-runbooks).
 
 Para ver exactamente lo que se enviaría, abre **Lo que saldría de esta computadora** en **Compartir**.
 Muestra el identificador de instalación, lo que espera para enviarse, lo que se envió y cada evento que Diagnósticos puede enviar.

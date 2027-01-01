@@ -349,7 +349,7 @@ export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whol
   {
     // The catalog a release build packs holds what `release-notes/` holds in source, where the rules above go by path.
     file: /(^|\/)resources\/release-notes\.json$/,
-    match: /(?<=")((ambient-infinitary-name|reset-infinitary|restart-infinitary-on-a-computer)(?=")|(now-infinitary|ambient-infinitary-name|reset-infinitary|restart-infinitary-on-a-computer|infinitary-command(-old-name(-warning)?)?)-(dark|light)\.webp(?="))/g,
+    match: /(?<=")((ambient-infinitary-name|mcp-requests-name-infinitary|openrouter-names-infinitary|reset-infinitary|restart-infinitary-on-a-computer)(?=")|(now-infinitary|ambient-infinitary-name|reset-infinitary|restart-infinitary-on-a-computer|infinitary-command(-old-name(-warning)?)?)-(dark|light)\.webp(?="))/g,
     why: "a published release note's id or picture name, which the release notes list it by",
     until: "never",
   },

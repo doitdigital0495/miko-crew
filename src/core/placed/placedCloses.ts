@@ -251,10 +251,10 @@ export class PlacedCloses {
   ): boolean {
     const same = JSON.stringify(report);
     return this.options.tasks
-      .timeline(task)
+      .notesWith(task, "leftoversComputerId", deviceId)
       .some(
         ({ data }) =>
-          data?.leftoversComputerId === deviceId &&
+          data !== null &&
           (data.leftoversOrder === undefined || data.leftoversOrder === orderId) &&
           JSON.stringify(leftoversOf(data)) === same,
       );

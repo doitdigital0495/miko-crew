@@ -11,6 +11,15 @@ import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { addsCounted } from "./listedCount";
 
+// A build with no share service has no counter's address; the packaged case gives it one.
+const counter = vi.hoisted(() => ({ url: undefined as string | undefined }));
+vi.mock("../sharing/addCounter", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../sharing/addCounter")>()),
+  get ADD_COUNTER_URL() {
+    return counter.url;
+  },
+}));
+
 /**
  * INF-19745's approved plan: "when an add by listing finishes, send the item's id once to the
  * counter, with no other field, identifier or version; a failed send is dropped, never kept or
@@ -21,6 +30,7 @@ import { addsCounted } from "./listedCount";
 
 const closing: (() => void)[] = [];
 afterEach(() => {
+  counter.url = undefined;
   vi.unstubAllEnvs();
   for (const close of closing.splice(0)) close();
 });
@@ -224,6 +234,9 @@ describe("counting an add", () => {
       closing.push(() => void sharing.close(0));
       return sharing.countsAdds();
     };
+    // Miko Crew runs no counter, so its packaged build counts nothing.
+    expect(counts(true, {})).toBe(false);
+    counter.url = "http://127.0.0.1:9/v1/adds";
     expect(counts(true, {})).toBe(true);
     expect(counts(false, {})).toBe(false);
     expect(counts(false, {}, "http://127.0.0.1:9/v1/adds")).toBe(true);

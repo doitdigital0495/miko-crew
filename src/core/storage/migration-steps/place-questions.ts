@@ -5,6 +5,7 @@ import { fenced, fencedListReminder, GOOGLE_DATA_FENCE, spansLeftOut } from "@sh
 import { X_DATA_FENCE } from "@shared/x";
 import type { AppDatabase } from "../db";
 import type { Migration } from "../migration";
+import { WIDER_OUTSIDE_DELETION } from "../widerOutsideDeletion";
 
 /** A question's card before its words left it: the message, then its question line when it had one. */
 const QUESTION =
@@ -54,8 +55,19 @@ type Kept = {
  * cards, `TaskEventStore` the lines and `InboxStore` the messages. Nothing
  * reverses it: a question whose ask was already let go is no longer kept
  * anywhere.
+ *
+ * With `WIDER_OUTSIDE_DELETION` off the step keeps its number and changes no
+ * row: each card, line and message keeps the words it had. The change that
+ * turns the switch on adds a step of its own that calls
+ * `clearPlaceQuestions`, since a record that passed this one never runs it
+ * again.
  */
 export const migration: Migration = (db) => {
+  if (WIDER_OUTSIDE_DELETION) clearPlaceQuestions(db);
+};
+
+/** The clearing itself; a record it cleared already has nothing more to clear. */
+export function clearPlaceQuestions(db: AppDatabase): void {
   // i18n-exempt: SQL, never shown to a person
   const asks = db.prepare(
     "SELECT task_id AS id, write_asks_json AS text FROM task_permissions WHERE instr(write_asks_json, '\"integration\":') > 0",
@@ -99,7 +111,7 @@ export const migration: Migration = (db) => {
     if (payload.carried?.notes) payload.carried.notes = quoted(id, payload.carried.notes);
     return payload;
   });
-};
+}
 
 /** Writes again, by `next`, the JSON each row of a question's card holds in `column`. */
 function rewriteRows(

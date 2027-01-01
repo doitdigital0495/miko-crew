@@ -40,6 +40,7 @@ import {
 import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { FirstmateSeatHost } from "./firstmateSeatHost";
 import { turnFailureReason } from "./firstmateTurn";
+import { formatFlagshipError } from "./flagshipError";
 import {
   creditsOfferSentence,
   FIRSTMATE_MOVE_BACK_CARD_ID,
@@ -81,20 +82,6 @@ const RUNAWAY_REFUSE_AFTER = 2;
 
 /** The inbox ref the moved seat's wake rides (W1 S9). */
 const SEAT_MOVED_REF = "seat-moved";
-
-export function formatFlagshipError(
-  model: { provider: string; id: string } | undefined | null,
-  error: string,
-): string {
-  const trimmed = error.trim();
-  if (!trimmed) return "unknown error";
-  // The app's own slowness: naming the model would blame it.
-  if (!model || commandWaitedOn(trimmed) !== undefined) return trimmed;
-  const name = catalogEntry(model.provider)?.name ?? model.provider;
-  const prefix = `${name} ${model.id}: `;
-  if (trimmed.startsWith(prefix)) return trimmed;
-  return `${prefix}${trimmed}`;
-}
 
 /**
  * The feed line once the seat moves by itself to another account of the

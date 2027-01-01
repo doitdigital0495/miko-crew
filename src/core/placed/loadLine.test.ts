@@ -5,6 +5,7 @@ import { RESOURCE_MAX_AGE_MS, type ResourceObservation } from "@shared/resources
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import { readLoadJournal } from "../../../tests/helpers/loadJournal";
+import { idleReading as reading } from "../../../tests/helpers/loadReading";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerLoads } from "./computerLoads";
 import {
@@ -14,10 +15,10 @@ import {
   type LoadJobs,
   LoadLine,
   MOVED_PLACE_MS,
-  workLoadLine,
 } from "./loadLine";
 import { type Held, tableLaunch } from "./loadRunCalls";
 import { type ProcessReading, processesFromPs } from "./processResources";
+import { workLoadLine } from "./workLoadLine";
 
 // INF-1685 accepted direction A: the plan's worked 14-core case and its busy
 // lone-run rule. Identities are recorded Mac metadata from processResources.test.ts.
@@ -27,19 +28,6 @@ const identities =
   processesFromPs(`  118 1 118 1:17.87 45040 Tue Oct 27 11:03:36 2026
   119 1 119 0:01.46 6320 Tue Oct 27 11:03:36 2026
 `) ?? [];
-const reading: Extract<ResourceObservation, { status: "sampled" }> = {
-  epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
-  sequence: 1,
-  status: "sampled",
-  sampleMs: 2000,
-  cpu: { logicalCpus: 14, idleFraction: 0 },
-  memory: {
-    totalBytes: 24 * 1024 ** 3,
-    freeBytes: 16 * 1024 ** 3,
-    availableBytes: 16 * 1024 ** 3,
-    memoryPressure: "normal",
-  },
-};
 const lines: LoadLine[] = [];
 afterEach(() => {
   for (const line of lines.splice(0)) line.dispose();

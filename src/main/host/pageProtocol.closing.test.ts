@@ -1,8 +1,9 @@
 import { PassThrough } from "node:stream";
 import type { HostPageEvents } from "@core/host";
 import { describe, expect, it } from "vitest";
+import { AskGrants } from "./askGrants";
 import { CdpPipe } from "./chrome/cdpPipe";
-import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
+import { type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
 
 /**
  * An input whose page closes itself on it. Intent: on a hosted Mac, a press

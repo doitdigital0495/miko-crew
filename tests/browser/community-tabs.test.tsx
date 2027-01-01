@@ -9,13 +9,12 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, button, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { foundIn } from "./sharedList";
+import { foundIn, homeWithList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
  * Settings, Community in tabs (its approved plan: "Find, Added, Mine, and
- * GitHub, Discord and X ... opens on Find, then on the tab last used until
+ * the project's own page ... opens on Find, then on the tab last used until
  * the window closes"): what each tab says of one item in every state, its
  * buttons, its address as a link and its keys. What the home answers is
  * given here; the journeys drive the tabs against a real home.
@@ -117,7 +116,7 @@ const names = (root: Element) =>
   );
 
 test("Community's tabs: find, what was added, what the person made, and the project's pages", async () => {
-  const home = freshHome();
+  const home = homeWithList();
   const bridge = fakeBridge(home);
   const opened: string[] = [];
   bridge.answer("miko:app:open-external", (url) => {
@@ -157,7 +156,7 @@ test("Community's tabs: find, what was added, what the person made, and the proj
     "Find",
     "Added",
     "Mine",
-    "GitHub, Discord and X",
+    m.settingsCommunityGitHub(),
   ]);
   strip.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
   for (const [key, id] of [
@@ -343,6 +342,7 @@ test("Community's tabs: find, what was added, what the person made, and the proj
   const askedMine = bridge.requests("miko:settings:listings:copies").length;
   const view: ThisMac = {
     role: "view",
+    sharedList: true,
     deviceId: "air",
     name: "Mac mini",
     address: "192.168.1.20",

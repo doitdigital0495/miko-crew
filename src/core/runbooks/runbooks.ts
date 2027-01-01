@@ -298,6 +298,11 @@ export class Runbooks {
   projectsAllowed(): boolean {
     return this.repositoryAllowed();
   }
+  /** Leaves out a built-in this home has nothing to run with, as if it did not ship. */
+  withhold(id: string): void {
+    const at = this.bundled.findIndex(({ manifest }) => manifest.id === id);
+    if (at >= 0) this.bundled.splice(at, 1);
+  }
   builtins(): RunbookManifest[] {
     return this.bundled.map(({ manifest }) => manifest);
   }

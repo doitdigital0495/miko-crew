@@ -3691,7 +3691,6 @@
   "settingsVideoGenerationSaveFailed": "Не удалось сохранить список создания видео. Попробуйте ещё раз.",
   "settingsWebLoginAdd": "Добавить вход",
   "settingsWebLoginCancel": "Отменить",
-  "settingsWebLoginFailed": "{place} сейчас не может сохранить этот вход.",
   "settingsWebLoginHeading": "Вход на сайт",
   "settingsWebLoginHint": "Хранятся в Secrets, и браузер задачи вводит их в форму входа самого сайта. Ни один член экипажа их не читает.",
   "settingsWebLoginKeep": "Сохранить вход",

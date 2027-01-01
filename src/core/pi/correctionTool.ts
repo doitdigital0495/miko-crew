@@ -12,7 +12,7 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
     label: "Handle a flagged correction",
     // i18n-exempt: served to the first mate, stays English
     description:
-      "Only for the correction-review wake's case, whose words say which op comes when. recover confirms only a matching saved revision; guide with no task ids finishes without interrupting anyone. Never writes directions or authorizes work. Its fields reach, secondReach, directionId, untilTask, expectedRevision, reply, answersMessage and explicitSourceId are in the correction-case guide, read before this call.",
+      "Only for the correction-review wake's case, whose words say which op comes when. recover confirms only a matching saved revision; guide with no task ids finishes without interrupting anyone. Never writes directions or authorizes work. Its fields reach, secondReach, directionId, untilTask, fileTask, expectedRevision, reply, answersMessage and explicitSourceId are in the correction-case guide, read before this call.",
     parameters: Type.Object({
       op: stringEnum(["inspect", "offer", "ignore", "recover", "guide"]),
       inputId: Type.Integer(),

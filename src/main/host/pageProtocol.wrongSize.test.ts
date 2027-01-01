@@ -1,6 +1,7 @@
 import type { HostPageEvents } from "@core/host";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AskGrants, type ProtocolPage, protocolMessage, protocolState } from "./pageProtocol";
+import { AskGrants } from "./askGrants";
+import { type ProtocolPage, protocolMessage, protocolState } from "./pageProtocol";
 
 /**
  * A watched page's picture ends at the page's own size. Intent: the bug behind

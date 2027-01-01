@@ -1,9 +1,8 @@
 import type { HostPageEvents } from "@core/host";
 import { expect, it } from "vitest";
+import { AskGrants, type AskPermission } from "./askGrants";
 import { holdReady } from "./pageHold";
 import {
-  AskGrants,
-  type AskPermission,
   type ProtocolPage,
   protocolCommands,
   protocolMessage,

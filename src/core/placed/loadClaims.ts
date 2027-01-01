@@ -9,7 +9,8 @@ import {
 import { NOT_THE_TASKS, neverATasks, taskOfProgram } from "./groupOwners";
 import { CALLER_ENDED_WHY, isCallerGone, resolveCallers } from "./loadCaller";
 import type { LoadJobs } from "./loadGroup";
-import type { LoadJournalEntry, LoadLine } from "./loadLine";
+import type { LoadJournalEntry } from "./loadJournal";
+import type { LoadLine } from "./loadLine";
 import { type LineLevel, levelFacts, round, shown } from "./loadOrder";
 import type { Held } from "./loadRunCalls";
 import { LoadStoreFailure } from "./loadStopped";

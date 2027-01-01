@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { HELP_ADDRESS } from "@shared/sitePages";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ArrivingHeldError } from "./arrivingHeld";
@@ -77,7 +78,7 @@ describe("a start on a computer moves came to", () => {
     expect(hold && new ArrivingHeldError(hold).refusal).toEqual({
       title: "Miko Crew could not put this computer back as it was",
       message: `Your first mate could not finish moving here. Miko Crew cannot read ${file}, which says how far the move went, so it cannot take back what the move changed by itself, and starts no first mate here.`,
-      next: "Leave that file where it is, and write to help@getinfinitary.com for help.",
+      next: `Leave that file where it is, and write to ${HELP_ADDRESS} for help.`,
     });
   });
 });

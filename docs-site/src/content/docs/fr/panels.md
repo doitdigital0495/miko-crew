@@ -99,9 +99,6 @@ Vous pouvez demander un panneau à vous.
 Dites à votre second ce qu’il doit afficher, par exemple « Fais-moi un panneau qui affiche la météo à Tokyo ».
 Un équipier le construit à partir des éléments de l’app elle-même, si bien qu’il ressemble au reste de Miko Crew.
 
-Quelqu’un l’a peut-être déjà créé : parcourez les panneaux que les gens partagent dans Réglages → **Communauté**, ou demandez à votre second de chercher pour vous.
-La carte d’un tel panneau indique le compte GitHub de son auteur et ce que le panneau lit, et rien n’est ajouté tant que vous n’avez pas appuyé sur **L’ajouter**.
-
 Une fois que votre équipage a terminé trois tâches, un cadre vide **Créez votre propre panneau** apparaît en haut de la colonne de gauche.
 Cliquez dessus pour commencer la demande dans la zone de message.
 Cliquez sur son **Masquer** pour le ranger définitivement.
@@ -152,9 +149,7 @@ Un panneau que vous avez ajouté figure sous **Ajoutés** dans **Réglages**, **
 Chaque ligne indique l’auteur, la provenance et la version, avec **Retirer**.
 Si un panneau de votre propre dossier ne nomme pas d’auteur ou de version, la ligne l’omet.
 
-Miko Crew cherche des versions plus récentes de ce que vous avez ajouté depuis la liste publique quand vous ouvrez **Communauté** dans les Réglages ou demandez d’en ajouter un élément.
-Quand il y en a une, Activité le dit une fois et la ligne affiche **Mettre à jour**.
-Rien ne se met à jour tant que vous n’avez pas appuyé dessus ou demandé à votre second.
+Pour en mettre un à jour, demandez-le à votre second.
 
 - La mise à jour d’une procédure montre une carte avec chaque fichier modifié avant et après, et **Mettre à jour** prend la nouvelle version.
 - La mise à jour d’un panneau s’applique aussitôt quand ce qu’il peut lire et faire ne change pas, et sinon demande d’abord sur une carte.

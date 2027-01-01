@@ -37,7 +37,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 | **Tích hợp** | Đăng nhập GitHub, GitLab và Bitbucket của bạn, các dịch vụ bạn kết nối như Google, và những gì mỗi thứ được làm mà không cần hỏi bạn | [Tích hợp](/vi/integrations/) |
 | **Bí mật** | Các giá trị thủy thủ đoàn dùng nhưng không bao giờ nhìn thấy, và các trang bạn đã đăng nhập trong trình duyệt của một tác vụ | [Bí mật](/vi/secrets/) |
 | **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính nơi thuyền phó của bạn sống | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
-| **Cộng đồng** | Quy trình và bảng mà mọi người chia sẻ, cùng dự án trên GitHub | [Bên dưới](#community) |
+| **Cộng đồng** | Quy trình và bảng bạn đã thêm, cùng dự án trên GitHub | [Bên dưới](#community) |
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, Giao diện, Bàn phím và Bảng thuộc về máy tính đó, còn các mục khác thuộc về máy tính nơi thuyền phó của bạn sống.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
@@ -47,6 +47,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Khởi chạy khi đăng nhập** khởi chạy thuyền phó khi bạn đăng nhập vào máy tính nơi thuyền phó sống.
 - **Hiện trên Dock**, trên máy Mac, ẩn biểu tượng trên Dock khi tắt, còn cửa sổ vẫn giữ nguyên.
 - **Thông báo khi thuyền phó cần tôi** gửi một thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở chế độ nền.
+  Tùy chọn này chỉ áp dụng cho máy tính của bạn: điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.
   Ghi chú của chính Miko Crew, như phần có gì mới sau khi cập nhật, không bao giờ gửi thông báo trên thiết bị nào khi xuất hiện; câu trả lời cho phản hồi của bạn bên dưới thì vẫn gửi.
 - **Hiện thông tin cá nhân** tắt ngay từ đầu, nên email, địa chỉ mạng và khóa hiện thành thanh xám, và bạn có thể chia sẻ, ghi hoặc phát trực tiếp màn hình mà không để lộ chúng.
   Trỏ vào một thanh để xem nó ẩn gì, rồi bấm vào nó, hoặc nhấn Return trên nó, để hiện; Esc ẩn lại.
@@ -177,27 +178,9 @@ Xem [Quy trình](/vi/runbooks/).
 
 ## Cộng đồng {#community}
 
-Cộng đồng có bốn thẻ mục và mở ở thẻ mục bạn dùng gần nhất, cho đến khi bạn đóng cửa sổ.
+Cộng đồng có hai thẻ mục và mở ở thẻ mục bạn dùng gần nhất, cho đến khi bạn đóng cửa sổ.
 
-- **Tìm** liệt kê các quy trình và bảng mà mọi người chia sẻ.
-  Thẻ mục mở ra với những mục mới nhất của mỗi loại, và **Hiện tất cả** mở toàn bộ danh sách quy trình hoặc bảng.
-  Gõ vào **Tìm quy trình hoặc bảng** để tìm trong cả hai danh sách, mục khớp nhất đứng trước.
-  **Thứ tự** đưa lên đầu các mục mới nhất, được thêm nhiều nhất hoặc mới cập nhật.
-  Mỗi mục, ở đây, trên trang của nó và trong **Của tôi**, cho biết đã được thêm bao nhiêu lần, hoặc là dưới 10 lần.
-  Mỗi bảng hiện bằng một hình ảnh của chính nó, do Miko Crew vẽ từ dữ liệu bịa ra khi bảng được chia sẻ.
-  Nhấn một mục để mở trang của nó, nơi cho biết bên trong có gì theo chính các tệp của nó: khi nào và ai dùng quy trình, các kỹ năng và mọi tệp, hoặc bảng đọc, dùng và thay đổi những gì.
-  Trang còn có các phiên bản, giấy phép, kho mã, **Báo cáo** và các mục khác của cùng người đó; nút quay lại hoặc Esc đưa bạn về đúng chỗ trong danh sách.
-  **Thêm** mở cùng một thẻ như khi bạn nhờ thuyền phó, và không có gì được thêm cho đến khi bạn nhấn **Thêm** trên thẻ đó.
-- **Đã thêm** liệt kê mọi quy trình và bảng bạn đã thêm từ nơi khác, kèm **Gỡ bỏ**, và **Cập nhật** khi danh sách có phiên bản mới hơn.
-  Phiên bản mới mang lại điều gì, theo lời người làm ra nó, hiện cạnh **Cập nhật** và trên trang của mục.
-- **Của tôi** liệt kê mọi quy trình và bảng bạn đã tạo, và cho biết mục nào đang được chia sẻ.
-  Mục đã chia sẻ cho biết bản nào đã thay đổi kể từ lần chia sẻ gần nhất: bản của bạn, bản trên GitHub hoặc cả hai.
-  **Có gì thay đổi** kể lại bằng lời trong báo cáo của thủy thủ đoàn và trong các thay đổi trên GitHub, còn **Giữ cho riêng tôi** để thay đổi của bạn nằm ngoài các phiên bản sau.
-  **Chia sẻ**, **Chia sẻ phiên bản mới** và **Rút lại** đều giao việc cho một thủy thủ, và không có gì được công khai hay rút lại trước khi bạn nhấn nút trên thẻ của thủy thủ đó.
-  Khi một thành viên thủy thủ đoàn hoàn tất thay đổi cho thứ bạn đã chia sẻ, thẻ báo cho bạn cũng có **Chia sẻ phiên bản mới**; nút **Đã hiểu** vẫn hoạt động như trước.
-  Phiên bản mới bắt đầu từ bản trên GitHub như hiện tại rồi thêm những gì đã thay đổi trong bản của bạn, nên không hủy thay đổi của ai ở đó; thẻ của nó nói bằng lời điều gì đã thay đổi, điều gì được giữ lại từ GitHub và điều gì bị để ra ngoài.
-  **Đưa vào** thêm những gì đã thay đổi trên GitHub vào bản của bạn, còn **Gộp hai bản** làm việc đó khi cả hai bản đều đã thay đổi.
-  Thẻ của một thủy thủ nói bằng lời các thay đổi đó làm gì và chúng có đọc hay thay đổi nhiều hơn trước không, và bản của bạn giữ nguyên cho đến khi bạn chọn ở đó đưa chúng vào, hoặc đưa vào rồi chia sẻ kết quả thành phiên bản mới.
+- **Đã thêm** liệt kê mọi quy trình và bảng bạn đã thêm từ nơi khác, kèm **Gỡ bỏ**.
 - **GitHub** có trang của dự án trên GitHub.
   Nút của mục này mở trang đó trong trình duyệt của bạn.
 

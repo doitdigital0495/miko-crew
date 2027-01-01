@@ -20,11 +20,10 @@ export const APP_STORE_PAGE = "https://apps.apple.com/app/infinitary/id683848438
  */
 export const GET_APP_PAGE: string = APP_STORE_PAGE;
 /**
- * Miko Crew for Android phones on Google Play. The address names no country or language, so Google Play shows each
- * visitor their own.
+ * Miko Crew for Android phones on Google Play: null, since the fork has no listing there. An Android phone gets its
+ * app from the release page.
  */
-export const GOOGLE_PLAY_PAGE =
-  "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
+export const GOOGLE_PLAY_PAGE: string | null = null;
 /** Where a person asks for help: the fork's own issues, never the project it was made from (docs/fork-brand.md, "Links"). */
 export const HELP_ADDRESS = `${BRAND_REPOSITORY_PAGE}/issues`;
 /**

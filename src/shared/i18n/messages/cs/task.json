@@ -375,7 +375,6 @@
   "taskTagsRemovedByYou": "Vámi odebrané štítky tohoto úkolu: {tags}.",
   "taskTagsTagRemoved": "Štítek {tag} byl z tohoto projektu odebrán, takže ho tento úkol už nemá.",
   "taskTempKept": "dočasné soubory ponechány: {reason}",
-  "taskTempMovedRemoved": "dočasné soubory z doby před přesunem odstraněny, {size}",
   "taskTempOtherAccounts": "soubory uvnitř patří jiným účtům, jak to bývá u úložiště kontejnerů, a nešlo je získat zpět",
   "taskTimeDaysHours": "{days} d {hours} h",
   "taskTimeHoursMinutes": "{hours} h {minutes} min",

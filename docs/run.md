@@ -309,7 +309,7 @@ The words above the link are the ones Settings -> Devices shows (`LINK_SAY`, `sr
 For a phone,
 after those words and just above the code,
 it prints where the phone gets Miko Crew:
-one sentence with the address of the website's page that sends each phone to its own store (`settingsDevicesPanelPhoneGetApp`,
+one sentence with the App Store's address for an iPhone or iPad (`settingsDevicesPanelPhoneGetApp`,
 `GET_APP_PAGE` in `src/shared/sitePages.ts`),
 which Settings -> Devices shows as a code instead of words.
 On Linux and Windows, when this computer's own firewall may keep the other computer out, it then prints what Settings -> Devices says of it, two lines and the one line to run, such as `sudo ufw allow 47623/tcp` (`firewallWords`; `docs/devices.md`, "A home's firewall"); a server started by a command has no window to show it.

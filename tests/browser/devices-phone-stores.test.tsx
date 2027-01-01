@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import { GET_APP_PAGE } from "@shared/sitePages";
+import { APP_STORE_PAGE } from "@shared/sitePages";
 import { act, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test } from "vitest";
@@ -10,9 +10,8 @@ import "../../src/renderer/src/settings/devices.css";
 
 /**
  * Get the app on the phone panel (design skill components/devices/PhoneView):
- * INF-10738, the captain's ask for one code whose page on the website sends
- * each phone to its own store, since two codes side by side are easy to scan
- * the wrong one of. `linkCommand.test.ts` owns the page's address.
+ * the fork has no Google Play listing, so the step shows the App Store's code
+ * alone and says which phone it is for.
  *
  * A phone app reads a store's code scanned inside it as a damaged link, so the
  * panel sends a phone with the app on to I have the app.
@@ -42,12 +41,12 @@ function draw(shown: ReactElement) {
 const squares = (mount: HTMLElement) =>
   [...mount.querySelectorAll("[data-phone-code] path")].map((path) => path.getAttribute("d"));
 
-test("Get the app shows one code, for the page that sends each phone to its own store", () => {
+test("with no Google Play listing, Get the app shows the App Store's code alone, for an iPhone or iPad", () => {
   const panel = draw(<PhoneGetApp />);
-  const page = draw(<PhoneCode link={GET_APP_PAGE} />);
+  const page = draw(<PhoneCode link={APP_STORE_PAGE} />);
   try {
     expect(sayLines(panel.mount)).toEqual([
-      "Scan this code with your phone’s camera to get Miko Crew from the App Store or Google Play.",
+      "Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.",
       HAVE_APP,
     ]);
     expect(squares(page.mount)).toHaveLength(1);

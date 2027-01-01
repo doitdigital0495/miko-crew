@@ -6,6 +6,7 @@ import {
   type ShellCommandId,
   type WindowCommandId,
 } from "@shared/keyboard";
+import { sharedListShown } from "@shared/sharedList";
 import { openStyleList } from "../ambient/styleList";
 import { anyCallOn, endCall, startCall, toggleMute } from "../call/callController";
 import { callElsewhere, endOtherCall } from "../call/callElsewhere";
@@ -664,10 +665,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "message.take-back": () => void useShellStore.getState().takeBackLast(),
   "settings.runbooks": () => openSettingsAt("runbooks", "[data-runbooks] button"),
   "settings.community": () => {
-    showCommunityTab("find");
+    const offered = sharedListShown(useShellStore.getState().thisMac);
+    showCommunityTab(offered ? "find" : "added");
     openSettingsAt(
       "community",
-      '[data-community-panel="find"]:not([hidden]) [data-community-find]',
+      offered
+        ? '[data-community-panel="find"]:not([hidden]) [data-community-find]'
+        : "#community-tab-added",
     );
   },
   "runbooks.open-folder": () =>

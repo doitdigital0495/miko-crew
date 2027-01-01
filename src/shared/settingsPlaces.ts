@@ -2,6 +2,7 @@ import { COMMUNITY } from "./community";
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
+import { sharedListOffered } from "./sharedList";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
 import { UPDATE_WORDS } from "./updateWords";
 
@@ -35,7 +36,8 @@ export type SettingsPlace = {
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
    * watches whether you are away; `dictation` in the app's own windows, never
-   * in a paired web browser, which has no recognizer; `state` only while something Settings
+   * in a paired web browser, which has no recognizer; `shared-list` only where
+   * the first mate has a public list (`./sharedList.ts`); `state` only while something Settings
    * reads holds, such as the inbox being on, which no window knows before
    * Settings draws. Command search lists a row only where its window draws
    * it, so never a `state` row.
@@ -50,6 +52,7 @@ export type SettingsPlace = {
     | "grouping"
     | "presence"
     | "dictation"
+    | "shared-list"
     | "state";
 };
 
@@ -337,12 +340,14 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "community",
     item: "community-runbooks",
     title: m.communityRunbooksPlace,
+    drawnOn: "shared-list",
     words: m.communityPlaceWords,
   },
   {
     section: "community",
     item: "community-panels",
     title: m.communityPanelsPlace,
+    drawnOn: "shared-list",
     words: m.communityPlaceWords,
   },
   {
@@ -392,10 +397,12 @@ export function settingsPlaceRefusal(section: string, item: string | undefined):
   if (!Object.hasOwn(SETTINGS_SECTION_NAMES, section))
     // i18n-exempt: a refusal served to the model, never shown to a person
     return `section "${section}" names no Settings section: give one of ${Object.keys(SETTINGS_SECTION_NAMES).join(", ")}.`;
-  if (item === undefined || settingsPlaceOf(section, item)) return null;
-  const rows = SETTINGS_PLACES.filter((place) => place.section === section).map(
-    (place) => place.item,
+  const places = SETTINGS_PLACES.filter(
+    (place) =>
+      place.section === section && (place.drawnOn !== "shared-list" || sharedListOffered()),
   );
+  if (item === undefined || places.some((place) => place.item === item)) return null;
+  const rows = places.map((place) => place.item);
   // i18n-exempt: refusals served to the model, never shown to a person
   return rows.length === 0
     ? `item "${item}" names no row in ${section}: that section has no row to name, so leave item out.`

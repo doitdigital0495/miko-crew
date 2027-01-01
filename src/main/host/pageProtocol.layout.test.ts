@@ -1,6 +1,7 @@
 import type { HostPageEvents } from "@core/host";
 import { describe, expect, it } from "vitest";
-import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
+import { AskGrants } from "./askGrants";
+import { type ProtocolPage, protocolCommands, protocolState } from "./pageProtocol";
 
 /**
  * A drag presses its item where the page has it now. Intent, INF-18103: on

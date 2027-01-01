@@ -1,7 +1,6 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { chmodSync, writeFileSync } from "node:fs";
-import { chmod, mkdtemp, rm } from "node:fs/promises";
+import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RemoteLoginRefusal } from "@shared/remoteLogin";
@@ -88,10 +87,12 @@ export function passwordSshOptions(methods: readonly PasswordMethod[] | null): s
  * then reads one line from SSH's own input with the shell's read and printf,
  * so the password is never a process's argument, in an environment or in a file.
  */
-export function writeAskpass(folder: string): { line: string; env: Record<string, string> } {
+export async function writeAskpass(
+  folder: string,
+): Promise<{ line: string; env: Record<string, string> }> {
   const line = `infinitary:askpass=${randomBytes(16).toString("hex")}`;
   const askpass = join(folder, "askpass");
-  writeFileSync(
+  await writeFile(
     askpass,
     [
       "#!/bin/sh",
@@ -102,7 +103,7 @@ export function writeAskpass(folder: string): { line: string; env: Record<string
     ].join("\n"),
     { mode: 0o700 },
   );
-  chmodSync(askpass, 0o700);
+  await chmod(askpass, 0o700);
   return { line, env: { SSH_ASKPASS: askpass, SSH_ASKPASS_REQUIRE: "force" } };
 }
 
@@ -171,7 +172,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
   const folder = await mkdtemp(join(tmpdir(), "miko-crew-p-"));
   try {
     await chmod(folder, 0o700);
-    const asks = writeAskpass(folder);
+    const asks = await writeAskpass(folder);
     const args = sshArguments(
       options.ssh,
       options.address,

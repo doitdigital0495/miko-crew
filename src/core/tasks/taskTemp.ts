@@ -136,7 +136,6 @@ async function sizeOf(path: string): Promise<number> {
 }
 
 /**
-/**
  * What keeps a folder from being removed whole once `folderMounts` cleared
  * it: a folder that could not be read, or one another account owns, as
  * container storage holds. `null` when nothing does.

@@ -99,9 +99,6 @@ Puedes pedir un panel propio.
 Dile a tu primer oficial lo que debe mostrar, como «Hazme un panel que muestre el tiempo en Tokio».
 Un tripulante lo construye con las propias piezas de la app, así que se ve como el resto de Miko Crew.
 
-Puede que alguien ya lo haya hecho: mira los paneles que la gente comparte en Configuración → **Comunidad**, o pide a tu primer oficial que busque por ti.
-La tarjeta de uno de ellos nombra la cuenta de GitHub de su autor y lo que lee el panel, y no se agrega nada hasta que pulsas **Agregar**.
-
 Cuando tu tripulación ha terminado tres tareas, aparece un recuadro vacío **Crea tu propio panel** en la parte superior de la barra izquierda.
 Haz clic en él para empezar el pedido en el cuadro de mensaje.
 Haz clic en su **Ocultar** para retirarlo para siempre.
@@ -152,9 +149,7 @@ Un panel que agregaste aparece en **Agregados**, en **Configuración**, **Panele
 Cada fila nombra al autor, de dónde vino y su versión, con **Quitar**.
 Si un panel de tu propia carpeta no nombra autor o versión, la fila lo omite.
 
-Miko Crew busca versiones más nuevas de lo que agregaste desde la lista pública cuando abres **Comunidad** en Configuración o pides agregar algo de ella.
-Cuando hay una, Actividad lo dice una vez y la fila muestra **Actualizar**.
-Nada se actualiza hasta que lo pulsas o se lo pides a tu primer oficial.
+Para actualizar uno, pídeselo a tu primer oficial.
 
 - La actualización de un manual muestra una tarjeta con cada archivo cambiado antes y después, y **Actualizar** toma la versión nueva.
 - La actualización de un panel entra de inmediato cuando lo que puede leer y hacer no cambia, y si no, pregunta antes en una tarjeta.

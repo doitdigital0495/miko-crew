@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
 import type { AppDatabase } from "./db";
-import { outsideMarkIn } from "./outsideDataScrub";
+import { outsideMarkIn } from "./keptLabels";
 import { prepared } from "./statements";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
 

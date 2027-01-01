@@ -1153,17 +1153,18 @@ export class TaskStore {
   }
 
   private liveChildIds(parentId: string): string[] {
-    const every = this.projection?.liveChildIds.forKey(parentId, () => this.everyLiveChildId());
-    if (every) return every.get(parentId) ?? [];
-    return presentationRead(this.db, "tasks", parentId, "children", () =>
-      prepared(
+    return presentationRead(this.db, "tasks", parentId, "children", () => {
+      // Inside the kept answer, so a pass whose parents were all read before asks nothing again.
+      const every = this.projection?.liveChildIds.forKey(parentId, () => this.everyLiveChildId());
+      if (every) return every.get(parentId) ?? [];
+      return prepared(
         this.db,
         // i18n-exempt: SQL, never shown to a person
         "SELECT id FROM tasks WHERE parent_id = ? AND status IN ('open', 'active')",
       )
         .pluck()
-        .all(parentId),
-    ) as string[];
+        .all(parentId);
+    }) as string[];
   }
 
   private everyLiveChildId(): Map<string, string[]> {

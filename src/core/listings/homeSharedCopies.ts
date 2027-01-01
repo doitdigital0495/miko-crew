@@ -1,4 +1,5 @@
 import type { ShareRequest, ShareStart } from "@shared/listingShare";
+import { sharedListOffered } from "@shared/sharedList";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
 import type { Ticker } from "../orchestrator/ticker";
@@ -11,9 +12,9 @@ import { SharedCopyStore } from "./sharedCopyStore";
 import { type ShareParts, startShare } from "./shareFromApp";
 import { homeShareHost } from "./shareHost";
 
-/** The public list as the plugins hold it: as last read, or asked for again. */
+/** The public list as the plugins hold it: as last read, or asked for again once a share ended. */
 type Listed = Pick<SharedCopiesParts, "held" | "facts"> & {
-  view: (fresh: boolean) => Promise<unknown>;
+  readAfterShare: () => Promise<void>;
 };
 
 const READ_EVERY_MS = 60 * 60 * 1000;
@@ -61,7 +62,7 @@ export function homeSharedCopies({
   let listed: Listed = {
     held: async () => null,
     facts: async () => ({ adds: null, of: () => ({}) }),
-    view: async () => undefined,
+    readAfterShare: async () => undefined,
   };
   const sharedCopies = new SharedCopies({
     store: new SharedCopyStore(db, () => void newVersions.refresh()),
@@ -80,7 +81,7 @@ export function homeSharedCopies({
   const newVersions = new NewVersionOffers({
     ahead: () => sharedCopies.ahead(),
     tasks,
-    relist: () => listed.view(true),
+    relist: () => listed.readAfterShare(),
     redraw: () => crew().cards.scheduleBroadcast(),
   });
   tasks.onChange((change) => newVersions.heard(change));
@@ -97,17 +98,20 @@ export function homeSharedCopies({
     shareHost,
     sharedCopies,
     newVersions,
-    startShare: (item) =>
-      startShare(item, {
+    startShare: async (item) => {
+      if (!sharedListOffered()) return { started: false, why: "could-not-start" };
+      return startShare(item, {
         items: shareHost.items,
         runbooks,
         tasks,
         intake: crew().intake,
         linkedShare: (own) => sharedCopies.linkedShare(own),
         cardTitle: (id) => crew().cards.get(id)?.title,
-      }),
+      });
+    },
     start: (listings) => {
       listed = listings;
+      if (!sharedListOffered()) return;
       void sharedCopies
         .fill()
         .catch((error: unknown) =>

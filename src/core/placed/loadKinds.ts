@@ -25,7 +25,8 @@ export type LoadKindsDoor = {
   projectOf: ((taskId: string) => string | undefined) | undefined;
   check: () => void;
   rowsFor: (pid: number) => Promise<ProcessReading[] | null | undefined>;
-  readAgain: (held: Held | undefined, input: LoadClaim) => Promise<void>;
+  /** Absent when the sampler's table still serves the claim. */
+  readAgain: (held: Held | undefined, input: LoadClaim) => Promise<void> | undefined;
   most: () => number | undefined;
   empty: () => LoadDemand | undefined;
   refused: (taskId: string, why: string) => void;
@@ -46,7 +47,9 @@ export class LoadKinds {
   async claim(taskId: string, input: LoadClaim, hold?: ClaimHold): Promise<LoadClaimAnswer> {
     const byPid = () =>
       this.door.held().find((held) => held.pid === input?.pid && held.taskId === taskId);
-    await this.door.readAgain(byPid(), input);
+    // No await where nothing is read: a cancel asked right after this claim must find it waiting.
+    const reading = this.door.readAgain(byPid(), input);
+    if (reading) await reading;
     let resolved: ReturnType<typeof resolveClaimDemand> | undefined;
     if (input?.kind !== undefined) {
       try {

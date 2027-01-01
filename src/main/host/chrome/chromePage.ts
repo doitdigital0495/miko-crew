@@ -10,8 +10,8 @@ import {
   type HostLoadOutcome,
   type HostPageEvents,
 } from "@core/host";
+import type { AskGrants } from "../askGrants";
 import {
-  type AskGrants,
   endAsks,
   layOut,
   type OwnClipboard,

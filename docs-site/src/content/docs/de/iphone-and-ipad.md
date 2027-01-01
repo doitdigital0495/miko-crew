@@ -200,9 +200,7 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
 **Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung**, **Integrationen** und **Community**, in den eigenen Worten deines Computers.
 Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Miko Crew auf diesem Computer und enthält **Tailscale in dieser App**.
-**Community** hat drei Seiten: **Suchen** durchsucht die Leitfäden und Panels, die andere teilen, **Hinzugefügt** aktualisiert oder entfernt, was du hinzugefügt hast, und **Von mir** teilt, was du gemacht hast, oder nimmt es zurück.
-Tippe unter **Suchen** auf einen Eintrag, um seine Seite zu öffnen: was darin ist, das Bild eines Panels, seine Versionen und **Melden**.
-Hinzufügen, Teilen und Zurücknehmen fragen dich zuerst auf einer Karte, derselben wie auf deinem Computer.
+**Community** zeigt die Leitfäden und Panels, die du hinzugefügt hast, jeweils mit **Entfernen**, und das Projekt auf GitHub.
 **Dieses Telefon** (**Dieses iPad** auf einem iPad) enthält die Einstellungen des Geräts selbst: **Mitteilungen**, **Erscheinungsbild**, **Geheimnisfreigaben** und **Über**, mit der Version der App und unserer Datenschutzerklärung.
 Sobald dein Telefon einem Computer beigetreten ist, nennt das Telefon diesen Computer in seinen eigenen Worten beim Namen, etwa „Studio Mac mini ist nicht erreichbar“, statt „dein Computer“ zu sagen.
 Wenn auf deinem Computer ein Update bereitsteht, kann das Telefon es starten, nachdem es dich vorher gefragt hat.

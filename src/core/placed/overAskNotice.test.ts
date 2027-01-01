@@ -6,7 +6,8 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { TypedWake } from "../orchestrator/wakes";
 import { InboxStore } from "../storage/inboxStore";
-import { type LoadJournalEntry, LoadLine } from "./loadLine";
+import type { LoadJournalEntry } from "./loadJournal";
+import { LoadLine } from "./loadLine";
 import { OverAskNotice } from "./overAskNotice";
 import { type ProcessReading, processesFromPs } from "./processResources";
 

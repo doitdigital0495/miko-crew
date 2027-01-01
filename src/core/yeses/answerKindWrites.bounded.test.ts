@@ -36,7 +36,7 @@ const START = "/repos/octo/meter/actions/workflows/verify.yml/dispatches";
 
 describe("a task sorted as an answer asks before it writes to its project", () => {
   it.each(DELIVERABLES)("whose record delivers %s", async (deliverable) => {
-    const world = await oneCard();
+    const world = await oneCard(true, undefined, true);
     const { integrations, presented, seen, writeAs, tasks } = world;
     const sentTo = (path: string) => seen.filter((one) => one.path === path).length;
     let issue = 100;

@@ -210,6 +210,8 @@ import Observation
     /// Whether the computer searches the public list of shared runbooks and panels (`community-find`), and whether it says
     /// how the person's own stand in it (`community-tabs`); Community asks an older one for neither.
     public private(set) var homeFindsShared = false
+    /// The computer has a public list of shared panels and runbooks.
+    public private(set) var homeHasSharedList = false
     public private(set) var homeKeepsOwn = false
     /// Whether the computer answers a shared item's own page (`community-item-pages`), and a shared panel's picture
     /// (`listed-pictures`); Community asks an older one for neither.
@@ -1297,6 +1299,7 @@ import Observation
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             homeFindsShared = homeChanges.contains(PhoneContract.communityFind)
+            homeHasSharedList = homeChanges.contains(PhoneContract.sharedList)
             homeKeepsOwn = homeChanges.contains(PhoneContract.communityTabs)
             homeShowsItems = homeChanges.contains(PhoneContract.communityItemPages)
             homeDrawsPictures = homeChanges.contains(PhoneContract.listedPictures)

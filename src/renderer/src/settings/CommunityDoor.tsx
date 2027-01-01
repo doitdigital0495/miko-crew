@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { sharedListShown } from "@shared/sharedList";
 import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { settingsPlaceState } from "../plugins/point/settingsPlace";
@@ -9,6 +10,8 @@ import { SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
  * other people share: it opens Settings, Community at that list.
  */
 export function CommunityDoor({ to }: { to: "community-runbooks" | "community-panels" }) {
+  const offered = useShellStore((s) => sharedListShown(s.thisMac));
+  if (!offered) return null;
   const control = (
     <Button
       size="sm"

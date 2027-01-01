@@ -37,7 +37,7 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 | **Integraciones** | Tus inicios de sesión de GitHub, GitLab y Bitbucket, los servicios que conectas, como Google, y lo que cada uno puede hacer sin preguntarte | [Integraciones](/es/integrations/) |
 | **Secretos** | Valores que tu tripulación usa pero nunca ve, y los sitios en los que iniciaste sesión en el navegador de una tarea | [Secretos](/es/secrets/) |
 | **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran la computadora donde vive tu primer oficial | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
-| **Comunidad** | Manuales y paneles que comparte la gente, y el proyecto en GitHub | [Abajo](#community) |
+| **Comunidad** | Manuales y paneles que agregaste, y el proyecto en GitHub | [Abajo](#community) |
 
 En una computadora que controla a tu primer oficial desde otro lugar, Apariencia, Teclado y Paneles pertenecen a esa computadora, y las demás secciones a la computadora donde vive tu primer oficial.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
@@ -47,6 +47,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Abrir al iniciar sesión** inicia a tu primer oficial cuando inicias sesión en la computadora donde vive.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
+  Solo cubre tus computadoras: los teléfonos y las tabletas siguen su propia configuración de notificaciones.
   Las notas propias de Miko Crew, como las novedades tras una actualización, nunca envían notificaciones en ningún dispositivo al llegar; la respuesta a lo que contestes debajo de una sí.
 - **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
   Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
@@ -179,27 +180,9 @@ Consulta [Manuales](/es/runbooks/).
 
 ## Comunidad {#community}
 
-Comunidad tiene cuatro pestañas y se abre en la última que usaste, hasta que cierras la ventana.
+Comunidad tiene dos pestañas y se abre en la última que usaste, hasta que cierras la ventana.
 
-- **Buscar** muestra los manuales y paneles que comparte la gente.
-  Se abre con los más recientes de cada tipo, y **Mostrar los…** abre la lista completa de manuales o de paneles.
-  Escribe en **Buscar un manual o panel** para buscar en las dos listas, con las mejores coincidencias primero.
-  **Orden** pone primero los más recientes, los más agregados o los actualizados recientemente.
-  Cada uno dice, aquí, en su página y en **Míos**, cuántas veces se agregó, o que fueron menos de 10.
-  Cada panel aparece con una imagen suya, que Miko Crew dibuja con datos inventados al compartirlo.
-  Pulsa uno para abrir su página, que dice qué contiene según sus propios archivos: cuándo se usa un manual y quién lo usa, sus habilidades y todos sus archivos, o lo que un panel lee, usa y cambia.
-  La página también tiene sus versiones, su licencia, su repositorio, **Denunciar** y más de la misma persona; el botón para volver o Esc te devuelve a donde estabas en la lista.
-  **Agregar** abre la misma tarjeta que pedírselo a tu primer oficial, y no se agrega nada hasta que pulsas **Agregar** en ella.
-- **Agregados** muestra cada manual y panel que agregaste de otra parte, con **Quitar**, y con **Actualizar** cuando hay una versión más nueva en la lista.
-  Lo que trae la versión nueva, en palabras de quien la hizo, aparece junto a **Actualizar** y en la página del elemento.
-- **Míos** muestra cada manual y panel que creaste, y si cada uno está compartido.
-  Uno compartido dice qué copia cambió desde la última vez que lo compartiste: la tuya, la de GitHub o las dos.
-  **Qué cambió** lo cuenta con las palabras de los informes de tu tripulación y de los cambios en GitHub, y **Guardar para mí** deja un cambio tuyo fuera de las versiones siguientes.
-  **Compartir**, **Compartir versión nueva** y **Retirar** ponen a trabajar a un tripulante, y nada se hace público ni se retira antes de que pulses el botón de su tarjeta.
-  Cuando un tripulante termina un cambio en algo que compartiste, la tarjeta que te lo cuenta también tiene **Compartir versión nueva**; su **Entendido** funciona como siempre.
-  Una versión nueva parte de la copia de GitHub tal como está ahora y agrega lo que cambió en la tuya, así que no deshace el cambio de nadie; su tarjeta dice con palabras qué cambió, qué conserva de GitHub y qué deja fuera.
-  **Incorporar** agrega a tu copia lo que cambió en GitHub, y **Unir ambas** lo hace cuando cambiaron las dos copias.
-  La tarjeta de un tripulante dice con palabras qué hacen esos cambios y si leen o cambian más que antes, y tu copia sigue como está hasta que elijas ahí incorporarlos, o incorporarlos y compartir el resultado como versión nueva.
+- **Agregados** muestra cada manual y panel que agregaste de otra parte, con **Quitar**.
 - **GitHub** tiene la página del proyecto en GitHub.
   Su botón abre la página en tu navegador.
 

@@ -11,7 +11,7 @@ What the first mate is now told, in the flagged-correction wake:
   `untilTask` with the same key retires the direction at that merge, when the document will hold the whole rule and only crewmates follow it.
 
 Home of each rule: the wake, `NOTICE_WORDS` in `src/core/orchestrator/noticeWakes.ts`.
-`fileTask` is served bare, as the offer's other fields are.
+`fileTask` is served bare, as the offer's other fields are, and the correction-case guide says when to give it and when to add `untilTask`.
 The served `projectId`, the older name of `reach`, is gone from the tool; the core's request still accepts it.
 
 Fixed context: `fileTask` adds about 7 tokens and `projectId` frees about 18, so the first mate's fixed text shrinks by about 11.

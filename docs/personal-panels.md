@@ -836,6 +836,10 @@ What is sent is `docs/sharing.md`, "The add count".
 
 ### In Community
 
+Held in Miko Crew (`SHARED_LIST_OFFERED`, `src/shared/sharedList.ts`; `docs/fork-brand.md`): there is no public list,
+so Settings, Community is Added and the project's page, nothing reads a list, and the rows that open Find are left out.
+What follows is how Community is where a home has a list, as an unpackaged run with a stand-in one does.
+
 Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
 
 - **Find** (`CommunityLists.tsx`) is one search field over a list of runbooks and a list of panels,

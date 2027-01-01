@@ -37,7 +37,7 @@ Des mots comme boîte de réception, thème ou dépenses trouvent le réglage m�
 | **Intégrations** | Vos connexions à GitHub, GitLab et Bitbucket, les services que vous connectez comme Google, et ce que chacun peut faire sans vous demander | [Intégrations](/fr/integrations/) |
 | **Secrets** | Des valeurs qu’utilise votre équipage sans jamais les voir, et les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche | [Secrets](/fr/secrets/) |
 | **Appareils** | Vos autres ordinateurs et téléphones, et la façon dont ils trouvent l’ordinateur où vit votre second | [Vos autres ordinateurs](/fr/your-other-computers/), [iPhone et iPad](/fr/iphone-and-ipad/) |
-| **Communauté** | Les procédures et panneaux que les gens partagent, et le projet sur GitHub | [Ci-dessous](#community) |
+| **Communauté** | Les procédures et panneaux que vous avez ajoutés, et le projet sur GitHub | [Ci-dessous](#community) |
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, Apparence, Clavier et Panneaux appartiennent à cet ordinateur, et les autres sections à l’ordinateur où vit votre second.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
@@ -47,6 +47,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Ouvrir à la connexion** démarre votre second quand vous ouvrez une session sur l’ordinateur où il vit.
 - **Afficher dans le Dock**, sur un Mac, masque l’icône du Dock quand il est désactivé, tandis que la fenêtre reste.
 - **M’avertir quand mon second a besoin de moi** envoie une notification discrète pour les décisions et les rapports pendant que la fenêtre est à l’arrière-plan.
+  Il ne concerne que vos ordinateurs : les téléphones et les tablettes suivent leurs propres réglages de notifications.
   Les notes de Miko Crew lui-même, comme les nouveautés après une mise à jour, n’envoient de notification sur aucun appareil à leur arrivée ; une réponse à ce que vous écrivez sous l’une d’elles en envoie une.
 - **Afficher les données personnelles** est désactivé dès le départ : les adresses e-mail, les adresses réseau et les clés s’affichent en barres grises, et tu peux partager, enregistrer ou diffuser ton écran sans les montrer.
   Pointe une barre pour voir ce qu’elle masque, puis clique dessus, ou appuie sur Retour dessus, pour l’afficher ; Échap la masque à nouveau.
@@ -179,27 +180,9 @@ Voir [Procédures](/fr/runbooks/).
 
 ## Communauté {#community}
 
-Communauté a quatre onglets et s’ouvre sur le dernier utilisé, jusqu’à la fermeture de la fenêtre.
+Communauté a deux onglets et s’ouvre sur le dernier utilisé, jusqu’à la fermeture de la fenêtre.
 
-- **Rechercher** liste les procédures et panneaux que les gens partagent.
-  Il s’ouvre sur les plus récents de chaque type, et **Afficher les…** ouvre la liste complète des procédures ou des panneaux.
-  Écrivez dans **Rechercher une procédure ou un panneau** pour chercher dans les deux listes, les plus pertinents d’abord.
-  **Ordre** place en premier les plus récents, les plus ajoutés ou ceux mis à jour récemment.
-  Chacun indique, ici, sur sa page et dans **De moi**, combien de fois il a été ajouté, ou que c’est moins de 10.
-  Chaque panneau est montré par une image, que Miko Crew dessine à partir de données inventées au moment du partage.
-  Appuyez sur un élément pour ouvrir sa page, qui dit ce qu’il contient d’après ses propres fichiers : quand une procédure est utilisée et par qui, ses compétences et tous ses fichiers, ou ce qu’un panneau lit, utilise et modifie.
-  La page donne aussi ses versions, sa licence, son dépôt, **Signaler** et d’autres éléments de la même personne ; le bouton de retour ou Esc vous ramène où vous étiez dans la liste.
-  **Ajouter** ouvre la même carte qu’une demande à votre second, et rien n’est ajouté tant que vous n’y avez pas appuyé sur **L’ajouter**.
-- **Ajoutés** liste chaque procédure et panneau que vous avez ajoutés d’ailleurs, avec **Retirer**, et **Mettre à jour** quand une version plus récente est listée.
-  Ce qu’apporte la nouvelle version, dans les mots de son auteur, figure à côté de **Mettre à jour** et sur la page de l’élément.
-- **De moi** liste chaque procédure et panneau que vous avez créés, et dit si chacun est partagé.
-  Un élément partagé dit quelle copie a changé depuis votre dernier partage : la vôtre, celle sur GitHub ou les deux.
-  **Ce qui a changé** le raconte avec les mots des rapports de votre équipage et des modifications sur GitHub, et **Garder pour moi** laisse une de vos modifications hors des versions suivantes.
-  **Partager**, **Partager une nouvelle version** et **Retirer** lancent chacun un équipier, et rien n’est rendu public ni retiré avant que vous appuyiez sur le bouton de sa carte.
-  Quand un équipier termine une modification de quelque chose que vous avez partagé, la carte qui vous l’annonce propose aussi **Partager une nouvelle version** ; son bouton **Compris** fonctionne comme avant.
-  Une nouvelle version part de la copie sur GitHub telle qu’elle est maintenant et y ajoute ce qui a changé dans la vôtre, sans annuler la modification de personne ; sa carte dit en mots ce qui a changé, ce qu’elle garde de GitHub et ce qu’elle laisse de côté.
-  **Intégrer** ajoute à votre copie ce qui a changé sur GitHub, et **Réunir les deux** le fait quand les deux copies ont changé.
-  La carte d’un équipier dit en mots ce que font ces modifications et si elles lisent ou modifient plus qu’avant, et votre copie reste telle quelle jusqu’à ce que vous y choisissiez de les intégrer, ou de les intégrer et de partager le résultat comme nouvelle version.
+- **Ajoutés** liste chaque procédure et panneau que vous avez ajoutés d’ailleurs, avec **Retirer**.
 - **GitHub** contient la page du projet sur GitHub.
   Son bouton ouvre la page dans votre navigateur.
 

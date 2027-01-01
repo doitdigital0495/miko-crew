@@ -132,6 +132,7 @@ describe("an open batch as its project's batch branch name changes", () => {
         );
         // Its branch is cleaned up under the name it had.
         expect(home.host.branches.has(branch), order).toBe(false);
+        expect(home.record().ownBranches, order).toBeUndefined();
 
         home.approve(NEXT);
         await home.pass();

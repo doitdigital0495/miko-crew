@@ -1,4 +1,5 @@
 import type { AddedPanelView } from "@shared/addedItems";
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import * as m from "@shared/i18n/messages.generated";
 import type { ListedAbout, ListedLook, Listing } from "@shared/listings";
 import { beforeAll, beforeEach, expect, test } from "vitest";
@@ -7,8 +8,7 @@ import { useShellStore } from "../../src/renderer/src/app/store";
 import { settingsPlaceState } from "../../src/renderer/src/plugins/point/settingsPlace";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { button, gone, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { aboutIn, foundIn, type SharedList } from "./sharedList";
+import { aboutIn, foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -147,7 +147,7 @@ const scroller = () => {
 let bridge: FakeBridge;
 let opened: string[] = [];
 beforeAll(async () => {
-  bridge = fakeBridge(freshHome());
+  bridge = fakeBridge(homeWithList());
   bridge.answer("miko:app:open-external", (url) => {
     opened.push(url);
     return { ok: true };
@@ -288,7 +288,7 @@ test("a panel's page says what it reaches, and Update and Report act on it", asy
     .poll(() => opened)
     .toEqual([
       `https://github.com/ana-r/desk/tree/${CLOCK.versions[0]?.commit}/tokyo-clock`,
-      "https://github.com/infinitary-labs/infinitary-apps/issues/new?template=listing-report.yml&listing=tokyo-clock&version=1.0.0",
+      `${BRAND_REPOSITORY_PAGE}/issues/new?template=listing-report.yml&listing=tokyo-clock&version=1.0.0`,
     ]);
 
   // Add says why nothing is asked on the page itself, and keeps its focus.

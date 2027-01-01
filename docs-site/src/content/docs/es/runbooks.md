@@ -83,9 +83,6 @@ Siete empiezan desactivados hasta que los activas: **Batched pull requests**, **
   Consulta [Migrar desde kunchenguid/firstmate](/es/from-firstmate/).
 - **Feedback**: escribe `/feedback` y unas palabras en cualquier cuadro de mensaje, y un tripulante redacta una incidencia para el creador de Miko Crew que tú lees y publicas.
   Lleva datos sobre la app y tu sistema, nunca tus nombres, rutas ni proyectos.
-- **Compartir**: pulsa **Compartir** en un panel o manual que hiciste, o pídeselo a tu primer oficial, y un tripulante lo prepara para que cualquiera pueda agregarlo.
-  Una tarjeta muestra cada archivo y la ficha tal como serán públicos, y no se envía nada antes de que pulses **Compartir públicamente**.
-  Un panel solo se comparte con dos imágenes suyas, una oscura y una clara, que Miko Crew dibuja con datos inventados; si no puede dibujarlas, la tarjeta dice por qué y no se comparte nada.
 - **Advanced architecture**: traza un mapa de las partes de un proyecto y de cómo se conectan, y muestra lo que un cambio mueve en ese mapa.
   Es un experimento.
 - **Formal verification**: cuando un cambio crea o modifica una regla que debe cumplirse en todos los casos, como quién puede hacer qué o en qué orden pueden ocurrir las cosas, un tripulante comprueba esa regla contra el código real de tu proyecto, con el método más fuerte que encaje: una demostración, una comprobación de cada orden de eventos o de cada caso hasta un límite, o si no en muchos casos generados, y su tarjeta de fusión nombra la regla, cómo se comprobó y qué quedó sin comprobar.
@@ -148,10 +145,6 @@ Para volver atrás, desactiva tu copia y activa el incluido.
 ## Agregar un manual que alguien compartió {#add-a-runbook-someone-shared}
 
 Pide a tu primer oficial que agregue un manual desde una dirección web o una carpeta, como «Agrega el manual de una dirección web o carpeta que alguien compartió».
-
-También puedes pedir uno de la lista pública de manuales que la gente comparte, como «Busca un manual para notas de standup».
-Tu primer oficial te ofrece lo que encuentra, y la tarjeta nombra entonces la cuenta de GitHub del autor y la versión de la lista.
-Configuración → **Comunidad** muestra la misma lista, con **Agregar** junto a cada uno.
 
 No se agrega nada hasta que respondes su tarjeta, titulada con el nombre del manual, como «¿Agregar Release notes?».
 La tarjeta nombra de dónde viene el manual, quién lo hizo, a qué llega y cualquier manual incluido que desactiva.

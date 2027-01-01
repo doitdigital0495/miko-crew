@@ -1,6 +1,6 @@
 import type { AppDatabase } from "./db";
 import { hasQueryIndex, indexedBy } from "./indexReadiness";
-import { outsideMarkIn } from "./outsideDataScrub";
+import { outsideMarkIn } from "./keptLabels";
 import { prepared } from "./statements";
 import {
   type EvidenceRow,

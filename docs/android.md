@@ -2129,10 +2129,8 @@ An Android workflow request (`android.yml`) with `parts: play-listing` captures 
 A listing request then sends that reviewed listing and nothing else, on the captain's yes ([Sending the Play listing](android/play-listing-request.md)).
 The Android Publisher API does not have a foldable screenshot type.
 The crew stages the reviewed foldable pictures in Play Console and checks the slots before the listing request; the job publishes the supported assets only.
-`GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` is the public listing's address,
-where the website's page for phones (`GET_APP_PAGE`),
-which the desktop's Get the app step and `infinitary link --phone` name,
-sends an Android phone.
+`GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` is the public listing's address.
+It is null in this fork, which has no listing: the desktop's Get the app step and `infinitary link --phone` name the App Store alone (`GET_APP_PAGE`).
 
 ## Fork releases
 

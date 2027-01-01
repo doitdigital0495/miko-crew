@@ -19,9 +19,10 @@ import {
   wakeIdentity,
 } from "./inboxRows";
 import { hasQueryIndex, indexedBy } from "./indexReadiness";
+import { outsideMarkIn } from "./keptLabels";
 import { type Lane, LaneHolds } from "./laneHolds";
 import { LaneRefusals } from "./laneRefusals";
-import { outsideMarkIn, type RowScrub } from "./outsideDataScrub";
+import type { RowScrub } from "./outsideDataScrub";
 import { placeholders } from "./placeholders";
 import { presentationRead } from "./presentationReads";
 import { ReadQuestions } from "./readQuestions";

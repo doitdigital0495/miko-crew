@@ -681,7 +681,9 @@ export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateAp
             : invoke("miko:browser:sign-ins:automatic", site, id, automatic),
         ),
       addLogin: (site, username, password, automatic) =>
-        invoke("miko:browser:sign-ins:add-login", site, username, password, automatic),
+        readableRequest("miko:browser:sign-ins:add-login", () =>
+          invoke("miko:browser:sign-ins:add-login", site, username, password, automatic),
+        ),
       removeSignIn: (site, deviceId) =>
         readableRequest("miko:browser:sign-ins:remove", () =>
           deviceId

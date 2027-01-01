@@ -16,9 +16,10 @@ import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerLoads, placedProjects } from "./computerLoads";
-import { LoadLine, workLoadLine } from "./loadLine";
+import { LoadLine } from "./loadLine";
 import { LoadSuggestionBook } from "./loadSuggestions";
 import { readProcesses } from "./processResources";
+import { workLoadLine } from "./workLoadLine";
 
 const exec = promisify(execFile);
 vi.setConfig({ testTimeout: 60_000 });

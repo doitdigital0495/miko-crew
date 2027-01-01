@@ -43,7 +43,10 @@ describe("the approved phone-check cuts", () => {
     ["tests/fixtures/phone-panels/phone-tally/server.ts", ["project-filter", "panels"]],
     ["tests/fixtures/panel-cards/reading-list/panel.tsx", ["project-filter", "panels"]],
     ["tests/fixtures/panel-files/reports/kept.ts", ["panels-files"]],
-    ["tests/helpers/phonePanels.ts", ["project-filter", "panels-files", "panels"]],
+    [
+      "tests/helpers/phonePanels.ts",
+      ["project-filter", "languages", "panels-files", "panels", "panels-folded"],
+    ],
   ] as const)("selects the parts that seed %s", ([path, expected]) => {
     const { run, reasons } = phoneDecision([path]);
     expect(run).toBe(true);
@@ -79,12 +82,17 @@ describe("the approved phone-check cuts", () => {
       "tests/helpers/phoneCrewCards.ts",
       [
         "card-questions",
+        "cards-copy",
         "cards-diagram",
         "cards-drafts",
+        "cards-end",
+        "cards-merge",
+        "cards-new-version",
         "cards-place",
         "cards-reader",
         "cards-revised-scroll",
         "cards-run",
+        "cards-stack",
         "cards-swipe",
         "cards-top-bar",
         "fold",

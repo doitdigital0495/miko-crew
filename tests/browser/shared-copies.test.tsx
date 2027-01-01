@@ -15,8 +15,7 @@ import { useShellStore } from "../../src/renderer/src/app/store";
 import { showCommunityTab } from "../../src/renderer/src/settings/communityTabs";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { button, gone, shown } from "./devicesTab";
-import { freshHome } from "./freshHome";
-import { aboutIn, foundIn, type SharedList } from "./sharedList";
+import { aboutIn, foundIn, homeWithList, type SharedList } from "./sharedList";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -98,7 +97,7 @@ const line = (row: Element) => row.querySelector("[data-mine-stands]")?.textCont
 let bridge: FakeBridge;
 let opened: string[] = [];
 beforeAll(async () => {
-  bridge = fakeBridge(freshHome());
+  bridge = fakeBridge(homeWithList());
   bridge.answer("miko:app:open-external", (url) => {
     opened.push(url);
     return { ok: true };
@@ -464,6 +463,7 @@ test("a first mate's computer from before linked copies still lists what the per
   const asked = copies().length;
   const view: ThisMac = {
     role: "view",
+    sharedList: true,
     deviceId: "air",
     name: "Mac mini",
     address: "192.168.1.20",

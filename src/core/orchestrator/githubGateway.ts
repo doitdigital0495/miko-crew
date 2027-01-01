@@ -74,6 +74,7 @@ import {
   standingYes,
 } from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
+import { closed } from "./gatewayUploads";
 import {
   accountAskFields,
   accountField,
@@ -1779,21 +1780,6 @@ export class GithubGatewayService {
       return `Cannot call ${place}: the request failed before ${place} answered.`;
     }
   }
-}
-
-/**
- * Destroy a release file's stream and wait until it has closed. A stream the
- * host refused before reading (a missing release, a refused sign-in) may still
- * have its open queued; the upload's answer is already decided, so a late open
- * error is dropped rather than left with no listener (INF-773, INF-777).
- */
-function closed(stream: Readable): Promise<void> {
-  stream.on("error", () => {});
-  if (stream.closed) return Promise.resolve();
-  return new Promise((resolve) => {
-    stream.once("close", () => resolve());
-    stream.destroy();
-  });
 }
 
 /** The one check let the write go at once, as a shipping task's write to its own project. */
