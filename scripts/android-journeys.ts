@@ -347,8 +347,43 @@ function keepLinkRecord(record: string, watched: { lists: readonly DeviceList[];
   }
 }
 
+/**
+ * Where this checkout's Gradle and Kotlin daemons register. Both tools otherwise share one registry among all of a
+ * person's builds, so stopping its daemons would end another checkout's build on a shared computer.
+ */
+const DAEMONS = join(REPO, "android/.gradle/journey-daemons");
+const OWN_DAEMONS = [
+  `-Dorg.gradle.daemon.registry.base=${DAEMONS}/gradle`,
+  `-Dkotlin.daemon.options=runFilesPath=${DAEMONS}/kotlin`,
+];
+
+/**
+ * Ends the build's daemons, which may hold 4 GB each beside an emulator given 8 GB on a 16 GB runner. Gradle leaves its
+ * Kotlin daemon running, which has no stop command, so that one is found by its registry on its command line. A later
+ * kit class starts both again.
+ */
+async function stopBuildDaemons() {
+  if ((await gradle(["--stop"])) !== 0) console.error("Gradle's daemon did not stop, so it keeps its memory");
+  spawnSync("pkill", ["-f", `KotlinCompileDaemon.*${DAEMONS}/kotlin`]);
+}
+
+const MEMORY_EVERY_MS = 15_000;
+
+/** Logs the computer's free memory and swap now and every 15 seconds, until the returned timer is cleared. */
+function logMemory(): NodeJS.Timeout | undefined {
+  // Only Linux, which every runner of this check is, keeps this file.
+  if (!existsSync("/proc/meminfo")) return undefined;
+  const log = () => {
+    const info = readFileSync("/proc/meminfo", "utf8");
+    const mb = (name: string) => Math.round(Number(new RegExp(`^${name}:\\s+(\\d+) kB`, "m").exec(info)?.[1]) / 1024);
+    console.log(`memory free ${mb("MemAvailable")} of ${mb("MemTotal")} MB, swap free ${mb("SwapFree")} of ${mb("SwapTotal")} MB`);
+  };
+  log();
+  return setInterval(log, MEMORY_EVERY_MS);
+}
+
 function gradle(args: string[], env: NodeJS.ProcessEnv = process.env): Promise<number> {
-  const child = spawn("./gradlew", ["--stacktrace", ...args], { cwd: join(REPO, "android"), stdio: "inherit", env });
+  const child = spawn("./gradlew", ["--stacktrace", ...OWN_DAEMONS, ...args], { cwd: join(REPO, "android"), stdio: "inherit", env });
   return new Promise((done) => {
     child.once("error", () => done(1));
     child.once("exit", (code) => done(code ?? 1));
@@ -466,6 +501,7 @@ async function main() {
     process.exit(1);
   }
   const buildMs = Date.now() - building;
+  await stopBuildDaemons();
   // The emulator's own words about its postures, so a run's log shows what the installed emulator offers a foldable.
   if (process.env.ANDROID_SHAPE === "foldable") {
     try {
@@ -496,6 +532,7 @@ async function main() {
   const recordPass = (testClass: string, code: number) => {
     if (passRecord) keepAndroidJourneyPass(passRecord, passed, testClass, code);
   };
+  const memoryLog = logMemory();
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
@@ -553,6 +590,7 @@ async function main() {
     }
     times[testClass] = Date.now() - started;
   }
+  clearInterval(memoryLog);
   rmSync(scratch, { recursive: true, force: true });
   deviceControl.server.close();
   console.log(`journey shape ${shape}`);
