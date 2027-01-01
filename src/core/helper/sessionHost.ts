@@ -437,6 +437,9 @@ export class SessionHost {
   private async act(held: Held, channel: WorkOrderChannel, request: unknown): Promise<unknown> {
     const [fields] = request as [{ orderId: string }];
     // Applied before: answered as it was, and nothing is done again.
+    // Before the replay of an applied order: an order answered by an earlier
+    // version, or one that met a copy in use, removes it when it is sent again.
+    if (channel === "miko:session:clean-files") await this.removeClientCopies(held);
     // A pending temporary-folder removal is not final, so it is tried again.
     if (channel !== "miko:session:open" && held.orders.has(fields.orderId)) {
       const remembered = held.orders.get(fields.orderId) as { status?: string } | undefined;
@@ -569,6 +572,23 @@ export class SessionHost {
     }
     this.remember(held, fields.orderId, answer);
     return answer;
+  }
+
+  private async removeClientCopies(held: Held): Promise<void> {
+    const closed = () =>
+      !held.session &&
+      !held.opening &&
+      !held.state.running &&
+      this.options.tasks.state(held.task).closed;
+    if (!closed()) return;
+    await this.options.clientCopies
+      ?.remove(this.options.tasks.folders(held.task).sessions, closed)
+      .catch((error: unknown) => {
+        // i18n-exempt: a line in this computer's own log, read in English like its others
+        this.options.log?.(
+          `could not remove the client copies of ${held.task}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      });
   }
 
   /** An applied order and its answer, kept for this conversation's life. */

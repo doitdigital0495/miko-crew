@@ -239,8 +239,31 @@ a turn the purge cuts adds no line to the digest of recent turns,
 and the line about a turn its time limit cut goes unsaid.
 `src/core/orchestrator/firstmateOwnTurns.bounded.test.ts` runs the purge against every place such a message can be,
 and `src/core/orchestrator/commandWaits.test.ts` against every point of a command's run.
-The Claude client's own copies under `~/.claude/projects/`, and under `projects/` in each Claude account's own folder, stay; the client sweeps those after 30 days (`docs/claude-client.md`).
+The purge leaves the Claude client's own copies under `~/.claude/projects/`, and under `projects/` in each Claude account's own folder; the client sweeps those after 30 days (`docs/claude-client.md`).
 `src/core/tasks/closedTaskFiles.test.ts` holds the rule over a scratch userData.
+
+## The Claude client's own copy
+
+The Claude client keeps its own transcript of each conversation in the folder of the account it ran on,
+beside the app's record of it.
+A week after a task closes,
+under the same close age and live-work links as its leftover files,
+the app removes the client's transcripts of the conversations recorded for the task (`ClientCopies`, `src/core/tasks/clientCopies.ts`).
+It asks no other agent program to give up a file, since only the Claude client keeps such a second copy.
+
+- **Only what the record holds whole.**
+  The record, plain or packed, must begin with every byte of the client's file.
+  A client file that differs or holds more stays.
+- **Never one in use.**
+  A task a session or a move holds, or a file that changed while it was compared, is asked again at the next pass.
+- **The transcript alone.**
+  The folder the client keeps beside it, with helpers' transcripts and long tool outputs, stays, as the app holds no copy of those.
+- **On every computer.**
+  The home's own pass removes the copies on its computer, whatever the Keep working files choice.
+  A computer that runs work removes its own when the task's `miko:session:clean-files` order reaches it,
+  each time it is sent, so a copy that order met in use goes after the home's next start.
+  A task that ran on two such computers has its order sent to the last one alone; the client's own sweep takes the rest.
+- **Opening it again** restores the client's file from the record (`carryTranscript`), so the conversation goes on with what it knew.
 
 ## A resting task's files
 

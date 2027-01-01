@@ -156,6 +156,11 @@ export class ClaudeFiles {
     return new ClaudeFiles(index, configDirs);
   }
 
+  /** The transcript of a session in each folder that holds one. */
+  transcriptsOf(sessionId: string): readonly string[] {
+    return this.index.get(sessionId) ?? [];
+  }
+
   /**
    * Every copy of a session, or, given its working folder while the switch is
    * off, the one copy each login folder's lookup finds (`locateClaudeTranscript`).

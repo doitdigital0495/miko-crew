@@ -1836,7 +1836,7 @@
     {
       "from": "tasks",
       "to": "claude",
-      "why": "reads the Claude client's web search refusal"
+      "why": "reads Claude's web search refusal and removes its second transcripts"
     },
     {
       "from": "tasks",
@@ -1851,7 +1851,7 @@
     {
       "from": "tasks",
       "to": "integrations",
-      "why": "names the captain's own command in activity lines"
+      "why": "names the captain's command and lists Claude's transcripts"
     },
     {
       "from": "tasks",
