@@ -58,6 +58,7 @@ import {
   withToolsNow,
 } from "./placedSpecs";
 import { type Device, heldSession, type Placed, trackPlacedReopen } from "./placedState";
+import type { SkillSends } from "./skillSends";
 
 /**
  * The opens the home asks of a computer that runs work, for `PlacedSessions`
@@ -91,6 +92,8 @@ export type OpensReach = {
   readonly takes: OpenTakes;
   /** The home's personal set on each computer, sent before a conversation that reads it opens. */
   readonly personal: PersonalSync | undefined;
+  /** The runbook skills each computer is sent before the opens that name them. */
+  readonly skills: SkillSends;
   /** The tasks' working copies there, whose project a prompt follows first. */
   readonly copies: PlacedCopies;
 };
@@ -469,9 +472,11 @@ export class PlacedOpens {
         this.reach.listsChange(deviceId, FRESH_OPEN);
       const asked = freshBrowserless ? { ...spec, fresh: true as const } : spec;
       return await openWithBrowserPolicy(deviceId, task, asked, browser, () =>
-        this.options.devices.ask(deviceId, "miko:session:open", [
-          { orderId: `open:${task}:${randomUUID()}`, task, spec: asked },
-        ]),
+        this.reach.skills.open(deviceId, asked, (named) =>
+          this.options.devices.ask(deviceId, "miko:session:open", [
+            { orderId: `open:${task}:${randomUUID()}`, task, spec: named },
+          ]),
+        ),
       );
     } finally {
       placed.asking -= 1;

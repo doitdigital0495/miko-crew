@@ -3,6 +3,7 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import type { RunbookSkillFiles } from "../../shared/runbooks";
 import { appToolWordsServed, renderAppToolMentions } from "../axi/appToolWords";
+import { SkillShelf } from "../session/heldSkills";
 import { skillFolders } from "../session/projectResources";
 
 /**
@@ -10,12 +11,15 @@ import { skillFolders } from "../session/projectResources";
  * skills, each read and hashed once until `clear`: a person's added skills
  * can run to megabytes, and reading them on every session open held the main
  * thread. The files are the served object itself, shared by every session, so
- * no reader changes them.
+ * no reader changes them. A read after `clear` that finds them unchanged
+ * serves the copy open sessions already hold (`SkillShelf`).
  */
 export class CrewSkills {
   private readonly folders = new Map<string, { name: string; dir: string }[]>();
   private readonly files = new Map<string, RunbookSkillFiles["files"]>();
   private readonly shas = new Map<string, string>();
+  /** Outlives `clear`: what was read before is still in the sessions opened with it. */
+  private readonly shelf = new SkillShelf();
 
   serve(text: string, roots: string[]): { skills: RunbookSkillFiles[]; sha: string } {
     // A skill's text names the app's tools in the words of the session that opens.
@@ -23,7 +27,7 @@ export class CrewSkills {
     const from = roots.join("\0");
     const skills = once(this.folders, from, () => skillFolders(roots)).map(({ name, dir }) => ({
       name,
-      files: once(this.files, `${words}\0${dir}`, () => textFiles(dir)),
+      files: once(this.files, `${words}\0${dir}`, () => this.shelf.share(textFiles(dir))),
     }));
     const served = createHash("sha256").update(`${words}\0${from}\0\0${text}`).digest("hex");
     const sha = once(this.shas, served, () =>

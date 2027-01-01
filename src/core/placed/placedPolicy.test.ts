@@ -97,7 +97,7 @@ describe("a placed task under an administrator's policy", () => {
     const home = at.home();
     const { repo } = await adoptHere(home.repos, project.home);
     const served = () => at.openedSpecs.at(-1)?.runbooks?.map(({ id }) => id) ?? [];
-    const skills = () => at.openedSpecs.at(-1)?.runbookSkills?.map(({ name }) => name) ?? [];
+    const skills = () => at.openedSpecs.at(-1)?.runbookSkillRefs?.map(({ name }) => name) ?? [];
 
     // Without a policy the switches serve: Formal verification starts off.
     model([{ text: "Made the footer blue." }]);

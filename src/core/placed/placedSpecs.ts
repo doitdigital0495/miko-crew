@@ -252,7 +252,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       deviceId,
       FENCED_READER,
     );
-  return placedSpecSchema.parse({
+  const asked = placedSpecSchema.parse({
     binding: {
       backend,
       ...(spec.binding.accountId ? { accountId: spec.binding.accountId } : {}),
@@ -276,7 +276,6 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       ? spec.instructions.base
       : appToolsNamedIn(spec.instructions.base, "inf"),
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
-    ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
     ...(spec.runbooks
       ? { runbooks: runbooksThere(spec.runbooks, takes.listsChange(deviceId, PROJECT_RUNBOOKS)) }
       : {}),
@@ -361,6 +360,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       ? { hooks: hooksNow(spec) }
       : {}),
   });
+  // The held files themselves, never parsed into copies: every open of a task keeps its spec,
+  // and their digest is read once for each (`heldSkills.ts`).
+  return spec.runbookSkills ? { ...asked, runbookSkills: spec.runbookSkills } : asked;
 }
 
 /**

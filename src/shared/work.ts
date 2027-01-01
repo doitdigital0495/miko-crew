@@ -242,6 +242,8 @@ export const placedStateSchema = z.object({
 });
 export type PlacedState = z.infer<typeof placedStateSchema>;
 
+const skillDigestSchema = z.string().regex(/^[0-9a-f]{64}$/);
+
 /**
  * What the home opens a conversation with. The binding crosses as a
  * description, and the computer resolves it with its own sign-ins; the
@@ -288,6 +290,14 @@ export const placedSpecSchema = z.object({
   noClaudePluginSkills: z.literal(true).optional(),
   noRepositorySkills: z.literal(true).optional(),
   runbookSkills: z.array(runbookSkillFilesSchema).optional(),
+  /**
+   * In place of `runbookSkills`, for a computer that lists
+   * `runbook-skills-once`: each skill by the digest of the files an earlier
+   * `miko:session:skills` sent it.
+   */
+  runbookSkillRefs: z
+    .array(z.strictObject({ name: runbookSkillFilesSchema.shape.name, digest: skillDigestSchema }))
+    .optional(),
   /**
    * The runbooks the home served, by id and source, so the computer holds
    * them to its own policy (`session-policy.md`); an older computer drops
@@ -1138,6 +1148,21 @@ export const workOrders = {
     ]),
     response: z.object({ personal: personalVersionSchema }),
   },
+  /**
+   * The files of runbook skills, each by its digest, sent to a computer once
+   * before the opens that name them (`runbook-skills-once.md`).
+   */
+  "miko:session:skills": {
+    effect: "change",
+    request: z.tuple([
+      z.object({
+        skills: z.array(
+          z.object({ digest: skillDigestSchema, files: runbookSkillFilesSchema.shape.files }),
+        ),
+      }),
+    ]),
+    response: doneSchema,
+  },
   /** Opens the task's conversation; one already open answers its state. */
   "miko:session:open": {
     effect: "change",
@@ -1146,10 +1171,13 @@ export const workOrders = {
      * `state` always, but for a `reattach` open that found none to keep: `needsOpen` (`reattach-only-open.md`);
      * and for a `notOpened` open that failed leaving no new conversation there: `notOpened`, why (`open-not-opened.md`),
      * with `leftOut` when Use on left the task's project no account there (`account-use-on.md`).
+     * Or `needsSkills`, alone and with nothing opened: the digests in `runbookSkillRefs`
+     * that computer does not hold (`runbook-skills-once.md`).
      */
     response: z.object({
       state: placedStateSchema.optional(),
       needsOpen: z.literal(true).optional(),
+      needsSkills: z.array(skillDigestSchema).min(1).optional(),
       notOpened: z.string().optional(),
       leftOut: z.literal(true).optional(),
     }),

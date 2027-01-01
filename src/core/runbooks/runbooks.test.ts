@@ -14,6 +14,7 @@ import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
 import { runbookGuidesRead } from "../../../tests/helpers/firstmateGuides";
+import { liveHeap } from "../../../tests/helpers/liveHeap";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ACTIONS } from "../../shared/actions";
 import { NO_POLICY, PolicyLocked, type PolicyLocks, policyOf } from "../../shared/managedPolicy";
@@ -1653,5 +1654,46 @@ describe("the first mate's explainer rules for a quick answer's replies", () => 
     const listed = books.list().find((entry) => entry.name === "bad-placeholder");
     expect(listed?.error).toContain("{{tool:not_a_real_tool}}");
     expect(() => books.crew(code)).not.toThrow();
+  });
+  // INA-774's intent, from INA-772's crash, whose dump held 89 copies of the
+  // skills: however often the runbooks are read afresh, the sessions opened
+  // over that time hold one copy between them.
+  it("keeps one copy of the skills across many opens with the runbooks read afresh between them, and lets it go", async () => {
+    const folder = scratchDir("miko-shared-skills-");
+    const file = join(folder, "pages/skills/pages/SKILL.md");
+    mkdirSync(dirname(file), { recursive: true });
+    // Two million characters of base64 a copy, as a design runbook's skills are large.
+    writeFileSync(
+      file,
+      `---\nname: pages\ndescription: Pages.\n---\n${"Set the grid. ".repeat(115_000)}`,
+    );
+    writeFileSync(
+      join(folder, "pages/runbook.json"),
+      JSON.stringify({
+        id: "pages",
+        name: "Pages",
+        description: "Pages.",
+        author: "You",
+        version: "1.0.0",
+        crew: [],
+        skills: "skills",
+      }),
+    );
+    const db = openInMemoryDatabase();
+    const books = new Runbooks(root, new SettingsStore(db), () => [], folder);
+    const pages = () => books.crew(code).skills.find((skill) => skill.name === "pages")?.files;
+    const before = await liveHeap();
+    let sessions: unknown[] = [];
+    for (let opened = 0; opened < 40; opened += 1) {
+      books.list();
+      sessions.push(pages());
+    }
+    const held = (await liveHeap()) - before;
+    expect(new Set(sessions).size).toBe(1);
+    // Forty copies would be 80 MB; one is 2 MB, beside what a scan keeps.
+    expect(held).toBeLessThan(12 * 1024 * 1024);
+    sessions = [];
+    books.close();
+    expect((await liveHeap()) - before).toBeLessThan(2 * 1024 * 1024);
   });
 });
