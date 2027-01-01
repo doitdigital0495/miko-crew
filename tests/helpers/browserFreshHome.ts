@@ -15,6 +15,7 @@ import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import type { TestProject } from "vitest/node";
 import { absentKeychain } from "../../src/core/host";
 import { type Core, startCore } from "../../src/core/index";
+import { FirstmateLane } from "../../src/core/orchestrator/firstmateLane";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
@@ -130,10 +131,11 @@ export async function readHome(
   asked: HomeRead[] = [],
   waiting?: (inLine: boolean) => void,
   policy?: HomePolicy,
+  beforeRead?: () => Promise<void>,
 ): Promise<FreshHomeAnswers> {
   const write = seed && ((home: string) => seed(home, input as never));
   const [answers] = await inTurn(
-    () => bootAndRead(write, [...ASKED, ...asked], undefined, policy),
+    () => bootAndRead(write, [...ASKED, ...asked], undefined, policy, beforeRead),
     waiting,
   );
   return answers;
@@ -149,6 +151,7 @@ async function bootAndRead<T>(
   asked: HomeRead[],
   play?: (core: Core) => Promise<T>,
   policy?: HomePolicy,
+  beforeRead?: () => Promise<void>,
 ): Promise<[FreshHomeAnswers, T | undefined]> {
   const home = mkdtempSync(join(tmpdir(), "miko-crew-fresh-home-"));
   const userHome = mkdtempSync(join(tmpdir(), "miko-crew-fresh-user-home-"));
@@ -160,6 +163,12 @@ async function bootAndRead<T>(
   };
   const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
   Object.assign(process.env, env);
+  // A browser home holds no signed-in account (docs/testing.md, "The browser
+  // layer"), so draining a boot wake after `WAKE_COALESCE_MS` would fail to
+  // open a session and place `card-fm-auth` (plus its operation task) ahead
+  // of the seeded cards whenever startup or reads take longer than the window.
+  const drainInbox = FirstmateLane.prototype.drainInbox;
+  FirstmateLane.prototype.drainInbox = async () => {};
   try {
     cpSync(
       join(process.cwd(), "resources/runbooks"),
@@ -189,6 +198,7 @@ async function bootAndRead<T>(
     const answers: FreshHomeAnswers = { plain: {}, asked: {} };
     let played: T | undefined;
     try {
+      await beforeRead?.();
       for (const [channel, entry] of Object.entries(invokeContract)) {
         if (entry.surface !== "core" || entry.effect !== "read") continue;
         // A read that needs arguments has no fresh-home answer; a test gives its own.
@@ -225,6 +235,7 @@ async function bootAndRead<T>(
     }
     return [answers, played];
   } finally {
+    FirstmateLane.prototype.drainInbox = drainInbox;
     rmSync(home, { recursive: true, force: true });
     rmSync(userHome, { recursive: true, force: true });
     if (policyDir) rmSync(policyDir, { recursive: true, force: true });
