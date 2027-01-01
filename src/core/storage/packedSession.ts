@@ -224,12 +224,12 @@ class PackedFile implements KeptFile {
   readonly facts: Stats;
   private readonly key: string;
   private readonly table: Table;
+  // Written out, not a constructor parameter: plain Node runs this file and strips types only.
+  private readonly handle: FileHandle | undefined;
 
   /** A `handle` already open on the file stays its opener's to close. */
-  constructor(
-    file: string,
-    private readonly handle?: FileHandle,
-  ) {
+  constructor(file: string, handle?: FileHandle) {
+    this.handle = handle;
     this.fd = handle?.fd ?? openSync(file, "r");
     try {
       this.facts = fstatSync(this.fd);

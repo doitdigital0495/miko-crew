@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "packed-session-plain-node",
+      "reason": "Internal: the reader of compressed conversations is written so the project's command line tools, which plain Node runs, can load it again. Nothing in the app changes."
+    }
+  ]
+}
