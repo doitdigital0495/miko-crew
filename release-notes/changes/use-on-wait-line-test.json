@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "use-on-wait-line-test",
+      "reason": "Repairs one test of the Use on limit, which looked for its wait line before the conversation had finished reopening. The app itself does not change."
+    }
+  ]
+}
