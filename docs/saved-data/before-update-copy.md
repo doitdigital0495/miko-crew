@@ -84,6 +84,8 @@ Installing the previous version alone ends at step 4's refusal, and restoring th
 `node scripts/prove-go-back.ts --previous <release tag>` does the same with the two versions' sources,
 and the fork release workflow runs it for the version a release would go back to (`docs/alpha.md`,
 "Fork releases").
+It counts a raised database version, knowledge version or `PERSISTED_FORMAT_REVISION` as a change of saved data,
+and the previous source must refuse a record whose database or format is newer.
 It never starts the packaged programs, so it does not replace the steps above.
 
 ## Tests

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "update-pause-tests-own-file",
+      "reason": "Internal: the tests for pausing and saving work before an update moved to a file of their own, unchanged. Nothing in the app changes."
+    }
+  ]
+}
