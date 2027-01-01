@@ -154,6 +154,7 @@
   "feedComputerWorkOn": "يمكن لـ {name} أخذ العمل مجددًا.{where}",
   "feedContainerFinished": "اكتملت: انتهى كل ما تحتها",
   "feedContainerStopped": "توقفت: لم يمضِ شيء مما تحتها",
+  "feedConversationsOverLimit": "المحادثات المحفوظة تتجاوز الحد · {size} GB",
   "feedCrewMemoryHeld": "تم إبطاء {program}: بلغ حد الذاكرة",
   "feedCrewMemoryHeldAny": "تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة",
   "feedCrewMemoryRefused": "رُفض طلب {program} لمزيد من الذاكرة: بلغ حد الذاكرة",

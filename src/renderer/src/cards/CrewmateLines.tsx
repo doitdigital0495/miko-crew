@@ -333,6 +333,7 @@ export function CrewmateLines({
   facts,
   lines,
   earlier,
+  slimmed,
   running,
   live,
   opened,
@@ -349,6 +350,7 @@ export function CrewmateLines({
   facts: TaskFacts | null;
   lines: readonly CrewLine[];
   earlier: number;
+  slimmed: boolean;
   running: ReadonlySet<string>;
   live: string;
   opened: ReadonlySet<string>;
@@ -376,6 +378,7 @@ export function CrewmateLines({
   });
   return (
     <>
+      {slimmed && <div className="fm-crew-earlier">{WORDS.slimmed}</div>}
       {earlier > 0 && <div className="fm-crew-earlier">{WORDS.earlier(earlier)}</div>}
       <div ref={list} data-crew-rows={lines.length}>
         {rows.before > 0 && (

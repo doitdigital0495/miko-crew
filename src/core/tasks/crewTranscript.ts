@@ -44,6 +44,7 @@ import {
   sessionEntryAt,
   sessionFilesIn,
 } from "../storage/sessionReader";
+import { REMOVED_OUTPUT_NOTE } from "../storage/slimLine";
 import type { TaskEvent, TranscriptMarks } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { CaptainPrompts, entryTimeOf } from "./captainPrompts";
@@ -188,11 +189,16 @@ export class CrewTranscripts {
       servedBrief,
     );
     const earlier = Math.max(0, lines.length - this.linesMax);
+    // Slimming leaves this where a result was (`slimLine`).
+    const slimmed = lines.some(
+      (line) => line.kind === "tool" && line.result?.preview === REMOVED_OUTPUT_NOTE,
+    );
     const transcript: CrewTranscript = {
       taskId: task.id,
       earlier,
       lines: earlier > 0 ? lines.slice(earlier) : lines,
       revision,
+      ...(slimmed ? { slimmed: true as const } : {}),
     };
     this.built.delete(task.id);
     this.built.set(task.id, transcript);

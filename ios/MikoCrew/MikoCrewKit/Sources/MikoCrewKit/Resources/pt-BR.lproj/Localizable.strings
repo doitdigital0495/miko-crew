@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Esta tarefa não conseguiu sair de %2$@, que esgotou a franquia: %1$@";
 "crewmateClaudeSwitched" = "Você moveu esta tarefa para a conta do Claude %1$@; ela mantém a conversa";
 "crewmateClosed" = "Esta tarefa foi encerrada; a sessão dela aparece como foi executada.";
+"crewmateClosedSlimmed" = "Esta tarefa foi encerrada.";
 "crewmateCompacted" = "A conversa dele foi encurtada para caber.";
 "crewmateEffortAskedCaptain" = "você pediu raciocínio %1$@ quando o turno dele terminar";
 "crewmateEffortAskedFirstmate" = "seu imediato pediu raciocínio %1$@ quando o turno dele terminar";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "executando…";
 "crewmateSendsTo" = "ao tripulante";
 "crewmateShowCard" = "Mostrar o cartão";
+"crewmateSlimmed" = "As saídas de ferramentas e as imagens foram removidas para economizar espaço em disco. Todas as palavras e ações foram mantidas.";
 "crewmateSpentCredits" = "o uso extra de %1$@ está esgotado até %2$@";
 "crewmateSpentLimit" = "o limite próprio de %2$@ para %1$@ está esgotado até %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "%1$@ pode aceitar trabalho de novo.%2$@";
 "feedContainerFinished" = "Concluída: tudo o que está dentro dela terminou";
 "feedContainerStopped" = "Parada: nada dentro dela foi adiante";
+"feedConversationsOverLimit" = "Conversas salvas acima do limite · %1$@ GB";
 "feedCrewMemoryHeld" = "%1$@ desacelerado: limite de memória atingido";
 "feedCrewMemoryHeldAny" = "Programas desta tarefa desacelerados: limite de memória atingido";
 "feedCrewMemoryRefused" = "Mais memória negada a %1$@: limite de memória atingido";

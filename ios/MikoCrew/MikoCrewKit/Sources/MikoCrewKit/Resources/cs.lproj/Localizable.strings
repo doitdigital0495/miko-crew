@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Tento úkol se nepodařilo přesunout z účtu %2$@, který vyčerpal limit: %1$@";
 "crewmateClaudeSwitched" = "Tento úkol byl na váš pokyn přesunut na účet Claude %1$@; jeho konverzace zůstává zachována";
 "crewmateClosed" = "Tento úkol je uzavřený; jeho konverzace se zobrazuje tak, jak probíhala.";
+"crewmateClosedSlimmed" = "Tento úkol je uzavřený.";
 "crewmateCompacted" = "Jeho konverzace byla zkrácena, aby se vešla.";
 "crewmateEffortAskedCaptain" = "na vaši žádost se po skončení kola změní uvažování na úroveň %1$@";
 "crewmateEffortAskedFirstmate" = "váš první důstojník požádal, aby se po skončení kola změnilo uvažování na úroveň %1$@";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "běží…";
 "crewmateSendsTo" = "členovi posádky";
 "crewmateShowCard" = "Zobrazit kartu";
+"crewmateSlimmed" = "Výstupy nástrojů a obrázky byly odstraněny kvůli úspoře místa na disku. Všechna slova a akce zůstaly zachovány.";
 "crewmateSpentCredits" = "využití navíc u poskytovatele %1$@ je vyčerpané do %2$@";
 "crewmateSpentLimit" = "vlastní limit poskytovatele %2$@ pro %1$@ je vyčerpaný do %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "Počítač %1$@ může znovu přijímat práci.%2$@";
 "feedContainerFinished" = "Hotovo: vše pod tím je dokončené";
 "feedContainerStopped" = "Zastaveno: nic pod tím nepokračovalo";
+"feedConversationsOverLimit" = "Uložené konverzace překročily limit · %1$@ GB";
 "feedCrewMemoryHeld" = "Zpomalen program %1$@: dosažen limit paměti";
 "feedCrewMemoryHeldAny" = "Zpomaleny programy tohoto úkolu: dosažen limit paměti";
 "feedCrewMemoryRefused" = "Program %1$@ nedostal další paměť: dosažen limit paměti";

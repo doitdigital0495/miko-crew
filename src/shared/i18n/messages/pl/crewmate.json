@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Tego zadania nie udało się przenieść z konta {from}, na którym wyczerpał się limit: {detail}",
   "crewmateClaudeSwitched": "To zadanie zostało przez ciebie przeniesione na konto Claude {account}; zachowuje swoją rozmowę",
   "crewmateClosed": "To zadanie jest zamknięte; jego rozmowa jest pokazana tak, jak przebiegała.",
+  "crewmateClosedSlimmed": "To zadanie jest zamknięte.",
   "crewmateCompacted": "Jego rozmowa została skrócona, żeby się zmieścić.",
   "crewmateCut": {
     "plural": "count",
@@ -168,6 +169,7 @@
   "crewmateRunning": "działa…",
   "crewmateSendsTo": "do członka załogi",
   "crewmateShowCard": "Pokaż kartę",
+  "crewmateSlimmed": "Dane wyjściowe narzędzi i obrazy usunięto, aby oszczędzić miejsce na dysku. Wszystkie słowa i działania zostały zachowane.",
   "crewmateSpentCredits": "dodatkowe użycie u dostawcy {provider} jest wyczerpane do {time}",
   "crewmateSpentLimit": "osobny limit dostawcy {provider} dla {limit} jest wyczerpany do {time}",
   "crewmateSpentMove": "{move}: {spent}",

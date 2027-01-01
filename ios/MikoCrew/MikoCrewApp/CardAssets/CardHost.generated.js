@@ -69027,6 +69027,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task is closed; its session reads as it ran.`;
   }
+  function crewmateClosedSlimmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المهمة مغلقة.`;
+      case "cs":
+        return `Tento úkol je uzavřený.`;
+      case "de":
+        return `Diese Aufgabe ist geschlossen.`;
+      case "es":
+        return `Esta tarea está cerrada.`;
+      case "fr":
+        return `Cette tâche est terminée.`;
+      case "ja":
+        return `このタスクは終了しています。`;
+      case "ko":
+        return `이 작업은 닫혔어요.`;
+      case "pl":
+        return `To zadanie jest zamknięte.`;
+      case "pt-BR":
+        return `Esta tarefa foi encerrada.`;
+      case "ru":
+        return `Эта задача закрыта.`;
+      case "vi":
+        return `Tác vụ này đã đóng.`;
+      case "zh-Hans":
+        return `此任务已关闭。`;
+      case "zh-Hant":
+        return `這項任務已關閉。`;
+      case "en-XA":
+        return `[Ţĥîš ţášķ îš çļöšéð. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This task is closed.‬`;
+    }
+    return `This task is closed.`;
+  }
   function crewmateCompacted() {
     switch (currentLanguage()) {
       case "ar":
@@ -74133,6 +74168,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show the card‬`;
     }
     return `Show the card`;
+  }
+  function crewmateSlimmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت مخرجات الأدوات والصور لتوفير مساحة القرص. جميع الكلمات والإجراءات محفوظة.`;
+      case "cs":
+        return `Výstupy nástrojů a obrázky byly odstraněny kvůli úspoře místa na disku. Všechna slova a akce zůstaly zachovány.`;
+      case "de":
+        return `Werkzeugausgaben und Bilder wurden entfernt, um Speicherplatz zu sparen. Alle Wörter und Aktionen sind erhalten.`;
+      case "es":
+        return `La salida de las herramientas y las imágenes se quitaron para ahorrar espacio en disco. Se conservan todas las palabras y acciones.`;
+      case "fr":
+        return `Les sorties d’outils et les images ont été retirées pour économiser de l’espace disque. Tous les mots et toutes les actions sont conservés.`;
+      case "ja":
+        return `ディスク容量を節約するため、ツールの出力と画像を削除しました。言葉と操作はすべて残っています。`;
+      case "ko":
+        return `디스크 공간을 아끼기 위해 도구 출력과 사진을 삭제했습니다. 모든 말과 작업은 남아 있습니다.`;
+      case "pl":
+        return `Dane wyjściowe narzędzi i obrazy usunięto, aby oszczędzić miejsce na dysku. Wszystkie słowa i działania zostały zachowane.`;
+      case "pt-BR":
+        return `As saídas de ferramentas e as imagens foram removidas para economizar espaço em disco. Todas as palavras e ações foram mantidas.`;
+      case "ru":
+        return `Вывод инструментов и изображения удалены для экономии места на диске. Все слова и действия сохранены.`;
+      case "vi":
+        return `Đầu ra của công cụ và ảnh đã được gỡ để tiết kiệm dung lượng đĩa. Mọi lời và thao tác vẫn được giữ.`;
+      case "zh-Hans":
+        return `为节省磁盘空间，已移除工具输出和图片。所有文字和操作都保留。`;
+      case "zh-Hant":
+        return `為節省磁碟空間，已移除工具輸出和圖片。所有文字和操作都保留。`;
+      case "en-XA":
+        return `[Ţööļ öûţþûţ áñð þîçţûŕéš ŵéŕé ŕéɱöṽéð ţö šáṽé ðîšķ šþáçé. Éṽéŕý ŵöŕð áñð áçţîöñ îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tool output and pictures were removed to save disk space. Every word and action is kept.‬`;
+    }
+    return `Tool output and pictures were removed to save disk space. Every word and action is kept.`;
   }
   function crewmateSpentCredits(input2) {
     const provider = input2.provider;
@@ -96335,6 +96405,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Stopped: nothing under it went ahead‬`;
     }
     return `Stopped: nothing under it went ahead`;
+  }
+  function feedConversationsOverLimit(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحادثات المحفوظة تتجاوز الحد · ${size} GB`;
+      case "cs":
+        return `Uložené konverzace překročily limit · ${size} GB`;
+      case "de":
+        return `Gespeicherte Unterhaltungen über dem Limit · ${size} GB`;
+      case "es":
+        return `Conversaciones guardadas por encima del límite · ${size} GB`;
+      case "fr":
+        return `Conversations enregistrées au-delà de la limite · ${size} Go`;
+      case "ja":
+        return `保存された会話が上限を超えています · ${size} GB`;
+      case "ko":
+        return `저장된 대화가 한도를 넘었습니다 · ${size} GB`;
+      case "pl":
+        return `Zapisane rozmowy przekraczają limit · ${size} GB`;
+      case "pt-BR":
+        return `Conversas salvas acima do limite · ${size} GB`;
+      case "ru":
+        return `Сохранённые разговоры превысили лимит · ${size} ГБ`;
+      case "vi":
+        return `Cuộc trò chuyện đã lưu vượt giới hạn · ${size} GB`;
+      case "zh-Hans":
+        return `已保存的对话超出上限 · ${size} GB`;
+      case "zh-Hant":
+        return `已儲存的對話超出上限 · ${size} GB`;
+      case "en-XA":
+        return `[Šáṽéð çöñṽéŕšáţîöñš öṽéŕ ţĥé ļîɱîţ · ${size} ĜƁ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved conversations over the limit · ‬${size}‮ GB‬`;
+    }
+    return `Saved conversations over the limit · ${size} GB`;
   }
   function feedCrewMemoryHeld(input2) {
     const program2 = input2.program;
@@ -383284,6 +383390,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateClaudeRunOutMoveFailed,
     crewmateClaudeSwitched,
     crewmateClosed,
+    crewmateClosedSlimmed,
     crewmateCompacted,
     crewmateCut,
     crewmateEarlier,
@@ -383415,6 +383522,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateRunning,
     crewmateSendsTo,
     crewmateShowCard,
+    crewmateSlimmed,
     crewmateSpentCredits,
     crewmateSpentLimit,
     crewmateSpentMove,
@@ -384008,6 +384116,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerWorkOn,
     feedContainerFinished,
     feedContainerStopped,
+    feedConversationsOverLimit,
     feedCrewMemoryHeld,
     feedCrewMemoryHeldAny,
     feedCrewMemoryRefused,
@@ -393092,6 +393201,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
     "crewmateClaudeSwitched": ["account"],
     "crewmateClosed": [],
+    "crewmateClosedSlimmed": [],
     "crewmateCompacted": [],
     "crewmateCut": ["count"],
     "crewmateEarlier": ["count"],
@@ -393223,6 +393333,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateRunning": [],
     "crewmateSendsTo": [],
     "crewmateShowCard": [],
+    "crewmateSlimmed": [],
     "crewmateSpentCredits": ["provider", "time"],
     "crewmateSpentLimit": ["limit", "provider", "time"],
     "crewmateSpentMove": ["move", "spent"],
@@ -393816,6 +393927,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerWorkOn": ["name", "where"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
+    "feedConversationsOverLimit": ["size"],
     "feedCrewMemoryHeld": ["program"],
     "feedCrewMemoryHeldAny": [],
     "feedCrewMemoryRefused": ["program"],
@@ -417260,7 +417372,9 @@ ${startersHtml()}`;
     earlier: number().int().nonnegative(),
     lines: array(crewLineSchema),
     /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
-    revision: string()
+    revision: string(),
+    /** Tool output and pictures were removed to save disk space (`slim-conversations.md`). */
+    slimmed: literal(true).optional()
   });
   const crewTranscriptHeldSchema = object({
     taskId: string(),
@@ -417273,7 +417387,8 @@ ${startersHtml()}`;
     earlier: number().int().nonnegative(),
     from: number().int().nonnegative(),
     lines: array(crewLineSchema),
-    revision: string()
+    revision: string(),
+    slimmed: literal(true).optional()
   });
   union([
     crewTranscriptTailSchema,
@@ -417290,7 +417405,8 @@ ${startersHtml()}`;
       taskId: tail.taskId,
       earlier: tail.earlier,
       lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
-      revision: tail.revision
+      revision: tail.revision,
+      ...tail.slimmed ? { slimmed: true } : {}
     };
   }
   function transcriptAfter(held, read) {

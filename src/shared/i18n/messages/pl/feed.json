@@ -146,6 +146,7 @@
   "feedComputerWorkOn": "Komputer {name} może znów przyjmować pracę.{where}",
   "feedContainerFinished": "Gotowe: wszystko pod nim ukończono",
   "feedContainerStopped": "Zatrzymane: nic pod nim nie ruszyło dalej",
+  "feedConversationsOverLimit": "Zapisane rozmowy przekraczają limit · {size} GB",
   "feedCrewMemoryHeld": "Spowolniono {program}: osiągnięto limit pamięci",
   "feedCrewMemoryHeldAny": "Spowolniono programy tego zadania: osiągnięto limit pamięci",
   "feedCrewMemoryRefused": "Odmówiono {program} więcej pamięci: osiągnięto limit pamięci",

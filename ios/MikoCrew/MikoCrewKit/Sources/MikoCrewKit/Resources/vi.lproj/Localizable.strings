@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Không thể chuyển tác vụ này khỏi %2$@ (đã hết hạn mức): %1$@";
 "crewmateClaudeSwitched" = "Bạn đã chuyển tác vụ này sang tài khoản Claude %1$@; cuộc trò chuyện vẫn được giữ nguyên";
 "crewmateClosed" = "Tác vụ này đã đóng; cuộc trò chuyện của nó được hiển thị đúng như lúc chạy.";
+"crewmateClosedSlimmed" = "Tác vụ này đã đóng.";
 "crewmateCompacted" = "Cuộc trò chuyện đã được rút gọn cho vừa khung.";
 "crewmateEffortAskedCaptain" = "bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";
 "crewmateEffortAskedFirstmate" = "thuyền phó của bạn đã yêu cầu suy luận %1$@ khi lượt của nó kết thúc";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "đang chạy…";
 "crewmateSendsTo" = "tới thủy thủ";
 "crewmateShowCard" = "Hiện thẻ";
+"crewmateSlimmed" = "Đầu ra của công cụ và ảnh đã được gỡ để tiết kiệm dung lượng đĩa. Mọi lời và thao tác vẫn được giữ.";
 "crewmateSpentCredits" = "mức dùng thêm của %1$@ đã hết cho đến %2$@";
 "crewmateSpentLimit" = "giới hạn riêng của %2$@ cho %1$@ đã hết cho đến %3$@";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "%1$@ có thể nhận công việc trở lại.%2$@";
 "feedContainerFinished" = "Xong: mọi mục bên dưới đã hoàn tất";
 "feedContainerStopped" = "Đã dừng: không có mục nào bên dưới tiếp tục";
+"feedConversationsOverLimit" = "Cuộc trò chuyện đã lưu vượt giới hạn · %1$@ GB";
 "feedCrewMemoryHeld" = "Đã làm chậm %1$@: chạm giới hạn bộ nhớ";
 "feedCrewMemoryHeldAny" = "Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ";
 "feedCrewMemoryRefused" = "Đã từ chối thêm bộ nhớ cho %1$@: chạm giới hạn bộ nhớ";

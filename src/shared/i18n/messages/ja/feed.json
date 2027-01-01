@@ -134,6 +134,7 @@
   "feedComputerWorkOn": "{name} が再び作業を引き受けられるようになりました。{where}",
   "feedContainerFinished": "完了：配下の作業はすべて終わりました",
   "feedContainerStopped": "停止：配下の作業はどれも進みませんでした",
+  "feedConversationsOverLimit": "保存された会話が上限を超えています · {size} GB",
   "feedCrewMemoryHeld": "{program} を減速：メモリの上限に達しました",
   "feedCrewMemoryHeldAny": "このタスクのプログラムを減速：メモリの上限に達しました",
   "feedCrewMemoryRefused": "{program} のメモリ追加を拒否：メモリの上限に達しました",

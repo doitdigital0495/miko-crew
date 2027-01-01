@@ -5,6 +5,7 @@ A closed task's saved conversation,
 or `work/tasks/<taskId>/sessions/<name>.jsonl` on a computer that runs work,
 may be kept packed beside its own name as `<name>.jsonl.zst` (`src/core/storage/packedSession.ts`).
 When it is packed, and what unpacks it, is `docs/task-retention.md`, "A closed task's conversations".
+Past a size, output is taken out of the oldest ones ("The limit on packed conversations").
 
 ## The file
 
@@ -32,6 +33,12 @@ One on a computer that runs work it names by the conversation's own name, as the
 Both forms stand side by side only after a stop between two steps, or when a copy came for a conversation already packed.
 The next pack or unpack keeps the one that holds the other whole.
 Two that differ both stay, and readers take the plain one.
+
+## Slimmed conversations
+
+`slimmed.json` beside the conversations is `{ "files": { "<name>.jsonl": <bytes on disk> } }`.
+`files` names each conversation slimmed here, with the size slimming left on disk, or 0 while one is being slimmed.
+A slimmed conversation is the same format as before, so an older version reads it and ignores the marker.
 
 ## Older versions
 

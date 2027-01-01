@@ -36,7 +36,7 @@ Vision and interaction: `.claude/skills/miko-crew-design/readme.md`.
 - **Vision.** Align with `STRATEGY.md`; edit it only on the captain’s deliberate ask or approval.
 - **Served text.** Served text and automatic host behavior speak for every project, never this repository’s setup (`docs/orchestrator-contract.md`, "What the served text may name").
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
-- **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
+- **Saved sessions and failures.** No session is ever removed, and only the limit on packed conversations takes output out of one (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
 - **One owner.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
 - **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).

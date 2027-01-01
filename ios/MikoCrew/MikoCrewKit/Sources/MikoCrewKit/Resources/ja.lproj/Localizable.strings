@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "利用枠を使い切った %2$@ からこのタスクを移せませんでした: %1$@";
 "crewmateClaudeSwitched" = "このタスクを Claude アカウント %1$@ に移しました。会話はそのまま続きます";
 "crewmateClosed" = "このタスクは終了しています。会話は実行時のまま表示されます。";
+"crewmateClosedSlimmed" = "このタスクは終了しています。";
 "crewmateCompacted" = "会話は収まるように短縮されました。";
 "crewmateEffortAskedCaptain" = "あなたがターン終了後に推論を %1$@ に変えるよう頼みました";
 "crewmateEffortAskedFirstmate" = "一等航海士がターン終了後に推論を %1$@ に変えるよう頼みました";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "実行中…";
 "crewmateSendsTo" = "乗組員へ";
 "crewmateShowCard" = "カードを表示";
+"crewmateSlimmed" = "ディスク容量を節約するため、ツールの出力と画像を削除しました。言葉と操作はすべて残っています。";
 "crewmateSpentCredits" = "%1$@ の追加使用量は %2$@ まで使い切られています";
 "crewmateSpentLimit" = "%2$@ の %1$@ 専用の上限は %3$@ まで使い切られています";
 "crewmateSpentMove" = "%1$@：%2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "%1$@ が再び作業を引き受けられるようになりました。%2$@";
 "feedContainerFinished" = "完了：配下の作業はすべて終わりました";
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
+"feedConversationsOverLimit" = "保存された会話が上限を超えています · %1$@ GB";
 "feedCrewMemoryHeld" = "%1$@ を減速：メモリの上限に達しました";
 "feedCrewMemoryHeldAny" = "このタスクのプログラムを減速：メモリの上限に達しました";
 "feedCrewMemoryRefused" = "%1$@ のメモリ追加を拒否：メモリの上限に達しました";

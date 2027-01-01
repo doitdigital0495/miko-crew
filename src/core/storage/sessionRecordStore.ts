@@ -17,6 +17,7 @@ import {
   sessionCopyThread,
 } from "./sessionCopyThread";
 import { sidecarPathOf } from "./sessionReader";
+import { forgetSlimmed, readSlimmed } from "./slimmedMarker";
 
 export type { SessionMirrorOutcome } from "./sessionCopyThread";
 
@@ -46,8 +47,8 @@ export type { SessionMirrorOutcome } from "./sessionCopyThread";
  * (`packedSession.ts`): it reads the same here, and is unpacked before a
  * session that would add to it opens.
  *
- * One writer: this class is the only code that writes these files, and
- * nothing here deletes.
+ * One writer: this class is the only code that adds to these files. It
+ * deletes only a slimmed copy it is about to write again from the client's.
  */
 
 export type SessionRecordEntry = { type: string; uuid?: string; [key: string]: unknown };
@@ -217,7 +218,11 @@ export class SessionRecordStore {
     }
     const outcome: Promise<SessionMirrorOutcome> = queue.done.then(() => {
       queue.waiting = undefined;
-      return this.copier.pass(waiting.source, target);
+      return this.copier
+        .pass(waiting.source, target)
+        .then(async (done) =>
+          (await this.unslim(sessionId, done)) ? this.copier.pass(waiting.source, target) : done,
+        );
     });
     const waiting: NonNullable<CopyQueue["waiting"]> = { source, outcome };
     queue.waiting = waiting;
@@ -243,7 +248,23 @@ export class SessionRecordStore {
    */
   mirrorNow(sessionId: string, source: string | null): SessionMirrorOutcome {
     if (!source) return { kind: "no-source" };
-    return this.copier.passWaiting(source, this.transcriptPath(sessionId));
+    const target = this.transcriptPath(sessionId);
+    const done = this.copier.passWaiting(source, target);
+    return done;
+  }
+
+  /**
+   * A slimmed copy of a reopened task is no longer the start of the client's
+   * file, so it is written again from that file, which holds all of it and
+   * more. Answers whether it went, for the pass to write it.
+   */
+  private async unslim(sessionId: string, { kind }: SessionMirrorOutcome): Promise<boolean> {
+    const name = `${sessionId}.jsonl`;
+    if (kind !== "diverged") return false;
+    if ((await readSlimmed(this.dir))?.files[name] === undefined) return false;
+    await rm(this.transcriptPath(sessionId), { force: true });
+    await forgetSlimmed(this.dir, [name]);
+    return true;
   }
 
   /**

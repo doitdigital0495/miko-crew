@@ -134,6 +134,7 @@
   "feedComputerWorkOn": "{name} có thể nhận công việc trở lại.{where}",
   "feedContainerFinished": "Xong: mọi mục bên dưới đã hoàn tất",
   "feedContainerStopped": "Đã dừng: không có mục nào bên dưới tiếp tục",
+  "feedConversationsOverLimit": "Cuộc trò chuyện đã lưu vượt giới hạn · {size} GB",
   "feedCrewMemoryHeld": "Đã làm chậm {program}: chạm giới hạn bộ nhớ",
   "feedCrewMemoryHeldAny": "Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ",
   "feedCrewMemoryRefused": "Đã từ chối thêm bộ nhớ cho {program}: chạm giới hạn bộ nhớ",

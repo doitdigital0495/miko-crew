@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Cette tâche n’a pas pu quitter {from}, qui a épuisé son allocation : {detail}",
   "crewmateClaudeSwitched": "Vous avez déplacé cette tâche vers le compte Claude {account} ; elle garde sa conversation",
   "crewmateClosed": "Cette tâche est terminée ; sa conversation se lit telle qu’elle s’est déroulée.",
+  "crewmateClosedSlimmed": "Cette tâche est terminée.",
   "crewmateCompacted": "Sa conversation a été raccourcie pour tenir.",
   "crewmateCut": {
     "plural": "count",
@@ -164,6 +165,7 @@
   "crewmateRunning": "en cours…",
   "crewmateSendsTo": "à l’équipier",
   "crewmateShowCard": "Afficher la carte",
+  "crewmateSlimmed": "Les sorties d’outils et les images ont été retirées pour économiser de l’espace disque. Tous les mots et toutes les actions sont conservés.",
   "crewmateSpentCredits": "l’utilisation supplémentaire de {provider} est épuisée jusqu’à {time}",
   "crewmateSpentLimit": "la limite propre de {provider} pour {limit} est épuisée jusqu’à {time}",
   "crewmateSpentMove": "{move} : {spent}",

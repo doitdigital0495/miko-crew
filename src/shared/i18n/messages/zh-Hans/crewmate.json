@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "这项任务无法从额度已用完的 {from} 移走：{detail}",
   "crewmateClaudeSwitched": "你已把这项任务移到 Claude 账户 {account}；它保留原来的对话",
   "crewmateClosed": "此任务已关闭；它的对话保持运行时的样子。",
+  "crewmateClosedSlimmed": "此任务已关闭。",
   "crewmateCompacted": "它的对话已被缩短以便容纳。",
   "crewmateCut": {
     "plural": "count",
@@ -156,6 +157,7 @@
   "crewmateRunning": "运行中…",
   "crewmateSendsTo": "发给船员",
   "crewmateShowCard": "显示卡片",
+  "crewmateSlimmed": "为节省磁盘空间，已移除工具输出和图片。所有文字和操作都保留。",
   "crewmateSpentCredits": "{provider} 的额外用量已用完，{time} 重置",
   "crewmateSpentLimit": "{provider} 为 {limit} 单设的限额已用完，{time} 重置",
   "crewmateSpentMove": "{move}：{spent}",

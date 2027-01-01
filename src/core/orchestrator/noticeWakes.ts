@@ -116,6 +116,12 @@ export type NoticeFacts =
       leftBehind?: LeftBehindFacts;
     }
   | {
+      /** Slimming cannot bring closed tasks' conversations under their limit (`ConversationLimit`). */
+      kind: "conversations-over-limit";
+      gigabytes: number;
+      limitGigabytes: number;
+    }
+  | {
       kind: "fseventsd-high-footprint";
       computerId: string | null;
       label: string;
@@ -1112,6 +1118,9 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
               `After Keep, use the existing ${seatTool("app_change")} direction writer with the offered stable identifier, exact wording, scope at the reach of the Keep the captain pressed (inspect's offer.projectId once pressed), until when offered, and from set to the offer's cardId so the revision is heard from the captain. Read before retrying an uncertain write; never overwrite a newer revision. Keep failures pending, and do not say kept before verified readback.`,
               `Explicit requests to keep a rule retain your existing authority and require no extra confirmation. Tell only running crewmates whose work the saved change affects; use ${seatTool("correction_case")} guide with their ids after saving. Saving grants no other permission.`,
             ].join("\n"),
+  // i18n-exempt: typed operational wake served to the first mate, not a person.
+  "conversations-over-limit": (facts) =>
+    `[fm-op] The packed conversations of closed tasks on the computer where you live take ${facts.gigabytes} GB, over their ${facts.limitGigabytes} GB limit. Miko Crew already removed tool output and pictures from every one it may, oldest first, and it deleted nothing. What is left is words and tool calls, and conversations open work builds on. Tell the captain on one card with these numbers and ask what they want; delete or change no conversation unless they choose it.`,
   // i18n-exempt: typed operational wake served to the first mate, not a person.
   "fseventsd-high-footprint": (facts) =>
     `[fm-op] fseventsd is using more than 1 GB on ${facts.label}. Its measured footprint includes compressed memory, and its CPU is reported as a percent of one core. This notice is sent once per daemon instance. Nothing has been stopped. Facts: ${JSON.stringify(facts)}.`,

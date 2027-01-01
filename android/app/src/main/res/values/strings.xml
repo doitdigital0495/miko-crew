@@ -2033,6 +2033,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">This task could not move off %2$s, which ran out of allowance: %1$s</string>
     <string name="crewmateClaudeSwitched">You moved this task to the Claude account %1$s; it keeps its conversation</string>
     <string name="crewmateClosed">This task is closed; its session reads as it ran.</string>
+    <string name="crewmateClosedSlimmed">This task is closed.</string>
     <string name="crewmateCompacted">Its conversation was shortened to fit.</string>
     <plurals name="crewmateCut">
         <item quantity="one">%1$s more character is not shown.</item>
@@ -2176,6 +2177,7 @@
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the crewmate</string>
     <string name="crewmateShowCard">Show the card</string>
+    <string name="crewmateSlimmed">Tool output and pictures were removed to save disk space. Every word and action is kept.</string>
     <string name="crewmateSpentCredits">%1$s\'s extra usage is used up until %2$s</string>
     <string name="crewmateSpentLimit">%2$s\'s own limit for %1$s is used up until %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2799,6 +2801,7 @@
     <string name="feedComputerWorkOn">%1$s can take work again.%2$s</string>
     <string name="feedContainerFinished">Done: everything under it is finished</string>
     <string name="feedContainerStopped">Stopped: nothing under it went ahead</string>
+    <string name="feedConversationsOverLimit">Saved conversations over the limit · %1$s GB</string>
     <string name="feedCrewMemoryHeld">Slowed %1$s: memory limit reached</string>
     <string name="feedCrewMemoryHeldAny">Slowed this task\'s programs: memory limit reached</string>
     <string name="feedCrewMemoryRefused">Refused more memory to %1$s: memory limit reached</string>

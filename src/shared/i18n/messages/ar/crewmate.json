@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "تعذّر نقل هذه المهمة من {from} الذي نفد رصيده: {detail}",
   "crewmateClaudeSwitched": "نقلت هذه المهمة إلى حساب Claude {account}؛ وتحتفظ بمحادثتها",
   "crewmateClosed": "هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.",
+  "crewmateClosedSlimmed": "هذه المهمة مغلقة.",
   "crewmateCompacted": "اختُصرت محادثته ليتسع لها المجال.",
   "crewmateCut": {
     "plural": "count",
@@ -176,6 +177,7 @@
   "crewmateRunning": "قيد التشغيل…",
   "crewmateSendsTo": "إلى فرد الطاقم",
   "crewmateShowCard": "عرض البطاقة",
+  "crewmateSlimmed": "أُزيلت مخرجات الأدوات والصور لتوفير مساحة القرص. جميع الكلمات والإجراءات محفوظة.",
   "crewmateSpentCredits": "نفد الاستخدام الإضافي لدى {provider} حتى {time}",
   "crewmateSpentLimit": "نفد حد {provider} الخاص بـ {limit} حتى {time}",
   "crewmateSpentMove": "{move}: {spent}",

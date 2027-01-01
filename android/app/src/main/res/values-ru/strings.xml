@@ -2201,6 +2201,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">Эту задачу не удалось перенести с аккаунта %2$s, у которого закончился лимит: %1$s</string>
     <string name="crewmateClaudeSwitched">Вы перенесли эту задачу в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClosed">Эта задача закрыта; разговор показан так, как он шёл.</string>
+    <string name="crewmateClosedSlimmed">Эта задача закрыта.</string>
     <string name="crewmateCompacted">Его разговор сокращён, чтобы уместиться.</string>
     <plurals name="crewmateCut">
         <item quantity="one">Ещё %1$s символ не показан.</item>
@@ -2352,6 +2353,7 @@
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">члену экипажа</string>
     <string name="crewmateShowCard">Показать карточку</string>
+    <string name="crewmateSlimmed">Вывод инструментов и изображения удалены для экономии места на диске. Все слова и действия сохранены.</string>
     <string name="crewmateSpentCredits">дополнительное использование у провайдера %1$s исчерпано до %2$s</string>
     <string name="crewmateSpentLimit">отдельный лимит провайдера %2$s для %1$s исчерпан до %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2995,6 +2997,7 @@
     <string name="feedComputerWorkOn">Компьютер %1$s снова может брать задачи.%2$s</string>
     <string name="feedContainerFinished">Готово: всё, что в неё входит, завершено</string>
     <string name="feedContainerStopped">Остановлена: ничего из того, что в неё входит, не выполнено</string>
+    <string name="feedConversationsOverLimit">Сохранённые разговоры превысили лимит · %1$s ГБ</string>
     <string name="feedCrewMemoryHeld">%1$s замедлена: достигнут предел памяти</string>
     <string name="feedCrewMemoryHeldAny">Программы этой задачи замедлены: достигнут предел памяти</string>
     <string name="feedCrewMemoryRefused">%1$s отказано в памяти: достигнут предел памяти</string>

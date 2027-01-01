@@ -134,6 +134,7 @@
   "feedComputerWorkOn": "{name} 컴퓨터가 다시 작업을 맡을 수 있어요.{where}",
   "feedContainerFinished": "완료: 하위 작업이 모두 끝났어요",
   "feedContainerStopped": "중지: 하위 작업이 하나도 진행되지 않았어요",
+  "feedConversationsOverLimit": "저장된 대화가 한도를 넘었습니다 · {size} GB",
   "feedCrewMemoryHeld": "{program} 속도 줄임: 메모리 한도 도달",
   "feedCrewMemoryHeldAny": "이 작업의 프로그램 속도 줄임: 메모리 한도 도달",
   "feedCrewMemoryRefused": "{program}의 메모리 추가 요청 거부: 메모리 한도 도달",

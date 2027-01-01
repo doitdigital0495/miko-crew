@@ -13,6 +13,7 @@
   "crewmateClaudeRunOutMoveFailed": "Esta tarea no pudo salir de {from}, que agotó su asignación: {detail}",
   "crewmateClaudeSwitched": "Moviste esta tarea a la cuenta de Claude {account}; conserva su conversación",
   "crewmateClosed": "Esta tarea está cerrada; sus notas se leen tal como ocurrieron.",
+  "crewmateClosedSlimmed": "Esta tarea está cerrada.",
   "crewmateCompacted": "Su conversación se acortó para que cupiera.",
   "crewmateCut": {
     "plural": "count",
@@ -164,6 +165,7 @@
   "crewmateRunning": "en curso…",
   "crewmateSendsTo": "para el tripulante",
   "crewmateShowCard": "Mostrar la tarjeta",
+  "crewmateSlimmed": "La salida de las herramientas y las imágenes se quitaron para ahorrar espacio en disco. Se conservan todas las palabras y acciones.",
   "crewmateSpentCredits": "el uso adicional de {provider} está agotado hasta {time}",
   "crewmateSpentLimit": "el límite propio de {provider} para {limit} está agotado hasta {time}",
   "crewmateSpentMove": "{move}: {spent}",

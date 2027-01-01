@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "Diese Aufgabe konnte nicht von %2$@ wechseln, dessen Kontingent aufgebraucht ist: %1$@";
 "crewmateClaudeSwitched" = "Du hast diese Aufgabe auf das Claude-Konto %1$@ verschoben; die Unterhaltung bleibt erhalten";
 "crewmateClosed" = "Diese Aufgabe ist geschlossen; die Unterhaltung liest sich, wie sie ablief.";
+"crewmateClosedSlimmed" = "Diese Aufgabe ist geschlossen.";
 "crewmateCompacted" = "Seine Unterhaltung wurde gekürzt, damit sie passt.";
 "crewmateEffortAskedCaptain" = "du hast Denkaufwand %1$@ gewünscht, sobald sein Durchgang endet";
 "crewmateEffortAskedFirstmate" = "dein erster Offizier hat Denkaufwand %1$@ gewünscht, sobald sein Durchgang endet";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "läuft …";
 "crewmateSendsTo" = "an das Crewmitglied";
 "crewmateShowCard" = "Karte anzeigen";
+"crewmateSlimmed" = "Werkzeugausgaben und Bilder wurden entfernt, um Speicherplatz zu sparen. Alle Wörter und Aktionen sind erhalten.";
 "crewmateSpentCredits" = "die zusätzliche Nutzung bei %1$@ ist bis %2$@ aufgebraucht";
 "crewmateSpentLimit" = "das eigene Limit von %2$@ für %1$@ ist bis %3$@ aufgebraucht";
 "crewmateSpentMove" = "%1$@: %2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "%1$@ kann wieder Arbeit übernehmen.%2$@";
 "feedContainerFinished" = "Erledigt: Alles darunter ist abgeschlossen";
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
+"feedConversationsOverLimit" = "Gespeicherte Unterhaltungen über dem Limit · %1$@ GB";
 "feedCrewMemoryHeld" = "%1$@ verlangsamt: Speichergrenze erreicht";
 "feedCrewMemoryHeldAny" = "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht";
 "feedCrewMemoryRefused" = "Mehr Speicher für %1$@ abgelehnt: Speichergrenze erreicht";

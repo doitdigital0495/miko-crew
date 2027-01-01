@@ -45,6 +45,14 @@ const diskWarning = {
 };
 
 const CASES: WordsCases<FirstmateNoticeWakeKind> = {
+  "conversations-over-limit": [
+    {
+      name: "slimming could not reach the limit, so the captain is asked and nothing is deleted (INA-792)",
+      wake: { facts: { kind: "conversations-over-limit", gigabytes: 67, limitGigabytes: 60 } },
+      words:
+        "[fm-op] The packed conversations of closed tasks on the computer where you live take 67 GB, over their 60 GB limit. Miko Crew already removed tool output and pictures from every one it may, oldest first, and it deleted nothing. What is left is words and tool calls, and conversations open work builds on. Tell the captain on one card with these numbers and ask what they want; delete or change no conversation unless they choose it.",
+    },
+  ],
   "disk-filling": [
     {
       name: "the approved disk watch routes owned growth to the crew and limits captain cards",

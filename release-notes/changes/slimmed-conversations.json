@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "slimmed-conversations",
+      "kind": "improvement",
+      "title": "Saved conversations stop growing past 60 GB",
+      "body": "When closed tasks' compressed conversations pass 60 GB on a computer, Miko Crew removes tool output and pictures from the oldest. Every word and action stays, and the task's Crewmate tab says so. If that is not enough, your first mate asks you, and nothing is deleted.",
+      "area": "tasks",
+      "noPicture": "It shows as one line of text, and only after saved conversations pass 60 GB.",
+      "noDocsSite": "No page covers how saved conversations are kept on the disk, and there is nothing to set.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -8,7 +8,11 @@ when the captain deletes them in Data,
 or (for that provider's data alone) when the captain removes Google,
 an X row,
 or a bank or ClickUp connection ("Words from outside").
-This document is what keeps that durable record honest at scale: what is bounded, what leaves the box on request, which of a closed task's files go on their own, and what is measured but not pruned.
+This document is what keeps that durable record honest at scale:
+what is bounded,
+what leaves the box on request,
+which of a closed task's files go on their own,
+and what is limited without removing a conversation.
 
 ## What is bounded
 
@@ -374,9 +378,9 @@ A computer without the change gets no `keep` and keeps no files apart.
 For its tasks the home sends no `miko:session:clean-files` before the close plus the chosen length, so evidence and leftovers wait in place there, and a shorter choice frees the order at the next pass; its `miko:session:clean-temp` still goes at the close, because that folder may hold long tool answers and files the ledger names, which go at the close whatever the setting.
 Once that computer lists the change, the next pass sends the orders it held with a `keep`.
 
-## The session footprint (measured, not pruned)
+## The session footprint
 
-Session JSONL is the one unbounded store, by choice; a closed task's is packed ("A closed task's conversations").
+No session file is ever removed; a closed task's is packed ("A closed task's conversations"), and past a size slimmed ("The limit on packed conversations").
 The captain's words (D2): "the sessions are very valuable. i think later we would explore some scrubbing / pruning process that reduces the storage need, but we shouldn't remove the entire session JSONL altogether."
 The measurement below deletes and rewrites nothing, and sizes a packed conversation as it reads unpacked.
 
@@ -395,10 +399,10 @@ The byte classes are:
 | `userText` | the brief, steers, `[fm-op]` wakes, the captain's words, and the Claude client's copies of a queued prompt | kept |
 | `assistantText` | reports, answers, narration | kept |
 | `toolCalls` | tool names and arguments, and the Claude client's copy of the arguments it sent (`wireToolInputs`) | kept (they say what was done) |
-| `thinking` | assistant thinking blocks, their signatures included (a Claude model's thinking arrives sealed in the signature) | candidate |
-| `toolResults` | file reads, command output, search hits | candidate |
-| `toolResultCopies` | the Claude client's own copy of each tool result (`toolUseResult`), written beside the one the model read: output, file contents, pictures | candidate |
-| `images` | base64 image data, in user turns and tool results | candidate |
+| `thinking` | assistant thinking blocks, their signatures included (a Claude model's thinking arrives sealed in the signature) | dropped |
+| `toolResults` | file reads, command output, search hits | dropped |
+| `toolResultCopies` | the Claude client's own copy of each tool result (`toolUseResult`), written beside the one the model read: output, file contents, pictures | dropped |
+| `images` | base64 image data, in user turns and tool results | dropped |
 | `attachments` | what the Claude client attached to a turn besides the conversation: its prompt and tool snapshots, reminders, listings, file snippets and its own `isMeta` lines | kept |
 | `compaction` | summaries Pi or the Claude client wrote when it compacted context | kept |
 | `framing` | session/model entries, ids, timestamps, token usage, JSON structure | kept |
@@ -409,9 +413,9 @@ The report totals by session kind, by task status, and names the candidate set: 
 Counts and bytes only - the tool never prints transcript content.
 Fixture-tested (`tests/measure-session-footprint.test.ts`) in Pi's format and the Claude client's, including a session the client recorded; a MacBook-exported userData runs identically.
 
-Sessions are never pruned automatically.
-The one automatic change of what they say is words from outside ("Words from outside"), which replaces passages and deletes no file; packing keeps every byte.
-A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool results and the Claude client's copies of them, images and thinking in place and never deletes a session file.
+No session file is pruned.
+Two things change automatically what one says: words from outside ("Words from outside"), which replaces passages, and the scrub of the limit below.
+Packing keeps every byte.
 
 ## A closed task's conversations
 
@@ -443,6 +447,41 @@ The file and its readers are `docs/saved-data/packed-conversations.md`.
   Reading one on any screen unpacks nothing on the disk.
 - **Words from outside** go from a packed conversation on the same day as from any other, and it stays packed.
 - **At a quit or a move of the home** the pass ends at once, and what it was writing is left out.
+
+## The limit on packed conversations
+
+The packed conversations of closed tasks on one computer may take 60 GB (`CONVERSATIONS_LIMIT_BYTES`, `src/core/tasks/conversationLimit.ts`).
+After each packing pass the home adds up their sizes on disk, and past the limit it slims the oldest closed tasks first until the rest fit.
+
+- **What goes.**
+  Tool results and the Claude client's and Pi's own copies of them, pictures and thinking (`slimLine`, `src/core/storage/slimLine.ts`).
+  A line in their place says so: `[Tool output removed to save disk space]` or `[Picture removed to save disk space]`.
+  A Pi call also loses the provider's item id, which is refused on a replay without its reasoning.
+- **What stays.**
+  Every word anyone said, every tool call with its arguments, what the Claude client attached to a turn, and the file itself.
+  A value that stays is spelled byte for byte as it was, and a line that cannot be rewritten so is left whole.
+- **Checked first.**
+  The new file takes the old one's place only while every line's words and calls read the same in both (`slimConversation`).
+- **Never.**
+  An open task's,
+  which includes a failed one that can still resume,
+  one that open work builds on (the holds of "A closed task's leftover files"),
+  one with a session or a move,
+  or the first mate's own conversations.
+- **Said.**
+  The task's Crewmate tab says output was removed, and `slimmed.json` in its sessions folder records which files were slimmed.
+- **When it is not enough.**
+  The first mate is told to ask the captain, again only once the conversations grew 5 GB further, and the feed says the size.
+  Nothing is deleted.
+- **On a computer that runs work.**
+  The home names the tasks it slimmed (`miko:computer:slim-conversations`), and the computer slims its own copies of those that are closed there.
+  Its copies are a part of the home's, so the limit holds there too.
+  Each computer's `slimmed.json` stays on it.
+- **A task that goes back to work.**
+  A slimmed conversation stays slimmed.
+  Where a fuller copy goes on, the slimmed one is written again whole from it:
+  the Claude client's own file (`SessionRecordStore`),
+  or the file on the computer the task ran on (`RecordCopy`).
 
 ## Crew status report files
 
@@ -784,7 +823,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Ordinary timeline events fold past `TIMELINE_CAP` (500) toward `TIMELINE_KEEP` (400) into one `compacted` head that absorbs an earlier fold's counts (counts only, never content; inside the write that crossed the target); R2 provenance events are exempt, so evidence-heavy timelines may exceed the target.
   `task_changed` carries `kind`, `closedReason` and `from` (the status the emitter last saw): the character celebrates a landed/merged transition and is confused by a failed one, keyed on `from !== status` so a later write on a closed row never re-fires (`store.ts`; `task_landed` still flows for the feed and Observe).
   The JSONL export (`pnpm export:tasks`, `src/core/tasks/taskExport.ts`) is the five record tables verbatim, keys in schema order, event ids omitted; `TaskService.archive.importRecords` reloads it through the one writer and refuses before writing on any collision - round-trip tested.
-  `pnpm measure:sessions` (`scripts/measure-session-footprint.ts`) sizes every session file by byte class, read-only; sessions are durable (D2) and NOTHING prunes them - the scrubbing pass is a proposal in `docs/task-retention.md` awaiting a captain call.
+  `pnpm measure:sessions` (`scripts/measure-session-footprint.ts`) sizes every session file by byte class,
+  read-only;
+  sessions are durable (D2) and none is removed;
+  only the limit on packed conversations takes output out of one.
   Observe lists every closed task's kept session at one parse per `(path, mtime, size)`.
 
 ## Saved change stories

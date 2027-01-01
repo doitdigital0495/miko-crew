@@ -1694,6 +1694,7 @@
 "crewmateClaudeRunOutMoveFailed" = "这项任务无法从额度已用完的 %2$@ 移走：%1$@";
 "crewmateClaudeSwitched" = "你已把这项任务移到 Claude 账户 %1$@；它保留原来的对话";
 "crewmateClosed" = "此任务已关闭；它的对话保持运行时的样子。";
+"crewmateClosedSlimmed" = "此任务已关闭。";
 "crewmateCompacted" = "它的对话已被缩短以便容纳。";
 "crewmateEffortAskedCaptain" = "你要求在它这一轮结束后把推理改为 %1$@";
 "crewmateEffortAskedFirstmate" = "你的大副要求在它这一轮结束后把推理改为 %1$@";
@@ -1821,6 +1822,7 @@
 "crewmateRunning" = "运行中…";
 "crewmateSendsTo" = "发给船员";
 "crewmateShowCard" = "显示卡片";
+"crewmateSlimmed" = "为节省磁盘空间，已移除工具输出和图片。所有文字和操作都保留。";
 "crewmateSpentCredits" = "%1$@ 的额外用量已用完，%2$@ 重置";
 "crewmateSpentLimit" = "%2$@ 为 %1$@ 单设的限额已用完，%3$@ 重置";
 "crewmateSpentMove" = "%1$@：%2$@";
@@ -2404,6 +2406,7 @@
 "feedComputerWorkOn" = "%1$@ 可以重新接工作了。%2$@";
 "feedContainerFinished" = "完成：其下的所有任务都已结束";
 "feedContainerStopped" = "已停止：其下没有任何任务继续";
+"feedConversationsOverLimit" = "已保存的对话超出上限 · %1$@ GB";
 "feedCrewMemoryHeld" = "已减慢 %1$@：达到内存上限";
 "feedCrewMemoryHeldAny" = "已减慢此任务的程序：达到内存上限";
 "feedCrewMemoryRefused" = "已拒绝为 %1$@ 分配更多内存：达到内存上限";

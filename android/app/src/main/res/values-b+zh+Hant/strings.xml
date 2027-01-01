@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">這項任務無法從額度已用完的 %2$s 移走：%1$s</string>
     <string name="crewmateClaudeSwitched">你已把這項任務移到 Claude 帳號 %1$s；它保留原來的對話</string>
     <string name="crewmateClosed">這項任務已關閉；對話內容保持當時執行的樣子。</string>
+    <string name="crewmateClosedSlimmed">這項任務已關閉。</string>
     <string name="crewmateCompacted">它的對話已縮短以便容納。</string>
     <plurals name="crewmateCut">
         <item quantity="other">還有 %1$s 個字元未顯示。</item>
@@ -2088,6 +2089,7 @@
     <string name="crewmateRunning">執行中…</string>
     <string name="crewmateSendsTo">給船員</string>
     <string name="crewmateShowCard">顯示卡片</string>
+    <string name="crewmateSlimmed">為節省磁碟空間，已移除工具輸出和圖片。所有文字和操作都保留。</string>
     <string name="crewmateSpentCredits">%1$s 的額外用量已用完，%2$s 重設</string>
     <string name="crewmateSpentLimit">%2$s 為 %1$s 單設的限額已用完，%3$s 重設</string>
     <string name="crewmateSpentMove">%1$s：%2$s</string>
@@ -2701,6 +2703,7 @@
     <string name="feedComputerWorkOn">%1$s 可以重新接工作了。%2$s</string>
     <string name="feedContainerFinished">完成：底下的項目都已結束</string>
     <string name="feedContainerStopped">已停止：底下沒有任何項目繼續進行</string>
+    <string name="feedConversationsOverLimit">已儲存的對話超出上限 · %1$s GB</string>
     <string name="feedCrewMemoryHeld">已減慢 %1$s：達到記憶體上限</string>
     <string name="feedCrewMemoryHeldAny">已減慢此任務的程式：達到記憶體上限</string>
     <string name="feedCrewMemoryRefused">已拒絕為 %1$s 配置更多記憶體：達到記憶體上限</string>

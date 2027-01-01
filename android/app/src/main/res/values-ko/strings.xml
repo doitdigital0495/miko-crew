@@ -1949,6 +1949,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">사용 한도가 바닥난 %2$s에서 이 작업을 옮기지 못했어요: %1$s</string>
     <string name="crewmateClaudeSwitched">이 작업을 Claude 계정 %1$s(으)로 옮겼어요. 대화는 그대로 이어져요</string>
     <string name="crewmateClosed">이 작업은 닫혔어요. 대화는 진행된 그대로 보여요.</string>
+    <string name="crewmateClosedSlimmed">이 작업은 닫혔어요.</string>
     <string name="crewmateCompacted">대화가 맞도록 줄어들었어요.</string>
     <plurals name="crewmateCut">
         <item quantity="other">%1$s자가 더 있지만 보이지 않아요.</item>
@@ -2088,6 +2089,7 @@
     <string name="crewmateRunning">실행 중…</string>
     <string name="crewmateSendsTo">선원에게</string>
     <string name="crewmateShowCard">카드 보기</string>
+    <string name="crewmateSlimmed">디스크 공간을 아끼기 위해 도구 출력과 사진을 삭제했습니다. 모든 말과 작업은 남아 있습니다.</string>
     <string name="crewmateSpentCredits">%1$s의 추가 사용량을 다 썼고 %2$s에 재설정돼요</string>
     <string name="crewmateSpentLimit">%2$s의 %1$s 전용 한도를 다 썼고 %3$s에 재설정돼요</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -2701,6 +2703,7 @@
     <string name="feedComputerWorkOn">%1$s 컴퓨터가 다시 작업을 맡을 수 있어요.%2$s</string>
     <string name="feedContainerFinished">완료: 하위 작업이 모두 끝났어요</string>
     <string name="feedContainerStopped">중지: 하위 작업이 하나도 진행되지 않았어요</string>
+    <string name="feedConversationsOverLimit">저장된 대화가 한도를 넘었습니다 · %1$s GB</string>
     <string name="feedCrewMemoryHeld">%1$s 속도 줄임: 메모리 한도 도달</string>
     <string name="feedCrewMemoryHeldAny">이 작업의 프로그램 속도 줄임: 메모리 한도 도달</string>
     <string name="feedCrewMemoryRefused">%1$s의 메모리 추가 요청 거부: 메모리 한도 도달</string>

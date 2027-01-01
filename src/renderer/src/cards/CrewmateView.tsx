@@ -737,6 +737,7 @@ export function CrewmateView({
           facts={facts}
           lines={lines}
           earlier={transcript.earlier}
+          slimmed={transcript.slimmed === true}
           running={running}
           live={words}
           opened={opened}
@@ -762,7 +763,7 @@ export function CrewmateView({
       <StatusLine state={state} since={live?.since} stopping={stopping} onStop={interrupt} />
       {state === "closed" ? (
         <div className="fm-crew-closed" data-crew-closed="">
-          {WORDS.closed}
+          {transcript?.slimmed ? WORDS.closedSlimmed : WORDS.closed}
         </div>
       ) : (
         detail && (

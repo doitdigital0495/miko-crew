@@ -2369,6 +2369,7 @@
     <string name="crewmateClaudeRunOutMoveFailed">تعذّر نقل هذه المهمة من %2$s الذي نفد رصيده: %1$s</string>
     <string name="crewmateClaudeSwitched">نقلت هذه المهمة إلى حساب Claude %1$s؛ وتحتفظ بمحادثتها</string>
     <string name="crewmateClosed">هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.</string>
+    <string name="crewmateClosedSlimmed">هذه المهمة مغلقة.</string>
     <string name="crewmateCompacted">اختُصرت محادثته ليتسع لها المجال.</string>
     <plurals name="crewmateCut">
         <item quantity="zero">لا يظهر %1$s حرف إضافي.</item>
@@ -2528,6 +2529,7 @@
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى فرد الطاقم</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
+    <string name="crewmateSlimmed">أُزيلت مخرجات الأدوات والصور لتوفير مساحة القرص. جميع الكلمات والإجراءات محفوظة.</string>
     <string name="crewmateSpentCredits">نفد الاستخدام الإضافي لدى %1$s حتى %2$s</string>
     <string name="crewmateSpentLimit">نفد حد %2$s الخاص بـ %1$s حتى %3$s</string>
     <string name="crewmateSpentMove">%1$s: %2$s</string>
@@ -3191,6 +3193,7 @@
     <string name="feedComputerWorkOn">يمكن لـ %1$s أخذ العمل مجددًا.%2$s</string>
     <string name="feedContainerFinished">اكتملت: انتهى كل ما تحتها</string>
     <string name="feedContainerStopped">توقفت: لم يمضِ شيء مما تحتها</string>
+    <string name="feedConversationsOverLimit">المحادثات المحفوظة تتجاوز الحد · %1$s GB</string>
     <string name="feedCrewMemoryHeld">تم إبطاء %1$s: بلغ حد الذاكرة</string>
     <string name="feedCrewMemoryHeldAny">تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة</string>
     <string name="feedCrewMemoryRefused">رُفض طلب %1$s لمزيد من الذاكرة: بلغ حد الذاكرة</string>

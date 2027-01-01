@@ -8,6 +8,9 @@ The file is `docs/saved-data/packed-conversations.md`.
 - The home never learns that a file is packed.
   `miko:session:copy` answers the conversation's own name, size and bytes, `miko:session:delete-outside` names a changed one the same way, and a file a pack left half written is not sent.
 - Opening the task again there in a later stay unpacks its conversations first, and so does a move of the task to or from that computer, which carries them by their own names.
+- The home's `miko:computer:slim-conversations` names the closed tasks it slimmed, and this computer slims its copies of those closed here (`slimConversationsHere`).
+  It answers at once and works on after.
+  A home asks only a computer that lists `slim-conversations`.
 - `miko:session:remove` waits until nothing is being packed in the task's folder.
 - When that computer's work is handed over to a first mate of its own (`bringTaskFolders`),
   the service's conversation takes the place of the first mate's in either form,

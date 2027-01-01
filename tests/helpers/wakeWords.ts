@@ -35,6 +35,7 @@ export type FirstmateWakeKind =
   | "requested-response"
   | "response-missing"
   | "possible-repetition"
+  | "conversations-over-limit"
   | "fseventsd-high-footprint"
   | "resource-pressure"
   | "memory-warning-ended"

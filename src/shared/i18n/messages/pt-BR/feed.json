@@ -142,6 +142,7 @@
   "feedComputerWorkOn": "{name} pode aceitar trabalho de novo.{where}",
   "feedContainerFinished": "Concluída: tudo o que está dentro dela terminou",
   "feedContainerStopped": "Parada: nada dentro dela foi adiante",
+  "feedConversationsOverLimit": "Conversas salvas acima do limite · {size} GB",
   "feedCrewMemoryHeld": "{program} desacelerado: limite de memória atingido",
   "feedCrewMemoryHeldAny": "Programas desta tarefa desacelerados: limite de memória atingido",
   "feedCrewMemoryRefused": "Mais memória negada a {program}: limite de memória atingido",
