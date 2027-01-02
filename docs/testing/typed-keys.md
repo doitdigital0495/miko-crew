@@ -7,6 +7,9 @@ which arrives as a physical keyboard's keys.
 Gboard, the emulator's keyboard, corrects such words by a setting of its own, `pref_key_pk_auto_correction`,
 which is on until it is set and which its on-screen Auto-correction switch does not govern.
 So a journey's words could read back changed, now and then and in any journey that types.
+Android 10's image holds Gboard 8, which has no such setting:
+there the Auto-correction switch, `pref_key_auto_correction`, governs both kinds of keys,
+and Gboard keeps it under `/data/user/0` instead of `/data/user_de/0` (`keyCorrection`).
 
 Before its first class, `scripts/android-journeys.ts` does two things on every emulator:
 

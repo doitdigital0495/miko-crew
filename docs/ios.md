@@ -3441,6 +3441,7 @@ After a failure in an async test, XCTest exits the test program with code 75 and
 A deadline longer than the load clock's ten-minute wall cap, as the part's own process's always is, runs its whole length on the wall clock and ends there, so its failure names the minutes it ran (`waitCap`).
 The build has `PHONE_BUILD_BUDGET_MS`, 10 minutes for the 2.0 to 2.6 it takes.
 The package tests have `PHONE_PACKAGE_TESTS_BUDGET_MS`, 5 minutes for their 1.3.
+They share as many threads as the Mac has cores, so a test that walks for seconds walks on a thread of its own (`onItsOwnThread`).
 Every other command, each `simctl` call, log read and diagnostic's close among them, has `PHONE_COMMAND_BUDGET_MS`.
 Each rests on recorded times (`scripts/limits.ts`).
 A command past its deadline is ended with every process under it, and the gate keeps what it waited on in `hung-<command>-<time>.txt` beside its log: its processes, a sample of each and its simulator's state.

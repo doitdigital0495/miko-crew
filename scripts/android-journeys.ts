@@ -74,7 +74,7 @@ import {
   readInstrumentOutput,
   type InstrumentRun,
 } from "./android-instrument.ts";
-import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
+import { ANDROID_PARTS, type AndroidPartRow, OLDEST_API } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
 const PACKAGE = "com.getinfinitary.app";
@@ -146,11 +146,25 @@ async function alignFoldStates(scratch: string) {
   throw new Error("The framework did not come back within 3 minutes after the foldable's device states were renumbered");
 }
 
-/** The emulator image's keyboard, and the setting that stops it correcting a physical keyboard's words. */
 const KEYBOARD = "com.google.android.inputmethod.latin";
-const KEYBOARD_SETTINGS = `/data/user_de/0/${KEYBOARD}/shared_prefs/${KEYBOARD}_preferences.xml`;
-const KEY_CORRECTION = "pref_key_pk_auto_correction";
-const KEY_CORRECTION_OFF = `<boolean name="${KEY_CORRECTION}" value="false" />`;
+
+/**
+ * The setting that stops the emulator image's keyboard correcting a physical keyboard's words, and the file it is read
+ * from. Android 10's image holds Gboard 8, which has one setting for both kinds of keys and keeps it in the storage
+ * that opens with the lock screen.
+ */
+function keyCorrection(api: number) {
+  const [setting, storage] = api === OLDEST_API ? ["pref_key_auto_correction", "user"] : ["pref_key_pk_auto_correction", "user_de"];
+  return {
+    setting,
+    off: `<boolean name="${setting}" value="false" />`,
+    file: `/data/${storage}/0/${KEYBOARD}/shared_prefs/${KEYBOARD}_preferences.xml`,
+  };
+}
+
+const prop = (name: string) => adb("shell", "getprop", name).trim();
+const deviceApi = () => Number(prop("ro.build.version.sdk"));
+
 /** Types misspelled words and reads them back, before any journey does. */
 const TYPED_KEYS_CHECK = "com.getinfinitary.app.journeys.TypedKeysCheck";
 
@@ -162,17 +176,18 @@ const TYPED_KEYS_CHECK = "com.getinfinitary.app.journeys.TypedKeysCheck";
  * It is then ended, and Android starts it again with what the file says.
  */
 function leaveTypedKeysAsSent(scratch: string) {
+  const correction = keyCorrection(deviceApi());
   const local = join(scratch, "keyboard.sh");
   const staged = "/data/local/tmp/keyboard.sh";
   const lines = [
-    `f=${KEYBOARD_SETTINGS}`,
+    `f=${correction.file}`,
     "waited=0",
     'while [ ! -e "$f" ] && [ $waited -lt 60 ]; do sleep 1; waited=$((waited+1)); done',
     `[ -e "$f" ] || { echo "The emulator's keyboard, ${KEYBOARD}, keeps no settings at $f" >&2; exit 1; }`,
     `keyboard=$(pidof ${KEYBOARD})`,
     '[ -z "$keyboard" ] || kill -STOP $keyboard',
     '[ ! -e "$f.bak" ] || mv "$f.bak" "$f"',
-    `sed -i -e '/"${KEY_CORRECTION}"/d' -e 's#</map>#    ${KEY_CORRECTION_OFF}\\n</map>#' "$f"`,
+    `sed -i -e '/"${correction.setting}"/d' -e 's#</map>#    ${correction.off}\\n</map>#' "$f"`,
     '[ -z "$keyboard" ] || kill -KILL $keyboard',
   ];
   writeFileSync(local, `${lines.join("\n")}\n`);
@@ -192,7 +207,8 @@ async function requireTypedKeysAsSent(deviceControl: number, scratch: string) {
   const code = await runOnDevice(TYPED_KEYS_CHECK, run, watch, kept, scratch);
   await watch.stop();
   // Read after the check, which had the keyboard up: a keyboard that dropped the setting has written its file by then.
-  const missing = !adb("shell", `su 0 cat ${KEYBOARD_SETTINGS}`).includes(KEY_CORRECTION_OFF);
+  const correction = keyCorrection(deviceApi());
+  const missing = !adb("shell", `su 0 cat ${correction.file}`).includes(correction.off);
   if (code === 0 && !missing) {
     console.log(`The emulator's keyboard leaves typed keys as they were sent (checked in ${Date.now() - started} ms)`);
     return;
@@ -200,8 +216,8 @@ async function requireTypedKeysAsSent(deviceControl: number, scratch: string) {
   if (code !== 0) for (const line of failureLines(TYPED_KEYS_CHECK, keptReports(kept))) console.error(line);
   throw new Error(
     `No journey ran, since the emulator's keyboard can rewrite what a journey types: ${
-      missing ? `Gboard did not keep the setting ${KEY_CORRECTION}`
-      : `Gboard kept the setting ${KEY_CORRECTION}, but the check that types misspelled words failed (above)`
+      missing ? `Gboard did not keep the setting ${correction.setting}`
+      : `Gboard kept the setting ${correction.setting}, but the check that types misspelled words failed (above)`
     }. This system image's Gboard may name the setting another way (docs/testing/typed-keys.md).`,
   );
 }
@@ -613,7 +629,6 @@ export function olderEmulatorFault(api: string, read: { sdk: string; heapSize: s
 }
 
 function requireOlderEmulator(api: string) {
-  const prop = (name: string) => adb("shell", "getprop", name).trim();
   const read = { sdk: prop("ro.build.version.sdk"), heapSize: prop("dalvik.vm.heapsize"), growthLimit: prop("dalvik.vm.heapgrowthlimit") };
   console.log(`older Android emulator: ${JSON.stringify(read)}`);
   const fault = olderEmulatorFault(api, read);

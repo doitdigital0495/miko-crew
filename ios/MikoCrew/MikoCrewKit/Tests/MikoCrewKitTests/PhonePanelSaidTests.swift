@@ -134,7 +134,13 @@ struct PhonePanelSaidTests {
         }
     }
 
-    @Test(arguments: [false, true]) func noOrderOfUpToSevenEventsShowsWordsOlderThanFortyFiveSeconds(acts: Bool) {
+    @Test(arguments: [false, true]) func noOrderOfUpToSevenEventsShowsWordsOlderThanFortyFiveSeconds(acts: Bool) async {
+        let (orders, shown, wrong) = await onItsOwnThread { Self.everyOrder(acts: acts) }
+        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
+        #expect(orders > 1_000_000 && shown > 10_000, "The walk stopped short, after \(orders) orders, \(shown) of them showing words")
+    }
+
+    private static func everyOrder(acts: Bool) -> (orders: Int, shown: Int, wrong: [String]) {
         var orders = 0, shown = 0
         var wrong: [String] = []
         func go(_ phone: Phone, _ past: [Event]) {
@@ -149,8 +155,7 @@ struct PhonePanelSaidTests {
             }
         }
         go(Phone(acts: acts), [])
-        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
-        #expect(orders > 1_000_000 && shown > 10_000, "The walk stopped short, after \(orders) orders, \(shown) of them showing words")
+        return (orders, shown, wrong)
     }
 
     /// Kept in reach, a folded header's words stay, since each turn hands the page what it missed and it answers; out of

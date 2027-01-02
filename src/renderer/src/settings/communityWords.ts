@@ -1,6 +1,6 @@
 import { agoShown } from "@shared/ago";
 import { BRAND_DETACHED } from "@shared/brand";
-import { COMMUNITY } from "@shared/community";
+import { COMMUNITY, communityHasAll } from "@shared/community";
 import * as m from "@shared/i18n/messages.generated";
 import type { MineItem, ShareAskKind, ShareStart } from "@shared/listingShare";
 import {
@@ -152,6 +152,11 @@ export type CommunityLink = {
   /** What a screen reader hears for a button that reads only Open. */
   name: string;
 };
+
+/** Heads the links on the computer and the phone: its words name all three places, so they stand only where all three do. */
+export function communityGroup(): string {
+  return communityHasAll() ? m.settingsCommunityGroup() : m.settingsCommunityGitHub();
+}
 
 /**
  * The project on GitHub, and its Discord and account on X where it has them

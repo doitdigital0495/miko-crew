@@ -6,6 +6,7 @@ import type { ListedFound, ListedRow } from "@shared/listings";
 import type { RunbookView } from "@shared/runbooks";
 import { runbookName } from "@shared/runbookWords";
 import {
+  communityGroup,
   communityLinks,
   foundHeading,
   joinedFound,
@@ -134,7 +135,7 @@ const KINDS: SharedKind[] = ["runbook", "panel"];
 export function communityPage(input: PhoneCommunityInput): PhoneCommunity {
   const { side } = input;
   const links = {
-    label: m.settingsCommunityGroup(),
+    label: communityGroup(),
     open: m.settingsCommunityOpen(),
     rows: communityLinks(input.starred),
   };

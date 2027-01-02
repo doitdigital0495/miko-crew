@@ -174,7 +174,14 @@ export async function showCard(page: Page, title: string): Promise<void> {
       continue;
     }
     seen.add(id);
-    await next.click();
+    // A card answered just before can leave between the look above and this press, and take the
+    // pager of a stack of two with it: the press then has nothing to land on, and the loop looks again.
+    try {
+      await next.click({ timeout: 5_000 });
+    } catch (error) {
+      if ((await stackSize(page)) === size) throw error;
+      continue;
+    }
     // Rows may join or leave the stack while it pages. Wait for a different
     // card to be ready to read, not the number it would have in the old stack.
     await expect

@@ -55,6 +55,8 @@ type ExtraUsage = {
   crossAt: number;
   /** Commands a turn runs before its last words. */
   commands: number;
+  /** Whether the crewmate's newest request was answered with a turn's last words, so no command of it runs. */
+  saidLastWords: boolean;
   close(): Promise<void>;
 };
 
@@ -136,6 +138,7 @@ async function startExtraUsage(mock: MockProviderServer): Promise<ExtraUsage> {
       if (!sent?.tools?.length) return forward(req, raw, res);
       if (stand.requests.length + 1 >= stand.crossAt) crossed = true;
       stand.requests.push({ paid: crossed, body });
+      stand.saidLastWords = false;
       const n = stand.requests.length;
       const run = commandsRun(sent.messages ?? []);
       beginAnthropicStream(res, 42, 9000 + n, headers());
@@ -153,6 +156,7 @@ async function startExtraUsage(mock: MockProviderServer): Promise<ExtraUsage> {
       }
       writeAnthropicText(res, 0, "Counted this part.");
       finishAnthropicStream(res, "end_turn", 7);
+      stand.saidLastWords = true;
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -163,6 +167,7 @@ async function startExtraUsage(mock: MockProviderServer): Promise<ExtraUsage> {
     requests: [],
     crossAt: Number.POSITIVE_INFINITY,
     commands: LONG_TURN,
+    saidLastWords: false,
     close: () =>
       new Promise<void>((resolve) => {
         server.close(() => resolve());
@@ -203,6 +208,15 @@ async function turnEnds(page: Page): Promise<void> {
   await expect
     .poll(async () => (await taskOf(page))?.workPosture?.state, { timeout: 90_000 })
     .toMatch(/idle|paused|unknown/);
+}
+
+/**
+ * The crewmate's work is over. A crewmate also reads at rest while a later turn starts on a message
+ * that waited, and closing the app then leaves that turn's command running past the test.
+ */
+async function restsAfterLastWords(page: Page, stand: ExtraUsage): Promise<void> {
+  await expect.poll(() => stand.saidLastWords, { timeout: 90_000 }).toBe(true);
+  await turnEnds(page);
 }
 
 /** Asks the first mate to pass `words` to the crewmate, and waits until they are on its lane. */
@@ -262,7 +276,7 @@ test("a spent allowance stops a crewmate's turn and keeps its messages until cre
     // With the switch on the account is still spent, and a whole turn runs to its last words.
     const resumed = paid();
     await expect.poll(paid, { timeout: 60_000 }).toBeGreaterThan(resumed);
-    await turnEnds(page);
+    await restsAfterLastWords(page, stand);
   });
 });
 
@@ -293,6 +307,6 @@ test("a paused account stops a crewmate's turn and keeps its messages until the 
         timeout: 60_000,
       })
       .toBe(true);
-    await turnEnds(page);
+    await restsAfterLastWords(page, stand);
   });
 });

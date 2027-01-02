@@ -1,4 +1,3 @@
-import { communityHasAll } from "@shared/community";
 import * as m from "@shared/i18n/messages.generated";
 import type { ListedRow } from "@shared/listings";
 import { sharedListShown } from "@shared/sharedList";
@@ -18,7 +17,7 @@ import {
   showCommunityTab,
   useCommunityTab,
 } from "./communityTabs";
-import { communityLinks } from "./communityWords";
+import { communityGroup, communityLinks } from "./communityWords";
 import { ROW_GAP, SettingRow } from "./settingRows";
 import { useCommunity } from "./useCommunity";
 
@@ -51,11 +50,7 @@ export function CommunityTab() {
     ...(offered ? [{ id: "find" as const, label: m.communityTabFind() }] : []),
     { id: "added", label: m.settingsAddedPanels() },
     ...(offered ? [{ id: "mine" as const, label: m.communityTabMine() }] : []),
-    // The group's words name GitHub, Discord and X together (`@shared/community`).
-    {
-      id: "links",
-      label: communityHasAll() ? m.settingsCommunityGroup() : m.settingsCommunityGitHub(),
-    },
+    { id: "links", label: communityGroup() },
   ] satisfies { id: CommunityTabId; label: string }[];
   const box = useRef<HTMLDivElement>(null);
   const page = useItemPage(box);

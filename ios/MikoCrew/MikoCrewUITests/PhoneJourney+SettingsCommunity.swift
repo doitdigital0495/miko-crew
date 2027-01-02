@@ -64,17 +64,15 @@ extension PhoneJourney {
         settingsShows(settingsPart("community-error-lost-clock"), "Its files could not be fetched. Try again later.")
         try await settingsKeeps("shared.asks", "0")
 
-        // Out of reach the rows stay, nothing can be added, and the project's own pages still open.
+        // Out of reach the rows stay, nothing can be added, and the project's page on GitHub still opens.
         _ = try await home("offline")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
         settingsShows(settingsPart("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
         settingsUp(to: addRecap)
         picture("settings-community-away")
-        for link in ["github", "discord", "x"] {
-            let page = app.buttons["community-\(link)"]
-            settingsScroll(to: page)
-            XCTAssertTrue(page.isEnabled, "\(link) opens without the computer")
-        }
+        let github = app.buttons["community-github"]
+        settingsScroll(to: github)
+        XCTAssertTrue(github.isEnabled, "GitHub opens without the computer")
         _ = try await home("online")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
 

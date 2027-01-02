@@ -80,13 +80,11 @@ class SettingsCommunityJourney : SettingsJourney() {
         }
 
         home("offline")
-        fact("Out of reach the rows stay, nothing can be added, and the project's pages still open") {
+        fact("Out of reach the rows stay, nothing can be added, and the project's page still opens") {
             settingsReveal(addRecap, "Add on the runbook")
             requireSoon("Add stayed on out of reach", OUT_OF_REACH_MS + REACH_MS) { device.findObject(addRecap)?.let { !control(it).isEnabled } == true }
             requireWordsIn(By.res("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
-            for (link in listOf("github", "discord", "x")) {
-                requireThat(control(settingsReveal(By.res("community-$link"), "$link's Open")).isEnabled, "$link waits for the computer")
-            }
+            requireThat(control(settingsReveal(By.res("community-github"), "GitHub's Open")).isEnabled, "GitHub waits for the computer")
         }
         still("settings-community-away")
         backInReach { home("online") }

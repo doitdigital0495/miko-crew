@@ -384,7 +384,7 @@ function resolverFor(root: string, missing: readonly string[]): Resolver {
       for (const testFile of unitFiles(root)) {
         const seen = new Set<string>();
         const from = resolve(root, testFile);
-        for (const specifier of testFacts(root, testFile).named) {
+        for (const specifier of namedBy(root, testFile)) {
           if (!isLocalSpecifier(specifier)) continue;
           const imported = target(specifier, from);
           if (imported && !imported.includes("node_modules/")) seen.add(imported);
@@ -449,6 +449,18 @@ type TestFacts = {
   commands: string[];
 };
 
+const namedIn = (text: string): string[] =>
+  [...text.matchAll(IMPORT_SPECIFIER)].map(([, specifier]) => specifier ?? "").filter(Boolean);
+
+/**
+ * A test file's `named` alone. Counting importers asks it of every test file, whose syntax trees
+ * one after another hold up to 2 GB before V8 collects them.
+ */
+const namedBy = (root: string, file: string): string[] => {
+  const absolute = join(root, file);
+  return testFactsByFile.get(absolute)?.named ?? namedIn(readFileSync(absolute, "utf8"));
+};
+
 /** What the chooser reads from the test file `file`, read and parsed once per process. */
 function testFacts(root: string, file: string): TestFacts {
   const absolute = join(root, file);
@@ -461,7 +473,7 @@ function testFacts(root: string, file: string): TestFacts {
     quoted: [],
     literals: [],
     folders: [],
-    named: [...text.matchAll(IMPORT_SPECIFIER)].map(([, specifier]) => specifier ?? "").filter(Boolean),
+    named: namedIn(text),
     commands: commandsCalled(source),
   };
   const visit = (node: ts.Node): void => {

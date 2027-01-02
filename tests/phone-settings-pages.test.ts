@@ -119,7 +119,7 @@ type PhoneCommunity = {
     }[];
     more?: { label: string; alone: boolean };
   }[];
-  links?: { rows: { id: string; line: string; url: string }[] };
+  links?: { label: string; rows: { id: string; line: string; url: string }[] };
   item?: PhoneItem;
 };
 /** What a door of an item's page opens: a file of its look, or another item. */
@@ -491,6 +491,8 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(open.links?.rows.map((row) => [row.id, new URL(row.url).host])).toEqual([
       ["github", "github.com"],
     ]);
+    // The rows' heading names no place that has no row.
+    expect(open.links?.label).toBe("Miko Crew on GitHub");
     const asked = (words: string, answer: ListedFound) =>
       community({ question: { words }, answered: { question: { words }, pages: [answer] } });
     expect(names(asked("tokyo CLOCK", found.clock)).flat()[0]).toBe("Tokyo clock");

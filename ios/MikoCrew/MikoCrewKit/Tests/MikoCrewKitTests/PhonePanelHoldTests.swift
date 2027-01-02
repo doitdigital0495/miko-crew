@@ -80,7 +80,13 @@ struct PhonePanelHoldTests {
         }
     }
 
-    @Test(arguments: [false, true]) func aPanelThatShowsHasMissedNothingInAnyOrderOfUpToSevenEvents(acts: Bool) {
+    @Test(arguments: [false, true]) func aPanelThatShowsHasMissedNothingInAnyOrderOfUpToSevenEvents(acts: Bool) async {
+        let (orders, wrong) = await onItsOwnThread { Self.everyOrder(acts: acts) }
+        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
+        #expect(orders > 20_000, "The walk stopped short, after \(orders) orders")
+    }
+
+    private static func everyOrder(acts: Bool) -> (orders: Int, wrong: [String]) {
         var orders = 0
         var wrong: [String] = []
         func go(_ phone: Phone, _ past: [Event]) {
@@ -94,8 +100,7 @@ struct PhonePanelHoldTests {
             }
         }
         go(Phone(acts: acts), [])
-        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
-        #expect(orders > 20_000, "The walk stopped short, after \(orders) orders")
+        return (orders, wrong)
     }
 
     /// What a panel's page holds once it heard some pushes: the board, which a change moves only from the change before
@@ -121,7 +126,13 @@ struct PhonePanelHoldTests {
 
     /// The captain's "it freezes the entire UI for a split second" (INF-20378): a panel out of sight is handed only what
     /// it has a use for, and ends with what it would hold had it heard every update as it came.
-    @Test func aPanelHandedWhatItMissedHoldsWhatEveryUpdateWouldHaveLeftInAnyOrderOfUpToSix() {
+    @Test func aPanelHandedWhatItMissedHoldsWhatEveryUpdateWouldHaveLeftInAnyOrderOfUpToSix() async {
+        let (orders, wrong) = await onItsOwnThread { Self.everyOrderOfPushes() }
+        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
+        #expect(orders == 137_256)
+    }
+
+    private static func everyOrderOfPushes() -> (orders: Int, wrong: [String]) {
         let kinds = 7
         var orders = 0
         var wrong: [String] = []
@@ -153,8 +164,7 @@ struct PhonePanelHoldTests {
             }
         }
         go(PhonePanelHold(), Page(), 0, [])
-        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
-        #expect(orders == 137_256)
+        return (orders, wrong)
     }
 
     private func panel(_ id: String, reads: [String], sql: [String] = []) throws -> PhonePanel {

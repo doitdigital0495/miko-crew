@@ -14,7 +14,7 @@
  * double press of Start, and a restart.
  */
 import type { Card } from "@shared/cards";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   askedOn,
   fakeCrewmate,
@@ -33,6 +33,14 @@ import { HoldsBehind } from "./holdsBehind";
 import type { TypedWake } from "./wakes";
 
 fakeCrewTimersEachTest();
+
+/** The app each plan of the test runs in now. */
+const running: (() => CrewSupervisor)[] = [];
+// A built plan's parts are still starting as a test ends. The quit waits for their briefs' files,
+// which would otherwise land in the data folder after the file's cleanup removed it.
+afterEach(async () => {
+  for (const app of running.splice(0)) await app().disposeAll();
+});
 
 const MOVES = ["save", "save-by-words", "start", "firstmate-start", "double", "restart"] as const;
 type Move = (typeof MOVES)[number];
@@ -146,6 +154,7 @@ async function pickedPlan(plan: Record<string, unknown> = PLAN, answers = [WELCO
       } as never);
     },
   };
+  running.push(() => app);
   return {
     ...h,
     cardId,
@@ -191,7 +200,6 @@ describe("a saved plan is the same task, in every order of saving and starting i
           });
         }
       }
-      await h.app().disposeAll();
     }
   });
 
