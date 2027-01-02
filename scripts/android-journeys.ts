@@ -425,6 +425,21 @@ function keepDeviceLog(folder: string) {
   }
 }
 
+const MEMORY_EVERY_MS = 15_000;
+
+/** Logs the computer's free memory and swap now and every 15 seconds, until the returned timer is cleared. */
+function logMemory(): NodeJS.Timeout | undefined {
+  // Only Linux, which every runner of this check is, keeps this file.
+  if (!existsSync("/proc/meminfo")) return undefined;
+  const log = () => {
+    const info = readFileSync("/proc/meminfo", "utf8");
+    const mb = (name: string) => Math.round(Number(new RegExp(`^${name}:\\s+(\\d+) kB`, "m").exec(info)?.[1]) / 1024);
+    console.log(`memory free ${mb("MemAvailable")} of ${mb("MemTotal")} MB, swap free ${mb("SwapFree")} of ${mb("SwapTotal")} MB`);
+  };
+  log();
+  return setInterval(log, MEMORY_EVERY_MS);
+}
+
 /**
  * With no daemon, so Gradle and the Kotlin compiler it starts end with each build: kept, they hold 3 to 4 GB beside an
  * emulator given 8 GB, and a hosted machine of 16 GB runs out while a later journey's home builds its panels
@@ -654,6 +669,7 @@ async function main() {
   const recordPass = (testClass: string, code: number) => {
     if (passRecord) keepAndroidJourneyPass(passRecord, passed, testClass, code);
   };
+  const memoryLog = logMemory();
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
@@ -711,6 +727,7 @@ async function main() {
     }
     times[testClass] = Date.now() - started;
   }
+  clearInterval(memoryLog);
   rmSync(scratch, { recursive: true, force: true });
   deviceControl.server.close();
   console.log(`journey shape ${shape}`);

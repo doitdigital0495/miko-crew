@@ -4,9 +4,17 @@ import { delimiter, dirname, join } from "node:path";
 import { chromium } from "@playwright/test";
 import { CLAUDE_CHIP_INSTALL_NOTE, CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
 import type { InvokeResponse } from "@shared/ipc";
+import type { TaskBoard } from "@shared/tasks";
 import { afterEach, expect, test, vi } from "vitest";
 import { resolveClaudeExecutable } from "../src/core/claude/claudeCli";
 import { defaultClaudeConfigDir } from "../src/core/claude/claudeQuota";
+import { FirstmateLane } from "../src/core/orchestrator/firstmateLane";
+import { FIRSTMATE_SIGN_IN_CARD_ID } from "../src/core/orchestrator/hostCards";
+import { CardStore } from "../src/core/storage/cardStore";
+import { openDatabase } from "../src/core/storage/db";
+import { WAKE_COALESCE_MS } from "../src/core/storage/inboxStore";
+import { seedTask } from "../src/core/tasks/seedTask";
+import { TaskService } from "../src/core/tasks/taskService";
 import { CHROMIUM_TEMP, commandChromiumOptions } from "./helpers/browserChromiumTemp";
 import { readHome } from "./helpers/browserFreshHome";
 import type { FreshHomeAnswers } from "./helpers/browserProvided";
@@ -107,3 +115,59 @@ test("a Chromium a browser command starts during a seeded home's boot keeps out 
   await browser.close();
   expect(existsSync(seen.bootHome ?? "")).toBe(false);
 });
+
+// A slow start can let the boot wake from a seeded task's returned start
+// outlast WAKE_COALESCE_MS: without keeping the first mate's inbox lane quiet,
+// the lane tries to open a session on the unsubscribed home and places
+// card-fm-auth (priority 40) ahead of the seeded card, plus its operation task
+// on the board. Budget: 25 s (the file's 20 s boot budget plus the fixed
+// WAKE_COALESCE_MS + 500 ms wait; docs/test-cohorts.md, "Budgets").
+test("a seeded home waited past the wake coalescing window still reads only its seeded cards and tasks", async () => {
+  const originalDrain = FirstmateLane.prototype.drainInbox;
+  const answers = await readHome(
+    (userDataDir) => {
+      const db = openDatabase(userDataDir);
+      try {
+        const tasks = new TaskService({ db, strict: true });
+        seedTask(tasks, {
+          id: "before-after",
+          title: "Read the meters at a glance",
+          status: "completed",
+        });
+        new CardStore(db).upsert({
+          id: "card-before-after",
+          taskId: "before-after",
+          author: "crewmate",
+          meta: "crewmate",
+          priority: 30,
+          title: "The meter row and transcript read at a glance",
+          body: "<p>Both views are rearranged.</p>",
+          status: "ready",
+          createdAt: Date.now(),
+          actions: [
+            {
+              id: "merge",
+              label: "Put it in",
+              default: true,
+              effect: { kind: "merge", after: "close" },
+            },
+          ],
+        });
+      } finally {
+        db.close();
+      }
+    },
+    undefined,
+    [],
+    undefined,
+    undefined,
+    () => new Promise((done) => setTimeout(done, WAKE_COALESCE_MS + 500)),
+  );
+
+  const cards = answers.plain["miko:cards:list"] as InvokeResponse<"miko:cards:list">;
+  const board = answers.plain["miko:tasks:board"] as TaskBoard;
+  expect(cards.map((card) => card.id)).toEqual(["card-before-after"]);
+  expect(cards.some((card) => card.id === FIRSTMATE_SIGN_IN_CARD_ID)).toBe(false);
+  expect(board.tasks.map((task) => task.id)).toEqual(["before-after"]);
+  expect(FirstmateLane.prototype.drainInbox).toBe(originalDrain);
+}, 25_000);

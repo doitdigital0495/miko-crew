@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journeys-free-build-memory",
+      "reason": "Internal: the Android emulator check stops its build's leftover Gradle and Kotlin daemons before the journeys start and logs free memory while they run, so hosted runners are less likely to run out of memory. Nothing in the apps changes."
+    }
+  ]
+}

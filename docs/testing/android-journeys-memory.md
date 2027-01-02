@@ -17,3 +17,5 @@ Its log ends with "The runner has received a shutdown signal" and names no faile
 A `journeys` job that ends at its time limit, still in its emulator step and with no log kept,
 may be such a machine that stopped answering first.
 Some hosted machines keep their swap in memory (`/dev/zram0` in `/proc/swaps`), and those have the least room.
+
+While the journeys run on Linux, the log gives the free memory and swap every 15 seconds, in lines starting with `memory free`.

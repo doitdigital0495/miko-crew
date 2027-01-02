@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "seeded-browser-home-sign-in-card",
+      "reason": "Internal: browser test homes hold the first mate's inbox lane quiet while their core boots and reads, so a slow start never raises the first mate's sign-in card ahead of the seeded cards. Nothing in the app changes."
+    }
+  ]
+}
