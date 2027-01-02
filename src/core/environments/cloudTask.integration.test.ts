@@ -52,6 +52,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const TASK = "t1";
+/** The most machines one test keeps at a time. */
+const MACHINES = 4;
 /** Two accounts at E2B, whose machines the stand-in keeps together. */
 const ACCOUNTS = ["e2b", "e2b-2"];
 const ME = ["-c", "user.name=Crew", "-c", "user.email=crew@example.test"];
@@ -98,7 +100,9 @@ beforeEach(async () => {
   endpoint = await startGitHttpHost((sent) => sent === `Basic ${btoa("infinitary:the-tasks-key")}`);
   endpoint.setRoot(join(root, "hosted"));
   const { port } = new URL(endpoint.origin);
-  standIn = new CloudStandIn(machinesHere(port, String(await freePort())));
+  const inside = new Set<number>();
+  while (inside.size < MACHINES) inside.add(await freePort());
+  standIn = new CloudStandIn(machinesHere(port, [...inside]));
   address = await standIn.open(join(root, "ssh"));
   db = openInMemoryDatabase();
   spending = new CloudSpendingStore(db);
@@ -122,30 +126,45 @@ afterEach(async () => {
  * The stand-in's container runtime, whose machines are folders here
  * (`apartExec`). The driver's words come through the stream and not on the
  * command line, so they are turned as they are read. A machine has a loopback
- * of its own, so the app's `port` is `inside` there, in an address or as a
- * whole word alone: a commit's name can hold the same digits.
+ * of its own, so the app's `port` is one of `inside` there that no other
+ * machine has: two relays on one port each end the other (`relay.pl`). It is
+ * turned in an address or as a whole word alone: a commit's name can hold the
+ * same digits.
  */
-function machinesHere(port: string, inside: string): string {
+function machinesHere(port: string, inside: readonly number[]): string {
   const outside = join(root, "tasks");
   const exec = join(root, "machine.sh");
   apartExec(exec, outside);
   const runtime = join(root, "runtime");
+  const ports = join(root, "ports");
+  mkdirSync(ports);
   // The bracket keeps apartExec from turning this name too.
   const turned = [
     `s#${outside.slice(0, -1)}[s]#${outside}#g`,
-    `s#:${port}/#:${inside}/#g`,
-    `s#${quoted(port)}#${quoted(inside)}#g`,
+    `s#:${port}/#:<inside>/#g`,
+    `s#${quoted(port)}#${quoted("<inside>")}#g`,
   ].join("; ");
-  const read = `base64 -d | sed ${quoted(turned)})`;
+  const read = quoted(`base64 -d | sed ${quoted(turned)})`).replaceAll("<inside>", `'"$inside"'`);
   const lines = [
     "#!/bin/sh",
-    '[ "$1" = exec ] || exit 0',
+    `ports=${quoted(ports)}`,
+    "case $1 in",
+    "  run)",
+    `    for port in ${inside.join(" ")}; do`,
+    '      if mkdir "$ports/$port" 2>/dev/null; then echo "$port" >"$ports/$4"; exit 0; fi',
+    "    done",
+    "    echo 'every port is taken' >&2; exit 1 ;;",
+    '  rm) if port=$(cat "$ports/$3" 2>/dev/null); then rm "$ports/$3"; rmdir "$ports/$port"; fi; exit 0 ;;',
+    "  exec) ;;",
+    "  *) exit 0 ;;",
+    "esac",
     `if [ -f ${quoted(reach)} ]; then left=$(cat ${quoted(reach)}); [ "$left" -gt 0 ] || exit 255; echo $((left - 1)) >${quoted(reach)}; fi`,
     "shift",
     '[ "$1" != -i ] || shift',
     "name=$1; shift; count=$#",
+    'inside=$(cat "$ports/$name" 2>/dev/null) || exit 255',
     "for word do",
-    `  case $word in *'base64 -d)'*) word="\${word%%base64 -d)*}"${quoted(read)}"\${word#*base64 -d)}" ;; esac`,
+    `  case $word in *'base64 -d)'*) word="\${word%%base64 -d)*}"${read}"\${word#*base64 -d)}" ;; esac`,
     '  set -- "$@" "$word"',
     "done",
     'shift "$count"',

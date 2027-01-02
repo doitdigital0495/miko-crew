@@ -746,10 +746,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     set((s) => ({ lastTurnReplySeq: s.lastTurnReplySeq + 1 }));
   },
   loadLastTurn: async () => {
-    const seq = get().lastTurnSeq;
+    const { lastTurnSeq: seq, lastTurn: before } = get();
     try {
       const lastTurn = await window.mikocrew.conversation.lastTurn();
-      if (get().lastTurnSeq === seq) set({ lastTurn });
+      if (get().lastTurnSeq !== seq) return;
+      // A reply that arrived meanwhile may be newer than what was read.
+      if (get().lastTurn !== before) return await get().loadLastTurn();
+      set({ lastTurn });
     } catch {
       // An unreadable answer leaves the area as it is.
     }

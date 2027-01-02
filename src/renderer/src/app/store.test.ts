@@ -216,6 +216,30 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().lastTurnReplySeq).toBe(seq + 1);
   });
 
+  // The approved Try again (docs/composer.md, "Interrupting your first mate"):
+  // its turn can answer while the window still reads the message's cleared mark.
+  it("keeps a reply that arrives while the last turn is read, and reads it again", async () => {
+    const asked = { askId: "first", you: "What is left?", previous: null };
+    useShellStore.setState({
+      lastTurn: { ...asked, reply: { text: "", interrupted: true } },
+    });
+    let answer = (_turn: LastTurn) => {};
+    lastTurn.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const reply = { text: "Two commits." };
+    lastTurn.mockResolvedValue({ ...asked, reply });
+    const reading = state().loadTriedAgain();
+    state().applyEvent({ type: "firstmate_reply", askId: "first", ...reply });
+    answer({ ...asked, reply: null });
+    await reading;
+    expect(state().lastTurn).toEqual({ ...asked, reply });
+    expect(lastTurn).toHaveBeenCalledTimes(2);
+  });
+
   // The review of the desktop take back: a message sent from anywhere (a
   // card's line, the command, the phone) is named by its receipt, so it
   // may be taken back without a reload; and a line naming neither round

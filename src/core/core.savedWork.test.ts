@@ -20,7 +20,7 @@ import { savedWorkPage } from "./storage/savedWork";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
 import { TIMELINE_CAP } from "./tasks/timelineCompaction";
-import { git } from "./workspace/git";
+import { cleanupsSettled, git } from "./workspace/git";
 import { seedProject } from "./workspace/seedProject";
 import { awayCopyRefFor, keptRefFor, OLDER_KEPT_REF_PREFIX } from "./workspace/workspaceService";
 
@@ -312,6 +312,9 @@ it("names a moved project's old saves before any cleanup its launch would start"
   db.exec("DROP INDEX task_events_saved_work");
   db.close();
 
+  // The fetch in `movedTo` asked for a cleanup of its own, whose last pass
+  // would otherwise start inside the trace and read as the launch's.
+  await cleanupsSettled();
   const trace = join(root, "trace.json");
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
   core = await startCore(fakeHost(userDataDir).host);
