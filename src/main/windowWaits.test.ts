@@ -119,9 +119,10 @@ it("writes that the main process is held while it still is, and keeps only the n
   const request = link.answers.asked("miko:cards:close", 1);
   // The watcher has the record read once it runs; the hold below lets nothing else run here.
   const from = performance.now();
-  while (lines(path).at(-1)?.wait !== "main" && performance.now() - from < 15_000);
+  let during = lines(path).at(-1);
+  while (during?.wait !== "main" && performance.now() - from < 15_000) during = lines(path).at(-1);
+  // Ending the request ends the hold, and the watcher's thread writes that at once.
   request?.ended("answered");
-  const during = lines(path).at(-1);
   expect(during).toMatchObject({ wait: "main" });
   expect(during).not.toHaveProperty("ended");
 

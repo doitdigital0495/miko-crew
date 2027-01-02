@@ -1,14 +1,10 @@
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
-import type { Card } from "@shared/cards";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { CARD_FILE_WORDS, cardFilesAllWords } from "../../src/renderer/src/cards/cardFileWords";
 import { FIELD_KEEPS } from "../../src/renderer/src/cards/footerLift";
-import { fakeBridge } from "./bridge";
-import { ACTIONS, BODY, box, FILES, frames, part, shown, TASK_TITLE, TITLE } from "./cardBodyRoom";
-import { seededHome, subscribed } from "./freshHome";
-import { answerStack, bodyDrawn, inCardBody, SHOWN_ENTRY, stageAtRest } from "./stack";
-import { openWindow } from "./window";
+import { box, FILES, footer, frames, openIssueCard, part, shown, TITLE } from "./cardBodyRoom";
+import { SHOWN_ENTRY, stageAtRest } from "./stack";
 
 /**
  * Issue #627: on a wide decision card with files, an outside user saw only
@@ -42,53 +38,8 @@ function bodyLines(lineHeight: number): number {
   return Math.max(0, bottom - top) / lineHeight;
 }
 
-/**
- * Where the footer's count and Decline stand, how many rows the buttons' row
- * takes, and whether its buttons fit one row at their whole labels' widths.
- */
-function footer() {
-  const comment = part("[data-card-comment-row]") as HTMLElement;
-  const actions = part("[data-card-actions]") as HTMLElement;
-  const buttons = [...actions.querySelectorAll("button")];
-  const tops = new Set(buttons.map((b) => Math.round(box(b).top)));
-  const field = comment.querySelector("[data-card-reply]") as HTMLElement;
-  const style = getComputedStyle(actions);
-  const room =
-    actions.clientWidth -
-    Number.parseFloat(style.paddingInlineStart) -
-    Number.parseFloat(style.paddingInlineEnd);
-  const oneRow =
-    buttons.reduce((sum, b) => sum + box(b).width, 0) +
-    Number.parseFloat(style.columnGap) * (buttons.length - 1);
-  return {
-    lifted: comment.querySelector("[data-card-declines]") !== null,
-    countLifted: comment.querySelector("[data-card-footer-queue]") !== null,
-    rows: tops.size,
-    fits: oneRow <= room + 0.5,
-    field: box(field).width,
-  };
-}
-
 test("the issue's card gives its words the room: folded files, one-row asked line, count and Decline beside the field, and a faded top edge", async () => {
-  const home = subscribed(
-    await seededHome({
-      title: TITLE,
-      taskTitle: TASK_TITLE,
-      body: BODY,
-      files: FILES,
-      actions: ACTIONS,
-    }),
-  );
-  const bridge = fakeBridge(home);
-  answerStack(bridge, home);
-  bridge.answer("miko:cards:saved-files", { files: [], batch: null });
-  await page.viewport(1200, 800);
-  await openWindow(bridge);
-  await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
-  await bodyDrawn(TITLE);
-  const lineHeight = await inCardBody(TITLE, () =>
-    Number.parseFloat(getComputedStyle(document.querySelector("p") as Element).lineHeight),
-  );
+  const { bridge, lineHeight, shownCard } = await openIssueCard();
 
   // Section: at the default window and at 1200 x 640, the body shows its floor of lines.
   for (const size of LINES_AT) {
@@ -141,29 +92,6 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   expect(box(body).top).toBeCloseTo(box(head).bottom, 0);
   body.scrollTop = 0;
   await expect.poll(() => getComputedStyle(body).maskImage).toBe("none");
-
-  const shownCard = (home["miko:cards:list"] as Card[]).find(
-    (each) => each.title === TITLE,
-  ) as Card;
-  // Section: across window widths the footer settles in one place and stays there a frame later;
-  // the narrowest keep the field its room, so their buttons wrap as before. Beside the field the
-  // count and Decline leave the choices with Chat one row whenever those fit it; where they do
-  // not, the choices wrap onto another row rather than breaking their labels (INF-14504).
-  const places = new Set<boolean>();
-  for (let width = 480; width <= 1240; width += 40) {
-    await page.viewport(width, 800);
-    await stageAtRest();
-    await frames(4);
-    const settled = footer();
-    await frames(4);
-    expect(footer(), `${width} wide`).toEqual(settled);
-    places.add(settled.lifted);
-    if (settled.lifted) {
-      if (settled.fits) expect(settled.rows, `${width} wide`).toBe(1);
-      expect(settled.field, `${width} wide`).toBeGreaterThanOrEqual(FIELD_KEEPS);
-    }
-  }
-  expect([...places].sort()).toEqual([false, true]);
 
   // Section: a window too short for the title and any words opens on the words, the title's name
   // in the head's line, and gives the title back when it has the room.

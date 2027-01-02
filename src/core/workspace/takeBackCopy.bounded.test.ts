@@ -42,8 +42,8 @@ import { WorkspaceService } from "./workspaceService";
  */
 
 // Integration budget (docs/test-cohorts.md): real git on every case, about
-// twenty-five gits a case and 128 cases in four lanes at once; the sweep is
-// one test, so its budget is the whole sweep's.
+// twenty-five gits a case and up to 64 cases in four lanes at once; each sweep
+// is one test, so its budget is the whole sweep's.
 vi.setConfig({ testTimeout: 35_000 });
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -292,50 +292,56 @@ async function stateOf(cwd: string): Promise<string[]> {
 const LANES = 4;
 
 describe("a start takes back a copy at its task's path only when switching it loses nothing", () => {
-  it("holds for every combination of branch, own commit, edit, untracked and ignored file, and operation under way", async () => {
-    const all = cases();
-    expect(all).toHaveLength(128);
-    const template = await project();
-    await Promise.all(
-      Array.from({ length: LANES }, async (_, lane) => {
-        const repo = scratchDir("miko-crew-take-back-lane-");
-        cpSync(template, repo, { recursive: true });
-        const main = await git(repo, ["rev-parse", "main"]);
-        const paths = appPathsFor(scratchDir("miko-crew-take-back-home-"));
-        const workspace = new WorkspaceService(paths, { pool: false });
-        const lanes = all.filter((_, at) => at % LANES === lane);
-        for (const [n, c] of lanes.entries()) {
-          const taskId = `tb${lane}x${String(n).padStart(3, "0")}`;
-          const cwd = join(paths.worktreesDir, taskId);
-          await copyFor(repo, cwd, taskId, c);
-          const takesBack =
-            !c.onBranch &&
-            !c.committed &&
-            !c.edited &&
-            !c.untracked &&
-            !c.ignored &&
-            c.operation === "none";
-          const before = await stateOf(cwd);
-          const start = workspace.createTaskWorktree(taskId, repo);
-          if (takesBack) {
-            const ws = await start;
-            expect(ws.cwd, named(c)).toBe(cwd);
-            expect(ws.acquired?.source, named(c)).toBe("new");
-            expect(await git(cwd, ["symbolic-ref", "--short", "HEAD"]), named(c)).toBe(
-              `fm/task-${taskId}`,
-            );
-            expect(await git(cwd, ["rev-parse", "HEAD"]), named(c)).toBe(main);
-            expect(await git(cwd, ["status", "--porcelain", "--ignored"]), named(c)).toBe(
-              "!! node_modules/",
-            );
-          } else {
-            await expect(start, named(c)).rejects.toThrow("refuse to reuse it");
-            expect(await stateOf(cwd), named(c)).toEqual(before);
+  it.each([
+    { copy: "detached", onBranch: false },
+    { copy: "on a branch of its own", onBranch: true },
+  ])(
+    "holds for a copy $copy, for every combination of own commit, edit, untracked and ignored file, and operation under way",
+    async ({ onBranch }) => {
+      const all = cases().filter((each) => each.onBranch === onBranch);
+      expect(all).toHaveLength(64);
+      const template = await project();
+      await Promise.all(
+        Array.from({ length: LANES }, async (_, lane) => {
+          const repo = scratchDir("miko-crew-take-back-lane-");
+          cpSync(template, repo, { recursive: true });
+          const main = await git(repo, ["rev-parse", "main"]);
+          const paths = appPathsFor(scratchDir("miko-crew-take-back-home-"));
+          const workspace = new WorkspaceService(paths, { pool: false });
+          const lanes = all.filter((_, at) => at % LANES === lane);
+          for (const [n, c] of lanes.entries()) {
+            const taskId = `tb${lane}x${String(n).padStart(3, "0")}`;
+            const cwd = join(paths.worktreesDir, taskId);
+            await copyFor(repo, cwd, taskId, c);
+            const takesBack =
+              !c.onBranch &&
+              !c.committed &&
+              !c.edited &&
+              !c.untracked &&
+              !c.ignored &&
+              c.operation === "none";
+            const before = await stateOf(cwd);
+            const start = workspace.createTaskWorktree(taskId, repo);
+            if (takesBack) {
+              const ws = await start;
+              expect(ws.cwd, named(c)).toBe(cwd);
+              expect(ws.acquired?.source, named(c)).toBe("new");
+              expect(await git(cwd, ["symbolic-ref", "--short", "HEAD"]), named(c)).toBe(
+                `fm/task-${taskId}`,
+              );
+              expect(await git(cwd, ["rev-parse", "HEAD"]), named(c)).toBe(main);
+              expect(await git(cwd, ["status", "--porcelain", "--ignored"]), named(c)).toBe(
+                "!! node_modules/",
+              );
+            } else {
+              await expect(start, named(c)).rejects.toThrow("refuse to reuse it");
+              expect(await stateOf(cwd), named(c)).toEqual(before);
+            }
           }
-        }
-      }),
-    );
-  });
+        }),
+      );
+    },
+  );
 
   it("holds for a copy with no index, for every combination of own commit, edit, untracked, ignored and missing file, and operation under way", async () => {
     const all = unindexedCases();
@@ -377,49 +383,52 @@ describe("a start takes back a copy at its task's path only when switching it lo
       }),
     );
   });
-  it("holds for a copy a cut worktree add left on its branch, for every combination of files written, own commit, edit, untracked and ignored file, and operation under way", async () => {
-    const all = cutAddCases();
-    expect(all).toHaveLength(96);
-    const template = await project();
-    await Promise.all(
-      Array.from({ length: LANES }, async (_, lane) => {
-        const repo = scratchDir("miko-crew-take-back-lane-");
-        cpSync(template, repo, { recursive: true });
-        const main = await git(repo, ["rev-parse", "main"]);
-        const paths = appPathsFor(scratchDir("miko-crew-take-back-home-"));
-        const workspace = new WorkspaceService(paths, { pool: false });
-        const lanes = all.filter((_, at) => at % LANES === lane);
-        for (const [n, c] of lanes.entries()) {
-          const taskId = `wa${lane}x${String(n).padStart(3, "0")}`;
-          const cwd = join(paths.worktreesDir, taskId);
-          await cutAddCopyFor(repo, cwd, taskId, c);
-          const finishes =
-            !c.committed && !c.edited && !c.untracked && !c.ignored && c.operation === "none";
-          const gitDir = await ownGitDir(cwd);
-          const before = await stateOf(cwd);
-          const start = workspace.createTaskWorktree(taskId, repo);
-          if (finishes) {
-            const ws = await start;
-            expect(ws.cwd, cutAddNamed(c)).toBe(cwd);
-            expect(await git(cwd, ["symbolic-ref", "--short", "HEAD"]), cutAddNamed(c)).toBe(
-              `fm/task-${taskId}`,
-            );
-            expect(await git(cwd, ["rev-parse", "HEAD"]), cutAddNamed(c)).toBe(main);
-            expect(await git(cwd, ["status", "--porcelain", "--ignored"]), cutAddNamed(c)).toBe(
-              c.written === "none" ? "" : "!! node_modules/",
-            );
-            expect(existsSync(join(gitDir, "locked")), cutAddNamed(c)).toBe(false);
-          } else {
-            await expect(start, cutAddNamed(c)).rejects.toThrow("nothing was replaced");
-            expect(await stateOf(cwd), cutAddNamed(c)).toEqual(before);
-            expect(existsSync(await gitPath(cwd, "index")), cutAddNamed(c)).toBe(false);
-            expect(existsSync(join(gitDir, "locked")), cutAddNamed(c)).toBe(true);
-            expect(existsSync(await gitPath(cwd, "index.lock")), cutAddNamed(c)).toBe(true);
+  it.each(["none", "some", "all"] as const)(
+    "holds for a copy a cut worktree add left on its branch with %s of its files written, for every combination of own commit, edit, untracked and ignored file, and operation under way",
+    async (written) => {
+      const all = cutAddCases().filter((each) => each.written === written);
+      expect(all).toHaveLength(32);
+      const template = await project();
+      await Promise.all(
+        Array.from({ length: LANES }, async (_, lane) => {
+          const repo = scratchDir("miko-crew-take-back-lane-");
+          cpSync(template, repo, { recursive: true });
+          const main = await git(repo, ["rev-parse", "main"]);
+          const paths = appPathsFor(scratchDir("miko-crew-take-back-home-"));
+          const workspace = new WorkspaceService(paths, { pool: false });
+          const lanes = all.filter((_, at) => at % LANES === lane);
+          for (const [n, c] of lanes.entries()) {
+            const taskId = `wa${lane}x${String(n).padStart(3, "0")}`;
+            const cwd = join(paths.worktreesDir, taskId);
+            await cutAddCopyFor(repo, cwd, taskId, c);
+            const finishes =
+              !c.committed && !c.edited && !c.untracked && !c.ignored && c.operation === "none";
+            const gitDir = await ownGitDir(cwd);
+            const before = await stateOf(cwd);
+            const start = workspace.createTaskWorktree(taskId, repo);
+            if (finishes) {
+              const ws = await start;
+              expect(ws.cwd, cutAddNamed(c)).toBe(cwd);
+              expect(await git(cwd, ["symbolic-ref", "--short", "HEAD"]), cutAddNamed(c)).toBe(
+                `fm/task-${taskId}`,
+              );
+              expect(await git(cwd, ["rev-parse", "HEAD"]), cutAddNamed(c)).toBe(main);
+              expect(await git(cwd, ["status", "--porcelain", "--ignored"]), cutAddNamed(c)).toBe(
+                c.written === "none" ? "" : "!! node_modules/",
+              );
+              expect(existsSync(join(gitDir, "locked")), cutAddNamed(c)).toBe(false);
+            } else {
+              await expect(start, cutAddNamed(c)).rejects.toThrow("nothing was replaced");
+              expect(await stateOf(cwd), cutAddNamed(c)).toEqual(before);
+              expect(existsSync(await gitPath(cwd, "index")), cutAddNamed(c)).toBe(false);
+              expect(existsSync(join(gitDir, "locked")), cutAddNamed(c)).toBe(true);
+              expect(existsSync(await gitPath(cwd, "index.lock")), cutAddNamed(c)).toBe(true);
+            }
           }
-        }
-      }),
-    );
-  });
+        }),
+      );
+    },
+  );
 
   // A filter git runs while checking out stops git itself, which no stand-in can do; Windows has no `ps` to find it by.
   it.skipIf(process.platform === "win32")(

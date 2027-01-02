@@ -570,6 +570,7 @@
       {
         "on": [
           "ar-XB home/card-body-room",
+          "ar-XB home/card-body-room-widths",
           "ar-XB home/multiline-composer-smallest",
           "pl home/multiline-composer-smallest"
         ],
@@ -1226,7 +1227,8 @@
       },
       {
         "on": [
-          "en-XA home/card-body-room"
+          "en-XA home/card-body-room",
+          "en-XA home/card-body-room-widths"
         ],
         "issues": [
           "data-card-asked-label text: <local time>",
@@ -1698,7 +1700,8 @@
       },
       {
         "on": [
-          "pl home/card-body-room"
+          "pl home/card-body-room",
+          "pl home/card-body-room-widths"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
