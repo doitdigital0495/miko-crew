@@ -3,6 +3,7 @@ import type { LoadDemand } from "@shared/load";
 import type { ResourceObservation } from "@shared/resources";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { freeSpentMemory } from "../../../tests/helpers/spentMemory";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 import { ALL, GIB, MINUTE, OTHER, ROOM, waitingWorld, worldRecord } from "./waitingMovesTestKit";
@@ -167,6 +168,7 @@ describe("moves and runs on one computer", () => {
       beside += outcome.beside;
       refused += outcome.refused;
       lines.length = 0;
+      await freeSpentMemory();
     }
     // Both sides of the rule came up: moves asked beside a running run, and landings with no room left.
     expect(beside).toBeGreaterThan(0);
