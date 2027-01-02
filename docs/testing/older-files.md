@@ -23,7 +23,9 @@ A download refused three times fails the step with an `Older files unread` error
 
 A request for a version's edited tests (`edited_rounds`) uses no base step: its own checkout downloads the files that differ at the version's base the same way, before it drops the token.
 
-The journey jobs (`journeys.yml`, `source-journeys.yml`) and the Android request (`android.yml`) use no base step either: their checkout downloads the files that differ where the version left each comparison base the same way.
+The journey jobs (`journeys.yml`,
+`source-journeys.yml`) and the Android request (`android.yml`) use no base step either:
+their checkout downloads the files that differ where the version left each comparison base the same way.
 
 A new step that reads a file at another commit names that commit to the base step's list, or it downloads the file unsigned.
 `tests/release-workflows-change-base.test.ts` holds each commit on the list, `tests/edited-rounds-checkout.test.ts` the request's checkout,
