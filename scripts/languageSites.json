@@ -245,6 +245,7 @@
           "ar-XB home/merge-foot-row",
           "ar-XB home/settle-facts-seen",
           "ar-XB home/settle-foot-section-stays-open",
+          "ar-XB home/settle-foot-section-takes-more",
           "ar-XB home/settle-foot-state-whole",
           "ar-XB home/settings-close-focus",
           "ar-XB home/stage-reveals-reply-focus",
@@ -328,6 +329,7 @@
           "pl home/merge-foot-row",
           "pl home/settle-facts-seen",
           "pl home/settle-foot-section-stays-open",
+          "pl home/settle-foot-section-takes-more",
           "pl home/settle-foot-state-whole",
           "pl home/settings-close-focus",
           "pl home/stage-reveals-reply-focus",
@@ -1048,6 +1050,7 @@
           "en-XA home/merge-foot-row",
           "en-XA home/settle-facts-seen",
           "en-XA home/settle-foot-section-stays-open",
+          "en-XA home/settle-foot-section-takes-more",
           "en-XA home/settle-foot-state-whole"
         ],
         "issues": [
