@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { closeSync, constants, existsSync, openSync, writeSync } from "node:fs";
+import { closeSync, constants, existsSync, openSync, readFileSync, writeSync } from "node:fs";
 import { join, resolve } from "node:path";
 import koffi from "koffi";
 import { scratchDir } from "./scratchDirs";
@@ -161,26 +161,50 @@ function changeCounts(pid: number, name: "NtSuspendProcess" | "NtResumeProcess",
   }
 }
 
+/** How long a group may take to come to rest once it is told to freeze. */
+const FREEZES_WITHIN = 10_000;
+
 /**
  * The program alone in a frozen group, for a server in which nothing runs. The
  * app's own service keeps the guard in the server's group, so no wake is meant
  * to lift this one.
+ *
+ * A program the server starts before the freeze joins its group. Left frozen
+ * there, it outlives the server's kill and holds the pipes it was given, and
+ * every helper that waits for one of them to close stays with it. So whatever
+ * else the group holds goes back to where the server came from, which lets it
+ * run.
  */
 function linuxPauses(pid: number): Pauses {
+  const came = readFileSync(`/proc/${pid}/cgroup`, "utf8").match(/^0::(.*)$/m)?.[1];
+  if (came === undefined) throw new Error(`Linux would not say which control group ${pid} is in`);
   const group = join(CGROUPS, `infinitary-test-${randomUUID()}`);
-  const write = (file: string, text: string) =>
-    execFileSync("sudo", ["-n", "tee", join(group, file)], {
+  const writeTo = (path: string, text: string) =>
+    execFileSync("sudo", ["-n", "tee", path], {
       input: text,
       stdio: ["pipe", "ignore", "inherit"],
     });
+  const write = (file: string, text: string) => writeTo(join(group, file), text);
+  const read = (file: string) => readFileSync(join(group, file), "utf8");
   execFileSync("sudo", ["-n", "mkdir", group], { stdio: "pipe" });
   write("cgroup.procs", String(pid));
+  const freeze = () => {
+    write("cgroup.freeze", "1");
+    // A start under way still joins the group until all of it is at rest.
+    const until = performance.now() + FREEZES_WITHIN;
+    while (!/^frozen 1$/m.test(read("cgroup.events"))) {
+      if (performance.now() > until) throw new Error(`Linux did not freeze ${pid}`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+    }
+    for (const other of read("cgroup.procs").split("\n").filter(Boolean))
+      if (other !== String(pid)) writeTo(join(CGROUPS, came, "cgroup.procs"), other);
+  };
   return {
     once: () => {
       throw new Error("no wake lifts a pause on Linux");
     },
-    held: () => write("cgroup.freeze", "1"),
-    heldUntilLetGo: () => write("cgroup.freeze", "1"),
+    held: freeze,
+    heldUntilLetGo: freeze,
     letGo: () => {
       write("cgroup.freeze", "0");
       return true;

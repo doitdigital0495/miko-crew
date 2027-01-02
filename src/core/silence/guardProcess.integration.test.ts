@@ -125,6 +125,30 @@ describe.runIf(canPause())("a server the system pauses", () => {
     if (pauses.letGo()) await next.answers();
   });
 
+  // A journey whose server was ended while it started a program left five programs behind.
+  it.runIf(process.platform === "linux")(
+    "leaves a program the server had just started running",
+    async () => {
+      const server = await guarded();
+      const pauses = server.pauses();
+      const made = join(server.dataDir, "made");
+      // Its child writes the file a second after it starts, by when the server is paused.
+      server.child.send(
+        `process.getBuiltinModule("node:child_process").spawn("sh", ["-c", 'sleep 1; echo ran > "$0"', ${JSON.stringify(made)}], { stdio: "ignore" })`,
+      );
+      await server.answers();
+      pauses.held();
+      expect(existsSync(made)).toBe(false);
+      await vi.waitFor(() => expect(readFileSync(made, "utf8")).toBe("ran\n"), {
+        timeout: 15_000,
+        interval: 50,
+      });
+      expect(await (await serverProcess(server.pid))?.read()).not.toBe("gone");
+      pauses.letGo();
+      await server.answers();
+    },
+  );
+
   // The captain's "100% sure", where it is decided: past the last wake, one look before the end.
   it("is not ended when it comes back between the last wake and the end", async () => {
     // Slow enough that this test lets it go well inside the ten seconds between the two.
