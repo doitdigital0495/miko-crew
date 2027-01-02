@@ -133,6 +133,10 @@ async function home() {
     async typeName(name: string) {
       await pressKey(field(), "ControlOrMeta+a");
       await typeInto(field(), name);
+      // The form drops Enter until the save before it has answered, as Keep's may not have yet.
+      await expect(
+        row().getByRole("button", { name: m.settingsProjectsFolderSave(), exact: true }),
+      ).toBeEnabled();
       await pressKey(field(), "Enter");
     },
     press: (name: string) => pressKey(row().getByRole("button", { name, exact: true }), "Enter"),
