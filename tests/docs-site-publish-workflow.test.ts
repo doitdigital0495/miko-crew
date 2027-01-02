@@ -1,9 +1,11 @@
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, matchesGlob } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { promisify } from "node:util";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished } from "vitest";
 import { nodeLoads } from "../scripts/node-imports.ts";
 import { hostEnv } from "../src/core/hostEnv";
+import { startGitHttpHost } from "./helpers/gitHttpHost";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -311,6 +313,68 @@ describe("the docs site's checkouts", () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
+  });
+
+  // The 0.8.25 merge's pull request: GitHub packed every old file's contents for over a minute, git gave up after one,
+  // and the site was never checked. Without those contents, git downloads each commit it lacks when the build asks.
+  it("the site check leaves old file contents out, and its build downloads nothing more", async () => {
+    const folder = scratchDir("miko-crew-docs-blobs-");
+    const origin = join(folder, "origin.git");
+    git(folder, "init", "-q", "-b", "main", origin);
+    git(origin, "config", "user.email", "test@example.com");
+    git(origin, "config", "user.name", "Test");
+    // GitHub leaves file contents out of a fetch that asks, and serves one by its id.
+    for (const setting of ["uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"])
+      git(origin, "config", setting, "true");
+    const commit = (text: string) => {
+      writeFileSync(join(origin, "install.md"), text);
+      git(origin, "add", "-A");
+      git(origin, "commit", "-q", "-m", "docs: the install page");
+      return git(origin, "rev-parse", "HEAD");
+    };
+    const older = commit("Install the app\n");
+    const checkedCommit = commit("Install the app, then sign in\n");
+
+    const signIn = `basic ${Buffer.from("x-access-token:token-of-this-run").toString("base64")}`;
+    const host = await startGitHttpHost((authorization) => authorization === signIn);
+    onTestFinished(() => host.close());
+    host.setRoot(folder);
+    const checked = join(folder, "checked");
+    mkdirSync(checked);
+    const env = {
+      ...hostEnv(),
+      HOME: folder,
+      GIT_CONFIG_GLOBAL: "/dev/null",
+      GIT_CONFIG_NOSYSTEM: "1",
+      GIT_TERMINAL_PROMPT: "0",
+    };
+    // Not spawnSync, which would block the stand-in host in this process from answering.
+    const run = promisify(execFile);
+    await run("bash", ["-e", "-c", checkoutOf(checkJob)?.run ?? "false"], {
+      cwd: checked,
+      env: {
+        ...env,
+        TOKEN: "token-of-this-run",
+        COMMIT: checkedCommit,
+        GITHUB_SERVER_URL: host.origin,
+        GITHUB_REPOSITORY: "origin.git",
+      },
+    });
+    expect(host.seen.some(({ status }) => status === 401)).toBe(false);
+    expect(readFileSync(join(checked, "install.md"), "utf8")).toBe(
+      "Install the app, then sign in\n",
+    );
+
+    const asked = host.seen.length;
+    const build = checkJob.steps.find((step) => step.run === "pnpm --dir docs-site build");
+    const buildEnv = Object.fromEntries(
+      Object.entries(build?.env ?? {}).map(([name, value]) => [name, String(value)]),
+    );
+    const read = (...args: string[]) =>
+      run("git", args, { cwd: checked, env: { ...env, ...buildEnv } });
+    await expect(read("show", `${older}:install.md`)).rejects.toThrow();
+    await expect(read("merge-base", "HEAD", "1".repeat(40))).rejects.toThrow();
+    expect(host.seen.length).toBe(asked);
   });
 });
 

@@ -230,6 +230,7 @@ A catalog message edit starts nothing: the site reads only the catalog's folder 
 Every run, and the publish, fetch only `main`'s history, every release tag (`v*`) and the commit they check.
 For a pull request, that commit is its merge commit.
 They use plain `git fetch`, as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches.
+The check's fetch also leaves out the contents of older files, which GitHub can take over a minute to pack, and its build runs with `GIT_NO_LAZY_FETCH=1`, so git downloads nothing later: What's new reads older commits' dates and history, never their files.
 It holds no secret and publishes nothing.
 
 The app's own checks leave the site alone: `docs-site/` is one of `scripts/pr-paths.ts`'s light paths, so a change to the site alone skips the app's build and the critical path, and it is in `main.yml`'s `paths-ignore`, so it starts no desktop release check.
