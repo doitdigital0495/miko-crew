@@ -1,8 +1,10 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { promisify } from "node:util";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
+import { startGitHttpHost } from "./helpers/gitHttpHost";
 import {
   loadYamlFile,
   type WorkflowStep as Step,
@@ -146,7 +148,11 @@ describe("narrow journey checkouts", () => {
         ).not.toBe(0);
       }
       expect(
-        spawnSync("git", ["cat-file", "-e", unrelated], { cwd: checkout, env }).status,
+        // Git would otherwise download a missing commit to answer.
+        spawnSync("git", ["cat-file", "-e", unrelated], {
+          cwd: checkout,
+          env: { ...env, GIT_NO_LAZY_FETCH: "1" },
+        }).status,
         route,
       ).not.toBe(0);
       expect(git(checkout, "for-each-ref", "--format=%(refname)"), route).not.toMatch(
@@ -158,4 +164,86 @@ describe("narrow journey checkouts", () => {
       );
     }
   }, 25_000);
+
+  // The 0.8.25 merge's pull request: GitHub took up to two minutes to pack the full history, git gave up after one,
+  // and no journey ran. GitHub also refuses some unsigned reads, so the base's copies come down with the token.
+  it.each([
+    ["journeys.yml", "choose-journeys"],
+    ["journeys.yml", "affected-journeys"],
+    ["source-journeys.yml", "source-desktop"],
+  ])(
+    "%s %s leaves old file contents out and signs its read of the base's copies",
+    async (file, job) => {
+      const dir = scratchDir("miko-crew-journey-blobs-");
+      const env = {
+        ...hostEnv(),
+        HOME: dir,
+        GIT_CONFIG_GLOBAL: "/dev/null",
+        GIT_CONFIG_NOSYSTEM: "1",
+        GIT_TERMINAL_PROMPT: "0",
+        GIT_AUTHOR_NAME: "Repository CI",
+        GIT_AUTHOR_EMAIL: "ci@example.com",
+        GIT_COMMITTER_NAME: "Repository CI",
+        GIT_COMMITTER_EMAIL: "ci@example.com",
+      };
+      const repo = join(dir, "origin.git");
+      const git = (cwd: string, ...args: string[]) =>
+        execFileSync("git", args, { cwd, env, encoding: "utf8" }).trim();
+      git(dir, "init", "--quiet", "-b", "main", repo);
+      // GitHub leaves file contents out of a fetch that asks, and serves one by its id.
+      for (const setting of ["uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"])
+        git(repo, "config", setting, "true");
+      const commit = (text: string) => {
+        writeFileSync(join(repo, "sidebar.spec.ts"), text);
+        git(repo, "add", "-A");
+        git(repo, "commit", "--quiet", "-m", "Edit the sidebar journey");
+        return git(repo, "rev-parse", "HEAD");
+      };
+      const older = commit("opens the sidebar\n");
+      const base = commit("opens and closes the sidebar\n");
+      git(repo, "switch", "--quiet", "-c", "miko/edits-a-journey");
+      const source = commit("opens, closes and resizes the sidebar\n");
+
+      const signIn = `basic ${Buffer.from("x-access-token:token-of-this-run").toString("base64")}`;
+      const host = await startGitHttpHost((authorization) => authorization === signIn);
+      onTestFinished(() => host.close());
+      host.setRoot(dir);
+      const workflow = loadYamlFile(`.github/workflows/${file}`) as {
+        jobs: Record<string, { steps: Step[] }>;
+      };
+      const step = workflow.jobs[job]?.steps.find(
+        ({ name }) =>
+          name === "Check out the source with main, the batches and the comparison base",
+      );
+      const workspace = join(dir, "workspace");
+      mkdirSync(workspace);
+      // Not execFileSync, which would block the stand-in host in this process from answering.
+      await promisify(execFile)("bash", ["-e", "-c", step?.run ?? "false"], {
+        cwd: dir,
+        env: {
+          ...env,
+          TOKEN: "token-of-this-run",
+          SOURCE_REF: source,
+          BASE_REF: "origin/main",
+          CHECKOUT_PATH: ".",
+          GITHUB_WORKSPACE: workspace,
+          GITHUB_SERVER_URL: host.origin,
+          GITHUB_REPOSITORY: "origin.git",
+        },
+      });
+      expect(host.seen.some(({ status }) => status === 401)).toBe(false);
+
+      // Any further download now fails, as an unsigned one GitHub refuses does.
+      git(workspace, "remote", "set-url", "origin", join(dir, "gone.git"));
+      expect(git(workspace, "show", "HEAD:sidebar.spec.ts")).toBe(
+        "opens, closes and resizes the sidebar",
+      );
+      expect(git(workspace, "show", `${base}:sidebar.spec.ts`)).toBe(
+        "opens and closes the sidebar",
+      );
+      expect(
+        spawnSync("git", ["show", `${older}:sidebar.spec.ts`], { cwd: workspace, env }).status,
+      ).not.toBe(0);
+    },
+  );
 });

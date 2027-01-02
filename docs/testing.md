@@ -2881,6 +2881,8 @@ and the base step the older ones later steps read (`docs/testing/older-files.md`
 It is a plain `git fetch` of those refs, the same step in each job, since `actions/checkout` fetches either every branch or a shallow history.
 The journey chooser and Mac selected journeys, every Linux source journey part, and the Android chooser use the same narrow ref set with the requested version in place of the pushed commit.
 They also fetch a named comparison base if that first fetch does not hold it, leaving an unreadable base to the selector's own refusal or fallback.
+The journey jobs' fetch leaves out file contents too, and downloads the base's copies of the changed files before it drops the token;
+the Android and phone choosers' fetches still take every file's contents.
 The Linux source jobs still check that a branch holds a manually requested version before checking it out.
 A pull request fetches two commits, never asks for earlier batch versions or practice versions, since a fork's commits could carry one, and so always starts at its merge commit's base parent.
 A pull request of a task's branch starts `ci.yml`, and a push alone starts nothing: a task branch named `inf/...`, as the built-in naming runbook names a task's branch, or `fm/task-*`, as every task branch was named before (`docs/architecture.md`, "A task's branch"), runs once per version, with its pull request (`.github/workflows/ci.yml`, trigger block).
