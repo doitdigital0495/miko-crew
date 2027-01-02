@@ -4,6 +4,7 @@ import type { IntegrationKeys } from "../integrations/secrets";
 import type { SecretBroker } from "../secrets/brokers";
 import type { CustodyRead, SecretCustody } from "../secrets/custody";
 import { canonical, sha256 } from "../secrets/custody";
+import { type SignInPlaceReach, signInPlace } from "./signInPlace";
 import type { ForgeSignIns } from "./signIns";
 
 /**
@@ -18,7 +19,10 @@ export type KeptSignIn = { secret: string } | { sealed: string };
 /** What one use of a kept value is for, which Secrets' Use history names. */
 export type KeptUse = "read" | "renew";
 
-export type KeptAnswer<T> = { value: T } | { problem: "unavailable" | "absent" };
+/** `silent` is an unavailable store that gave no answer, rather than a refusal. */
+export type KeptProblem = "unavailable" | "silent" | "absent";
+
+export type KeptAnswer<T> = { value: T } | { problem: KeptProblem };
 
 /**
  * A computer's custody for its sign-ins' lasting values. `keep` and `use`
@@ -117,7 +121,8 @@ export function secretsSignInValues(
           broker: FORGE_SIGN_IN_BROKER,
           input: { call, host, use },
         });
-        if (used.state !== "completed") return { problem: "unavailable" };
+        if (used.state !== "completed")
+          return { problem: used.why === "silent" ? "silent" : "unavailable" };
         const result = used.result as { value: unknown } | undefined;
         return result && "value" in result
           ? { value: result.value as never }
@@ -198,13 +203,14 @@ export function leavingValues(
  * app again unpaused, and that start's move takes the seals back.
  */
 export function startHomeSignIns(
-  signIns: Pick<ForgeSignIns, "keepValuesIn" | "move">,
-  keys: Parameters<typeof secretsSignInValues>[0],
+  signIns: Pick<ForgeSignIns, "keepValuesIn" | "move"> & SignInPlaceReach,
+  keys: Parameters<typeof secretsSignInValues>[0] & Pick<IntegrationKeys, "registerPlace">,
   lock: SecretCustody | undefined,
   paused: boolean,
 ): void {
   const sealed = lock ? sealedSignInValues(lock) : undefined;
   const home = secretsSignInValues(keys, sealed);
+  keys.registerPlace?.(signInPlace(signIns));
   if (paused && sealed) {
     signIns.keepValuesIn(leavingValues(home, sealed));
     return;
@@ -273,7 +279,8 @@ export function sealedSignInValues(custody: SecretCustody): ForgeSignInValues {
     async use({ kept, work }) {
       if (!("sealed" in kept)) return { problem: "absent" };
       const opening = await keyFor(false);
-      if (opening === "unavailable") return { problem: "unavailable" };
+      if (opening === "unavailable")
+        return { problem: custody.silent?.() ? "silent" : "unavailable" };
       if (opening === "absent") return { problem: "absent" };
       const value = unseal(opening, kept.sealed);
       if (value === undefined) return { problem: "absent" };

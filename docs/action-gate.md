@@ -20,7 +20,11 @@ One function decides every call from typed facts (`gateOrder`, `src/core/policy/
    `infinitary-change-axi`,
    `infinitary-forge-axi`,
    `infinitary-knowledge-axi` or `infinitary-panel-axi`,
-   `APP_TOOL_COMMANDS`) with no shell operator and no path (`runsAppCommand`);
+   `APP_TOOL_COMMANDS`) with no shell operator and no path (`runsAppCommand`),
+   its text quoted as a POSIX shell takes it,
+   an escaped quote included,
+   except in Antigravity on Windows,
+   whose PowerShell reads a backslash as itself;
    an unsafe data reader's `infinitary-app-axi` passes only through the command tool,
    since in a shell that name could only be a program the crewmate wrote.
    The integrations command `infinitary-integrations-axi` goes to the mode like any other command (`INTEGRATIONS_COMMAND_PASSES_GATE`).
@@ -70,6 +74,16 @@ A policy that accepts only its own permission rules (`allowManagedPermissionRule
 so there the client's reviewer reviews the app's tools too,
 and the hook marks their calls `runtimeReviews` like any other.
 Under Ask first the gate still stops each call that has no yes.
+
+While the task's working copy is inside its environment, the client runs its Read, Edit, Write and Bash calls through tools of the app's and gives both entry points those tools' names.
+They are translated back before the gate reads them (`asClientHook`,
+`asClientPrompt`,
+`src/core/claude/claudeInsideCalls.ts`),
+so each call is judged,
+recorded and answered as the client's own,
+and any other tool that would work on the computer is refused by name ([claude client](claude-client.md),
+"A working copy inside its environment").
+`claudeInsideCalls.bounded.test.ts` checks both over every mode the gate and the client can be in.
 
 ### Pi
 

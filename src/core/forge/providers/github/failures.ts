@@ -1,6 +1,7 @@
 import { cutText } from "@shared/textCut";
 import type { ForgeApiResponse } from "../../api";
 import { ForgeAllowanceSpent, ForgeBaseMoved, ForgeError, HOST_WAIT_FLOOR_MS } from "../../forge";
+import { CallsHeld } from "../../hostCalls";
 
 /**
  * GitHub's words for its secondary limit, which it may send with calls left
@@ -104,7 +105,7 @@ function answerWords(
 function allowanceSpent(facts: LimitFacts, what: string, now: number) {
   const until = limitedUntil(facts, now);
   if (until === undefined) return undefined;
-  // A secondary limit's own message says why; a spent allowance's may not.
+  // GitHub's message for a secondary rate limit gives the reason; the primary limit's may not.
   return new ForgeAllowanceSpent(
     until,
     facts.spent ? `${what} (the hourly allowance is spent)` : what,
@@ -139,6 +140,45 @@ export function githubLimitOf(
     what,
     now,
   );
+}
+
+/**
+ * What GraphQL answered, whatever items in it GitHub refused; an answer with
+ * no data throws. GitHub sends its rate limits there as a 200 too, "with an
+ * error message": a spent hour with `x-ratelimit-remaining` at 0, and the
+ * secondary limit by its words. Either throws as the wait a timed read keeps,
+ * known by the same facts as a 403 (`limitedUntil`); live answers also name
+ * the type `RATE_LIMITED`, which is one whatever else the answer carries.
+ */
+export function graphqlDataOf(
+  answer: unknown,
+  headers: Pick<Headers, "get">,
+  place: string,
+): unknown {
+  const { data, errors, message } = (answer ?? {}) as {
+    data?: unknown;
+    errors?: { type?: string; message?: string }[];
+    message?: string;
+  };
+  const listed = Array.isArray(errors) ? errors : [];
+  const limited = listed.find((error) => error?.type === "RATE_LIMITED");
+  const said = limited?.message ?? [message, ...listed.map((e) => e?.message)].find(Boolean) ?? "";
+  // i18n-exempt: a forge failure's words, as the REST refusals beside it
+  const what = `${place} did not answer POST /graphql${said ? `: ${said}` : ""}`;
+  if (limited || !data) {
+    const now = Date.now();
+    const spent = headers.get("x-ratelimit-remaining") === "0";
+    const resetAt = resetOf(headers.get("x-ratelimit-reset"));
+    const retryAt = retryAfterAt(headers.get("retry-after"), now);
+    const wait = allowanceSpent(
+      { status: limited ? 429 : 403, spent, resetAt, retryAt, said },
+      what,
+      now,
+    );
+    if (wait) throw wait;
+  }
+  if (!data) throw new ForgeError("refused", what);
+  return data;
 }
 
 /** A status that is no rate limit, as its failure. */
@@ -198,4 +238,11 @@ export function failureOf(
   )
     return new ForgeBaseMoved(what);
   return statusFailure(response.status, what);
+}
+
+/** Why a request got no answer: held before it was sent, or GitHub not reached. */
+export function unansweredFailureOf(caught: unknown, place: string): unknown {
+  if (caught instanceof CallsHeld) return caught;
+  const message = caught instanceof Error ? caught.message : String(caught);
+  return new ForgeError("transient", `could not reach ${place}: ${message}`);
 }

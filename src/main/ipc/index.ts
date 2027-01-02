@@ -1,9 +1,9 @@
 import { writeFile } from "node:fs/promises";
-import { isIP } from "node:net";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
+import { ownKeysHere } from "@core/devices/addressSignIn";
 import { setUpHere, setUpStandIns } from "@core/devices/setUpHere";
 import { systemSsh } from "@core/devices/ssh";
 import {
@@ -12,7 +12,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { opensFromCard } from "@core/openExternal";
 import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
@@ -28,7 +28,6 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
-import { screenSharingHost } from "@shared/thisMac";
 import { RecognizerError, type RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -36,12 +35,14 @@ import {
   clipboard,
   dialog,
   type OpenDialogOptions,
+  screen,
   shell as systemShell,
   type WebContents,
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { callsHere } from "../callsHere";
 import { callShare, followCallPage } from "../callsShared";
+import { captorOf, captures } from "../capture";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -56,6 +57,7 @@ import type { KeyReminderStore } from "../keyReminders";
 import type { WorkLocalYes } from "../localYesWork";
 import { noticedCard, takeNotifiedCard } from "../notifiedCard";
 import { onPageLeft } from "../pageLeft";
+import { parkedWindow } from "../parkedWindow";
 import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
@@ -65,12 +67,14 @@ import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { VoiceHelper } from "../voice/voiceHelper";
 import { controlWindow, windowState } from "../windowControls";
+import { setWindowSolid } from "../windowMaterial";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
 import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
 import { forwardInvoke, handleInvoke } from "./registry";
 import { SavedCardFileStore } from "./savedCardFiles";
+import { openScreenSharing } from "./screenSharing";
 
 /**
  * The Electron transport adapter (daemon study D1). Core-surface channels
@@ -82,6 +86,9 @@ import { SavedCardFileStore } from "./savedCardFiles";
 
 /** A Mac's Sharing settings, where Remote Login is turned on. */
 const SHARING_SETTINGS_URL = "x-apple.systempreferences:com.apple.Sharing-Settings.extension";
+
+/** The desktop app's own window runs in no browser (docs/browser-door.md, "Notifications"). */
+const NO_BROWSER_HERE = { state: "unsupported" } as const;
 
 const announcements = eventBatch((events) => send("miko:events", events));
 
@@ -197,16 +204,14 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("miko:devices:this-mac", rendererSource, () => shell.thisMac());
-  // Never accept a URL from the page or widen the general external-link gate to VNC.
-  handleInvoke("miko:devices:screen-sharing", rendererSource, async () => {
-    const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
-    if (!target) return false;
-    const ip = isIP(target);
-    if (!ip && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(target)) return false;
-    const address = ip === 6 ? `[${target}]` : target;
-    await host.openExternal(`vnc://${address}`);
-    return true;
-  });
+  handleInvoke("miko:devices:screen-sharing", rendererSource, (_event, computerId) =>
+    openScreenSharing(computerId, {
+      mac: hostPlatform() === "darwin",
+      thisMac: () => shell.thisMac(),
+      addressOf: async (id) => shell.dispatch("miko:devices:screen-address", [id]),
+      open: (url) => host.openExternal(url),
+    }),
+  );
   handleInvoke("miko:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("miko:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -226,6 +231,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("miko:devices:show-first-mate", rendererSource, (_event, id) =>
     shell.showFirstMate(id),
   );
+  // Only a browser's page asks its browser; the desktop app has its own notifications.
+  handleInvoke("miko:browsers:notifications-here", rendererSource, () => NO_BROWSER_HERE);
+  handleInvoke("miko:browsers:notify-here", rendererSource, () => NO_BROWSER_HERE);
   handleInvoke("miko:devices:leave", rendererSource, async (_event, id) => {
     await shell.leave(id);
     return { ok: true as const };
@@ -247,7 +255,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("miko:admin-step:run", rendererSource, async (_event, offer, password) => {
     try {
       const ssh = standIns.ssh ? { program: standIns.ssh, args: [] } : systemSsh();
-      return await runAdminStep(shell.adminConnection(), ssh, offer, password);
+      return await runAdminStep(shell.adminConnection(), ssh, offer, password, () =>
+        ownKeysHere(dataDir),
+      );
     } catch {
       return "unknown" as const;
     } finally {
@@ -392,9 +402,14 @@ export function registerIpc(options: IpcOptions): void {
 
   // A refusal or a failure leaves a quiet line (docs/ui-plugins.md, "A
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
-  // window can surface it.
-  handleInvoke("miko:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
+  // window can surface it. Plain http to a name off this computer opens only
+  // when the home's Private sites list covers it (`opensFromCard`).
+  handleInvoke("miko:app:open-external", rendererSource, async (event, url) => {
+    const opens = await opensFromCard(url, async () => {
+      const view = await shell.dispatch("miko:browser:private-sites", [], viewerOf(event.sender));
+      return view.sites;
+    });
+    if (!opens) {
       console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
       return { ok: false as const, refused: true as const };
     }
@@ -488,9 +503,22 @@ export function registerIpc(options: IpcOptions): void {
   );
   // The card's Copy beside Annotate: the asking window's own copy command.
   handleInvoke("miko:window:copy", rendererSource, (event) => copyInWindow(event.sender));
+  // Window wash at 100%, or Reduce transparency (../windowMaterial.ts).
+  handleInvoke("miko:window:solid", rendererSource, (event, solid) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (win) setWindowSolid(win, solid);
+    return { ok: true as const };
+  });
   handleInvoke("miko:window:state", rendererSource, (event) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     return win ? windowState(win) : { maximized: false };
+  });
+  // Whether the asking window is parked past a display's edge (../parkedWindow.ts).
+  handleInvoke("miko:window:parked", rendererSource, (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    return win
+      ? parkedWindow(win, screen, app.commandLine.getSwitchValue("ozone-platform"))
+      : { parked: false };
   });
   // Whether someone is at this computer, for the ambient music (../presence.ts).
   handleInvoke("miko:window:presence", rendererSource, () => presenceWatch().presence());
@@ -752,6 +780,15 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("miko:frames:alive", rendererSource, () => ({ ok: true as const }));
 
   handleInvoke("miko:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
+
+  // A card's camera and microphone, opened by the window whose Allow was pressed (../capture.ts).
+  handleInvoke("miko:capture:begin", rendererSource, (event, kinds) =>
+    captures.begin(event.sender, captorOf(event.sender), kinds),
+  );
+  handleInvoke("miko:capture:end", rendererSource, (event) => {
+    captures.end(event.sender);
+    return { ok: true as const };
+  });
 
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"); reading it never asks. Only the

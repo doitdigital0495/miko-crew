@@ -1,5 +1,11 @@
 import type { ApproverSigner } from "../../core/secrets/approverKey";
-import type { CustodyRemove, CustodySlot, SecretCustody } from "../../core/secrets/custody";
+import type {
+  CustodyRead,
+  CustodyRemove,
+  CustodySlot,
+  CustodyWrite,
+  SecretCustody,
+} from "../../core/secrets/custody";
 import type { LinuxSecretCustody } from "./linuxSecretCustody";
 
 // Nothing is moved: an item is used where it was made, so going back a version
@@ -21,11 +27,18 @@ export function formerName(name: string): string {
   return FORMER_NAMES[name] ?? name;
 }
 
+type Unanswered = Exclude<CustodyRead, { kind: "value" | "absent" }>;
+
 /**
  * One store's custody across its new and former name. The name that holds the
  * root serves every slot, the new one first, so items of two roots never mix.
  * The sign-ins key stands alone: a computer may keep one with no lock beside it.
  * `find` answers which name holds an item, and must never show a dialog.
+ *
+ * A look the store answered neither way says nothing of where the key is, so
+ * its answer is the whole answer: asked again under a guessed name, a store
+ * back in time would call the slot absent there and take a new key beside the
+ * old one, and what the old one sealed would no longer open.
  */
 export function eitherNameCustody(
   name: string,
@@ -34,23 +47,40 @@ export function eitherNameCustody(
 ) {
   const current = make(name);
   const former = make(formerName(name));
-  const holds = async (custody: SecretCustody, slot: CustodySlot) => {
-    const read = await custody.read(slot);
+  const look = async (custody: SecretCustody, slot: CustodySlot, leave?: AbortSignal) => {
+    const read = await custody.read(slot, leave);
     if (read.kind === "value") read.bytes.fill(0);
-    // Locked or unreachable is not absent: a fresh key is never made beside it.
-    return read.kind !== "absent";
+    return read;
   };
   const newFinder = find(name);
   const formerFinder = find(formerName(name));
-  const at = async (slot: CustodySlot) => {
+  /** The custody that holds the slot, or with `unanswered` the one whose look was answered neither way. */
+  const at = async (
+    slot: CustodySlot,
+    leave?: AbortSignal,
+  ): Promise<{ custody: SecretCustody; unanswered?: Unanswered }> => {
     const key = slot === "forge-sign-ins" ? slot : "root";
-    if (await holds(newFinder, key)) return current;
-    return (await holds(formerFinder, key)) ? former : current;
+    for (const [finder, custody] of [
+      [newFinder, current],
+      [formerFinder, former],
+    ] as const) {
+      const found = await look(finder, key, leave);
+      if (found.kind === "value") return { custody };
+      if (found.kind !== "absent") return { custody, unanswered: found };
+    }
+    return { custody: current };
   };
   return {
     at,
-    read: async (slot: CustodySlot) => (await at(slot)).read(slot),
-    write: async (slot: CustodySlot, bytes: Buffer) => (await at(slot)).write(slot, bytes),
+    async read(slot: CustodySlot, leave?: AbortSignal): Promise<CustodyRead> {
+      const { custody, unanswered } = await at(slot, leave);
+      // A Mac's Unlock reads on past a silent refusal: its dialog is what lets the item be read.
+      return unanswered && find === make ? unanswered : custody.read(slot, leave);
+    },
+    async write(slot: CustodySlot, bytes: Buffer): Promise<CustodyWrite> {
+      const { custody, unanswered } = await at(slot);
+      return unanswered ? unanswered.kind : custody.write(slot, bytes);
+    },
     // Both names, so a reset or a dropped lock leaves no older key to come back.
     async remove(slot: CustodySlot): Promise<CustodyRemove> {
       const first = (await current.remove?.(slot)) ?? "unavailable";
@@ -69,7 +99,7 @@ export function eitherNameKeyring(
   const current = make(name);
   const former = make(formerName(name));
   const custody = eitherNameCustody(name, (each) => (each === name ? current : former));
-  const rootAt = async () => ((await custody.at("root")) === current ? current : former);
+  const rootAt = async () => ((await custody.at("root")).custody === current ? current : former);
   return {
     ...current,
     read: custody.read,
@@ -100,10 +130,14 @@ export function eitherNameSigner(
   const current = signerFor(name, items);
   const former = signerFor(formerName(name), formerItems);
   const names = eitherNameCustody(name, (each) => (each === name ? items : formerItems));
-  const held = async () => ((await names.at("root")) === items ? current : former);
+  const held = async () => {
+    const { custody, unanswered } = await names.at("root");
+    if (unanswered) return undefined;
+    return custody === items ? current : former;
+  };
   return {
     ...current,
-    read: async () => (await held()).read(),
-    sign: async (message, reason) => (await held()).sign(message, reason),
+    read: async () => (await held())?.read(),
+    sign: async (message, reason) => (await held())?.sign(message, reason),
   };
 }

@@ -1,5 +1,6 @@
 import { type AccountBudget, type BudgetPeriod, budgetCounts, SPEND_PERIODS } from "@shared/budget";
 import {
+  CUSTOM_PROTOCOL_NAMES,
   type CustomApiAddress,
   type CustomApiConnectInput,
   type CustomApiView,
@@ -10,6 +11,7 @@ import {
   customExactProfile,
   customNetworkLabel,
 } from "@shared/customApi";
+import { FACT_GAP } from "@shared/factGap";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShellStore } from "../app/store";
@@ -27,9 +29,9 @@ import {
 } from "./customApiFailures";
 import "./customApi.css";
 import type { CustomFileDefinition, CustomHomeConnection } from "@shared/customApiFile";
-import { HERE } from "@shared/deviceNames";
 import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { fewNames } from "@shared/namedList";
 import { BUDGET_PERIOD_WORDS, typedBudgetUsd } from "../settings/BudgetSheet";
 import { FirstmateChoice } from "./CustomApiFirstmate";
 import { CustomApiFormHeaders, useCustomApiHeaders } from "./CustomApiFormHeaders";
@@ -807,10 +809,11 @@ export function CustomApiForm({
           const counts = budgetCounts(view.models);
           if (counts === "unpriced")
             found.budget = m.settingsBudgetNeedsPrices({
-              models: view.models
-                .filter((model) => model.unpriced)
-                .map((model) => model.name ?? model.id)
-                .join(", "),
+              models: fewNames(
+                view.models
+                  .filter((model) => model.unpriced)
+                  .map((model) => model.name ?? model.id),
+              ),
             });
           else if (counts === "free") found.budget = m.settingsBudgetAllFree();
           if (found.budget) return stop();
@@ -1072,9 +1075,9 @@ export function CustomApiForm({
                       {sendsAfter}
 
                       {approved("exception")
-                        ? ` · ${CUSTOM_EXCEPTION_WORDS.line}`
+                        ? `${FACT_GAP}${CUSTOM_EXCEPTION_WORDS.line}`
                         : network
-                          ? ` · ${customNetworkLabel(network, who)}`
+                          ? `${FACT_GAP}${customNetworkLabel(network, place?.who)}`
                           : ""}
                     </>
                   ) : (
@@ -1224,7 +1227,7 @@ export function CustomApiForm({
                 />
                 {place && (
                   <span className="fm-custom-hint">
-                    {m.accountsCustomApiKeyGoesTo({ who, here: HERE.This })}
+                    {m.accountsCustomApiKeyGoesTo({ who, here: m.placeThisComputerLead() })}
                   </span>
                 )}
               </>
@@ -1260,12 +1263,11 @@ export function CustomApiForm({
                 );
               }}
             >
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="openai-completions">Chat Completions</option>
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="openai-responses">Responses</option>
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="anthropic-messages">Anthropic Messages</option>
+              {Object.entries(CUSTOM_PROTOCOL_NAMES).map(([value, name]) => (
+                <option key={value} value={value}>
+                  {name}
+                </option>
+              ))}
             </select>
           </div>
         </div>

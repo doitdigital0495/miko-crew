@@ -31,13 +31,18 @@ const TASK_UPDATES = [
 const CREW_CARDS = {
   iphone: [
     "card-questions", "cards-reader", "languages", "task-files", "cards-top-bar", "cards-place", "fold", "cards-drafts",
-    "cards-diagram", "cards-revised-scroll", "cards-run", "tasks-rest", "cards-swipe",
+    "cards-diagram", "cards-revised-scroll", "cards-run", "tasks-rest", "cards-swipe", "cards-copy", "cards-end",
+    "cards-merge", "cards-stack", "cards-new-version",
   ],
-  android: ["card-questions", "cards-reader", "task-files", "cards-edges", "cards-diagram", "cards-revised-scroll", "cards-run", "tasks-rest"],
+  android: [
+    "card-questions", "cards-reader", "languages", "task-files", "cards-top-bar", "cards-place", "cards-turn-place",
+    "cards-edges", "cards-drafts", "cards-diagram", "cards-revised-scroll", "cards-run", "tasks-rest", "cards-copy",
+    "cards-end", "cards-form", "cards-merge", "cards-stack", "cards-new-version", "card-body-read",
+  ],
 } as const satisfies Omit<TestHomeRow, "paths">;
 
-const PANELS = { iphone: ["panels", "panels-files", "project-filter"], android: ["panels", "panels-files"] } as const satisfies Omit<TestHomeRow, "paths">;
-const SCENE = { iphone: ["cards-revise", "join-away", "join-read", "rest", "talk-compose"], android: ["join-away"] } as const satisfies Omit<TestHomeRow, "paths">;
+const PANELS = { iphone: ["languages", "panels", "panels-files", "panels-folded", "project-filter"], android: ["languages", "panels", "panels-files", "panels-folded", "panel-card-read", "project-filter"] } as const satisfies Omit<TestHomeRow, "paths">;
+const SCENE = { iphone: ["call", "cards-revise", "join-away", "join-read", "rest", "talk-compose"], android: ["call", "cards-revise", "join-away", "rest", "scene-tier", "talk-compose"] } as const satisfies Omit<TestHomeRow, "paths">;
 const CARDS_FIXTURE = ["body-field", "cards-form", "cards-media", "talk-drafts"] as const satisfies readonly (PhonePart & AndroidPart)[];
 
 /**
@@ -64,6 +69,8 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/helpers/loadClock.ts",
     "tests/helpers/scratchDirs.ts",
     "tests/helpers/runScratchFolders.ts",
+    "tests/helpers/removeFolder.ts",
+    "scripts/migration-list.ts",
     "scripts/moduleRunner.ts",
     "tests/helpers/phoneHomeEnv.ts",
     "tests/helpers/phoneHomeUpdate.ts",
@@ -74,11 +81,20 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/e2e/mockModels.ts",
     "tests/e2e/crewScripts.ts",
     "tests/e2e/providerRequest.ts",
+    "tests/e2e/browserScript.ts",
+    "tests/e2e/mockCardFields.ts",
+    "tests/e2e/scriptedView.ts",
+    "tests/e2e/servedCalls.ts",
+    "tests/helpers/scriptedCalls.ts",
     "tests/helpers/contextReader.ts",
     "tests/e2e/starters.ts",
     "tests/e2e/apiWriteCases.ts",
     "tests/e2e/githubStub.ts",
     "tests/e2e/githubStubAutoMerge.ts",
+    "tests/e2e/githubStubFiles.ts",
+    "tests/e2e/githubStubLimits.ts",
+    "tests/e2e/githubStubReads.ts",
+    "tests/e2e/githubStubRuns.ts",
     "tests/e2e/githubStubTypes.ts",
     "tests/e2e/savedData.ts",
     "tests/helpers/anthropicDialect.ts",
@@ -90,15 +106,19 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   // The device gates never run the local test home (INF-827); every Android journey starts its own through it.
   { paths: ["scripts/phone-test-home.ts"], iphone: [], android: SHARED },
   // The removal the join-away part and the app-hosted tests start from, and the weak-link part's removal check (INF-6476).
-  { paths: ["tests/helpers/phoneRemove.ts"], iphone: ["join-away", "rest", "weak-link"], android: ["join-away"] },
-  { paths: ["tests/helpers/phoneAskedCards.ts"], iphone: ["cards-merge"], android: [] },
-  { paths: ["tests/helpers/phoneCardFiles.ts"], iphone: ["cards-files", "task-files", "cards-merge", "panels", "rest", "talk-compose"], android: ["cards-files", "panels"] },
+  { paths: ["tests/helpers/phoneRemove.ts"], iphone: ["join-away", "rest", "weak-link"], android: ["join-away", "weak-link"] },
+  { paths: ["tests/helpers/phoneAskedCards.ts"], iphone: ["cards-stack"], android: ["cards-stack"] },
+  { paths: ["tests/helpers/phoneBigHome.ts"], iphone: ["big-home"], android: ["big-home"] },
+  { paths: ["tests/helpers/phoneNotesFixture.ts"], iphone: ["cards-notes"], android: ["cards-notes"] },
+  { paths: ["tests/helpers/phoneHomeControls.ts"], iphone: SHARED, android: SHARED },
+  { paths: ["tests/e2e/scenarios/callFinished.ts"], iphone: ["call"], android: ["call"] },
+  { paths: ["tests/helpers/phoneCardFiles.ts"], iphone: ["cards-files", "task-files", "cards-merge", "panels", "rest", "talk-compose"], android: ["cards-files", "cards-merge", "panels"] },
   { paths: ["tests/helpers/phoneCardReads.ts", "tests/helpers/sqlProcessBundle.ts"], iphone: ["cards-reads"], android: ["cards-reads"] },
-  { paths: ["tests/helpers/phoneCarried.ts"], iphone: ["cards-carried"], android: [] },
+  { paths: ["tests/helpers/phoneCarried.ts"], iphone: ["cards-carried"], android: ["cards-carried"] },
   // The catch-up check's board and away traffic (PhoneCatchUpTests, in the rest part); the weak-link part cleans up after it.
-  { paths: ["tests/helpers/phoneCatchUp.ts"], iphone: ["rest", "weak-link"], android: [] },
+  { paths: ["tests/helpers/phoneCatchUp.ts"], iphone: ["rest", "weak-link"], android: ["weak-link"] },
   // The crew cards' fixtures, and the revising card they answer, which no test raises now.
-  { paths: ["tests/helpers/phoneCrewCards.ts", "tests/helpers/phoneRevisingCard.ts"], ...CREW_CARDS },
+  { paths: ["tests/helpers/phoneCrewCards.ts", "tests/helpers/phoneRevisingCard.ts", "tests/helpers/authorStory.ts", "tests/e2e/demoFixtures.ts", "tests/helpers/gifFixture.ts", "tests/fixtures/demo/moving-box.gif"], ...CREW_CARDS },
   // The Google sign-in stand-in, and the MCP stand-ins it serves, one of which also asks the crew cards' Google question.
   { paths: [
     "tests/helpers/phoneGoogle.ts",
@@ -111,14 +131,23 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   // The App Store pictures' launch world, which only the store test asks for: scripts/app-store-pictures.ts runs that
   // test on a person's Mac and no check does, so the iPhone's check starts a test home that builds it, and no Android
   // test asks for it.
-  { paths: ["tests/helpers/phoneLaunchWorld.ts", "tests/fixtures/app-store/launch/"], iphone: SHARED, android: [] },
-  { paths: ["tests/helpers/phoneMoveCard.ts"], iphone: ["languages"], android: [] },
-  { paths: ["tests/helpers/phoneMoveReach.ts"], iphone: ["move-reach"], android: [] },
-  { paths: ["tests/helpers/phoneNewCards.ts"], iphone: ["cards-merge", "cards-new"], android: ["cards-new"] },
+  { paths: [
+    "tests/helpers/phoneLaunchWorld.ts",
+    "tests/helpers/launchMap.ts",
+    "tests/helpers/launchOrderPage.ts",
+    "tests/helpers/launchWords.ts",
+    "tests/helpers/launchWords/",
+    "tests/fixtures/app-store/launch/",
+  ], iphone: SHARED, android: [] },
+  { paths: ["tests/helpers/phoneMoveCard.ts"], iphone: ["languages"], android: ["languages"] },
+  { paths: ["tests/helpers/phoneMoveReach.ts"], iphone: ["move-reach"], android: ["move-reach"] },
+  { paths: ["tests/helpers/phoneNewCards.ts"], iphone: ["cards-stack", "cards-new"], android: ["cards-stack", "cards-new", "keys"] },
   // The panel controls and the frame library they build each panel's page with.
   { paths: [
     "tests/helpers/phonePanels.ts",
     "scripts/frame-lib.ts",
+    "scripts/ascii-source.ts",
+    "scripts/bundle-catalog-fence.ts",
     "scripts/github-errors.ts",
   ], ...PANELS },
   // Phone generators the frame library loads: Android's check reads them for every part already.
@@ -126,21 +155,33 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   // The fixture panels the panel controls copy: panels seeds every phone-panels fixture and the runbook's reading
   // list, project-filter the tally and the reading list, and panels-files the reports panel.
   { paths: ["tests/fixtures/phone-panels/"], iphone: ["panels"], android: ["panels"] },
-  { paths: ["tests/fixtures/phone-panels/phone-tally/", "tests/fixtures/panel-cards/reading-list/"], iphone: ["panels", "project-filter"], android: ["panels"] },
+  { paths: ["tests/fixtures/phone-panels/phone-tally/", "tests/fixtures/panel-cards/reading-list/"], iphone: ["panels", "project-filter"], android: ["panels", "project-filter"] },
+  // The stand-in panels whose headers the phone shows collapsed (INF-19387).
+  { paths: ["tests/fixtures/phone-panels/phone-survey/", "tests/fixtures/phone-panels/phone-runners/"], iphone: ["panels", "panels-folded"], android: ["panels", "panels-folded"] },
   { paths: ["tests/fixtures/panel-files/reports/"], iphone: ["panels-files"], android: ["panels-files"] },
-  { paths: ["tests/helpers/phoneProjectFilter.ts"], iphone: ["project-filter", "project-filter-cards"], android: ["project-filter"] },
-  { paths: ["tests/helpers/phonePushRelay.ts"], iphone: ["push", "homes"], android: ["push"] },
+  { paths: ["tests/helpers/phoneProjectFilter.ts"], iphone: ["project-filter", "project-filter-cards", "cards-end"], android: ["project-filter", "project-filter-cards", "cards-end"] },
+  { paths: ["tests/helpers/phonePushRelay.ts"], iphone: ["push", "homes"], android: ["push", "push-doze"] },
   // The recordings a journey starts just before the motion it keeps.
   { paths: ["tests/helpers/phoneRecordings.ts"], iphone: ["cards-form", "cards-media", "join-activity", "rest"], android: [] },
-  { paths: ["tests/helpers/phoneRevisedCard.ts"], iphone: ["cards-revised-scroll"], android: ["cards-revised-scroll"] },
+  // INF-6865 and INF-18817: the part's long card, and its approval card a waiting call joins while it is read.
+  { paths: ["tests/helpers/phoneRevisedCard.ts", "tests/helpers/phoneApprovalCard.ts", "tests/e2e/scenarios/clubDesk.ts"],
+    iphone: ["cards-revised-scroll"], android: ["cards-revised-scroll"] },
+  { paths: ["tests/helpers/phoneDraftCard.ts"], iphone: ["cards-drafts"], android: ["cards-drafts"] },
+  { paths: ["tests/helpers/phoneEndedCards.ts"], iphone: ["cards-stack"], android: ["cards-stack"] },
+  { paths: ["tests/helpers/phoneNewVersion.ts"], iphone: ["cards-new-version"], android: ["cards-new-version"] },
+  // A card's camera and microphone, and the page that asks for them.
+  { paths: ["tests/helpers/phoneCapture.ts", "tests/helpers/simulatorMicrophone.ts", "tests/e2e/virtualMac.ts"],
+    iphone: ["cards-capture"], android: ["cards-capture"] },
+  // The task browser's Google Chrome, local site and scripted crewmate, and the older home three parts ask for.
+  { paths: ["tests/helpers/phoneBrowser.ts", "tests/helpers/axiProcessBuild.ts"], iphone: ["browser", "cards-carried", "settings-items"], android: ["browser", "cards-carried", "settings-items"] },
   // The talk parts' task and its tags, and the Backlog row for a long press and a swipe.
-  { paths: ["tests/helpers/phoneRowMoves.ts"], iphone: ["fold", "rest", "talk-compose", "talk-drafts", "talk-tasks"],
-    android: ["card-questions", "cards-files", "panels", "panels-files", "sent-rows", "talk-drafts", "task-files"] },
+  { paths: ["tests/helpers/phoneRowMoves.ts", "tests/helpers/earlierWork.ts", "tests/e2e/scenarios/interruptFirstmate.ts"], iphone: ["fold", "rest", "talk-compose", "talk-drafts", "talk-tasks"],
+    android: ["card-questions", "cards-files", "panels", "panels-files", "sent-rows", "shortcuts", "talk-compose", "talk-drafts", "talk-tasks", "task-files"] },
   { paths: ["tests/helpers/phoneRunCard.ts"], iphone: ["cards-run"], android: ["cards-run"] },
   // The native scene's readings, and the delivery facts it seeds beside the panel controls.
   { paths: ["tests/helpers/phoneScene.ts"], ...SCENE },
   { paths: ["tests/helpers/taskDelivery.ts"], iphone: [...SCENE.iphone, ...PANELS.iphone], android: [...SCENE.android, ...PANELS.android] },
-  { paths: ["tests/helpers/phoneSceneDrift.ts"], iphone: ["scene-drift"], android: [] },
+  { paths: ["tests/helpers/phoneSceneDrift.ts"], iphone: ["scene-drift"], android: ["scene-drift", "scene-tier"] },
   // The second computer, which the test home starts in a process of its own.
   { paths: ["tests/helpers/phoneSecondHome.ts", "tests/helpers/phoneSecondHomeProcess.ts"], iphone: ["homes"], android: ["homes"] },
   { paths: ["tests/helpers/phoneSecretAsk.ts"], iphone: ["cards-secret"], android: ["cards-secret"] },
@@ -155,16 +196,21 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/e2e/accountFixtures.ts",
     "tests/e2e/projectSeed.ts",
     "tests/e2e/quotaFixtures.ts",
-  ], iphone: ["settings-pages", "panels", "panels-files", "join-read", "homes"], android: ["homes", "panels"] },
+    "tests/e2e/homeFixtures.ts",
+    "tests/helpers/findableListings.ts",
+    "tests/e2e/listedItems.ts",
+    "tests/fixtures/personal-skills/tokyo-clock/",
+    "tests/fixtures/panel-pictures/",
+  ], iphone: ["settings-pages", "settings-items", "panels", "panels-files", "join-read", "homes", "cards-new-version"], android: ["settings-pages", "settings-items", "homes", "panels", "cards-new-version"] },
   { paths: ["tests/helpers/phoneSsh.ts", "tests/helpers/sshServer.ts"], iphone: ["address"], android: ["address", "address-android-10"] },
-  { paths: ["tests/helpers/phoneSwipeFixture.ts"], iphone: ["cards-swipe"], android: [] },
+  { paths: ["tests/helpers/phoneSwipeFixture.ts"], iphone: ["cards-swipe"], android: ["cards-swipe"] },
   { paths: ["tests/helpers/phoneTakeOver.ts"], iphone: ["take-over"], android: ["take-over"] },
   // The talk parts' writes, which the test home records on every request (`TALK_WRITES`) and the talk parts read back,
   // as the project filter's sent message and the merge card's question runs do.
   { paths: ["tests/helpers/phoneTalk.ts"],
     iphone: ["cards-merge", "cards-run", "cards-secret", "fold", "homes", "move-reach", "project-filter", "push", "rest", "sent-rows",
       "talk-compose", "talk-drafts", "talk-tasks"],
-    android: ["card-questions", "cards-files", "panels", "panels-files", "project-filter", "sent-rows", "talk-drafts", "task-files"] },
+    android: ["card-questions", "cards-files", "panels", "panels-files", "project-filter", "rest", "sent-rows", "shortcuts", "talk-compose", "talk-drafts", "talk-tasks", "task-files"] },
   { paths: ["tests/helpers/phoneTaskFixtures.ts"], iphone: TASK_UPDATES, android: TASK_UPDATES },
   // A task record's files: its clips and sound.
   { paths: [
@@ -177,7 +223,7 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   { paths: ["tests/fixtures/sound/tone.wav"], iphone: CARDS_FIXTURE, android: CARDS_FIXTURE },
   { paths: ["tests/fixtures/demo/moving-box.mp4", "tests/e2e/pictureFixtures.ts"], iphone: [...CARDS_FIXTURE, "task-files"], android: [...CARDS_FIXTURE, "task-files"] },
   { paths: ["tests/helpers/phoneTasksRest.ts"], iphone: ["tasks-rest"], android: ["tasks-rest"] },
-  { paths: ["tests/helpers/replyReading.ts"], iphone: ["cards-media", "talk-compose"], android: ["cards-media"] },
+  { paths: ["tests/helpers/replyReading.ts"], iphone: ["cards-media", "talk-compose"], android: ["cards-media", "talk-compose"] },
   { paths: ["tests/helpers/architectureMap.ts", "tests/helpers/architectureMap.json"], iphone: ["cards-diagram"], android: ["cards-diagram"] },
   // The choice card of the cards fixture: its stall, its relayed media and the library card it adds.
   { paths: [
@@ -187,15 +233,15 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/e2e/stunStandIn.ts",
   ], iphone: CARDS_FIXTURE, android: CARDS_FIXTURE },
   // A call with the first mate: the stand-in voice the test home opens for it.
-  { paths: ["tests/helpers/phoneCall.ts", "tests/helpers/liveVoiceHome.ts"], iphone: ["call"], android: ["call"] },
+  { paths: ["tests/helpers/phoneCall.ts", "tests/helpers/liveVoiceHome.ts", "tests/helpers/planCard.ts"], iphone: ["call", "cards-capture"], android: ["call", "cards-capture"] },
   { paths: ["tests/helpers/phoneCompareCard.ts"], iphone: ["cards-diagram"], android: ["cards-diagram"] },
   // The cards whose font arrives late, and the font.
   { paths: ["tests/helpers/phoneLateFontCards.ts", "tests/helpers/fontFixture.ts", "tests/fixtures/fonts/fredoka-latin.woff2"],
-    iphone: ["cards-swipe"], android: ["cards-form"] },
-  // The heavy cards and the full list, which only the iPhone's fold part asks for.
-  { paths: ["tests/helpers/phoneHeavyCards.ts", "tests/helpers/phoneFullList.ts"], iphone: ["fold"], android: [] },
+    iphone: ["cards-swipe", "cards-new"], android: ["cards-swipe", "cards-new", "cards-form"] },
+  // The heavy cards and the full list, which the iPhone's fold part asks for, and Android's weak-link part for the heavy ones.
+  { paths: ["tests/helpers/phoneHeavyCards.ts", "tests/helpers/phoneFullList.ts"], iphone: ["fold"], android: ["weak-link"] },
   // The card to share, and the person who votes on its link at the stand-in share page.
-  { paths: ["tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts", "tests/share-page/standIn.ts"],
+  { paths: ["tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts", "tests/helpers/openedPreview.ts", "tests/share-page/standIn.ts", "tests/fixtures/pictures/link-preview.jpg"],
     iphone: ["cards-share"], android: ["cards-share"] },
   // The notes tool the secret uses publish.
   { paths: ["tests/helpers/mcpStandIn.ts"], iphone: ["rest"], android: ["secrets-approvals"] },

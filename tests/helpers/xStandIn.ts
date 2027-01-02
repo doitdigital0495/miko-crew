@@ -118,12 +118,16 @@ export type XMcp = {
   creditsGone: "tool" | "http" | false;
   /** X's API v2 beside the server. */
   api: XApi;
+  /** What `get_posts_by_id` answers: the post's words, and a PNG beside them when it has one. */
+  post: { text: string; picture?: Buffer };
+  /** Words `get_posts_by_id` fails with in place of the post. */
+  postRefusal?: string;
   close: () => Promise<void>;
 };
 
 export type XStandIn = SignInStandIn<XMcp>;
 
-function xTools(x: Pick<XMcp, "me" | "sent" | "creditsGone">): McpServer {
+function xTools(x: Pick<XMcp, "me" | "sent" | "creditsGone" | "post" | "postRefusal">): McpServer {
   const mcp = new McpServer({ name: "x-stand-in", version: "1.0.0" });
   // Spent credits fail each tool in its own answer, as X's MCP server passes on its API's 402.
   const server = {
@@ -165,7 +169,16 @@ function xTools(x: Pick<XMcp, "me" | "sent" | "creditsGone">): McpServer {
   server.registerTool(
     "get_posts_by_id",
     { description: "Read a post.", inputSchema: z.object({ id: z.string() }), annotations: reads },
-    async ({ id }) => json({ data: { id, text: "A post." } }),
+    async ({ id }) => {
+      if (x.postRefusal !== undefined)
+        return { isError: true, content: [{ type: "text" as const, text: x.postRefusal }] };
+      const answer = json({ data: { id, text: x.post.text } });
+      if (!x.post.picture) return answer;
+      const data = x.post.picture.toString("base64");
+      return {
+        content: [...answer.content, { type: "image" as const, data, mimeType: "image/png" }],
+      };
+    },
   );
   server.registerTool(
     "get_users_me",
@@ -243,6 +256,7 @@ async function serveXMcp(
     limitNext: (tool, retryAfter) => limits.set(tool, retryAfter),
     creditsGone: false,
     api,
+    post: { text: "A post." },
     close: async () => {},
   };
   const handler = createMcpHandler(() => xTools(x), { legacy: "reject" });
@@ -402,14 +416,17 @@ function answerApi(
  * X's MCP server and its sign-in, which takes only the app `ownApp` names:
  * a Native App with no secret, or a confidential one whose secret comes as
  * Basic, as the binding picks from X's methods. The app declares the scopes
- * an X row asks for; X's document lists all of X's.
+ * an X row asks for; X's document lists all of X's. X gives its token on
+ * another host than its page; `tokenHere` keeps both on one, for a test that
+ * needs a connected X from a core that refuses two hosts.
  */
 export function serveX(
   ownApp: Omit<NonNullable<SignInStandInOptions["ownApp"]>, "scopes">,
+  { tokenHere = false } = {},
 ): Promise<XStandIn> {
   return serveSignIn(serveXMcp, {
     register: false,
-    tokenElsewhere: true,
+    tokenElsewhere: !tokenHere,
     ...(ownApp.secret ? { clientAuth: "client_secret_basic" as const } : {}),
     ownApp: { ...ownApp, scopes: X_SCOPES },
     listed: X_LISTED_SCOPES,

@@ -1,6 +1,9 @@
 import { join } from "node:path";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
+import { SHARED_LIST_OFFERED } from "@shared/sharedList";
 import { describe, expect, it } from "vitest";
 import { entries } from "../scripts/entries";
+import { inSeatCommands } from "../src/core/axi/appToolWords";
 import { renderWake } from "../src/core/orchestrator/wakes";
 import { OLLAMA_MIN_CONTEXT } from "../src/core/pi/ollamaProfile";
 import { LOCAL_CONTEXT_RESERVE, localInputFits } from "../src/core/pi/ollamaStream";
@@ -11,7 +14,7 @@ import {
   FIRSTMATE_CARD_AUTHORING,
   FIRSTMATE_HANDOFF,
 } from "../src/core/prompts/cardContract";
-import { FIRSTMATE_GUIDES, type FirstmateGuideName } from "../src/core/prompts/firstmateGuides";
+import { FIRSTMATE_GUIDES } from "../src/core/prompts/firstmateGuides";
 import { Runbooks } from "../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../src/core/storage/db";
 import { SettingsStore } from "../src/core/storage/settingsStore";
@@ -20,10 +23,12 @@ import { firstmateTools } from "./helpers/firstmateTools";
 import {
   FIRSTMATE_BUDGET,
   FIRSTMATE_PROMISED_CONVERSATION,
+  FIRSTMATE_WINDOW_BUDGET,
   fixedTokens,
   overLine,
   RAISED_HARD_LINE_FACTOR,
   roomAtHardLine,
+  windowTokens,
 } from "./helpers/promptBudget";
 import { intentsWithoutSentence, type ProtectedIntent } from "./helpers/protectedSentences";
 
@@ -36,7 +41,7 @@ import { intentsWithoutSentence, type ProtectedIntent } from "./helpers/protecte
  * times in two days, one sentence at a time).
  *
  * Contract v4.59 (FI3-541) cut it by saying each rule once. Two things keep
- * it cut: a budget in the app's own count, and a ledger that holds every
+ * it cut: a budget in real tokens, and a ledger that holds every
  * rule the trim took out of one text to the text that still says it.
  */
 
@@ -79,10 +84,10 @@ function conversation(tokens: number): Parameters<typeof localInputFits>[0]["mes
  * second number a revision raises.
  */
 const PROMISED_CONVERSATION = FIRSTMATE_PROMISED_CONVERSATION;
-const FIXED_CONTEXT_BOUNDARY = FIRSTMATE_BUDGET;
+const FIXED_CONTEXT_BOUNDARY = FIRSTMATE_WINDOW_BUDGET;
 
 describe("the Firstmate's fixed context (contract v4.59)", () => {
-  it("stays under its hard line by the app's own count", async () => {
+  it("stays under its hard line in real tokens", async () => {
     // 65,536 - 12,288 - 31,428, leaving 31,428 of the 64K window's
     // conversation. The pin is the derivation, not a ceiling kept beside it.
     expect(PROMISED_CONVERSATION).toBe(31_428);
@@ -93,7 +98,7 @@ describe("the Firstmate's fixed context (contract v4.59)", () => {
     expect(
       overLine(
         "First mate",
-        FIXED_CONTEXT_BOUNDARY,
+        FIRSTMATE_BUDGET,
         [{ label: "core", tokens }],
         RAISED_HARD_LINE_FACTOR,
       ),
@@ -124,7 +129,7 @@ describe("the Firstmate's fixed context (contract v4.59)", () => {
     // The boundary leaves exactly that conversation, no separately kept slack.
     expect(OLLAMA_MIN_CONTEXT - LOCAL_CONTEXT_RESERVE - FIXED_CONTEXT_BOUNDARY).toBe(31_428);
     // The check is the real one: it refuses what cannot fit.
-    const room = OLLAMA_MIN_CONTEXT - LOCAL_CONTEXT_RESERVE - fixedTokens({ systemPrompt, tools });
+    const room = OLLAMA_MIN_CONTEXT - LOCAL_CONTEXT_RESERVE - windowTokens({ systemPrompt, tools });
     expect(fits(room)).toBe(true);
     expect(fits(room + 1)).toBe(false);
   });
@@ -146,7 +151,26 @@ const GUIDE_HOMES: Record<string, Home> = {
     guide: "conditions",
   },
   "a filing answering one of several read wakes names it": { guide: "task-fields" },
+  "a met direction starts no work of its own, and an unmet trigger is no task": {
+    guide: "conditions",
+  },
+  "a reply under a crewmate's card is the crewmate's to answer": { guide: "conditions" },
 };
+/**
+ * Upstream's rules for what Miko Crew keeps switched off (docs/fork-brand.md): each is served only
+ * with its switch, so until then the first mate must not be told it.
+ */
+const HELD: { rules: readonly string[]; on: boolean }[] = [
+  {
+    on: DIRECTIONS_DECIDE_MERGES,
+    rules: [
+      "passing soft holds or applying a merge direction at start reads delivery",
+      "without a direction for this change, merging stays with the project and merge offer",
+      "a start direction takes only the kind it can know at start, subject to later exceptions",
+    ],
+  },
+  { on: SHARED_LIST_OFFERED, rules: ["where an added panel may come from"] },
+];
 /** The rules that move itself moved. */
 const GUIDE_MOVES: LedgerEntry[] = [
   {
@@ -187,12 +211,12 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a pasted or attached file keeps its preview and full-text pointer",
     home: { guide: "conditions" },
-    says: "Keep each pasted or attached file preview",
+    says: "keep each file preview",
   },
   {
     rule: "a reply under a crewmate's card reaches that crewmate directly",
     home: { guide: "conditions" },
-    says: "What the captain types under a crewmate's card reaches that crewmate directly; you are not woken.",
+    says: "What the captain types under a crewmate's card reaches that crewmate directly, to answer itself; you are not woken.",
   },
   {
     rule: "a quit, restart or update pauses turns and steers nothing",
@@ -202,7 +226,7 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a runbook's card voice, length, layout, opening and button names override core author guidance",
     home: { guide: "card-writing" },
-    says: "A runbook's card voice, length, layout, opening and button names override core author guidance",
+    says: "A runbook's card voice, length, layout, opening and button names override core guidance too, within the fixed card shape.",
   },
   {
     rule: "a personal panel or runbook is app_change for placement and a crewmate for a new panel",
@@ -277,12 +301,12 @@ const GUIDE_MOVES: LedgerEntry[] = [
   {
     rule: "a pull request by its number is a link to its page",
     home: { guide: "card-writing" },
-    says: "A pull request a body names by its number is a link to its page",
+    says: "A pull request named by number links to its page",
   },
   {
     rule: "a card that confirms reworded guidance marks the change",
     home: { guide: "card-writing" },
-    says: "A card that asks to confirm a change to wording already in force",
+    says: "A card asking to confirm a change to wording in force",
   },
   {
     rule: "a create_task doer is firstmate, for work only it can do",
@@ -550,17 +574,18 @@ describe("every rule the trim took out of one text is still served (contract v4.
     const missing = LEDGER.filter(({ home, says }) => !flat(textOf(home)).includes(says)).map(
       ({ rule }) => rule,
     );
-    expect(missing, "a rule the Firstmate is no longer told").toEqual([]);
+    const held = HELD.flatMap(({ on, rules }) => (on ? [] : rules));
+    expect(missing.sort(), "the rules the Firstmate is not told").toEqual(held.sort());
   });
 
   it("serves each home's text whole to the seat", async () => {
     // The ledger's homes are what the model reads: the served prompt carries
     // the core, the authoring and card-reply texts, and every tool arrives with its words.
     const { systemPrompt, served } = await fixedContext();
-    expect(systemPrompt).toContain(FIRSTMATE_PROMPT_CORE);
-    expect(systemPrompt).toContain(FIRSTMATE_CARD_AUTHORING);
-    expect(systemPrompt).toContain(CARD_REPLY);
-    expect(systemPrompt).toContain(FIRSTMATE_HANDOFF);
+    expect(systemPrompt).toContain(inSeatCommands(FIRSTMATE_PROMPT_CORE));
+    expect(systemPrompt).toContain(inSeatCommands(FIRSTMATE_CARD_AUTHORING));
+    expect(systemPrompt).toContain(inSeatCommands(CARD_REPLY));
+    expect(systemPrompt).toContain(inSeatCommands(FIRSTMATE_HANDOFF));
     // The sequences home is the guide its index line names, read whole when it is needed.
     expect(systemPrompt).toMatch(/^- sequences \(/m);
     const tools = new Set(served.map((tool) => tool.name));

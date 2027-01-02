@@ -2,6 +2,7 @@ package com.getinfinitary.kit
 
 import kotlinx.serialization.json.JsonArray
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -54,15 +55,36 @@ class PhoneWordsTest {
         val premium = mapOf("m" to "placePremiumModelWait", "a" to mapOf("model" to "openrouter/meter-1"))
         val german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
         val waits = (json(listOf(
-            mapOf("line" to "$german · Beginn der Wartezeit nicht erfasst", "said" to premium),
-            mapOf("line" to "$german · seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
-            mapOf("line" to "Waiting for a computer to start it · start of wait not recorded"),
+            mapOf("line" to "$german\u2003Beginn der Wartezeit nicht erfasst", "said" to premium),
+            mapOf("line" to "$german\u2003seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
+            mapOf("line" to "Waiting for a computer to start it\u2003start of wait not recorded"),
         )) as JsonArray).map(PhoneTask.QueueWait::read)
         val english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
-        assertEquals("$english · start of wait not recorded", waits[0].line)
-        assertTrue(waits[1].line, waits[1].line.startsWith("$english · since "))
+        assertEquals("$english\u2003start of wait not recorded", waits[0].line)
+        assertTrue(waits[1].line, waits[1].line.startsWith("$english\u2003since "))
         assertEquals(1_795_975_200_000.0, waits[1].since!!, 0.0)
-        assertEquals("Waiting for a computer to start it · start of wait not recorded", waits[2].line)
+        assertEquals("Waiting for a computer to start it\u2003start of wait not recorded", waits[2].line)
+    }
+
+    /** A start wait that began today keeps its date, as the desktop's line does, so the phone and the desktop read alike. */
+    @Test fun keepsTheDateOnAWaitThatBeganToday() {
+        val now = System.currentTimeMillis().toDouble()
+        val wait = PhoneTask.QueueWait.read(json(mapOf(
+            "line" to "Wartet auf ihre Teile\u2003seit heute", "since" to now, "said" to mapOf("m" to "taskQueueWaitParts"),
+        )))
+        assertEquals("Waiting for its parts\u2003since ${PhoneFormats.monthDayTime(now)}", wait.line)
+    }
+
+    /**
+     * The captain's pick of a queued row's words: a wait for a set time says when it starts and nothing else, in the
+     * phone's own language and time zone from the time the Mac sends, whatever language the Mac wrote its line in.
+     */
+    @Test fun wordsAStartTimeFromItsTime() {
+        val wait = PhoneTask.QueueWait.read(json(mapOf(
+            "line" to "Startet 15. Nov., 10:00", "since" to 1_793_000_000_000, "starts" to 1_794_765_600_000,
+        )))
+        assertTrue(wait.line, wait.line.startsWith("Starts Nov 1"))
+        assertFalse(wait.line, "since" in wait.line)
     }
 
     /**
@@ -106,6 +128,31 @@ class PhoneWordsTest {
     }
 
     /**
+     * The captain, on the plan that gave each choice its line: "we can have a tooltip per button that has what the "a line
+     * per button" has". A phone reads the same line to TalkBack: the author's as written, the app's own in the phone's
+     * language, none on a card written before the line or once the card is past.
+     */
+    @Test fun readsWhatFollowsEachButton() {
+        val actions = listOf(
+            mapOf("id" to "orders", "label" to "Orders first", "follows" to "Orders starts now. Customers waits for it."),
+            mapOf("id" to "decline", "label" to "Decline", "follows" to "Refuse tout et ferme la carte.",
+                "followsSaid" to mapOf("m" to "cardFollowsDecline")),
+            mapOf("id" to "customers", "label" to "Customers first"),
+        )
+        fun lines(past: Boolean) = PhoneCard.read(json(buildMap {
+            put("id", "card-order"); put("title", "Which list first"); put("author", "crewmate")
+            put("body", "<p>Orders is exported most.</p>"); put("actions", actions)
+            if (past) put("ending", mapOf("how" to "acted", "actionId" to "orders"))
+        })).let { card -> card.actions.map(card::follows) }
+        assertEquals(listOf(
+            "Orders starts now. Customers waits for it.",
+            "Says no to every choice and closes this card. None of them starts; words you type say why.",
+            null,
+        ), lines(past = false))
+        assertEquals(listOf(null, null, null), lines(past = true))
+    }
+
+    /**
      * INF-15160's goal: a task record's Cards row says how each closed card ended in the app's language, as the past
      * card's own line does, from the fact the Mac sends beside its English (`pastCardEndingSaid`), and an older Mac's
      * row with no fact, or a fact this catalog cannot word, as the Mac wrote it. The words beside the facts are German,
@@ -129,5 +176,24 @@ class PhoneWordsTest {
             rows.map { it.ending },
         )
         assertEquals(listOf("Move the harbour charts", "How to chart the harbour", "Which tide table", "Soundings are in", "Which berth"), rows.map { it.title })
+    }
+
+    /**
+     * INF-17311's goal: a closed task's line reads in the app's language, the app's own note from the fact the Mac sends
+     * beside it (`closing.noteSaid`), and a note a person wrote, an older Mac's, or one with a fact this catalog cannot
+     * word, as the Mac wrote it. The words beside the facts are German, as `readsHowACardEndedFromItsFact` does, to see
+     * which of the two it read.
+     */
+    @Test fun readsHowATaskClosedFromItsFact() {
+        val german = "ihr Crewmitglied hat die Antwort berichtet"
+        val closings = (json(listOf(
+            mapOf("at" to 4, "note" to german, "noteSaid" to mapOf("m" to "recordClosedNoteAnswerReported")),
+            mapOf("at" to 3, "note" to "Erledigt durch INF-3020", "noteSaid" to mapOf("m" to "recordClosedCarriedDone", "a" to mapOf("key" to "INF-3020"))),
+            mapOf("at" to 2, "note" to german),
+            mapOf("at" to 1, "note" to german, "noteSaid" to mapOf("m" to "noSuchMessage")),
+            mapOf("at" to 0, "note" to null),
+        )) as JsonArray).map(PhoneTask.Closing::read)
+        assertEquals(listOf("its crewmate reported the answer", "Done through INF-3020", german, german, null), closings.map { it.note })
+        assertEquals(listOf(4.0, 3.0, 2.0, 1.0, 0.0), closings.map { it.at })
     }
 }

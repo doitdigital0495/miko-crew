@@ -2,8 +2,9 @@ import { chmodSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect } from "@playwright/test";
 import type { StandInOnePasswordData } from "../../src/core/integrations/providers/onepassword/client";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { pressAllow } from "./allowMenu";
 import type { LaunchedApp } from "./launch";
 import type { SecretsJourneyGlobal } from "./secretsHarness";
 import { showCard, shownCard } from "./stack";
@@ -88,15 +89,15 @@ export async function runWithLinked(home: LaunchedApp, ref: string, id: string) 
   chmodSync(script, 0o755);
   const asked = await home.app.evaluate(
     async (_electron, { id, ref, cwd, script }) =>
-      (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
-        .commandFor({ task: "" })
-        .inject({
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+        services.secrets.commandFor({ task: "" }).inject({
           id,
           reason: "Read the staging dashboard",
           argv: [script],
           cwd,
           env: { GRAFANA_TOKEN: ref },
         }),
+      ),
     { id, ref, cwd, script },
   );
   expect(asked.state).toBe("waiting");
@@ -112,14 +113,14 @@ export async function runWithLinked(home: LaunchedApp, ref: string, id: string) 
     .toBe(true);
   await showCard(home.page, title);
   const card = shownCard(home.page, title);
-  await card.getByRole("button", { name: SECRETS_WORDS.once, exact: true }).click();
+  await pressAllow(card, "once");
   await expect(card).toHaveCount(0);
   const receipt = () =>
     home.app.evaluate(
       async (_electron, request) =>
-        (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
-          .commandFor({ task: "" })
-          .status(request),
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+          services.secrets.commandFor({ task: "" }).status(request),
+        ),
       asked.request,
     );
   await expect.poll(async () => (await receipt())?.state).not.toMatch(/^(waiting|executing)$/);

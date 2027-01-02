@@ -5,6 +5,7 @@ import type { CoreServices } from "../../src/core/coreServices";
 export function quiesceServices(quotaStop: () => Promise<boolean>) {
   const done = () => Promise.resolve();
   return {
+    stopContainerAsks: vi.fn(),
     jobs: { disposeAll: vi.fn() },
     ticker: { stop: vi.fn() },
     corrections: undefined,
@@ -14,7 +15,10 @@ export function quiesceServices(quotaStop: () => Promise<boolean>) {
     scheduler: { stop: vi.fn() },
     secrets: { dispose: vi.fn() },
     firstmate: { dispose: done },
-    supervisor: { disposeAll: done },
+    supervisor: {
+      disposeAll: done,
+      settling: { closing: { workspacesRetired: done } },
+    },
     placed: { stopCopies: done, answersWritten: done },
     leftovers: { allSettled: done },
     stopGitRoute: vi.fn(),

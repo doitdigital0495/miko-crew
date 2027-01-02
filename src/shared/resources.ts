@@ -1,22 +1,23 @@
 import { z } from "zod";
 import { awakeOrders } from "./awake";
 import {
-  type DiskResources,
   diskNameSchema,
   diskObservationSchema,
   diskReceiptSchema,
   diskResourcesSchema,
+  diskTasksRequestSchema,
+  diskTasksSchema,
 } from "./diskResources";
+import { FACT_GAP } from "./factGap.ts";
 import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
-import { computerLoadReadingSchema, loadOrders } from "./load";
-import type {
-  PanelComputerResourceReading,
-  PanelComputerResources,
-} from "./personal/computerContracts";
+import { computerLoadReadingSchema, loadOrders, stopWaitingOrders } from "./load";
+import type { PanelComputerResources } from "./personal/computerContracts";
+import { containerAppOrders } from "./runsIn";
+import { setAsideOrders } from "./setAside";
 
 /** Resource facts are observations, never a promise or an enforced process limit. */
 export const RESOURCE_SAMPLE_MS = 250;
@@ -25,6 +26,8 @@ export const RESOURCE_MAX_AGE_MS = 10_000;
 export { RESOURCE_READ_TIMEOUT_MS } from "./resourceReadTimeout";
 export const RESOURCE_OBSERVATIONS_SINCE = "6.3.0";
 export const DISK_ORDER = "miko:computer:disk";
+/** The open tasks whose own files hold the most of the volumes named. */
+export const DISK_TASKS_ORDER = "miko:computer:disk-tasks";
 export const RESOURCE_ORDER = "miko:computer:resources";
 
 const bytes = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
@@ -273,7 +276,6 @@ export type ComputerResourcesView = z.infer<typeof computerResourcesSchema>;
 
 // Subscribers renew demand, not sampling: only the core owns the shared loop.
 export const RESOURCE_REFRESH_MS = 2_000;
-export const RESOURCE_DEMAND_RENEW_MS = 5_000;
 export const RESOURCE_DEMAND_LEASE_MS = 15_000;
 /**
  * The round's wait while a task record's Use cell is all that asks and no
@@ -289,13 +291,21 @@ export const RESOURCE_TASK_USE_DEMAND = "task-use";
 export const resourceOrders = {
   ...loadOrders,
   ...leftBehindOrders,
+  ...stopWaitingOrders,
   ...keptJobOrders,
   ...keptFilesOrders,
+  ...setAsideOrders,
   ...awakeOrders,
+  ...containerAppOrders,
   [DISK_ORDER]: {
     effect: "read",
     request: z.union([z.tuple([]), z.tuple([diskReceiptSchema])]),
     response: diskObservationSchema.nullable(),
+  },
+  [DISK_TASKS_ORDER]: {
+    effect: "read",
+    request: z.tuple([diskTasksRequestSchema]),
+    response: diskTasksSchema.nullable(),
   },
   [FSEVENTSD_RESTART_ORDER]: {
     effect: "change",
@@ -363,83 +373,6 @@ export function validMemoryUsedBytes(
   );
 }
 
-/**
- * What a panel is given for `computers.resources`: installed memory, the one
- * figure, Mac pressure, I/O wait, known disks, the disk holding the app's own data and graphics
- * use. The raw counts stay on the published reading and never reach a panel, so a panel cannot
- * compute its own RAM used.
- */
-export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {
-  return {
-    computers: view.computers.map((computer) => ({
-      computerId: computer.computerId,
-      label: computer.label,
-      reading: panelReading(computer.reading),
-    })),
-  };
-}
-
-function panelReading(reading: ComputerResourceReading): PanelComputerResourceReading {
-  if (reading.status !== "fresh") return reading;
-  const { graphics, memory } = reading.observation;
-  const { memoryPressure } = memory;
-  const { ioWaitFraction } = reading.observation.cpu;
-  const disk = appDataDisk(reading.observation.disk);
-  return {
-    status: "fresh",
-    ageMs: reading.ageMs,
-    ...(reading.disks
-      ? {
-          disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
-            name: startup ? m.devicesStartupDisk() : name,
-            freeBytes,
-            totalBytes,
-          })),
-        }
-      : {}),
-    ...(reading.memoryUsedBytes === undefined ? {} : { memoryUsedBytes: reading.memoryUsedBytes }),
-    ...(disk ? { disk } : {}),
-    observation: {
-      status: "sampled",
-      epoch: reading.observation.epoch,
-      sequence: reading.observation.sequence,
-      sampleMs: reading.observation.sampleMs,
-      cpu: {
-        logicalCpus: reading.observation.cpu.logicalCpus,
-        idleFraction: reading.observation.cpu.idleFraction,
-        ...(ioWaitFraction === undefined ? {} : { ioWaitFraction }),
-      },
-      memory: {
-        totalBytes: memory.totalBytes,
-        ...(memoryPressure === undefined ? {} : { memoryPressure }),
-      },
-      ...(graphics ? { graphics: { busyFraction: graphics.busyFraction } } : {}),
-    },
-  };
-}
-
-/**
- * The volume holding the app's own data folder, where a computer keeps its
- * tasks and working copies unless a project lives elsewhere: the one this
- * round's probe found it on, never a disk warning's copy, which keeps the
- * location and space it started with. An incomplete reading names none, since
- * the folder may not have answered. A volume from a computer that reads no
- * used space gives nothing, never size minus free, which counts the file
- * system's reserved space as used.
- */
-function appDataDisk(
-  disk: DiskResources | undefined,
-): { usedBytes: number; freeBytes: number; totalBytes: number } | undefined {
-  if (!disk || disk.incomplete) return undefined;
-  const volume = disk.volumes.find((each) => each.holdsAppData === true);
-  if (volume?.usedBytes === undefined) return undefined;
-  return {
-    usedBytes: volume.usedBytes,
-    freeBytes: volume.freeBytes,
-    totalBytes: volume.totalBytes,
-  };
-}
-
 /** The memory a share's programs hold: the kernel's count where the computer read one, else resident. */
 export function memoryHeld(share: { residentBytes: number; heldBytes?: number }): number {
   return share.heldBytes ?? share.residentBytes;
@@ -462,7 +395,7 @@ export function taskResourceWords(share: {
       ? []
       : [m.uiTaskResourceGraphics({ percent: fixed(share.graphicsFraction * 100, 0) })]),
     m.uiTaskResourceUseProcesses({ processes: share.processCount }),
-  ].join(" · ");
+  ].join(FACT_GAP);
 }
 
 function memoryWords(share: { residentBytes: number; heldBytes?: number }): string {

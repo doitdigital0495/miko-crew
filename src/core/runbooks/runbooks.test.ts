@@ -1107,13 +1107,14 @@ describe("runbooks over existing prompt and skill doors", () => {
       readFileSync(join(root, "lessons/skills/lessons/parts/quiz.html"), "utf8"),
     );
     books.set("lessons", false);
-    // A skill rides its runbook, not a care: the care runbook's, the programs', the secrets move's, the kunchenguid/firstmate move's and the feedback report's stay.
+    // A skill rides its runbook, not a care: the care runbook's, the programs', the secrets move's, the kunchenguid/firstmate move's, the feedback report's and the share's stay.
     expect(books.crew(code).skills.map((skill) => skill.name)).toEqual([
       "careful-change",
       "programs",
       "bring-secrets",
       "from-firstmate",
       "feedback-report",
+      "share-item",
     ]);
   });
   // Intent: the captain's "for new installs, let's turn off the computer cleanup runbook. some new users
@@ -1619,6 +1620,16 @@ describe("runbooks over existing prompt and skill doors", () => {
 // handed its thread on only when the captain named a stronger crewmate, and
 // its brief carried a limit narrower than its kind's; the served sequences
 // now tell the first mate to start a handed-back reply's work at once.
+// docs/fork-brand.md, "What Miko Crew holds back": with no public list the Share runbook is not among the built-ins.
+it("leaves a withheld built-in out of every list, and the rest as they were", () => {
+  const { books } = fixture();
+  const before = books.list().map((book) => book.id);
+  expect(before).toContain("share");
+  books.withhold("share");
+  expect(books.list().map((book) => book.id)).toEqual(before.filter((id) => id !== "share"));
+  expect(books.builtins().map((book) => book.id)).not.toContain("share");
+});
+
 describe("the first mate's explainer rules for a quick answer's replies", () => {
   it("serves the hand-off start and the no-narrower-limit rule to the first mate", () => {
     const served = runbookGuidesRead(fixture().books).replace(/\s+/g, " ");

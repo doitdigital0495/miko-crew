@@ -17,6 +17,11 @@ The build needs JDK 17 or later, an Android SDK named by `ANDROID_HOME`, and Go 
 - It compiles against API 37.2, because the Compose release in its bill of materials and `androidx.core` refuse an older one.
 - Kotlin, the Android Gradle plugin and Compose's bill of materials (which picks Material 3) are pinned together; a newer Compose release can raise the compile level again.
 
+A fresh clone holds none of the generated files Gradle reads,
+and every build writes them when they are missing ("Generated files"),
+so run `pnpm install` at the repository's root first,
+which installs what their generators run on,
+and `node scripts/phone-files.ts` after changing what they are written from.
 From `android/`, `./gradlew :kit:build :app:assembleDebug` builds both modules and `./gradlew :app:testDebugUnitTest` runs the app's tests in Robolectric on the JVM, with no device or emulator.
 The same run draws each screen's pictures into `android/app/build/outputs/roborazzi/`, since `android/gradle.properties` turns Roborazzi's recording on; no picture is compared with a kept one.
 `PhoneScreensTest` covers joining and the workspace, `PhoneHomeCardScreensTest` covers the Home card stage, and `PhoneSettingsScreensTest` covers Settings and its computer and appearance pages.
@@ -28,6 +33,40 @@ with `:app:bundleRelease`,
 so its Gradle cache holds what the journeys and the release launch check's build read (`docs/testing.md`,
 "The Android check on request").
 
+## The tools on a Mac
+
+Crew tasks on one Mac share one read-only copy of the Android tools, the JDK and NDK included, and none installs its own.
+From the repository's root, each shell that needs them runs:
+
+```sh
+eval "$(node scripts/android-tools.ts --own "<your task's temporary folder>/android")"
+```
+
+- The first task to ask makes the copy under `~/Library/Caches/infinitary/android-tools/`, about 3 GB to download; others that ask meanwhile wait for it.
+- The folder after `--own` is the task's own: `ANDROID_USER_HOME` and `ANDROID_AVD_HOME` point into it, so its virtual devices, their data and its keys for `adb` are never shared.
+  It also says who uses the copy, so it belongs in the task's temporary folder, which goes when the task closes.
+- A copy never changes.
+  Raising the compile SDK,
+  the NDK,
+  the system image,
+  or a version or `EDITION` in `scripts/android-tools.ts` makes the next task a new copy beside the old one,
+  and a task goes on with the copy it was given until it runs the command again.
+- An old copy goes when a task asks for tools, once no folder that used it is left, no program runs from it and nobody asked for it for three days.
+- `sdkmanager --install` fails on a copy.
+  A package it lacks goes into `toolPackages` in the script.
+
+Every task's emulators show in the same `adb devices`, and Gradle's connected tests run on each one listed unless `ANDROID_SERIAL` names one.
+So give yours a port of its own, an even number from 5554 to 5682 that `adb devices` does not list, and stop only that one:
+
+```sh
+avdmanager create avd -n lab -k "system-images;android-36;google_apis;arm64-v8a"
+export ANDROID_SERIAL=emulator-5580
+emulator -avd lab -port 5580 -no-window -no-audio &
+adb emu kill
+```
+
+`scripts/android-emulator-stop.ts`, which a journeys job runs, kills every emulator of its SDK, so it refuses the shared copy.
+
 ## Tailscale
 
 The app links a Go library, `libinfinitary_tailscale.so`, that wraps Tailscale's `tsnet` at the version the desktop's `tailscale-helper` pins (`android/tailscale`; `docs/android.md`, "Tailscale in this app").
@@ -38,13 +77,15 @@ Gradle's `tailscaleLibrary` task runs the script into `android/tailscale/build/j
 sdkmanager "ndk;$(bash scripts/build-android-tailscale.sh --print-ndk-version)"
 ```
 
+The shared copy on a Mac already holds that NDK ("The tools on a Mac").
+
 Its notice, every module it links with each one's license and the Go runtime's, ships in the app as `assets/licenses/tailscale-NOTICE.txt`; `node scripts/generate-tailscale-licenses.ts` writes it beside the desktop helper's, and the desktop's code checks run it with `--check`.
 The Android check restores main's build of the library or makes its own (`.github/actions/android-tailscale`), and `node scripts/android-alignment.ts <apk>` refuses an APK whose native library has a LOAD segment aligned below 16 KB, is not stored at a 16 KB boundary (`zipalign -c -P 16`), or lacks the Tailscale library for an ABI.
 
 ## Generated files
 
 The same generators that write the iPhone app's files write the Android app's beside them, from the same sources, so the two phones never keep a second copy of the contract, the words or the theme.
-Each generator's `--check`, which `pnpm check` runs, refuses an Android file out of step with its source, and a merge batch regenerates them as it does the iPhone's (`scripts/batch-regenerate.ts`); `.gitattributes` marks each one generated.
+Git holds none of them: Gradle's `phoneFiles` task runs before each build and writes them unless a whole set is written (`docs/testing/phone-files.md`); `.gitattributes` marks each one generated.
 `scripts/phone-android.ts` names where each lands and how the generators write Kotlin.
 
 - `scripts/generate-phone-contract.ts` writes `PhoneContract.generated.kt` in the kit, the Kotlin twin of the Swift contract: its constants, request and change names, limits, addresses, SSH commands and the words its facts are told in.
@@ -59,9 +100,10 @@ Each generator's `--check`, which `pnpm check` runs, refuses an Android file out
   in the phone's own appearance,
   with bar icons that read on it (`launch_light_bars`);
   `LaunchWindowTest` reads the theme from the installed package in each appearance.
-- `scripts/generate-phone-cards.ts` writes the card and panel hosts into `android/app/src/main/assets/cards/` with the card fonts.
+- `scripts/generate-phone-cards.ts` writes the card and panel hosts and the card catalog file both read their words from into `android/app/src/main/assets/cards/` with the card fonts.
 - `scripts/generate-phone-settings.ts` writes the Settings words bundle, `assets/SettingsWords.generated.js`.
 - `scripts/generate-phone-scene.ts` and `scripts/generate-phone-conversation.ts` write the scene's data into the app's assets and the shared fixtures into the kit's and the app's test resources.
+- `scripts/generate-phone-call-turns.ts` writes the turns of a call and how the window draws them, once, into the iPhone kit's fixtures, which this kit's tests read too.
 
 The web bundles are built for Chromium 120 (`ANDROID_WEBVIEW_TARGET`), the System WebView a phone has after missing two years of updates.
 Where that build matches the iPhone's Safari 18 one byte for byte, git keeps it once.
@@ -95,6 +137,13 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   and a line that joins it to written words keeps the app's direction and sets the written words apart,
   with `PhoneWords.led` where a key or a name leads them,
   as a Tasks row does its key and title.
+  A row written words lead and the app's own words follow,
+  such as a file's name and how much of it arrived,
+  is joined with `PhoneWords.row`,
+  the iPhone's form:
+  once any part holds a right-to-left letter the row is led by a right-to-left mark and each part set apart,
+  so its parts stand in the language's order;
+  a row all in Latin letters stays as it is.
   A line that read left to right around the app's Arabic would lose its order where it wraps, on Android before 16.
   `WrittenWordsOwnDirectionTest` reads them as drawn on Home, a card's face and back, the conversation, Tasks, a task's record and Activity, in English and Arabic.
 - Each message is a function on `PhoneMessages`, such as `` PhoneMessages.`fileCancel`(`name` = name) ``, backquoted because some blanks are Kotlin keywords.
@@ -115,6 +164,35 @@ So `:kit:releaseBuildCheck`, part of `:kit:check` and so of the Android check's 
 The shrunk `ReleaseBuildCheck` then words every saved fact of `PhoneWords.generated.json` as the desktop does and reads `src/releaseCheck/fixtures/board-with-saved-wait.json`, a board a computer answered with a start wait saved with its fact, as the session reads it.
 A Play build that could not find its fills table refused every such board and showed no line saved with a fact (#1955); this check fails on that build.
 It is not AGP's own R8 run of the app, which also adds the rules libraries ship and those AGP writes for the app's activities and services; the release launch check runs that.
+
+## The Android 10 call check
+
+The app compiles against a newer Android than its oldest phones run, and the kit against the JDK, which has calls Android gained in later versions.
+Such a call builds and passes every JVM test,
+and on an older Android it closes the app with a `NoSuchMethodError`:
+`ByteArrayOutputStream.toString(Charset)`,
+which Android has from API 33,
+closed the app on Android 10 through 12L as it read a join link.
+The Android check refuses one in either module, with a check of its own for each.
+
+`:kit:animalsnifferMain`,
+part of `:kit:check` and so of the Android check's `:kit:build`,
+reads the kit's compiled classes with no Android SDK and fails on each call API 29 lacks,
+naming its file,
+line and signature.
+It compares them with `gummy-bears-api-29`, the calls of Android 10 and those D8 rewrites for it, which follows the app's `minSdk` in `android/app/build.gradle.kts`.
+It reads neither the app module's own classes nor the libraries the kit brings.
+
+`:app:lintVitalRelease` reads the app module's code and resources with Android lint's `NewApi` check,
+which takes the oldest version from the app's `minSdk`,
+lists each newer call by file and line,
+and passes one behind a `Build.VERSION.SDK_INT` check.
+It is the lint every release build runs, which reads only the checks lint counts as fatal, so `android/app/build.gradle.kts` makes `NewApi` fatal: a release bundle with such a call is refused too.
+The Android check's `checks` job names the task itself, since a batch's run builds no release bundle.
+It reads neither the kit nor the libraries the app brings.
+
+Take the older form of the call: `toString(Charsets.UTF_8.name())`, not `toString(Charsets.UTF_8)`.
+In the app module, a call with no older form goes behind a version check that says what an older phone does instead.
 
 ## The release launch check
 
@@ -140,10 +218,23 @@ Tasks and the sample's data are read.
 It then asks WorkManager for its diagnostics (`androidx.work.diagnostics.REQUEST_DIAGNOSTICS`), which runs one one-time work in the app's process, the way the widget's work runs.
 At least 30 seconds after the start it fails when the app's process died or was replaced,
 a step never showed,
-the crash buffer holds anything,
+the crash buffer holds anything but uiautomator's own crash,
 an ANR names the app,
 or WorkManager gave no success for that work.
+The check reads each window with `uiautomator dump`,
+and a run that has written its window can crash as it shuts down,
+when an accessibility event reaches the connection it just closed (`FATAL EXCEPTION: UiAutomation`,
+`Bad file descriptor`).
+It leaves out a crash of uiautomator only when the device log shows that same process starting uiautomator and the crash names no other process,
+and prints it when it passes;
+every other crash fails it,
+the app's web view's included.
 Its artifact keeps the screen and window after each step, the reading it judged and the device's log.
+
+The same check caught a second kind of break, which no debug build shows.
+R8 gave two values of `CardPage` that were both still needed one register, so Android refused the class with a `VerifyError` as the app started.
+Which version of so large a method R8 gets wrong cannot be told from its source or its size: one with more registers started.
+Its self-contained parts are composables of their own in `CardPageParts.kt`, which leaves R8 fewer values to place, so a new part that needs little of the page's state goes there.
 
 The Android check runs it wherever it runs the journeys, on a bundle it builds unsigned (`android.yml`, the `release-launch` job).
 A release runs it again on the signed bundle the bundle job keeps,
@@ -158,7 +249,13 @@ and the upload to Play's internal track waits for it (`android-release.yml`;
 Each journey joins a disposable test home, so it needs a computer: `node scripts/phone-test-home.ts <output-json-outside-the-project>` starts one (`docs/ios.md`, "Disposable verification"), its control address answers `link` with an `infinitary://join` link, and `adb reverse` gives the emulator that link's port and the control address's port at 127.0.0.1.
 The journeys read both as instrumentation arguments, `joinLink` and `control`, and skip themselves without them.
 A link joins once and `revised-scroll-card` raises its cards once, so each Gradle run takes a fresh test home and a fresh link.
-It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
+The run's first round opens the link and accepts the app's question,
+waiting up to 30 seconds for it;
+every later round starts the app instead,
+since a joined app answers the link again by asking to add another computer,
+which the used key refuses.
+Each round waits for Home and answers the card alert ask with Not now, which a joined app with Play services shows as the join lands or seconds later, until answered.
+It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`), so the journeys time an app joined to this test home alone:
 
 ```sh
 ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest \
@@ -175,7 +272,9 @@ It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`):
   0.93 MB,
   through the test home's `full-list` control (`tests/helpers/phoneFullList.ts`) and has a new card arrive while Home is still,
   and `choiceSent` throws the shown card toward its main choice on the same list and waits until the computer has the choice.
-  Both read the longest `Choreographer#doFrame` section, the UI thread's work in one frame, with `TraceSectionMetric` beside `FrameTimingMetric` (`docs/android/ui-thread.md`).
+- `cardSwiped` throws the shown card on that list and measures from the touch until the card after the next is prepared,
+  and `cardArrivesMidSwipe` does the same with a new card arriving while the finger holds the card.
+  These four read the longest `Choreographer#doFrame` section, the UI thread's work in one frame, with `TraceSectionMetric` beside `FrameTimingMetric` (`docs/android/ui-thread.md`).
 
 Macrobenchmark refuses emulators unless told otherwise, so the module passes `androidx.benchmark.suppressErrors=EMULATOR`.
 

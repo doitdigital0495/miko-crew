@@ -1,6 +1,8 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { takeUpCarriedProxy } from "../core/helper/carriedProxy";
 import { hostPlatform } from "../core/platform";
+import { giveProgramsOnlyTheirDescriptors } from "../core/programDescriptors";
 import { computerTrustSettled, trustComputerRootsInBackground } from "../core/trustedRoots";
 import { appExecutable } from "./appExecutable";
 import { keepFaultSignalsFatal } from "./faultSignals";
@@ -11,7 +13,7 @@ import { hasNoScreen, NO_SCREEN_WORDS } from "./noScreen";
 import { personWordArg } from "./personWordArg";
 import { errorText, installMainProcessErrorHandlers } from "./processErrors";
 import { resetCommand } from "./reset/command";
-import { askLoginShellEarly, RUN_WORDS, runCommand } from "./runCommand";
+import { askLoginShellEarly, RUN_WORDS, runCommand, runOptions } from "./runCommand";
 import { takeRunAgentMark } from "./runEnvironment";
 import { statusCommand } from "./runStatus";
 import { helpCommand, startAtBootCommand } from "./startAtBoot";
@@ -47,6 +49,9 @@ installMainProcessErrorHandlers();
 // loaded later listens for its signal (./faultSignals.ts): a listener would
 // freeze it at full processor use instead.
 keepFaultSignalsFatal();
+
+// Before any mode below starts a program (../core/programDescriptors.ts).
+giveProgramsOnlyTheirDescriptors();
 
 // Every mode below, the app, its windowless run and the work mode included,
 // makes its TLS contexts after this line, and each reads the default when it
@@ -149,7 +154,7 @@ if (word) {
     process.exit(1);
   };
   try {
-    const { prepareWorkMode, runWorkMode } = await import("./work");
+    const { prepareWorkMode, runWorkMode, takeUpWorkProxy } = await import("./work");
     // On Linux with no display, the work mode's own starts here, before
     // Chromium opens one (./ownDisplay.ts).
     if (await prepareWorkMode(work)) {
@@ -157,6 +162,7 @@ if (word) {
       // only once no early end is left: Electron on Linux can crash with a signal when the
       // process exits while the reading thread is still starting.
       await trustComputerRootsInBackground();
+      await takeUpWorkProxy(work);
       // Never awaited: the entry must finish loading before Electron is ready.
       void runWorkMode(work, dirname(fileURLToPath(import.meta.url))).catch(failed);
     }
@@ -175,7 +181,7 @@ if (word) {
 } else if (status) {
   // Read before readiness: no screen, lock, core, migration or saved-data write.
   const { runStatusCommand } = await import("./runStatus");
-  const result = runStatusCommand(status, await commandDataDir());
+  const result = await runStatusCommand(status, await commandDataDir());
   const stream = result.error ? process.stderr : process.stdout;
   stream.write(result.error || result.out, () => process.exit(result.code));
 } else if (link) {
@@ -250,6 +256,9 @@ if (word) {
   // uncaught-exception listeners, which log it (./processErrors.ts), and the run stays up saying
   // nothing. `endRun` itself lives in the app's code, which may be what failed to load.
   try {
+    // Only its own agent's run: one started by hand has its own terminal's environment.
+    if (agentMark !== undefined || runOptions(run)?.agent !== undefined)
+      await takeUpCarriedProxy(await commandDataDir());
     if (await finishAskedReset(true)) {
       // Armed before the app's own code loads; a window arms its own only as it starts its own core.
       (await import("./freezeArming")).armFreezeRecorder();
@@ -274,7 +283,8 @@ if (word) {
   // the data folder private on Windows - says why and ends with 1 (./startFailed.ts), instead of
   // staying up with no window and, past the folder's lock, taking every later launch.
   try {
-    if (await finishAskedReset()) {
+    const { leftForInstalledCopy } = await import("./installedCopy");
+    if (!(await leftForInstalledCopy()) && (await finishAskedReset())) {
       const { startApp } = await import("./app");
       await startApp(dirname(fileURLToPath(import.meta.url)));
     }

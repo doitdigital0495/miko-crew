@@ -1,14 +1,14 @@
 import { fixedHoldWords } from "@shared/holds";
-import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
+import { appTool } from "../axi/appToolWords";
 import type { ApiDialect, ApiRoute } from "./api";
 import { ForgeError } from "./forge";
 
 /** Raw API writes never substitute for the version-pinned merge card. */
-export function mergeWriteRefusal(mode?: AppToolWordsMode): string {
-  return `Merging or moving or deleting the default branch requires the merge card. Prepare a review with ${appTool("check_change", mode)} pull, then ask on your merge card; ${appTool("github_write", mode)} cannot send it. ${fixedHoldWords("recorded-path")}`;
+export function mergeWriteRefusal(): string {
+  return `Merging or moving or deleting the default branch requires the merge card. Prepare a review with ${appTool("check_change")} pull, then ask on your merge card; ${appTool("github_write")} cannot send it. ${fixedHoldWords("recorded-path")}`;
 }
 
-export const MERGE_WRITE_REFUSAL = mergeWriteRefusal("tools");
+export const MERGE_WRITE_REFUSAL = mergeWriteRefusal();
 
 /** A write as the grammar reads it. */
 type GuardedWrite = {
@@ -84,19 +84,24 @@ const WRITE_GRAMMAR: Record<ApiDialect, WriteGrammar> = {
     },
   },
   gitlab: {
+    // GitLab takes an ending such as `.json` after a path's fixed last word.
     // A pull mirror brings the default branch up to date with another project's, as merge-upstream does.
     merges:
-      /^(?:merge_requests\/[^/]+\/merge|merge_trains\/merge_requests\/[^/]+|mirror\/pull)(?:\/|$)/i,
+      /^(?:merge_requests\/[^/]+\/merge|merge_trains\/merge_requests\/[^/]+|mirror\/pull)(?:[./]|$)/i,
     moves: async ({ rest, given, committed, working, read, refuse }) => {
       if (rest === "" && given("mirror").some((on) => on !== false && on !== "false")) refuse();
+      // The field a comment's `/merge` needs, which merges or joins a merge train.
+      if (/^merge_requests\//i.test(rest) && given("merge_request_diff_head_sha").length > 0)
+        refuse();
       const branch = /^repository\/branches\/(.+)$/is.exec(rest);
       if (branch) return [branch[1]];
-      if (/^repository\/branches$/i.test(rest)) return given("branch");
-      if (/^repository\/(?:commits|files|submodules|changelog)(?:\/|$)/i.test(rest))
+      if (/^repository\/branches(?:\.|$)/i.test(rest)) return given("branch");
+      if (/^repository\/(?:commits|files|submodules|changelog)(?:[./]|$)/i.test(rest))
         return committed("branch");
       // GitLab keeps its default branch here, and nothing says which others go.
-      if (/^repository\/merged_branches$/i.test(rest) && (await working()).size > 0) refuse();
-      const request = /^merge_requests(?:\/([^/]+)(\/rebase$)?|$)/i.exec(rest);
+      if (/^repository\/merged_branches(?:\.|$)/i.test(rest) && (await working()).size > 0)
+        refuse();
+      const request = /^merge_requests(?:\/([^/]+)(\/rebase(?:\.|$))?|$)/i.exec(rest);
       if (!request) return [];
       const words = ["body", "note", "description"]
         .flatMap(given)

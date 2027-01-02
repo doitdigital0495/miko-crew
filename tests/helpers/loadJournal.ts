@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { LineJournalEntry, LoadJournalEntry } from "../../src/core/placed/loadJournal";
 import { JOURNAL_FILE, journalWritten } from "../../src/core/placed/loadJournal";
-import type { LineJournalEntry, LoadJournalEntry } from "../../src/core/placed/loadLine";
 
 /** The journal in a line's folder once every entry given so far is written; none before its first. */
 export async function readLoadJournal<

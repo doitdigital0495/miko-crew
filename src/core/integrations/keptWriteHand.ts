@@ -31,7 +31,7 @@ export function keptWriteHand(
   return {
     connection: (taskId, signIn) => (useConnection ? sending(taskId, signIn) : undefined),
     audited: sending,
-    ask: async (taskId, connection, input, reason, standing, reviewed) => {
+    ask: async (taskId, connection, input, reason, standing, handed) => {
       const answer = await integrations.call(
         { kind: "task", taskId },
         connection,
@@ -39,7 +39,7 @@ export function keptWriteHand(
         input,
         reason,
         standing,
-        reviewed,
+        handed,
       );
       return {
         text: answer.text,

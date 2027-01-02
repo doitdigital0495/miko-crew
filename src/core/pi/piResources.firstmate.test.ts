@@ -1,5 +1,6 @@
 import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { describe, expect, it } from "vitest";
+import { inSeatCommands } from "../axi/appToolWords";
 import { REVIEW_FIX_RULES, renderRigorSection } from "../orchestrator/intentBrief";
 import { renderWake } from "../orchestrator/wakes";
 import { SEQUENCES_SEED } from "../personal/sequencesSkill";
@@ -20,7 +21,6 @@ import { createCrewTools, SHAPE_GROUP_DESCRIPTION } from "./crewTools";
 import {
   buildCrewmateSystemPrompt,
   buildFirstmateSystemPrompt,
-  crewmateBackendNote,
   FIRSTMATE_PROMPT_CORE,
 } from "./piResources";
 
@@ -172,6 +172,15 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
     }
   });
 
+  it("tells every persona once to say they for a person whose pronouns are not stated (INF-18915, outside report #2349)", () => {
+    const approved =
+      "Say they for any person, the captain included, whose pronouns are not stated, in cards, replies, reports and messages to other agents; use the stated ones otherwise, and never guess them from a name.";
+    for (const backend of ["pi", "claude", "antigravity"] as const) {
+      expect(buildFirstmateSystemPrompt(backend).split(approved)).toHaveLength(2);
+      expect(buildCrewmateSystemPrompt(backend).split(approved)).toHaveLength(2);
+    }
+  });
+
   it("tells every persona that an option or step it hands the captain leaves only the captain's part (INF-4186)", () => {
     // INF-4186: a reviewer's way forward and the first mate's option handed
     // the captain a step the crew could do, because the rule read as covering
@@ -193,7 +202,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
 
   it("names the build's own public source, which a fork keeps its own", () => {
     // Intent: the captain's "completely detach it from the upstream": the first mate is never told upstream's page.
-    expect(core).toContain(`The same source is public at ${BRAND_REPOSITORY_PAGE};`);
+    expect(core).toContain(`The source is public at ${BRAND_REPOSITORY_PAGE};`);
   });
 
   it("keeps the dispatch-policy standing rules", () => {
@@ -307,7 +316,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.1, interaction P1 WI-9 and WI-12)",
       "Emit the answer by CARD_AUTHORING's decision/note rule and emit_card's default-action rule",
     );
     expect(FIRSTMATE_CARD_AUTHORING).toContain(
-      "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
+      "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose every option and button says what happens after it, in words that need nothing the card has not said; else a note naming the crew's step and owner.",
     );
     expect(FIRSTMATE_EMIT_CARD_DESCRIPTION).toContain(
       "marks exactly one default, the step you would take",
@@ -388,7 +397,10 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.5 and v1.6, cards/tasks/agents P0 a
     expect(core).not.toContain('labeled "Merge PR"');
     expect(core).not.toMatch(/native action id/);
     expect(core).not.toMatch(/reserved/);
-    expect(core).not.toMatch(/\bkind\b/);
+    // A card has no kind; the one-call spawn names the work's, which its tool requires (#3364).
+    const workKind = '"shape": {"kind": "<fix, implement or chore>"}';
+    expect(core).toContain(workKind);
+    expect(core.replace(workKind, "")).not.toMatch(/\bkind\b/);
   });
 
   it("triages a crewmate's filings from its report, never from a message per filing", () => {
@@ -428,7 +440,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.4 and v1.7, host-run settle outcome
     expect(served).toContain("Set shape.premium_ask true only on the premium click");
     // What that spawn carries is said once, where the trigger is.
     expect(served).toContain(
-      "spawn_crewmate again with escalate_from naming that task, their words verbatim as user_words, and the original goal",
+      "spawn_crewmate again with escalate_from naming that task, their words verbatim as user_words, and the original goal, kind and any read-only or operation constraint or in_folder, each stated again",
     );
     expect(served.match(/effect-free "Try an on demand model" action/g)).toHaveLength(1);
   });
@@ -574,21 +586,23 @@ describe("buildFirstmateSystemPrompt (contract v3.6, v4.2, v4.41)", () => {
     // B): a thread has two ends and both agents stand at one of them.
     // The handoff follows them for the same reason (v4.41): both ends of a
     // plan-to-build handoff act on it.
+    // Each names the app's tools by the commands that run them (INF-15538's plan).
     expect(buildFirstmateSystemPrompt()).toBe(
-      `${FIRSTMATE_PROMPT_CORE}\n\n${FLEET_WORK}\n\n${FIRSTMATE_CARD_AUTHORING}\n\n${CARD_REPLY}\n\n${FIRSTMATE_HANDOFF}`,
+      inSeatCommands(
+        `${FIRSTMATE_PROMPT_CORE}\n\n${FLEET_WORK}\n\n${FIRSTMATE_CARD_AUTHORING}\n\n${CARD_REPLY}\n\n${FIRSTMATE_HANDOFF}`,
+      ),
     );
     expect(buildFirstmateSystemPrompt()).not.toContain("STYLE (");
   });
 
-  it("tells the first mate on Claude how its tools' short names map, with the crewmates' sentence, and no other seat (INF-3718)", () => {
-    // On Claude every app tool exists only as its full name, while the
-    // prompt names each by its short one; Claude crewmates' short-name
-    // calls fell once their note said how the two match.
+  it("tells the first mate on Claude the full names of its two tools, and no other seat (INF-3718)", () => {
+    // On Claude a tool exists only as its full name, while the prompt names it by its short one.
     const claude = buildFirstmateSystemPrompt("claude");
     const sentence = claude.slice(buildFirstmateSystemPrompt("pi").length).trim();
     expect(claude.startsWith(buildFirstmateSystemPrompt("pi"))).toBe(true);
-    expect(sentence).toContain(`${CLAUDE_SEAT_TOOL_PREFIX}<name>`);
-    expect(crewmateBackendNote("claude").endsWith(sentence)).toBe(true);
+    expect(sentence).toBe(
+      "Call app_command as mcp__mikocrew__app_command and read_more as mcp__mikocrew__read_more; you have no other tool.",
+    );
     expect(buildFirstmateSystemPrompt("pi")).not.toContain(CLAUDE_SEAT_TOOL_PREFIX);
     expect(buildFirstmateSystemPrompt()).toBe(buildFirstmateSystemPrompt("pi"));
   });

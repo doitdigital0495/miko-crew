@@ -1,4 +1,5 @@
 import { HERE } from "@shared/deviceNames";
+import { sharedListOffered } from "@shared/sharedList";
 import { Type } from "typebox";
 import type { PluginInstallRequest } from "../plugins/pluginInstaller";
 import { boundTool, stringEnum } from "../session/tools";
@@ -32,22 +33,28 @@ type Params = {
 };
 
 export function createInstallPluginTool(delegate: InstallPluginDelegate) {
+  const listed = sharedListOffered();
   return boundTool({
     name: "install_plugin",
     label: "Add a panel or runbook",
     description: [
-      `Add a panel or runbook on the captain's word: from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on ${HERE.this}, or listed (one people shared, by its listing id).`,
-      `When the captain asks to find or build a panel or runbook, search the shared ones first with app_state read ${LISTINGS_READ}, args {"text": "<words>"}, and offer a match before starting work on a new one; never add one they did not ask for.`,
+      `Add a panel or runbook on the captain's word: from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on ${HERE.this}${listed ? ", or listed (one people shared, by its listing id)" : ""}.`,
+      ...(listed
+        ? [
+            `When the captain asks to find or build a panel or runbook, search the shared ones first with app_state read ${LISTINGS_READ}, args {"text": "<words>"}, and offer a match before starting work on a new one; never add one they did not ask for.`,
+          ]
+        : []),
       "The host fetches, pins and checks it; only the captain's consent card adds it.",
       "A panel inside stays inert: add its folder separately for consent. Runbook updates always ask.",
       "Acts only on the captain's own turn.",
     ].join(" "),
     parameters: Type.Object({
-      from: Type.Optional(stringEnum(["npm", "git", "path", "listed"])),
+      from: Type.Optional(
+        stringEnum(listed ? ["npm", "git", "path", "listed"] : ["npm", "git", "path"]),
+      ),
       action: Type.Optional(stringEnum(["add", "remove"])),
       spec: Type.String({
-        description:
-          "The package, git address, full folder path or listing id to add; with action remove, the added runbook id",
+        description: `The package, git address${listed ? ", full folder path or listing id" : " or full folder path"} to add; with action remove, the added runbook id`,
       }),
       evidence: Type.String({ description: "The captain's words that asked for this" }),
     }),
@@ -58,8 +65,10 @@ export function createInstallPluginTool(delegate: InstallPluginDelegate) {
           text: "Only the captain's own turn adds or removes a panel or runbook from elsewhere. Surface it to the captain instead.",
         };
       }
-      if (from !== "npm" && from !== "git" && from !== "path" && from !== "listed") {
-        return { text: `Unknown source "${String(from)}". Use npm, git, path or listed.` };
+      if (from !== "npm" && from !== "git" && from !== "path" && !(listed && from === "listed")) {
+        return {
+          text: `Unknown source "${String(from)}". Use npm, git${listed ? ", path or listed" : " or path"}.`,
+        };
       }
       return {
         text: await delegate.install({

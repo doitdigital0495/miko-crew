@@ -30,8 +30,8 @@ import { liveHeap, liveHeapNow } from "./liveHeap";
  * tasks it was asked for, in order, what the heap held at its fullest
  * reading above what it held before the return, how often the skills were
  * sent to it after the return and the longest open order it then got. Its
- * second argument is the contract changes that computer lists, comma-separated;
- * with none it takes the skills in every open.
+ * second argument is the contract changes that computer lists beside
+ * `app-tool-commands`, comma-separated; with none it takes the skills in every open.
  *
  * The computer here reads each order's first bytes only, as they arrived:
  * parsed, an order would sit on this same heap.
@@ -178,7 +178,7 @@ async function arrive(
       t: "hello",
       protocolVersion: PROTOCOL_VERSION,
       spellings: SPELLINGS,
-      ...changeLists(changes.split(",").filter(Boolean)),
+      ...changeLists(["app-tool-commands", ...changes.split(",").filter(Boolean)]),
     }),
   );
   return socket;

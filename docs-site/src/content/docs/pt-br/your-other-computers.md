@@ -109,6 +109,49 @@ Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sai
 Para desligar um computador do computador onde seu imediato mora, abra o menu dele, os três pontos na linha dele, e escolha **Remover**.
 Um computador que só controla seu imediato precisa de um novo link para voltar.
 
+## Controlar por um navegador web {#control-from-a-web-browser}
+
+Um navegador que você pareia mostra a mesma janela que o Miko Crew, com seus cartões, tarefas e conversa.
+Ele controla seu imediato como outro computador faz.
+
+1. No Miko Crew, abra Ajustes → **Dispositivos**.
+2. Em **Navegadores**, pressione **Controlar por um navegador web**.
+3. Se for pedido, pressione **Entrar no Tailscale** e entre ou crie uma conta na página que abrir.
+   O Tailscale dá ao computador onde seu imediato mora um endereço web que só os seus próprios dispositivos conseguem abrir.
+4. Se for pedido, pressione **Abrir o Tailscale** e permita endereços web seguros lá.
+   Isso é feito uma vez só.
+5. Quando seu endereço aparecer, escaneie o código com seu celular ou abra-o em uma versão atual do Chrome, Edge, Firefox ou Safari em qualquer um dos seus dispositivos.
+
+Se o app do Tailscale já estiver aberto nesse computador, pressione **Receber meu endereço** em vez de entrar.
+Um celular ou computador que não consiga abrir o endereço também precisa do app do Tailscale, com a mesma conta.
+
+Para abrir o endereço em um dispositivo sem o Tailscale, ative **Permitir que qualquer dispositivo abra seu endereço web** ao lado dele.
+Enquanto estiver ativado, estranhos também podem chegar à página do seu imediato, mas só entra um navegador que você conectar com um código de uso único.
+Na primeira vez, pode levar até dez minutos para funcionar.
+Desative no mesmo lugar, ou em **Navegadores** depois de fechar o painel.
+Se o endereço veio do app do Tailscale, um navegador que você conectou enquanto estava ativado precisa de um novo link depois que você desativar.
+
+Para usar um navegador no computador onde seu imediato mora, pressione **Abrir** nele, no fim do mesmo painel.
+Isso não precisa do Tailscale.
+
+Cada endereço funciona uma vez, por dez minutos.
+O navegador guarda uma chave que nunca sai dele, então não precisa de um endereço novo.
+Qualquer pessoa pode encontrar o nome do seu endereço em listas públicas, mas ele não abre nada sem um link seu.
+
+Em um celular, ou em qualquer janela de navegador com menos de 960 pixels de largura, você vê as telas do Miko Crew no iPhone: **Início**, **Tarefas**, **Atividade** e **Painéis**, com Ajustes no topo.
+Deslize um cartão para ver o próximo.
+
+Um navegador não tem ditado, tecla que mostra cartões sobre outros apps nem atualizações próprias.
+
+Um navegador pode avisar você de cartões novos e de respostas às suas mensagens, mesmo com a página dele fechada.
+Nesse navegador, abra Ajustes → **Dispositivos**, pressione **Ativar notificações** e permita quando o navegador perguntar.
+No celular, esse botão fica em Ajustes → **Este celular** → **Notificações**.
+A linha de cada navegador diz se as notificações dele estão ativadas e quando a última foi exibida.
+Nada é enviado enquanto você está em um computador ou página que mostra seu imediato.
+Em um iPhone ou iPad, primeiro adicione a página à Tela de Início pelo menu **Compartilhar** do Safari e depois pareie-a ali com um link novo de **Controlar por um navegador web**.
+
+Para desligar um navegador, pressione **Remover** na linha dele; qualquer aba que ele tenha aberta para na hora.
+
 ## Manter vários imediatos {#keep-several-first-mates}
 
 Um computador pode manter vários imediatos, como o seu e um em outro computador, e a janela mostra um de cada vez.
@@ -184,6 +227,7 @@ Faça login dele em uma assinatura em Ajustes → **Inteligência**, onde os log
 Depois dê um projeto a ele.
 
 Em Ajustes → **Projetos**, abra um projeto e defina **Roda em**: **Automático**, **Este computador**, que é o computador onde seu imediato mora, ou um de **Seus computadores**.
+Também pode ser um **Sandbox na nuvem** de um provedor que você conectou (veja [Sandboxes na nuvem](/pt-br/projects/#cloud-sandboxes)).
 Enquanto aquele computador estiver fora de alcance, as tarefas do projeto esperam, e nunca rodam no computador onde seu imediato mora no lugar dele.
 
 Um projeto que existe só no computador onde seu imediato mora também pode rodar nos seus outros computadores.
@@ -247,6 +291,7 @@ Quando uma execução já esperou 30 minutos, seu imediato oferece, em um cartã
 
 A Atividade avisa uma vez quando o disco pode ficar cheio em até duas horas ou tem menos de 20 GiB livres, mesmo quando a tripulação não está trabalhando.
 Seu imediato avisa o tripulante cuja tarefa está gravando o arquivo ou consulta você se a tripulação não puder agir.
+Antes de oferecer uma limpeza, ele também pede aos tripulantes cujas tarefas abertas ocupam mais espaço nesse disco que excluam os próprios arquivos que possam gerar de novo; o Miko Crew não exclui nada por conta própria.
 Um aviso não impede que novas tarefas sejam iniciadas.
 Enquanto o disco que guarda o trabalho de uma tarefa tiver menos de 10 GiB livres, o computador dela, se o Agendador de recursos do sistema estiver ativado, roda uma execução pesada por vez nesse disco, como uma instalação, um build ou uma verificação, para que um disco pequeno também conclua seu trabalho; as que já estão rodando continuam.
 O registro da tarefa mostra uma execução que aguarda a vez como aguardando espaço em disco, com o espaço livre, e ela começa sozinha assim que a execução anterior termina ou o disco tiver mais.
@@ -272,6 +317,7 @@ Quando o outro computador volta, ele para de trabalhar na tarefa e salva o traba
 
 Um tripulante pode copiar um arquivo de outro dos seus computadores para a tarefa dele, para lê-lo.
 Ele só lê: nada é escrito em outro computador.
+Um tripulante que roda como outro usuário no computador onde seu imediato mora só copia arquivos desse computador, e pede ao seu imediato os de qualquer outro.
 Cada cópia acrescenta uma linha à Atividade da tarefa, com o nome do arquivo e o computador de onde ele veio.
 
 ## Mudar seu imediato de computador {#move-your-first-mate}
@@ -285,7 +331,7 @@ Se você souber outro endereço para esse computador, como uma porta encaminhada
 Se o novo computador responder nesse endereço, seus dispositivos o tentam primeiro após a mudança.
 Num Mac em que o macOS não deixou o Miko Crew usar sua rede local, a lista diz isso e nomeia onde permitir: Ajustes do Sistema › Privacidade e Segurança › Rede Local.
 Seus outros computadores, janelas e celulares conectados também o chamam, cada um pelo próprio Tailscale integrado quando ligado, e a lista nomeia os que chegaram; um que não conseguiu aparece como aviso com cada endereço que tentou, e **Mudar agora** continua disponível, já que você talvez alcance seu imediato de outro jeito depois da mudança.
-A lista também oferece **Iniciar o imediato ao fazer login em Mac mini**, com o nome desse computador, e a opção fica ativada a menos que você a desmarque.
+A lista também oferece **Iniciar o imediato ao fazer login em Mac mini**, com o nome desse computador, e a opção fica desativada até você marcá-la.
 Quando seu imediato chega, Atividade diz se ele inicia lá ao fazer login; você pode mudar isso depois com **Abrir ao fazer login** em Ajustes → **Geral** nesse computador.
 Quando ele roda lá, esse computador pode controlar e executar seu imediato.
 O computador que ele deixou continua aceitando trabalho, e mantém **Pode controlar seu imediato** e **Pode executar seu imediato** ativados, a menos que você tenha desativado um deles para começar a mudança.
@@ -294,6 +340,11 @@ Seus [Segredos](/pt-br/secrets/#when-your-first-mate-moves) vão junto quando vo
 O que esse computador já executava para você passa a ser do seu imediato: as assinaturas, os outros logins e as tarefas dele, então ele continua sendo um só computador na sua lista.
 Se o seu imediato se mudou para lá numa versão anterior, ele faz o mesmo na primeira vez que inicia depois de uma atualização, e Atividade avisa uma vez; se não conseguir, a linha desse computador em Ajustes → **Dispositivos** diz isso, o trabalho dele continua rodando como antes e o seu imediato tenta de novo depois da próxima atualização.
 Quando falta a um computador o espaço em disco de que a mudança precisa, **Procurar espaço para liberar** abaixo dessa linha pede ao seu imediato que verifique lá; o cartão dele lista o que pode sair, e nada é apagado sem a sua escolha.
+
+Enquanto a mudança termina lá, o Miko Crew no computador novo abre só uma janela dizendo que o seu imediato está se mudando para ele; abra de novo em alguns minutos.
+Se a mudança não puder terminar, o computador novo desfaz o que ela alterou, e o seu imediato volta a iniciar onde estava.
+Quando um programa de lá está com um arquivo aberto de que isso precisa, os dois computadores dizem o nome do arquivo: feche esse programa, e o computador novo continua sozinho.
+Tudo o que o seu imediato escreveu lá antes disso fica guardado e nunca é apagado, e o computador que ele deixou diz o nome da pasta.
 
 ## Manter uma cópia em outro computador {#keep-a-copy-on-another-computer}
 
@@ -304,7 +355,7 @@ Se o computador onde seu imediato mora se perder, ou ficar fora de alcance por m
 2. Ative **Pode executar seu imediato** na linha dele.
 
 Ele faz uma cópia completa e depois recebe cada mudança que seu imediato salva.
-Abaixo desse interruptor, a linha dele diz em que ponto a cópia está, como **Cópia em dia** ou **Cópia se atualizando · 3 mudanças**, e, enquanto ele estiver fora de alcance, **Cópia das** e um horário.
+Abaixo desse interruptor, a linha dele diz em que ponto a cópia está, como **Cópia em dia** ou **Cópia se atualizando 3 mudanças**, e, enquanto ele estiver fora de alcance, **Cópia das** e um horário.
 Você pode manter uma cópia em mais de um computador.
 
 A cópia guarda as tarefas, os cartões, a conversa, o conhecimento e as automações do seu imediato.
@@ -337,7 +388,7 @@ Se uma cópia mais recente estiver ao alcance, o computador que você está usan
 
 1. Pressione **Assumir**.
 2. Pressione **Assumir** de novo para confirmar, ou **Ficar** para deixar tudo como está.
-3. No Mac, confirme com Touch ID ou sua senha; em um PC com Windows, com o Windows Hello ou sua senha do Windows.
+3. No Mac, confirme com Touch ID ou sua senha; em um PC com Windows, com o Windows Hello ou sua senha do Windows; no Linux, com sua senha.
 
 Seu imediato então começa no computador que você está usando, que agora executa seu imediato.
 Seus outros computadores e seu celular o encontram lá sozinhos, sem um novo link.
@@ -351,7 +402,8 @@ Ali aparece **Assumir** para cada computador que pode executar seu imediato, e d
 
 Quando o computador que se perdeu volta, ele deixa de executar seu imediato e passa a manter uma cópia.
 Em **Passou o posto**, os Ajustes → **Dispositivos** dele listam o que ele salvou depois da cópia, que nunca chegou ao seu imediato.
-Ele guarda esse registro à parte, e nada o abre de novo.
+Ele pôs esse registro de lado, e nada o abre de novo.
+Para liberar o espaço dele, remova-o em **Cópias antigas de uma mudança**, em Ajustes → **Geral**.
 
 Se dois computadores disserem que executam seu imediato, Ajustes → **Dispositivos** pergunta em **Dois imediatos**: **Manter este**, ou manter o outro.
 Mesclagens, pushes e usos de um segredo esperam até você escolher, e aquele que você não mantém deixa de executar seu imediato e passa a manter uma cópia do outro.
@@ -359,7 +411,8 @@ Mesclagens, pushes e usos de um segredo esperam até você escolher, e aquele qu
 ## Como os computadores se encontram {#how-computers-find-each-other}
 
 No computador onde seu imediato mora, Ajustes → **Dispositivos** mostra **Como outros dispositivos encontram este computador**: **Nesta rede** e **Na sua rede privada**.
-**Pela internet** diz “Nunca. O Miko Crew não abre este computador para a internet.”
+**Pela internet** diz que o Miko Crew só abre este computador para a internet enquanto **Permitir que qualquer dispositivo abra seu endereço web** está ativado.
+Fica desativado até você ativar; enquanto está ativado, estranhos podem chegar a essa página, mas só entra um navegador que você conectar com um código de uso único.
 Para controlar seu imediato de outro lugar, coloque os dois computadores na mesma rede privada.
 
 ### Alcançar seu imediato em outro endereço {#reach-your-first-mate-at-another-address}

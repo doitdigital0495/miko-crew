@@ -13,6 +13,7 @@ import type { TaskService } from "../tasks/taskService";
 import {
   createHomeBrowserStores,
   type HomeBrowserAudit,
+  type HomeBrowserOptions,
   startTaskBrowsers,
 } from "./homeTaskBrowsers";
 
@@ -35,8 +36,9 @@ export function startHomeBrowsers({
   emit,
   audit,
   keys,
+  environments,
 }: {
-  host: Pick<HostCapabilities, "app" | "browser">;
+  host: Pick<HostCapabilities, "app" | "browser" | "localDialProcess">;
   paths: AppPaths;
   tasks: Pick<TaskService, "get" | "note" | "listActive" | "onChange">;
   workDevices: HomeDevices["work"];
@@ -51,6 +53,7 @@ export function startHomeBrowsers({
   audit?: HomeBrowserAudit;
   /** Secrets, where a website login's username and password are kept hidden. */
   keys?: IntegrationKeys;
+  environments: HomeBrowserOptions["environments"];
 }) {
   const browserDisabled = (taskId: string) => {
     const device = tasks.get(taskId)?.deviceId;
@@ -75,8 +78,13 @@ export function startHomeBrowsers({
     legacyGrant: (task: string) => placed.legacyBrowserGrant(task),
     audit,
     ...(keys ? { keys } : {}),
+    environments,
   };
   const browserData = createHomeBrowserStores(browserOptions);
+  // Every window and phone hears the list whole, as a card's plain http links follow it.
+  browserData?.privateSites.onChange((sites) =>
+    emit("miko:browser:private-sites", { available: true, sites }),
+  );
   const readBrowsers = () =>
     browserData && startTaskBrowsers({ ...browserOptions, stores: browserData });
   const refreshBrowserPolicy = (deviceId?: string) => {

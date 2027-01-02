@@ -6,7 +6,7 @@ import type { CustodySlot, SecretCustody } from "../../core/secrets/custody";
 import { ProtectedSecrets } from "../../core/secrets/protected";
 import { clearPasswordStore, passwordStoreCustodies } from "../reset/outside";
 import { createDarwinSecretCustody, type DarwinCustodyApi } from "./darwinSecretCustody";
-import { formerName } from "./formerCustodyNames";
+import { eitherNameCustody, formerName } from "./formerCustodyNames";
 import { createLinuxSecretCustody, type LibsecretApi } from "./linuxSecretCustody";
 import {
   nativeApprover,
@@ -218,6 +218,48 @@ describe.each(["linux", "win32", "darwin"] as const)("Secrets' key names on %s",
       expect(read?.kind === "value" && read.bytes.toString()).toBe(`9006 ${slot}`);
     }
   });
+});
+
+// Intent: INA-802, 1 January 2027: a store that did not answer one look was read as holding no key
+// under the former name, and a new key was then kept beside the old one.
+describe("a store that answers one look neither way", () => {
+  function silentOnce() {
+    let silent = false;
+    const make = (name: string): SecretCustody => {
+      const custody = custodyUnder("linux", name);
+      return {
+        ...custody,
+        read: async (slot, leave) => {
+          if (!silent) return custody.read(slot, leave);
+          silent = false;
+          return { kind: "unavailable" };
+        },
+      };
+    };
+    return {
+      custody: eitherNameCustody("Miko Crew Secrets", make),
+      next: () => {
+        silent = true;
+      },
+    };
+  }
+
+  it.each(["root", "forge-sign-ins"] as const)(
+    "is never taken to hold no %s key: no read calls it absent and no write goes beside it",
+    async (slot) => {
+      await custodyUnder("linux", "Infinitary Secrets").write(slot, Buffer.from("kept on 9006"));
+      const { custody, next } = silentOnce();
+
+      next();
+      expect(await custody.read(slot)).toEqual({ kind: "unavailable" });
+      next();
+      expect(await custody.write(slot, Buffer.from("a new key"))).toBe("unavailable");
+
+      expect(names("Miko Crew")).toEqual([]);
+      const read = await custody.read(slot);
+      expect(read.kind === "value" && read.bytes.toString()).toBe("kept on 9006");
+    },
+  );
 });
 
 it("knows the former name of every name the app keeps keys under", () => {

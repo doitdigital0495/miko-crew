@@ -150,7 +150,7 @@ describe("the task graph (R1)", () => {
     });
     const starting = supervisor.starts.startQueuedNow(task.id);
     await comparing;
-    // As update_task does with runs_on this-mac, which a task not yet claimed accepts.
+    // As infinitary-task-axi update does with runs_on this-mac, which a task not yet claimed accepts.
     expect(supervisor.placement.runsOnRefusal(task.id, RUNS_ON_THIS_MAC)).toBeUndefined();
     tasks.updateFields(
       task.id,
@@ -294,7 +294,7 @@ describe("an Automatic wait in Activity", () => {
     const record = tasks.get(handle.taskId) as TaskRecord;
     expect(record.status).not.toBe("active");
     expect(tasks.starts.startAttemptOf(record.id)).toBeUndefined();
-    expect(queueWaitOf(record, [], [])?.line.startsWith(`${room.words} · `)).toBe(true);
+    expect(queueWaitOf(record, [], [])?.line.startsWith(`${room.words}\u2003`)).toBe(true);
     expect(ops.some((line) => line.includes("has not started yet"))).toBe(false);
   });
 
@@ -336,7 +336,7 @@ describe("an Automatic wait in Activity", () => {
     const waiting = tasks.get(task.id) as TaskRecord;
     expect(waiting.shape?.placement_wait?.said).toEqual(fact);
     const tile = inLanguage("de", () => queueWaitOf(waiting, [], []))?.line;
-    expect(tile?.startsWith(`${german} · seit `)).toBe(true);
+    expect(tile?.startsWith(`${german}\u2003seit `)).toBe(true);
     expect(notes().map((note) => note.said)).toEqual([
       { m: "placeTaskWait", a: { title: task.title, wait: fact } },
     ]);
@@ -422,6 +422,41 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toEqual([`"Fix the ledger totals": ${waits[0]?.words}`]);
   });
 
+  // Intent: the Back to backlog button's own promise, "It waits for your word."
+  // (tests/e2e/start-anyway.spec.ts): a comparison already under way undid the
+  // press by writing its wait for room over it.
+  it("leaves a task the captain moved back to the backlog while its computers were compared", async () => {
+    const dir = scratchDir("miko-crew-automatic-unqueued-");
+    execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
+    execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
+    const room = compared({
+      rejections: ["cpu-busy"],
+      capacity: { cpu: 0.2, memoryBytes: 5 * 1024 ** 3 },
+    });
+    const moved: unknown[] = [];
+    const { supervisor, repos, tasks } = setup(fakeCrewmate(), {
+      automatic: {
+        choose: async (record) => {
+          moved.push(tasks.starts.setQueued(record.id, "unqueue-task", { actor: "captain" }));
+          return { wait: room };
+        },
+      },
+    });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
+    repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
+    const task = seedTask(tasks, {
+      id: "totals",
+      title: "Fix the ledger totals",
+      repoId: repo.id,
+      status: "queued",
+      startPolicy: "when-ready",
+    });
+    await supervisor.starts.dispatchQueuedTask(task.id);
+    expect(moved).toEqual([{ ok: true, changed: true }]);
+    expect(tasks.get(task.id)).toMatchObject({ status: "open", startPolicy: "on-request" });
+    expect(tasks.get(task.id)?.shape?.placement_wait).toBeUndefined();
+  });
+
   // INF-416 piece F (T5): the words lived in supervisor memory, so a restart
   // forgot them and said the line again. They are not the could-not-start notice.
   it("keeps one line and its words across a restart", async () => {
@@ -462,7 +497,10 @@ describe("an Automatic wait in Activity", () => {
       broadcastEvent: (event) => {
         restartedEvents.push(event);
       },
-      automaticPlacement: { choose: async () => ({ wait }) } as unknown as AutomaticPlacement,
+      automaticPlacement: {
+        choose: async () => ({ wait }),
+        startRan: () => {},
+      } as unknown as AutomaticPlacement,
       machines: {} as CrewMachines,
       router: {} as unknown as import("../routing/router").Router,
     });
@@ -481,6 +519,46 @@ describe("an Automatic wait in Activity", () => {
     );
     expect(lines()).toEqual([`"Fix the ledger header": ${wait.words}`]);
     await restarted.disposeAll();
+  });
+
+  // Outside issue #929: a Mac short on memory takes one task at a time, and a
+  // start on the runtime default counts as that task until placement hears
+  // the start has run, so an untold one would hold every later task there.
+  it("tells placement a task's start has run, whether it waited or failed", async () => {
+    const dir = scratchDir("miko-crew-automatic-ran-");
+    execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
+    execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
+    const wait = compared({
+      rejections: ["memory-busy"],
+      capacity: { cpu: 5, memoryBytes: 0 },
+    });
+    const told: string[] = [];
+    let fails = false;
+    const { supervisor, repos, tasks } = setup(fakeCrewmate(), {
+      automatic: {
+        choose: async () => {
+          if (fails) throw new Error("The comparison failed.");
+          return { wait };
+        },
+        startRan: (taskId) => {
+          told.push(taskId);
+        },
+      },
+    });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
+    repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
+    const task = seedTask(tasks, {
+      id: "ran",
+      title: "Fix the ledger header",
+      repoId: repo.id,
+      status: "queued",
+      startPolicy: "when-ready",
+    });
+    await supervisor.starts.dispatchQueuedTask(task.id);
+    expect(told).toEqual([task.id]);
+    fails = true;
+    await supervisor.starts.dispatchQueuedTask(task.id).catch(() => undefined);
+    expect(told).toEqual([task.id, task.id]);
   });
 
   // INF-720, the captain's Fix 4: INF-653 and INF-665 waited 219 and 115
@@ -714,7 +792,7 @@ describe("an Automatic wait in Activity", () => {
     expect(words).toContain("Mac mini runs on Intel (x64)");
     expect(words).toContain("held to this computer's Apple silicon (arm64)");
     expect(words).toContain(
-      `app_change project-settings for ${repo.id} with changes {"placementRequirements":{"chips":["arm64","x64"]}}`,
+      `infinitary-app-axi change project-settings for ${repo.id} with changes {"placementRequirements":{"chips":["arm64","x64"]}}`,
     );
 
     inbox.ack(heard().map((row) => row.id));

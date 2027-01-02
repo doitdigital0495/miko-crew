@@ -26,7 +26,6 @@ import { PersonalStore } from "../personal/personalStore";
 import { openDatabase } from "../storage/db";
 import { encodeWake, FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
-import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
 
 // What this file checks ships switched off (`widerOutsideDeletion.ts`).
 vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
@@ -127,16 +126,6 @@ type Computer = ReturnType<typeof computer>;
 
 /** The pass as each kind of computer runs it: the first mate's own, and one that runs work. */
 const RUNS = {
-  "the first mate's computer": async ({ homeData, terminalFolder }: Computer, due: OutsideDue) => [
-    ...(await homeSetAsideWords(
-      homeData,
-      { inReach: () => false, version: () => undefined, ask: async () => ({ tasks: [] }) },
-      { list: () => [] },
-      () => LATER_AT,
-      { terminalFolder, currentSession: () => null },
-      () => undefined,
-    ).delete(due)),
-  ],
   "a computer that runs work": async (
     { homeData, terminalFolder }: Computer,
     due: OutsideDue,

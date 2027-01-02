@@ -22,7 +22,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedTasks } from "../helper/placedTasks";
 import { hostEnv } from "../hostEnv";
 import { appPathsFor } from "../paths";
-import { crewmateTempNote } from "../pi/piResources";
+import { crewGuideText } from "../prompts/crewGuides";
 import { openInMemoryDatabase } from "../storage/db";
 import { git } from "../workspace/git";
 import { unsharedBytes } from "../workspace/macFiles";
@@ -107,6 +107,7 @@ async function setup(options: Partial<RestingTaskFilesOptions>) {
     deleteInBackground: (dir) => rmSync(dir, { recursive: true }),
     now: () => NOW,
     holders: async () => ({ status: "checked", holders: [] }),
+    staysMounted: () => {},
     ...options,
   });
   return { work, temp, trashDir, files };
@@ -186,7 +187,7 @@ describe("the hold on the pass", () => {
   });
 
   it("tells a crewmate of no cache the app would clear", () => {
-    expect(crewmateTempNote("/tmp/task")).not.toContain("rebuildable");
+    expect(crewGuideText("evidence")).not.toContain("rebuildable");
   });
 });
 
@@ -200,7 +201,10 @@ describe("when a task's files may be freed", () => {
       "has a program in its folders",
       { holders: async () => ({ status: "checked", holders: [holder] }) },
     ],
-    ["cannot be checked for programs", { holders: async () => ({ status: "unreadable" }) }],
+    [
+      "cannot be checked for programs",
+      { holders: async () => ({ status: "unreadable", why: "lsof exited 1" }) },
+    ],
   ])("leaves a task that %s", async (_, options) => {
     const { temp, files } = await setup(options);
     const built = cache(join(temp, "swift-build"));
@@ -393,6 +397,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
       deleteInBackground: (dir) => workspace.deleteInBackground(dir),
       now: () => REST_MS,
       holders: async () => ({ status: "checked", holders: [] }),
+      staysMounted: () => {},
     });
     await files.sweep();
 

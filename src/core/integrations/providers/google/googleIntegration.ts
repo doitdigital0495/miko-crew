@@ -8,10 +8,16 @@ import {
 import type { McpPolicy } from "@shared/mcpPolicy";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { httpSecretBroker } from "../../../secrets/httpBroker";
-import type { IntegrationBinding, IntegrationCaller, IntegrationSignInTarget } from "../../binding";
+import type {
+  IntegrationBinding,
+  IntegrationCaller,
+  IntegrationKeyField,
+  IntegrationSignInTarget,
+} from "../../binding";
+import { EndingKeys } from "../../endingKeys";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
 import type { GoogleClient, GoogleEndpoints } from "./client";
-import { readGoogleClientFile } from "./clientFile";
+import { isGoogleClientId, readGoogleClientFile } from "./clientFile";
 import {
   CLIENT_REFUSALS,
   errorOf,
@@ -29,15 +35,18 @@ import {
 import {
   GOOGLE_REQUEST_TIMEOUT_MS,
   type GoogleTokenExchange,
+  issuedFrom,
   type LoopbackSignInOptions,
 } from "./signIn";
 import {
   GOOGLE_FIRST_ID,
   type GoogleAccountFolder,
   type GoogleClientRecord,
+  type GoogleEnding,
   GoogleSignInStore,
   googleAccountFolders,
   googleAccountId,
+  googleEndingsSchema,
   googleSlotFolder,
   newGoogleSlot,
   removeGoogleSlot,
@@ -165,6 +174,8 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   let registered = false;
   /** Code exchanges of sign-ins in progress with an account's own client, by a one-use id. */
   const exchanges = new Map<string, { own: GoogleClientRecord; form: Record<string, string> }>();
+  /** Keys of sign-ins just removed, renewed once more only to revoke them, with the client they were made with. */
+  const forgetting = new Map<string, RenewingClient>();
   /** Each account by its connection id, made as its folder is first met. */
   const accounts = new Map<string, GoogleAccount>();
   /** The slot the next further account takes, before anything of it is on disk. */
@@ -233,15 +244,38 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     fetchImpl,
     ...(runClient ? { runClient } : {}),
     register: () => register(),
-    forgetting: new Map<string, RenewingClient>(),
+    endings: new EndingKeys<GoogleEnding>({
+      root: options.root,
+      file: "google-ending.json",
+      schema: googleEndingsSchema,
+      keys: options.keys,
+      refsOf: ({ key, own }) => [key, own?.secret],
+      named: (ref) => {
+        let unread = false;
+        for (const { store, clients } of all()) {
+          const record = store.read();
+          const own = clients.read();
+          if (record?.key === ref || own?.secret === ref) return true;
+          if ((!record && store.present()) || (!own && clients.present())) unread = true;
+        }
+        return unread ? undefined : false;
+      },
+      revoke: async (ending, token) => {
+        const kept = () =>
+          ending.account !== undefined && shared.grantKept(ending.account, ending.client);
+        if (kept()) return;
+        const access = token ?? (await tokenToRevoke(ending));
+        // The account can have signed in again while its old key renewed.
+        if (!kept()) await revoke(access);
+      },
+    }),
     exchangeAs: (own) => exchangeAs(own),
-    revoke: (token) => revoke(token),
     grantKept: (account, client, except) =>
       signedIn().some((entry) => {
         if (entry === except) return false;
         const record = entry.record();
+        if (!record) return true;
         return (
-          record !== undefined &&
           (account === undefined || record.account.toLowerCase() === account.toLowerCase()) &&
           record.client === client
         );
@@ -287,7 +321,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
           if (typeof ref !== "string") return undefined;
           // Only a key an account's own sign-in names, renewed as that account's client.
           const renewing =
-            shared.forgetting.get(ref) ??
+            forgetting.get(ref) ??
             signedIn()
               .map((account) => account.renewsWith(ref))
               .find((found) => found !== undefined);
@@ -328,6 +362,36 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       });
     } catch {
       // Unreachable: the sign-in is forgotten here regardless.
+    }
+  };
+
+  /**
+   * An access key to revoke a removed sign-in with, when none is in memory:
+   * its lasting key renewed once more, under the same sign-in consent as
+   * every renewal. None once its client is gone, or for a sign-in Google is
+   * not told of (`GoogleEnding.account`).
+   */
+  const tokenToRevoke = async (ending: GoogleEnding): Promise<string | undefined> => {
+    const { key: ref, client, own } = ending;
+    if (!ref || !ending.account) return undefined;
+    if (client ? own?.id !== client : !runClient) return undefined;
+    register();
+    forgetting.set(ref, client && own ? { own } : {});
+    try {
+      const used = await options.keys.use({
+        id: randomUUID(),
+        reason: m.integrationsMcpRevokeReason({ name: INTEGRATION_KIND_NAMES.google }),
+        broker: GOOGLE_BROKER,
+        input: { ref },
+      });
+      const response = used.state === "completed" ? used.result : undefined;
+      if (!(response instanceof Response) || !response.ok) return undefined;
+      const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+      return issuedFrom(body, options.now())?.accessToken;
+    } catch {
+      return undefined;
+    } finally {
+      forgetting.delete(ref);
     }
   };
 
@@ -375,6 +439,81 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       }
     };
 
+  /**
+   * Whether Google knows this client and its secret: a code it never issued
+   * is refused as a grant only once the client itself was taken.
+   */
+  const takesClient = async (id: string, secret: string): Promise<boolean> => {
+    const response = await fetchImpl(options.endpoints.token, {
+      method: "POST",
+      redirect: "error",
+      headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+      body: new URLSearchParams({
+        grant_type: "authorization_code",
+        code: "infinitary-check",
+        redirect_uri: "http://127.0.0.1",
+        client_id: id,
+        client_secret: secret,
+      }).toString(),
+      signal: timeout(),
+    });
+    const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+    return errorOf(body).reasons.includes("invalid_grant");
+  };
+
+  /** An account's own client as a place a kept secret can go (docs/secrets.md, "The other places a key goes"). */
+  const keyField: IntegrationKeyField = {
+    id: "google-client",
+    // i18n-exempt: served to the asking agent, which reads English
+    takes:
+      "the client secret of a Google Desktop app client; with: client (its client ID); name: a signed-in Google account to change its client, or none to set up the next account, which the captain then signs in",
+    settings: ["client"],
+    target: async (id, { client = "" }) => {
+      const clientId = client.trim();
+      if (!isGoogleClientId(clientId))
+        // i18n-exempt: served to the asking agent, which reads English
+        return { refused: "with.client must be a client ID ending in .apps.googleusercontent.com" };
+      const account = () =>
+        id === undefined ? next() : signedIn().find((entry) => entry.id === id);
+      const secret = () => account()?.clients.read()?.secret ?? null;
+      return {
+        name: INTEGRATION_KIND_NAMES.google,
+        field: m.integrationsSlackSetupClientSecret(),
+        sentTo: [new URL(options.endpoints.token).origin],
+        adds: false,
+        replaces: secret() !== null,
+        details: [{ name: m.integrationsSlackSetupClientId(), value: clientId }],
+        at: () => ({
+          account: account()?.id ?? null,
+          signedInAs: account()?.record()?.account ?? null,
+          secret: secret(),
+          client: clientId,
+        }),
+        give: async (key) => {
+          const to = account();
+          if (!to || !(await takesClient(clientId, key.value.toString("utf8"))))
+            throw new Error(m.integrationsGoogleClientFileNotJson());
+          await to.keepClient({ id: clientId, secret: key.value }, (label) => key.keep(label));
+        },
+      };
+    },
+    holding: (refs) =>
+      all().flatMap((account) => {
+        const own = account.clients.read();
+        return own && refs.includes(own.secret) ? [account.id] : [];
+      }),
+    replaced: (refs) => {
+      for (const account of all()) {
+        const own = account.clients.read();
+        if (!own || !refs.includes(own.secret)) continue;
+        const { refused: _cleared, ...client } = own;
+        account.clients.write(client);
+        options.changed();
+        void account.check();
+      }
+    },
+  };
+
   /** Let go of the held sign-in: Google forgets it unless an account keeps a sign-in on its grant. */
   const letHeldGo = async () => {
     const was = held;
@@ -382,8 +521,10 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     held = undefined;
     was.stop();
     const { other } = was;
-    if (!shared.grantKept(other.account, other.own?.id)) await revoke(other.issued.accessToken);
-    await options.keys.forgetHidden(other.key);
+    const token = shared.grantKept(other.account, other.own?.id)
+      ? undefined
+      : other.issued.accessToken;
+    await shared.endings.end(other.trying, token);
     options.changed();
   };
 
@@ -391,13 +532,15 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     /**
      * The one move at start: a sign-in an earlier version kept in its own
      * file goes into Secrets now, rather than at its first renewal. Only the
-     * first account was ever kept there.
+     * first account was ever kept there. What an earlier run of the app was
+     * still ending as it closed ends now too.
      */
     moveKeys: async () => {
       const first = all()[0];
-      await first?.moveKeys();
+      await Promise.all([first?.moveKeys(), shared.endings.endLeft()]);
     },
     kind: "google",
+    keyField,
     // The first account keeps the fixed id and name every earlier build gave the one row (INF-946).
     identity: { id: GOOGLE_FIRST_ID, name: INTEGRATION_KIND_NAMES.google, several: true },
     fence: GOOGLE_DATA_FENCE,
@@ -416,6 +559,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       await targetOf(target).keepClient({ id, secret: Buffer.from(secret, "utf8") });
     },
     keepClient: (client, target) => targetOf(target).keepClient(client),
+    forgetClient: () => next().forgetClient(),
     signIn: async (signal, settle, over, target) => {
       await letHeldGo();
       const account = targetOf(target);
@@ -448,7 +592,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       held = undefined;
       was.stop();
       const account = accountAt(freshPlace());
-      account.adopt(was.other);
+      await account.adopt(was.other);
       options.changed();
       return account.id;
     },

@@ -17,6 +17,7 @@ import {
   workLabelOf,
   workLabels,
 } from "./codeNames";
+import { FRAME_BRIDGE_SCRIPT } from "./plugins/frameScript";
 import {
   DEV_USER_DATA_FOLDER,
   RELEASE_USER_DATA_FOLDER,
@@ -104,6 +105,21 @@ describe("code names in three spellings", () => {
     expect(hookValue(both, "demo")).toBe("c.mp4");
     expect(hookValue({ "data-inf-demo": "b.mp4", "data-fm-demo": "a.mp4" }, "demo")).toBe("b.mp4");
     expect(hookSelector("action")).toBe("[data-miko-action],[data-inf-action],[data-fm-action]");
+  });
+
+  // Intent: INA-805, 1 January 2027: a later bridge call missing from the list stayed in the new spelling
+  // for an older window, whose script then failed.
+  it("writes every call the bridge offers in an older window's spelling", () => {
+    const offered = /\n {2}var fm = \{\n([\s\S]*?)\n {2}\};\n/.exec(FRAME_BRIDGE_SCRIPT)?.[1] ?? "";
+    const calls = [...offered.matchAll(/^ {4}(?:get )?([a-zA-Z]+)(?:\(\) \{|:)/gm)].map(
+      ([, name]) => name,
+    );
+    expect(calls).toContain("bytes");
+    expect(
+      calls.filter(
+        (name) => name !== "version" && cardMarkupIn(`miko.${name}`, "inf") !== `inf.${name}`,
+      ),
+    ).toEqual([]);
   });
 
   // A window on Infinitary knows only its own hooks: a card in newer ones would draw unstyled and take no press.

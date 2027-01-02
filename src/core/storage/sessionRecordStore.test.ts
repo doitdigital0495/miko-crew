@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { liveHeap } from "../../../tests/helpers/liveHeap";
 import { longSession } from "../../../tests/helpers/longSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -137,7 +137,8 @@ describe("the Claude seat's transcript copy", () => {
     // What the turn close hashes (`PrefixDigest`): the serialized line, whole.
     const written = readFileSync(source, "utf8").trimEnd().split("\n");
     for (const at of [3, 700, entries.length - 1]) {
-      expect(JSON.stringify(entries[at])).toBe(JSON.stringify(JSON.parse(written[at] as string)));
+      const entry = entries[at] as (typeof entries)[number];
+      expect(transcripts.json(entry)).toBe(JSON.stringify(JSON.parse(written[at] as string)));
     }
   });
 
@@ -152,9 +153,9 @@ describe("the Claude seat's transcript copy", () => {
     const written = `${line({ type: "user", uuid: "a", filler })}{"type":"assis`;
     writeFileSync(source, written);
     await transcripts.mirror(SESSION, source);
-    const held = transcripts.index(SESSION) as unknown as { partial: Buffer };
-    expect(held.partial.toString("utf8")).toBe('{"type":"assis');
-    expect(held.partial.buffer.byteLength).toBeLessThan(Buffer.byteLength(written));
+    const { scan } = transcripts.index(SESSION) as unknown as { scan: { partial: Buffer } };
+    expect(scan.partial.toString("utf8")).toBe('{"type":"assis');
+    expect(scan.partial.buffer.byteLength).toBeLessThan(Buffer.byteLength(written));
   });
 
   // Attaching a session parsed its whole transcript to find one line and held
@@ -229,7 +230,7 @@ describe("the Claude seat's transcript copy", () => {
       expect(entriesWhenOtherWorkRan).toBeLessThan(8);
       const plain = new SessionRecordStore(dirname(transcripts.transcriptPath(SESSION)));
       expect(transcripts.index(SESSION)).toBe(held);
-      expect(JSON.stringify(held.entries)).toBe(JSON.stringify(plain.entries(SESSION)));
+      expect(held.entries).toEqual(plain.index(SESSION).entries);
       expect([...held.byUuid.keys()]).toEqual([...plain.index(SESSION).byUuid.keys()]);
     });
 
@@ -297,7 +298,7 @@ describe("the Claude seat's transcript copy", () => {
       const held = transcripts.index(SESSION);
       expect(held.entries.map((entry) => entry.uuid)).toEqual(["u0"]);
       // INF-2392: the unfinished line is its own copy, not a view of the whole read.
-      const { partial } = held as unknown as { partial: Buffer };
+      const { partial } = (held as unknown as { scan: { partial: Buffer } }).scan;
       expect(partial.toString("utf8")).toBe('{"type":"assis');
       expect(partial.buffer.byteLength).toBeLessThan(Buffer.byteLength(written));
       appendFileSync(source, `tant","uuid":"u1"}\n${turnLines(2, 1)}`);
@@ -309,6 +310,75 @@ describe("the Claude seat's transcript copy", () => {
         "u2",
       ]);
     });
+  });
+
+  // Issue 2261: a turn's close could read the copy as one string, and past the
+  // longest a string may be the turn stayed open; every entry was held whole.
+  describe("a copy longer than one read", () => {
+    /** Past two 4 MB reads, in lines whose two-byte letters fall across where a read ends. */
+    const long = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({
+        type: at % 2 === 0 ? "user" : "assistant",
+        uuid: `u${at}`,
+        parentUuid: at === 0 ? null : `u${at - 1}`,
+        message: { role: "user", content: `${at} ${"é".repeat(350_001)}` },
+      }));
+
+    for (const how of ["index", "catchUp"] as const) {
+      it(`reads every line once and whole, and holds none of its words (${how})`, async () => {
+        const { transcripts, source } = setup();
+        const written = long(14);
+        writeFileSync(source, `${written.map(line).join("")}{"type":"assis`);
+        await transcripts.mirror(SESSION, source);
+        const reads = vi.spyOn(Buffer, "alloc");
+        if (how === "catchUp") await transcripts.catchUp(SESSION);
+        const held = transcripts.index(SESSION);
+        const sizes = reads.mock.calls.map(([size]) => size);
+        reads.mockRestore();
+        // No read takes the file whole, however long it is.
+        expect(Math.max(...sizes)).toBe(4 * 1024 * 1024);
+        expect(held.entries).toEqual(
+          written.map(({ type, uuid, parentUuid }) => ({ type, uuid, parentUuid })),
+        );
+        expect(held.entries.map((entry) => transcripts.json(entry))).toEqual(
+          written.map((entry) => JSON.stringify(entry)),
+        );
+        // The unfinished line, begun in the last read, is found where it is once it ends.
+        appendFileSync(source, 'tant","uuid":"last","message":"résumé"}\n');
+        await transcripts.mirror(SESSION, source);
+        const last = transcripts.index(SESSION).byUuid.get("last");
+        expect(last && transcripts.json(last)).toBe(
+          '{"type":"assistant","uuid":"last","message":"résumé"}',
+        );
+      });
+    }
+  });
+
+  it("holds what finds a folded steer and a model swap, without their words", async () => {
+    const { transcripts, source } = setup();
+    const swap = { type: "system", subtype: "model_refusal_fallback", originalModel: "m" };
+    writeFileSync(
+      source,
+      line({
+        type: "attachment",
+        uuid: "s",
+        attachment: { type: "queued_command", source_uuid: "sent", prompt: "words" },
+      }) + line({ ...swap, content: "words" }),
+    );
+    await transcripts.mirror(SESSION, source);
+    expect(transcripts.index(SESSION).entries).toEqual([
+      { type: "attachment", uuid: "s", attachment: { source_uuid: "sent" } },
+      swap,
+    ]);
+  });
+
+  it("refuses an entry's words when the file holds another line there", async () => {
+    const { transcripts, source } = setup();
+    writeFileSync(source, line({ type: "user", uuid: "a" }));
+    await transcripts.mirror(SESSION, source);
+    const [entry] = transcripts.index(SESSION).entries;
+    writeFileSync(transcripts.transcriptPath(SESSION), line({ type: "user", uuid: "b" }));
+    expect(() => entry && transcripts.json(entry)).toThrow("no longer holds an entry");
   });
 
   it("stamps the sidecar beside the copy, oldest first", async () => {

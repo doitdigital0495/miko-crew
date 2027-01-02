@@ -47,6 +47,9 @@ Quand plusieurs endroits fixent la liste, seuls les types que chacun liste reste
 Un endroit illisible n’autorise aucun type.
 Une connexion d’un type qui sort de la liste se ferme aussitôt.
 
+`this-computer-users` ne résiste pas à une redirection : si quelqu’un fait passer par l’ordinateur géré une connexion venue d’un autre ordinateur, cet autre ordinateur compte comme un autre compte de l’ordinateur géré et peut recevoir du travail.
+Miko Crew ne peut pas distinguer les deux de façon fiable ; là où aucun autre ordinateur ne doit exécuter de travail, omettez donc à la fois `work-computers` et `this-computer-users`.
+
 Chaque exemple contient la liste : dans le profil Mac, supprimez `disableRemoteAccess` et les deux lignes du commentaire qui entoure la liste ; sous Windows, activez **Allow only some kinds of remote access** (n’autoriser que certains types d’accès à distance) et mettez un type par ligne ; avec les fichiers, supprimez `disableRemoteAccess` de `managed-policy.json` et ajoutez `remote-access.json` à `managed-policy.d`.
 Sous Windows, régler cette stratégie sur **Désactivé**, ou l’activer sans aucune ligne, ne limite rien, comme **Non configuré** ; pour n’autoriser aucun type, activez **Turn off remote access** (`disableRemoteAccess`).
 
@@ -142,7 +145,7 @@ Un hook répond comme dans Claude Code : avant une action, le code de sortie 2 o
 Un hook qui ne peut pas démarrer, ou qui dépasse son `timeout` en secondes (60 s’il est absent), arrête l’action, ou fait échouer son résultat après elle.
 
 Installez chaque programme qu’exécute un hook à un chemin absolu, dans un dossier où seuls les administrateurs peuvent écrire, car quiconque peut modifier le programme décide de ce que fait le hook.
-Un hook que Miko Crew ne peut pas exécuter tel qu’il est écrit arrête chaque action qu’il couvre, pour qu’une erreur ne laisse jamais passer une action : un programme ou un script nommé sans son chemin absolu, un fichier du dossier du projet, un `matcher` qui n’est pas une expression régulière, ou un `timeout` qui n’est pas entre 1 et 600 secondes.
+Un hook que Miko Crew ne peut pas exécuter tel qu’il est écrit arrête chaque action qu’il couvre, pour qu’une erreur ne laisse jamais passer une action : un programme ou un script nommé sans son chemin absolu, un fichier du dossier du projet, un `matcher` qui n’est pas une expression régulière, un `shell` autre que `bash`, ou un `timeout` qui n’est pas entre 1 et 600 secondes.
 Miko Crew ne lit pas le filtre `if` de Claude Code, donc un hook qui en a un s’exécute à chaque action que couvre son `matcher`.
 
 Les hooks de chaque endroit sont réunis, et chaque hook s’exécute une seule fois, quel que soit le nombre d’endroits qui le nomment.

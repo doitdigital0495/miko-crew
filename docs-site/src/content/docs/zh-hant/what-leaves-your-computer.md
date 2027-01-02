@@ -17,6 +17,20 @@ Miko Crew 在你的電腦上執行，透過你已經有的訂閱方案運作。
 
 你的登入資訊會留在你的電腦上。
 
+## Claude Code 自己傳送的內容 {#what-claude-code-sends-on-its-own}
+
+用 Claude 工作時，Claude Code 自己也會傳送關於其運作情況的報告，除非你把它們關閉：使用情況指標傳送給 Anthropic 和其他公司的記錄服務，錯誤報告傳送給另一家公司的錯誤追蹤服務。
+Claude 在讀取網頁之前，還會把網站名稱傳送給 Anthropic，與不安全網站清單進行核對。
+你為 Claude Code 關閉的內容，在 Miko Crew 中同樣保持關閉，無論是在你的設定檔 `~/.claude/settings.json` 中還是在你的 shell 中關閉的：`DISABLE_TELEMETRY`、`DISABLE_ERROR_REPORTING`、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`，以及 [Claude Code 的資料使用頁面](https://code.claude.com/docs/en/data-usage)列出的其他開關。
+當該檔案把 `skipWebFetchPreflight` 設為 `true` 時，這項網站檢查會關閉。
+檔案中的變更會在 Claude 下次啟動時生效，shell 中的變更會在 Miko Crew 下次啟動時生效。
+把開關放在該檔案中最可靠：Miko Crew 只在啟動時詢問一次你的 shell，如果 shell 超過三秒才回應，其中的開關可能會被漏掉。
+每台執行工作的電腦遵循在該電腦上做出的選擇。
+Miko Crew 仍會顯示 Claude 工作的費用：Claude Code 只把它回報給同一台電腦上的 Miko Crew，不會傳送到其他地方。
+設定 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 後，Claude Code 告訴 Miko Crew 的內容也會減少：Anthropic 只提供給你帳號的模型可能不會出現在你的模型中，而在 Mac 前沒有人時，你的 Claude 額度可能一直讀不到。
+
+使用 Antigravity 時，你的船員遵循儲存在你 Google 帳號中的 **Enable Telemetry** 選擇。
+
 ## 你的船員發出的網頁搜尋 {#web-searches-your-crew-makes}
 
 船員搜尋網頁時，它搜尋的詞會離開，傳送到你在設定 → 「**智慧等級**」的「**網頁搜尋**」中允許的來源；如果該來源是你新增的服務，你的 API 金鑰也會一起傳送。
@@ -33,6 +47,20 @@ Miko Crew 在你的電腦上執行，透過你已經有的訂閱方案運作。
 在設定 → **智慧等級** 中關閉 **圖像生成**，就不會傳送任何內容。
 請看 [圖像生成](/zh-hant/subscriptions-and-quota/#image-generation)。
 
+## 你的船員生成的影片 {#videos-your-crew-makes}
+
+船員生成影片時，其提示詞和它指定的起始圖片（如果有）會透過你的 Grok 訂閱傳送給 xAI，影片隨後傳回。
+你的專案中沒有其他內容隨之傳送。
+在設定 → **智慧等級** 中關閉 **影片生成**，就不會傳送任何內容。
+請看 [影片生成](/zh-hant/subscriptions-and-quota/#video-generation)。
+
+## 雲端沙盒中的程式碼 {#code-in-a-cloud-sandbox}
+
+讓專案的全部任務或其中一個在雲端沙盒中執行時，專案的程式碼、任務的檔案和指令會傳送到你允許的供應商：E2B、boat.dev 或 Agent37。
+它們只會進入你在那裡的帳號，而且只在你為這個專案允許之後才會傳送。
+你的登入資訊留在你的電腦上，機密只會在你允許的那次執行中進入沙盒。
+請看 [雲端沙盒](/zh-hant/projects/#cloud-sandboxes)。
+
 ## 你的專案會送到它所在的地方 {#your-projects-go-where-they-live}
 
 船員在你電腦上的專案工作副本裡工作。
@@ -45,7 +73,11 @@ Miko Crew 在你的電腦上執行，透過你已經有的訂閱方案運作。
 
 你加入的電腦和手機，會和大副所在的電腦溝通。
 設定 → **裝置** 會說明它們怎麼找到它。
-**透過網際網路** 顯示的是「永遠不會。Miko Crew 不會把這台電腦開放到網際網路上。」
+**透過網際網路** 會說明：只有在開啟**允許任何裝置開啟你的網址**時，Miko Crew 才會把這台電腦開放到網際網路上。
+在你開啟之前，它一直是關閉的。開啟後，陌生人可以連上那個頁面，但只有你用一次性代碼連接的瀏覽器才能進入。
+
+當你在已配對的瀏覽器中開啟通知時，你的電腦會把每張新卡片的標題和開頭文字傳到該瀏覽器自己的推播服務，它由 Google、Mozilla、Microsoft 或 Apple 營運。
+內容經過端對端加密，只有那個瀏覽器能讀取：推播服務能知道有通知送達，但永遠不知道內容。
 
 你為另一台電腦輸入的登入資訊，只會傳到那台電腦一次。
 大副所在的電腦不會留下副本。
@@ -117,15 +149,14 @@ Miko Crew 每隔幾小時，會從發布版本的地方檢查有沒有更新的�
 每天的第一次檢查，以及每個月的第一次檢查，還會說明它是第一次，讓發布版本的伺服器能計算有多少台電腦在使用 Miko Crew。
 無論 **診斷** 開關怎麼設定都會這樣做，而 Windows 版和用 Homebrew 安裝的 Miko Crew 不會傳送這項資訊。
 只有在你選擇更新時，它才會下載新版本。
+如果下載很慢或中斷，Miko Crew 可能會改從 GitHub 取得同一個檔案，這時和任何網站一樣，GitHub 看得到請求來自哪個網際網路位址。
 你也可以自己按 **檢查更新**。
 請看 [更新與移除 Miko Crew](/zh-hant/update-and-remove/)。
 
 ## 共享的面板和作業手冊 {#shared-panels-and-runbooks}
 
-當你打開清單或要求加入其中一項時，Miko Crew 會讀取大家共享的面板和作業手冊的公開清單，它是 GitHub 上的一個檔案。
-每台電腦送出的請求都一樣：不帶帳號、ID 或計數，也不含任何關於你或你工作的內容。
-和任何網站一樣，GitHub 看得到請求來自哪個網際網路位址。
-當你要求加入清單中的一項時，它的檔案來自作者在 GitHub 上的公開儲存庫。
+Miko Crew 沒有共享面板和作業手冊的公開清單，所以不會讀取任何清單，也不會計入你加入的內容。
+當你要求從某個網址加入面板或作業手冊時，檔案來自該網址；和任何網站一樣，對方會看到請求來自哪個網際網路位址。
 
 ## 聽寫 {#dictation}
 
@@ -134,9 +165,16 @@ Miko Crew 每隔幾小時，會從發布版本的地方檢查有沒有更新的�
 即使大副在另一台電腦上執行，音訊也不會離開你用來聽寫的電腦。
 每台電腦都有自己的聽寫按鍵、開關和語音模型。
 
+## 使用攝影機或麥克風的卡片 {#a-card-that-uses-your-camera-or-microphone}
+
+卡片透過你允許的攝影機或麥克風看到或聽到的內容，會留在那台電腦或手機上，直到你在卡片裡按下某處。
+按下時，其中一小部分可能會隨你的回答一起傳送，例如分數、一個動作或一小段聲音。
+它會送到撰寫這張卡片的大副或船員，因此也會送到他們思考時使用的供應商。
+請看 [使用攝影機或麥克風的卡片](/zh-hant/cards-and-decisions/#a-card-that-uses-your-camera-or-microphone)。
+
 ## 跟大副通話 {#calls-with-your-first-mate}
 
-通話是你的聲音唯一會離開你電腦的時候。
+通話時，你說話的聲音會隨說隨傳送出去。
 在你發起的通話期間，你說的話、你面前卡片的標題、文字和選項，你每張開啟中卡片的標題、任務標題和任務編號，以及你的大副的語音回覆，會憑你自己的登入或金鑰傳送給你選擇的即時語音模型：Grok Voice 傳送到 xAI，Gemini 傳送到 Google，GPT-Live 和 GPT-Realtime 傳送到 OpenAI，Nova Sonic 傳送到 Amazon，或是傳送到 OpenRouter，再由它轉交給 xAI。
 只會說話的 GPT-Live 不會收到你開啟中的卡片清單。
 選擇模型時也會進行一次簡短的測試通話，傳送的是固定的文字，而不是你的聲音。
@@ -146,6 +184,7 @@ Miko Crew 每隔幾小時，會從發布版本的地方檢查有沒有更新的�
 Miko Crew 會把通話中聽到和說出的話以文字保存在你的電腦上，絕不保存聲音。
 為了查明通話開頭為何被截斷，alpha 版還會把每次通話前 20 秒的紀錄保存一週：每 0.1 秒的音量、雙方各在何時說話以及字數，但絕不保存話語內容或聲音。
 Gemini 金鑰留在你電腦上的[機密](/zh-hant/secrets/)中，Miko Crew 只把它傳送給 Google，用來列出其即時模型和開啟每次通話。
+你在即時語音中加入的 OpenAI 金鑰也留在那裡，只傳送給 OpenAI，用來檢查金鑰和開啟每次通話。
 
 ## 診斷，唯一一個會傳東西給我們的開關 {#diagnostics-the-one-switch-that-sends-to-us}
 
@@ -163,7 +202,7 @@ Gemini 金鑰留在你電腦上的[機密](/zh-hant/secrets/)中，Miko Crew 只
 - 第一次設定進行到哪裡，
 - 以及從你加入的 iPhone、iPad 或 Android 手機：程式開啟、完成設定、傳送訊息和回答卡片。
 
-Android 手機還會傳送船員場景穩定下來的畫質等級：完整、輕量或精簡。
+Android 手機還會傳送其 Android 版本、程式上次執行是如何結束的（例如正常結束或當機），以及船員場景穩定下來的畫質等級：完整、輕量或精簡。
 每個事件都會附上程式版本和一個隨機的安裝識別碼。
 這個識別碼和你或你的電腦沒有任何關聯，而且每次關閉再重新開啟診斷時都會換新。
 不會傳送任何你寫的文字、名稱或路徑：絕不會傳送對話、程式碼或卡片。
@@ -186,6 +225,16 @@ Android 手機還會傳送船員場景穩定下來的畫質等級：完整、輕
 - 在你按下之前，只有一樣東西會傳到 GitHub：搜尋類似的議題，搜尋用的文字也要通過同樣的檢查。
 
 請參閱[取得協助](/zh-hant/get-help/#send-feedback-from-the-app)。
+
+## 你分享的面板或作業手冊 {#a-panel-or-runbook-you-share}
+
+分享由你發起：在你製作的面板或作業手冊上按 **分享**，或告訴大副。
+一張卡片會顯示每個檔案、條目和 GitHub 帳號，你按下 **公開分享** 後，它們就會發布，任何人都能閱讀。
+
+- 檔案會進入你的一個公開 GitHub 存放庫，再由一個 pull request 收錄到 Miko Crew 的公開專案。
+- 你的 GitHub 帳號還會多出該專案的一份副本，GitHub 的 pull request 需要它。
+- 如果內容含有金鑰、指向你主資料夾的路徑或 Miko Crew 已知的個人資訊，分享會被攔下，除非你說明該資訊可以公開。
+- 在你按下之前，Miko Crew 只從 GitHub 讀取：你的帳號、你的同名存放庫和那裡已有的條目。
 
 ## 你從手機傳送的檢舉 {#a-report-you-send-from-your-phone}
 

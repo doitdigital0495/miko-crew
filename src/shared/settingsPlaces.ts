@@ -2,6 +2,7 @@ import { COMMUNITY } from "./community";
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
+import { sharedListOffered } from "./sharedList";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
 import { UPDATE_WORDS } from "./updateWords";
 
@@ -34,7 +35,9 @@ export type SettingsPlace = {
    * `tmux` only under the tmux preset; `grouping` only where Group crew
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
-   * watches whether you are away; `state` only while something Settings
+   * watches whether you are away; `dictation` in the app's own windows, never
+   * in a paired web browser, which has no recognizer; `shared-list` only where
+   * the first mate has a public list (`./sharedList.ts`); `state` only while something Settings
    * reads holds, such as the inbox being on, which no window knows before
    * Settings draws. Command search lists a row only where its window draws
    * it, so never a `state` row.
@@ -48,6 +51,8 @@ export type SettingsPlace = {
     | "tmux"
     | "grouping"
     | "presence"
+    | "dictation"
+    | "shared-list"
     | "state";
 };
 
@@ -56,21 +61,29 @@ const FONT_ROW_PREFIX = "font-";
 // A null family has no individually named places; the section owns any arrivals.
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
+  "community-": [
+    "github",
+    ...(COMMUNITY.discord ? ["discord"] : []),
+    ...(COMMUNITY.x ? ["x"] : []),
+  ],
   "image-generation-": null,
   "policy-": null,
+  "added-panel-": null,
+  "community-added-": null,
+  "community-mine-": null,
+  "community-unmatched-": null,
   "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
 };
 
 // These hooks do not accept a generic arrival: the section owns it, the row
-// only reports state, or this build has no community address to draw it for.
+// only reports state.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
-  ...(COMMUNITY.discord ? [] : (["community-discord"] as const)),
-  ...(COMMUNITY.x ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",
+  "panels-community",
   "policy-address",
   "policy-held",
   "policy-local-yes",
@@ -81,6 +94,8 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "policy-unreadable",
   "project-accounts",
   "project-integrations",
+  "runbooks-community",
+  "video-generation-grok",
 ] as const;
 
 const FONT_TITLES = {
@@ -131,6 +146,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "dictation",
     title: m.settingsGeneralDictation,
     words: m.settingsPlaceWordsDictation,
+    drawnOn: "dictation",
   },
   {
     section: "general",
@@ -139,6 +155,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "home-settings",
   },
   { section: "general", item: "kept-working-files", title: m.settingsGeneralKeptFiles },
+  { section: "general", item: "set-aside", title: m.settingsGeneralSetAside, drawnOn: "state" },
   {
     section: "general",
     item: "purge-task-data",
@@ -323,6 +340,20 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "community",
+    item: "community-runbooks",
+    title: m.communityRunbooksPlace,
+    drawnOn: "shared-list",
+    words: m.communityPlaceWords,
+  },
+  {
+    section: "community",
+    item: "community-panels",
+    title: m.communityPanelsPlace,
+    drawnOn: "shared-list",
+    words: m.communityPlaceWords,
+  },
+  {
+    section: "community",
     item: "community-github",
     title: m.settingsCommunityGitHub,
     words: m.settingsPlaceWordsCommunityGitHub,
@@ -368,10 +399,12 @@ export function settingsPlaceRefusal(section: string, item: string | undefined):
   if (!Object.hasOwn(SETTINGS_SECTION_NAMES, section))
     // i18n-exempt: a refusal served to the model, never shown to a person
     return `section "${section}" names no Settings section: give one of ${Object.keys(SETTINGS_SECTION_NAMES).join(", ")}.`;
-  if (item === undefined || settingsPlaceOf(section, item)) return null;
-  const rows = SETTINGS_PLACES.filter((place) => place.section === section).map(
-    (place) => place.item,
+  const places = SETTINGS_PLACES.filter(
+    (place) =>
+      place.section === section && (place.drawnOn !== "shared-list" || sharedListOffered()),
   );
+  if (item === undefined || places.some((place) => place.item === item)) return null;
+  const rows = places.map((place) => place.item);
   // i18n-exempt: refusals served to the model, never shown to a person
   return rows.length === 0
     ? `item "${item}" names no row in ${section}: that section has no row to name, so leave item out.`

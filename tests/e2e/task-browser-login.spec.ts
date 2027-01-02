@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import type { WebLogins } from "../../src/core/browser/webLogins";
+import { importMetaOf } from "../helpers/cjsBundle";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite } from "./taskBrowser";
@@ -67,6 +68,7 @@ export { integrationKeys } from './tests/helpers/integrationKeys';`,
     bundle: true,
     platform: "node",
     format: "cjs",
+    define: importMetaOf(bundle),
     external: ["electron"],
     tsconfig: "tsconfig.node.json",
     outfile: bundle,
@@ -182,7 +184,7 @@ export { integrationKeys } from './tests/helpers/integrationKeys';`,
         transcript.join("\n\n"),
       );
     await launched.app.evaluate(() =>
-      (globalThis as typeof globalThis & { __loginProbe: TaskBrowsers }).__loginProbe.closeAll(),
+      (globalThis as { __loginProbe?: TaskBrowsers }).__loginProbe?.closeAll(),
     );
     await launched.close();
     await closeSite(site);

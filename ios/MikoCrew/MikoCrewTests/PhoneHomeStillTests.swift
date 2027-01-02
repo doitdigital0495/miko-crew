@@ -18,7 +18,13 @@ import XCTest
 /// reads, so all of Home drew again at every push; a push that settles none of them leaves them unwritten.
 ///
 /// INF-17652's approved plan, from the captain's "when something new arrives in the background": every arrival drew the
-/// shown card again, 4 or 5 times for a new one; what arrives now draws it only when it changes it.
+/// shown card again, 4 or 5 times for a new one; what arrives now draws it only when it changes it. From its "whenever i
+/// "swipe to decide", and when the decision is committed": a swipe makes one pane and one web view, both once the deck
+/// rests, a finger's step draws nothing around the card, and no card change is applied while a card moves.
+///
+/// INF-20538, the person's words: "make sure we don't break any preloading optimizations we have that relies on knowing
+/// which card comes next". New cards come up before read ones, so the card the deck prepares can stand anywhere in the
+/// stack: it is the card that comes up all the same, and the right arrow's card is loaded too.
 @MainActor final class PhoneHomeStillTests: XCTestCase {
     private func home(_ command: String, body: String? = nil) async throws -> [String: Any] {
         let control = try XCTUnwrap(ProcessInfo.processInfo.environment["PHONE_TEST_HOME"])
@@ -81,28 +87,301 @@ import XCTest
         if let failure { throw failure }
     }
 
-    private func arrivals(_ session: ReadOnlySession, over count: Int) async throws {
+    func testASwipeMakesOnePaneAndItsChoiceGoesToTheSwipedCard() async throws {
+        #if targetEnvironment(simulator)
+        try await onTheFullList(swipes)
+        #else
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+    }
+
+    func testTheCardPreparedAtRestIsTheNewCardThatComesUp() async throws {
+        #if targetEnvironment(simulator)
+        try await onTheFullList(newCardsFirst)
+        #else
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+    }
+
+    func testANewCardArrivingAtRestLeavesNoWebViewToTheLanding() async throws {
+        #if targetEnvironment(simulator)
+        try await onTheFullList(arrivalAtRest)
+        #else
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+    }
+
+    func testACardThisPhoneShowedStaysReadWhenTheComputerRefusesItsSighting() async throws {
+        #if targetEnvironment(simulator)
+        try await onTheFullList(refusedSighting)
+        #else
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+    }
+
+    #if targetEnvironment(simulator)
+    /// Runs `check` on a session joined to the long card list, and leaves the shared home as it was.
+    private func onTheFullList(_ check: (ReadOnlySession, Int) async throws -> Void) async throws {
+        let session = try await joined()
+        defer { session.stop() }
+        let list = try await home("full-list")
+        let count = try XCTUnwrap(list["cards"] as? Int)
+        var failure: Error?
+        do { try await check(session, count) } catch { failure = error }
+        _ = try await home("full-list-clear")
+        _ = try await home("remove")
+        if let failure { throw failure }
+    }
+
+    /// The stack with only the cards at `new` new, as on a phone whose person has gone round before.
+    private func marked(_ session: ReadOnlySession, over count: Int, new: [Int]) async throws -> [PhoneCard] {
+        // The cards can come before the phone is in reach, and a sighting then goes nowhere.
+        try await until("the long card list in reach") { session.cards.count == count && session.contact == "in-reach" }
+        let stack = session.stack
+        for (place, card) in stack.enumerated() where !new.contains(place) { session.markSeen(card) }
+        try await until("the read cards, as the computer has them") {
+            session.stack.enumerated().allSatisfy { session.hasSeen($1) != new.contains($0) } && session.ledger.isEmpty
+        }
+        return stack
+    }
+
+    /// Runs `check` with the deck on screen. With `reads`, Home stands in an active scene, so the shown card reads itself.
+    private func onTheDeck(_ session: ReadOnlySession, reads: Bool = false, _ check: (PhoneDeckHand) async throws -> Void) async throws {
+        let appearance = PhoneAppearance()
+        let before = appearance.swipeToDecide
+        appearance.swipeToDecide = true
+        defer { PhoneSwipeToDecide.save(before) }
+        let window = try onScreen(session, appearance, reads: reads)
+        defer { offScreen(window) }
+        try await until("the deck") { PhoneDeckHand.taken?.shown() != nil }
+        try await check(XCTUnwrap(PhoneDeckHand.taken))
+    }
+
+    /// The deck rests with `next` built and drawn underneath, and the body of the right arrow's card loaded.
+    private func ready(_ hand: PhoneDeckHand, _ next: PhoneCard, arrow: PhoneCard?) async throws {
+        try await until("\(next.title) prepared, and \(arrow?.title ?? "none besides") for the arrow") {
+            hand.prepared() == next.id && hand.loaded() && hand.arrow() == arrow?.id && hand.takes()
+        }
+        XCTAssertEqual(hand.underneath().first, next.id, "The card prepared is not the card drawn underneath")
+        try await still()
+    }
+
+    /// Throws the shown card, and checks that `up` comes up with nothing made by the touch or the landing.
+    private func throwCard(_ hand: PhoneDeckHand, up: PhoneCard) async throws {
+        drawn = [:]
+        await hand.throwCard()
+        try await until("the landing") { hand.held() != nil && hand.rests() }
+        XCTAssertEqual(hand.shown(), up.id, "Another card came up than the one prepared")
+        XCTAssertNil(drawn["made"], "The touch or the landing made a pane")
+        XCTAssertNil(drawn["web"], "The touch or the landing made a web view")
+    }
+
+    /// Two new cards are loaded when a third arrives ahead of them, so the last one's body is closed.
+    private func arrivalAtRest(_ session: ReadOnlySession, over count: Int) async throws {
+        let stack = try await marked(session, over: count, new: [0, 12, 14])
+        try await onTheDeck(session) { hand in
+            try await self.ready(hand, stack[12], arrow: stack[1])
+            // The list's last card put aside is newer than the front cards and older than the rest, and takes that place
+            // back. The home's own cards are put aside too.
+            let back = try XCTUnwrap(session.cards.last { $0.minimized && $0.title.hasPrefix("Harbour approach") })
+            _ = try await session.change(.bringBack(card: back.id), .minimize, [.string(back.id), .bool(false)])
+            try await self.until("the arrival ahead of the loaded cards") { hand.underneath() == [back.id, stack[12].id] }
+            try await self.ready(hand, back, arrow: stack[1])
+            try await self.throwCard(hand, up: back)
+        }
+    }
+
+    /// The bug: a card whose sighting the computer did not take came up after every swipe. "N new" is pressed before the
+    /// refusal comes, while the card still counts as seen.
+    private func refusedSighting(_ session: ReadOnlySession, over count: Int) async throws {
+        let stack = try await marked(session, over: count, new: [0, 4])
+        _ = try await home("refuse-next-change", body: #"{"channel":"miko:cards:seen-update","words":"The harbour log is busy"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"miko:cards:seen-update"}"#)
+        try await onTheDeck(session, reads: true) { hand in
+            _ = try await self.home("card-action-held")
+            hand.pressNew()
+            try await self.until("the new card") { hand.shown() == stack[4].id }
+            _ = try await self.home("release-card-action")
+            try await self.until("the refusal") { session.owedSightings.map(\.card) == [stack[0].id] && !session.hasSeen(stack[0]) }
+            try await self.ready(hand, stack[5], arrow: nil)
+            try await self.throwCard(hand, up: stack[5])
+        }
+    }
+
+    /// The stack's cards 0, 4, 8 and 12 are new and the others read.
+    private func newCardsFirst(_ session: ReadOnlySession, over count: Int) async throws {
+        let stack = try await marked(session, over: count, new: [0, 4, 8, 12])
+        try await onTheDeck(session) { hand in try await self.newCardsFirst(session, stack, hand) }
+    }
+
+    private func newCardsFirst(_ session: ReadOnlySession, _ stack: [PhoneCard], _ hand: PhoneDeckHand) async throws {
+        func ready(_ next: Int, arrow: Int?) async throws { try await self.ready(hand, stack[next], arrow: arrow.map { stack[$0] }) }
+        try await ready(4, arrow: 1)
+
+        // Read on the computer meanwhile: the stack stays as it was, and the card underneath changes.
+        session.markSeen(stack[4])
+        try await ready(8, arrow: 1)
+
+        // Home's window here is in no active scene, so the shown card does not say it was read by itself.
+        session.markSeen(stack[0])
+        try await until("the shown card read") { session.stack.first.map(session.hasSeen) == true }
+        drawn = [:]
+        hand.pressArrow()
+        try await until("the arrow's card") { hand.shown() == stack[1].id && hand.rests() }
+        XCTAssertNil(drawn["web"], "The arrow's card was not loaded ahead")
+        try await ready(8, arrow: 2)
+
+        // Twice in a row, then with nothing new left the next card in the stack, which is the arrow's card too.
+        for (up, next, arrow, webs) in [(8, 12, 9, 2), (12, 13, nil, 1)] as [(Int, Int, Int?, Int)] {
+            try await throwCard(hand, up: stack[up])
+            try await ready(next, arrow: arrow)
+            // The second web view is the arrow's, whose card is not one of the two underneath.
+            XCTAssertEqual([drawn["made"], drawn["web"]], [1, webs], "What the swipe to card \(up) made")
+            try await until("the choice sent") { hand.held() == nil }
+        }
+    }
+
+    private func swipes(_ session: ReadOnlySession, over count: Int) async throws {
         try await until("the long card list") { session.cards.count == count }
+        let appearance = PhoneAppearance()
+        let before = appearance.swipeToDecide
+        appearance.swipeToDecide = true
+        defer { PhoneSwipeToDecide.save(before) }
+        let window = try onScreen(session, appearance)
+        defer { offScreen(window) }
+        try await until("the deck") { PhoneDeckHand.taken?.shown() != nil }
+        let hand = try XCTUnwrap(PhoneDeckHand.taken)
+        /// The deck rests with its next card's pane built and two cards' bodies loaded ahead, so that a second quick throw
+        /// meets a card that takes it.
+        func ready(_ times: Int = 1) async throws {
+            try await until("the next card prepared") { self.drawn["prepared", default: 0] >= times }
+            try await until("two bodies loaded ahead") { hand.loaded() && hand.takes() }
+            try await still()
+        }
+        try await ready()
+
+        // One throw, step by step: the pane and the web view it needs are made once the deck rests, and only then.
+        var first = try XCTUnwrap(hand.shown())
+        drawn = [:]
+        hand.began()
+        for step in 1...4 { hand.moved(CGFloat(step) * 45); try await Task.sleep(for: .milliseconds(20)) }
+        let held = drawn
+        XCTAssertNil(held["made"], "The touch made a pane")
+        // Past the decide line, so the words and what letting go does stay the same from here on.
+        drawn = [:]
+        for step in 1...10 { hand.moved(180 + CGFloat(step)); try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(drawn, [:], "A finger's step drew Home again")
+        hand.lifted(190, 1400)
+        try await until("the landing") { hand.held() == first && hand.rests() }
+        XCTAssertNil(drawn["made"], "The landing made a pane")
+        XCTAssertNil(drawn["web"], "The landing made a web view")
+        XCTAssertNil(drawn["workspace"], "The landing drew the whole workspace again, as it does when Undo takes the pager off the bottom row")
+        try await ready()
+        XCTAssertEqual([drawn["made"], drawn["web"]], [1, 1], "A swipe makes one pane and one web view")
+
+        // A card arriving under the finger waits until the next card is in place, and the choice stays the swiped card's.
+        try await until("the first choice sent") { hand.held() == nil }
+        try await ready()
+        var swiped = [first]
+        first = try XCTUnwrap(hand.shown())
+        var arrived: String?
+        await hand.throwCard {
+            do {
+                arrived = try await self.home("full-list-card")["card"] as? String
+                try await self.until("the arrival at the phone") { !session.moving.waiting.isEmpty }
+            } catch { XCTFail("\(error)") }
+            XCTAssertFalse(session.cards.contains { $0.id == arrived }, "A card change was applied mid-swipe")
+        }
+        try await until("the second landing") { hand.held() != nil && hand.rests() }
+        XCTAssertEqual(hand.held(), first, "The choice went to another card than the swiped one")
+        try await until("the arrival shown") { session.cards.contains { $0.id == arrived } }
+        swiped.append(first)
+
+        // Two quick throws in a row, each before the next card is prepared, then one that Undo takes back.
+        try await ready()
+        for _ in 0..<2 {
+            try await until("a card that takes a choice") { hand.takes() }
+            let next = try XCTUnwrap(hand.shown())
+            await hand.throwCard()
+            try await until("a quick landing") { hand.held() == next && hand.rests() }
+            swiped.append(next)
+        }
+        try await until("the last choice sent") { hand.held() == nil && hand.takes() }
+        let undone = try XCTUnwrap(hand.shown())
+        await hand.throwCard()
+        try await until("the undone landing") { hand.held() == undone && hand.rests() }
+        hand.undo()
+        try await until("the card back") { hand.shown() == undone && hand.rests() }
+        XCTAssertNil(hand.held())
+
+        // What the computer closed is what was swiped, and nothing else.
+        var closed: [String] = []
+        for _ in 0..<20 where closed.count < swiped.count {
+            closed = try await choices()
+            try await Task.sleep(for: .milliseconds(250))
+        }
+        XCTAssertEqual(Set(closed), Set(swiped), "The computer closed other cards than the swiped ones")
+    }
+
+    private func choices() async throws -> [String] {
+        let control = try XCTUnwrap(ProcessInfo.processInfo.environment["PHONE_TEST_HOME"])
+        var request = URLRequest(url: try XCTUnwrap(URL(string: control + "/full-list-choices")))
+        request.httpMethod = "POST"
+        let (data, _) = try await URLSession.shared.data(for: request)
+        let closed = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: String]])
+        XCTAssertEqual(Set(closed.compactMap { $0["action"] }).subtracting(["start"]), [], "A choice other than the main one")
+        return closed.compactMap { $0["card"] }
+    }
+    #endif
+
+    private var drawn: [String: Int] = [:]
+
+    /// Home in a window of its own, whose draws are counted from here.
+    private func onScreen(_ session: ReadOnlySession, _ appearance: PhoneAppearance? = nil, reads: Bool = false) throws -> UIWindow {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
-        defer { window.isHidden = true; window.rootViewController = nil; PhoneDraws.heard = nil }
-        var drawn: [String: Int] = [:]
-        PhoneDraws.heard = { drawn[$0, default: 0] += 1 }
-        window.rootViewController = UIHostingController(rootView: NavigationStack {
+        drawn = [:]
+        PhoneDraws.heard = { self.drawn[$0, default: 0] += 1 }
+        #if targetEnvironment(simulator)
+        // The deck an earlier test in this launch drew is off the screen, and its hand would still answer.
+        PhoneDeckHand.taken = nil
+        #endif
+        let home = NavigationStack {
             PhoneWorkspace(session: session, tasks: PhoneTasks(session: session), composer: MessageComposer(session: session))
-        })
+        }.environment(appearance)
+        // A hosting controller's own scene phase never says active, and only a card in the app in front reads.
+        window.rootViewController = reads ? UIHostingController(rootView: AnyView(home.environment(\.scenePhase, .active)))
+            : UIHostingController(rootView: home)
         window.makeKeyAndVisible()
+        return window
+    }
 
-        /// Home has drawn nothing for a second, so what draws next draws for what arrives next.
-        func still() async throws {
-            var seen = -1, calm = 0
-            try await until("Home coming to rest") {
-                let now = drawn.values.reduce(0, +)
-                calm = now == seen ? calm + 1 : 0
-                seen = now
-                return Double(calm) * PhoneWaitDeadline.tick >= 1
-            }
+    private func offScreen(_ window: UIWindow) {
+        #if targetEnvironment(simulator)
+        // A choice a throw sent has the deck prepare its next cards once it is answered, from a Home off the screen too,
+        // where the next test would count it. A finger that never lifts keeps the deck from preparing any. The switch is
+        // put back only where it is saved: a Home still leaving that saw it go off would let the deck go again.
+        PhoneDeckHand.taken?.began()
+        #endif
+        window.isHidden = true; window.rootViewController = nil; PhoneDraws.heard = nil
+    }
+
+    /// Home has drawn nothing for a second, so what draws next draws for what arrives next.
+    private func still() async throws {
+        var seen = -1, calm = 0
+        try await until("Home coming to rest") {
+            let now = self.drawn.values.reduce(0, +)
+            calm = now == seen ? calm + 1 : 0
+            seen = now
+            return Double(calm) * PhoneWaitDeadline.tick >= 1
         }
+    }
+
+    private func arrivals(_ session: ReadOnlySession, over count: Int) async throws {
+        try await until("the long card list") { session.cards.count == count }
+        let window = try onScreen(session)
+        defer { offScreen(window) }
+
         /// How often the shown card, the stage around it and the workspace around that drew for what `command` had the
         /// computer send.
         func draws(_ command: String, _ landed: ([String: Any]) -> Bool) async throws -> (card: Int, stage: Int, all: Int) {

@@ -165,7 +165,7 @@ const MARKUP: readonly RegExp[] = [
   new RegExp(`(?<=(["'\`]))${own}(?=-(?!crew\\b)[a-z-]+\\1)`, "g"),
   new RegExp(`(?<=\\bwindow\\??\\.)${own}(?=Action\\b|\\b)`, "g"),
   new RegExp(
-    `(?<![A-Za-z0-9_$./@-])${own}(?=\\??\\.(?:action|stage|expand|expanded|subscribe|picture|data|fetch|name|id|theme|onTheme|state|onState|birthState|store|onStore)\\b)`,
+    `(?<![A-Za-z0-9_$./@-])${own}(?=\\??\\.(?:action|stage|expand|expanded|subscribe|picture|data|bytes|fetch|name|id|theme|onTheme|state|onState|birthState|store|onStore)\\b)`,
     "g",
   ),
 ];

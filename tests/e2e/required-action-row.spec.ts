@@ -129,6 +129,10 @@ test("a failed required action sends its output to the first mate on the same ca
     // Captain's revision: It failed is a normal footer choice, not a body starter.
     const failure = card.getByRole("button", { name: /^It failed/ });
     const reply = cardReply(page);
+    // A card brought forward takes the focus a moment after it is drawn, unless a press came first
+    // (docs/keyboard.md, "Cards and frames"). `fill` is no press, so without this its words can
+    // land on the card instead of in the field.
+    await reply.field.click();
     await reply.field.fill(FAILED_ACTION_OUTPUT);
     await focusOn(failure);
     await pressKey(failure, "Enter");

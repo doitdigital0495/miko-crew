@@ -47,6 +47,9 @@ Quando vários lugares definem a lista, só continuam permitidos os tipos que to
 Um lugar que não pode ser lido não permite nenhum tipo.
 Uma conexão de um tipo que sai da lista é fechada na hora.
 
+`this-computer-users` não resiste a um encaminhamento: se alguém passar uma conexão de outro computador pelo computador gerenciado, esse outro computador conta como outra conta dele e pode receber trabalho.
+O Miko Crew não consegue distinguir os dois casos de forma confiável; por isso, onde nenhum outro computador pode rodar trabalho, deixe de fora tanto `work-computers` quanto `this-computer-users`.
+
 Cada exemplo traz a lista: no perfil do Mac, exclua `disableRemoteAccess` e as duas linhas do comentário em volta da lista; no Windows, habilite **Allow only some kinds of remote access** e coloque um tipo em cada linha; com arquivos, exclua `disableRemoteAccess` de `managed-policy.json` e adicione `remote-access.json` a `managed-policy.d`.
 No Windows, definir essa política como **Desabilitado**, ou habilitá-la sem nenhuma linha, não limita nada, assim como **Não configurado**; para não permitir nenhum tipo, habilite **Turn off remote access** (`disableRemoteAccess`).
 
@@ -142,7 +145,7 @@ Um hook responde como no Claude Code: antes de uma ação, o código de saída 2
 Um hook que não consegue iniciar, ou que passa do seu `timeout` em segundos (60 quando omitido), para a ação, ou faz o resultado dela falhar depois.
 
 Instale cada programa que um hook executa em um caminho absoluto, em uma pasta em que só administradores podem gravar, já que quem pode mudar o programa decide o que o hook faz.
-Um hook que o Miko Crew não consegue executar como está escrito para toda ação que cobre, para que um erro nunca deixe uma ação passar: um programa ou script indicado sem o caminho absoluto, um arquivo da pasta do projeto, um `matcher` que não é uma expressão regular, ou um `timeout` fora do intervalo de 1 a 600 segundos.
+Um hook que o Miko Crew não consegue executar como está escrito para toda ação que cobre, para que um erro nunca deixe uma ação passar: um programa ou script indicado sem o caminho absoluto, um arquivo da pasta do projeto, um `matcher` que não é uma expressão regular, um `shell` diferente de `bash`, ou um `timeout` fora do intervalo de 1 a 600 segundos.
 O Miko Crew não lê o filtro `if` do Claude Code, então um hook que tem um roda em toda ação que o `matcher` dele cobre.
 
 Os hooks de todos os lugares são somados, e cada hook roda uma vez, não importa quantos lugares o nomeiem.

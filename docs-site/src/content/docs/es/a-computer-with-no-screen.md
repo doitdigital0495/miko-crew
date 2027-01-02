@@ -28,7 +28,7 @@ Esta página hace la misma configuración a mano, con comandos.
 - **Una cuenta normal ahí, no root.**
   Inicia sesión en esa cuenta por SSH para cada paso de abajo.
 - **Una red en la que estén ambas computadoras.**
-  Miko Crew nunca abre una computadora a internet, así que pon ambas computadoras en la misma red privada, como Tailscale, a menos que compartan una red local.
+  Tus otras computadoras no pueden llegar a ella por internet, así que pon ambas computadoras en la misma red privada, como Tailscale, a menos que compartan una red local.
 - **Miko Crew en tu otra computadora, todavía sin configurar.**
   Te unes a tu primer oficial desde su primer inicio.
   Si ya configuraste un primer oficial ahí, consulta [Si tu otra computadora ya tiene un primer oficial](#if-your-other-computer-already-has-a-first-mate).
@@ -49,6 +49,22 @@ sudo apt install ./infinitary-*.deb
 
 En Fedora, instala el .rpm de la misma forma, con `sudo dnf install ./infinitary-*.rpm`.
 El paquete también instala git y Xvfb, que Miko Crew necesita para ejecutarse ahí.
+
+En NixOS, instálalo desde la configuración de tu sistema.
+Copia en esa página el enlace de la receta de Nix y guarda la receta junto a tu configuración:
+
+```sh
+sudo curl -L -o /etc/nixos/infinitary.nix <the link you copied>
+```
+
+Agrega el paquete a esa configuración y luego ejecuta `sudo nixos-rebuild switch`:
+
+```nix
+environment.systemPackages = [ (pkgs.callPackage ./infinitary.nix { }) ];
+```
+
+La receta también trae git y Xvfb.
+Si tu configuración es un flake en un repositorio de git, ejecuta primero `git add` con la receta, porque Nix solo lee los archivos que git conoce.
 
 En otro sistema Linux x64 o ARM64, descarga el AppImage y permite que se ejecute con `chmod +x`.
 Necesita git, Xvfb y FUSE 2 instalados, y bibliotecas que tiene un escritorio y que a un servidor suelen faltarle, como GTK 3.
@@ -145,6 +161,9 @@ Vuelves a iniciar sesión ahí en tus suscripciones, y los [Secretos](/es/secret
 Instala el paquete nuevo de la misma forma que en el paso 1.
 Miko Crew ahí nota la versión nueva, se detiene y vuelve a iniciarse con ella por sí solo.
 
+En NixOS, guarda la receta nueva sobre la anterior como en el paso 1 y ejecuta `sudo nixos-rebuild switch`.
+Luego ejecuta `infinitary start-at-boot` otra vez: hasta entonces, ahí sigue funcionando la versión anterior.
+
 Para actualizar un paquete de Ubuntu o Fedora desde tu otra computadora sin contraseña, ejecuta esto una vez ahí:
 
 ```sh
@@ -179,5 +198,8 @@ La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
   Comprueba que ambas computadoras estén en la misma red privada y que el puerto 47623 tenga paso, como en el paso 3.
 - **Miko Crew se detuvo y no sabes por qué.**
   `infinitary status` dice por qué se detuvo la última vez, y el log que nombró `infinitary start-at-boot` dice el resto.
+- **Una tarea espera a macOS en una Mac que nadie usa en persona.**
+  macOS pregunta en la pantalla de esa Mac, y la tarea nombra la pregunta.
+  Consulta [macOS pregunta por archivos o carpetas](/es/troubleshooting/#macos-asks-about-files-or-folders).
 
 Consulta también [Tus otras computadoras](/es/your-other-computers/) y [Solución de problemas](/es/troubleshooting/).

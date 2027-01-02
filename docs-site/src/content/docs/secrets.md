@@ -21,12 +21,19 @@ When your first mate lives on a Mac, the line under the list there reads "Kept o
 On a computer that controls it, the line names that Mac instead, such as "Kept on Mac mini, where your first mate lives. Your crew uses them but never sees them."
 On Linux and Windows, it says your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.
 
-On Linux without a screen, or after a locked start, Miko Crew uses the computer’s TPM if it can, once you unlock the keyring.
-Without a secret store, a computer that uses the TPM keeps no keyring copy.
+On Linux without a screen, or after a locked start, Miko Crew uses the computer’s TPM if it can.
+If the keyring is locked, unlock it once first.
+Without a secret store or a keyring, a computer that uses the TPM keeps no keyring copy.
 The TPM opens Secrets at startup.
 Programs running as you can read them from then on.
 Encrypt the disk to protect them if someone takes the computer.
 systemd 250–255: Other members of the tss group can also open them.
+
+On Ubuntu 24.04, for example, the restart card can offer `sudo usermod -aG tss` followed by your account name.
+This gives your account access to the entire TPM.
+Choose **Run over SSH** from a computer that controls your first mate, or choose **Copy line**, run the command yourself and choose **I ran it myself**.
+Once it succeeds, restart the Linux computer and unlock the keyring once so the TPM can open Secrets on later restarts.
+If the card names missing packages instead, install them first.
 
 Secrets stay on the computer where your first mate lives.
 On a computer that controls your first mate from elsewhere, **Settings**, then **Secrets** shows the same secrets.
@@ -86,11 +93,15 @@ Ask it for one, and it brings you a card, such as "Open Website deployment in Se
 
 ## Allow a use
 
-When a crewmate wants to use a secret, Miko Crew puts up a card, such as "Give the App Store Connect key to python3?", with the task that asked above the title.
+When a crewmate wants to use a secret, Miko Crew puts up a card titled with the task that asks, such as "Let “Ship the build” use the App Store Connect key?".
 The card says exactly what would receive it:
 
+- **Why it asks**: why you are asked now, such as this task's first use of the secret.
 - **Secret**: each secret, and the name the program gets it under.
 - **Runs**: the exact command.
+- **Runs inside**: the task's own container or virtual machine, when its commands [run in one](/projects/#working-copies).
+  The program starts there, and other programs in it are not kept from the secret while it runs.
+  In a [cloud sandbox](/projects/#cloud-sandboxes) the secret leaves your computers, so Miko Crew asks every time, whatever you allowed before.
 - **Crewmate's reason**: the crewmate's reason, in its own words.
 
 **Everything that was checked** lists what Miko Crew checked about the program, and what it could not check.
@@ -107,7 +118,8 @@ Then choose:
   Anything different asks again.
 - **Not now** refuses, and the next run asks again.
 
-A line above the buttons says how far each one reaches.
+The choices that allow share one **Allow** button, which starts on **Allow for this task** when the card offers it; its arrow opens the others ([Choose which yes](/cards-and-decisions/#choose-which-yes)).
+The line above the button says how far the one it names reaches.
 
 Each allow asks you to confirm first: on a Mac with Touch ID or your password, on Linux with your password, and on Windows with Windows Hello or your Windows password.
 Where Windows Hello is set up, Windows asks for your face, fingerprint or PIN in place of your password.
@@ -144,6 +156,21 @@ Press it on the computer where your first mate lives: a phone or another compute
 What you had set to Always allow there stays, and you can add a new server with the same press.
 If the program does not start with the key, nothing changes.
 The connection keeps its own copy: **Replace** updates it there too, while **Forget** leaves it there until you remove the connection.
+
+### When another service needs one
+
+Your first mate can also give a kept secret to anything else in Settings that takes a key, so you never paste it there:
+
+- a **Web search** service, Gemini or OpenAI under **Live voice**, a decision model and **Usage reporting**
+- the Discord bot, your own Google client and your own app for an MCP server
+- a code host, such as GitLab, and a custom API
+
+The card names the secret, what gets it and each address the key is sent to.
+**Allow** asks you to confirm once; Miko Crew then tries the key there and keeps a copy only if it works.
+The copy is used with no further question until you remove it in Settings.
+Google and an MCP server still ask you to sign in in your browser afterward.
+**Replace** updates the copy there too, while **Forget** leaves it there and names where.
+You can still type a key in Settings yourself.
 
 ## Saved decisions
 
@@ -253,6 +280,7 @@ On a Linux computer with the .deb, .rpm or Arch package that has no desktop at i
 On such a Windows PC, the notice names setting a password in Windows Settings, under Accounts → Sign-in options, where you can set up Windows Hello too.
 After each start of Miko Crew, it appears once you press OK in Windows Security without typing a password.
 **Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
+**Save encrypted backup** and **Restore from backup** are off too, since each needs that computer to confirm it is you.
 A use you saved with **Always allow** still runs.
 If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use from there, once or for its task, and **Add secret** and **Move from another tool** stay on.
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
@@ -296,6 +324,7 @@ If your first mate lives on a Linux computer with no screen, the secret store's 
 Where that store is GNOME Keyring, open **Settings**, then **Secrets** on the computer you control your first mate from: **Set up keyring** asks for a new keyring password twice, and **Unlock** asks for the keyring password.
 The password goes to the computer with no screen once and is kept nowhere.
 With another secret store, Secrets says that only that computer's own screen opens it.
+If that computer has a working TPM and no keyring yet, Miko Crew uses the TPM, and there is no keyring to set up.
 
 If Miko Crew can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
 **Recovery options** opens **Backup and restore**, to restore from a backup.

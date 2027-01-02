@@ -1,13 +1,14 @@
 import { createHash } from "node:crypto";
-import type { CrewResponse, ResponseRequest, SavedCrewResponse } from "@shared/crewResponses";
 import { SERVED_ORIGINS, type ServedOrigin } from "@shared/servedFrame";
-import type { WakeBody, WakeEnvelope } from "../orchestrator/wakes";
+import type { TypedWake, WakeBody, WakeEnvelope } from "../orchestrator/wakes";
 
 /**
  * What the inbox's rows hold (`inboxStore.ts`, their one writer): the wake
- * envelope in a payload column, its content identity, and each table's row
- * read back.
+ * envelope in a payload column, its content identity, and the row read back.
  */
+
+/** The `origin` column of a first mate's own message on a task's lane; no served frame carries it. */
+export const FROM_FIRSTMATE = "firstmate";
 
 /** The content identity of prose (the `content_hash` column of a `{v, text}` row). */
 export function inboxContentHash(payload: string): string {
@@ -25,7 +26,24 @@ export const WAKE_ENVELOPE_VERSION = 1;
  */
 export function wakeIdentity(body: WakeBody, origin: ServedOrigin | null): string {
   if (typeof body === "string") return inboxContentHash(body);
-  return inboxContentHash(canonicalJson({ origin, facts: body.facts }));
+  return inboxContentHash(canonicalJson({ origin, facts: newsOf(body.facts) }));
+}
+
+/**
+ * A report wake's own news, without what it only catches the first mate up
+ * on (#2004): the same report made again must still read as the repeat it
+ * is, or naming the calls before it would send a wake of its own.
+ */
+function newsOf(facts: TypedWake["facts"]): object {
+  if (facts.kind !== "report") return facts;
+  const {
+    reportCall: _call,
+    unheard: _unheard,
+    endedHold: _hold,
+    stopped: _stopped,
+    ...news
+  } = facts;
+  return news;
 }
 
 export function encodeWake(body: WakeBody): string {
@@ -84,6 +102,8 @@ export type InboxRow = WakeEnvelope & {
   id: number;
   recipient: string;
   createdAt: number;
+  /** A message the first mate wrote to this task's crewmate; a row from before it was kept reads as the host's. */
+  fromFirstmate?: true;
   /** Set while a live session holds the row, awaiting the handling ack. */
   deliveredAt: number | null;
   attempts: number;
@@ -106,64 +126,6 @@ export type InboxRow = WakeEnvelope & {
   /** Beside `stuckAt`: the unexpected ends that held the lane; null for a lane stuck at its provider. */
   stuckCrashes: number | null;
 };
-
-export type ResponseRequestRow = {
-  id: string;
-  inbox_id: number;
-  source_session: string | null;
-  source_message: string | null;
-  target_task: string;
-  target_session: string | null;
-  body: string;
-  card_json: string | null;
-  state: ResponseRequest["state"];
-  created_at: number;
-};
-
-export function responseRequestOf(row: ResponseRequestRow): ResponseRequest {
-  return {
-    id: row.id,
-    inboxId: row.inbox_id,
-    sourceSession: row.source_session,
-    sourceMessage: row.source_message,
-    targetTask: row.target_task,
-    targetSession: row.target_session,
-    body: row.body,
-    card: row.card_json ? JSON.parse(row.card_json) : null,
-    state: row.state,
-    createdAt: row.created_at,
-  };
-}
-
-export type SavedCrewResponseRow = {
-  response_id: string;
-  request_id: string;
-  contributor_task: string;
-  contributor_session: string | null;
-  status: CrewResponse["status"];
-  text: string;
-  at: number;
-  wake_id: number;
-  delivered_at: number | null;
-  handled_at: number | null;
-  card_message_id: number | null;
-};
-
-export function savedCrewResponseOf(row: SavedCrewResponseRow): SavedCrewResponse {
-  return {
-    responseId: row.response_id,
-    requestId: row.request_id,
-    contributorTask: row.contributor_task,
-    contributorSession: row.contributor_session,
-    status: row.status,
-    text: row.text,
-    at: row.at,
-    wakeId: row.wake_id,
-    deliveredAt: row.delivered_at,
-    handledAt: row.handled_at,
-    ...(row.card_message_id !== null ? { cardMessageId: row.card_message_id } : {}),
-  };
-}
 
 export type Row = {
   id: number;
@@ -210,5 +172,6 @@ export function fromRow(row: Row): InboxRow {
     stuckCrashes: row.stuck_crashes ?? null,
     ref: row.ref,
     origin: originOf(row.origin),
+    ...(row.origin === FROM_FIRSTMATE ? { fromFirstmate: true as const } : {}),
   };
 }

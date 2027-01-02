@@ -4,6 +4,7 @@ import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { searchWords } from "@shared/keyboardCommands";
 import { SETTINGS_PLACES, type SettingsPlace } from "@shared/settingsPlaces";
+import { sharedListShown } from "@shared/sharedList";
 import { SETTINGS_SECTION_NAMES } from "@shared/showActions";
 import { isView } from "../devices/viewWords";
 import { WHOLE_PROJECT_ITEM } from "../settings/projectGroups";
@@ -30,6 +31,8 @@ export type SettingSearchFacts = {
   grouping: boolean;
   /** This computer watches whether you are away (`usePresence().watched`). */
   presence: boolean;
+  /** This window can turn speech into text: every one but a paired web browser's (`thisDesktop().inBrowser`). */
+  dictation: boolean;
   /**
    * A section's name in the window's language when this window shows it,
    * else undefined: its rows are then not listed.
@@ -62,6 +65,10 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
       return facts.grouping;
     case "presence":
       return facts.presence;
+    case "dictation":
+      return facts.dictation;
+    case "shared-list":
+      return sharedListShown(thisMac);
     case "state":
       return false;
   }

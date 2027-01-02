@@ -79,6 +79,10 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
  * contract's (`src/shared/ipc.ts`), so a renamed channel or a changed card
  * fails the typecheck here rather than pushing nothing. INF-2456 repairs
  * the hand-built pushes INF-2417's ledger found in two journeys.
+ *
+ * The window checks its cards against the core's every ten seconds and takes
+ * the core's back (`cardStackSync.ts`), which would undo the push: from the
+ * first push on, that check answers that nothing is newer.
  */
 export async function pushCards(
   app: ElectronApplication,
@@ -86,7 +90,9 @@ export async function pushCards(
 ): Promise<void> {
   const channel: PushChannel = "miko:cards";
   await app.evaluate(
-    ({ BrowserWindow }, { channel, cards }) => {
+    ({ BrowserWindow, ipcMain }, { channel, cards }) => {
+      ipcMain.removeHandler("miko:cards:sync");
+      ipcMain.handle("miko:cards:sync", (_event, version) => ({ stale: false, version }));
       BrowserWindow.getAllWindows()[0]?.webContents.send(channel, cards);
     },
     { channel, cards },
@@ -115,6 +121,28 @@ export const pager = (page: Page, count: number) =>
 export const pagerAt = (page: Page, position: number, count: number) =>
   page.locator(`[data-card-pager][data-pager-position="${position}"][data-pager-count="${count}"]`);
 
+/**
+ * Returns once the crewmate writing the card titled `title` has put it up and
+ * closed out, so the stage may draw it (docs/card-threads.md, "When a card
+ * reaches the stage"). A journey that waits for a scripted crewmate's card
+ * waits here first: the crewmate's start, each of its commands and its
+ * close-out are processes of their own, which a slow computer stretches past
+ * the ordinary limit. The read of the card that follows keeps that limit, so
+ * it holds the window to drawing a card that is ready.
+ */
+export async function crewCardReady(page: Page, title: string): Promise<void> {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async (wanted) => {
+          const card = (await window.mikocrew.cards.list()).find((open) => open.title === wanted);
+          return card ? (card.awaiting ?? "ready") : "not up";
+        }, title),
+      { message: `the crewmate's card titled "${title}" is ready to draw`, timeout: 45_000 },
+    )
+    .toBe("ready");
+}
+
 /** Pages forward from the shown card until the requested card draws or the stack wraps. */
 export async function showCard(page: Page, title: string): Promise<void> {
   const heading = shownCard(page, title);
@@ -125,12 +153,35 @@ export async function showCard(page: Page, title: string): Promise<void> {
   // pager or for the target itself to draw before deciding how to navigate.
   await expect(heading.or(next).first()).toBeVisible();
   await expect(ready).toHaveCount(1);
+  // A crewmate's card joins the stack at its close-out (docs/card-threads.md, "When a card reaches
+  // the stage"), behind the shown one too, so the stack has wrapped only once it went round at one
+  // size; it then holds no unseen card until one joins.
+  let size = await stackSize(page);
   while (!(await heading.isVisible())) {
+    const now = await stackSize(page);
+    if (now !== size) {
+      size = now;
+      seen.clear();
+    }
     const id = await ready.getAttribute("data-stage-entry-id");
     if (!id) throw new Error("The shown card has no entry id");
-    if (seen.has(id) || !(await next.isVisible())) break;
+    if (seen.has(id) || !(await next.isVisible())) {
+      await expect
+        .poll(async () => (await heading.isVisible()) || (await stackSize(page)) !== size, {
+          message: `"${title}" is in none of the stack's ${size} cards, and none joins or leaves`,
+        })
+        .toBe(true);
+      continue;
+    }
     seen.add(id);
-    await next.click();
+    // A card answered just before can leave between the look above and this press, and take the
+    // pager of a stack of two with it: the press then has nothing to land on, and the loop looks again.
+    try {
+      await next.click({ timeout: 5_000 });
+    } catch (error) {
+      if ((await stackSize(page)) === size) throw error;
+      continue;
+    }
     // Rows may join or leave the stack while it pages. Wait for a different
     // card to be ready to read, not the number it would have in the old stack.
     await expect
@@ -146,6 +197,12 @@ export async function showCard(page: Page, title: string): Promise<void> {
   }
   await expect(heading).toBeVisible();
 }
+
+/** How many entries the window's stack holds; a lone one, or a narrow window's pager, names no count. */
+const stackSize = (page: Page) =>
+  page.evaluate(() =>
+    Number(document.querySelector("[data-card-pager]")?.getAttribute("data-pager-count") ?? 1),
+  );
 
 /**
  * The shown stack entry, the only one the captain can act on. The stage may
@@ -308,13 +365,39 @@ export async function stageAtRest(page: Page): Promise<void> {
  * in the frame as a real one lands: it focuses the target, a stop of its
  * own (the shell opens a picture or a link, and brings a panel's card to the
  * front, only from a frame that holds focus, docs/keyboard.md "Cards and
- * frames"), then clicks it.
+ * frames"), has the frame hear an act of the captain's own (`actInFrame`),
+ * then clicks it.
  */
 export async function clickInBody(target: Locator): Promise<void> {
   await takeTurn(target.page(), async () => {
     await target.focus();
+    await actInFrame(target);
     await target.dispatchEvent("click");
   });
+}
+
+/**
+ * Presses and lets go of Shift in `target`'s frame. The browser marks a
+ * dispatched click as not trusted, and a card's page counts what it stages
+ * as the captain's own only after an event that is
+ * (`src/shared/plugins/frameFormScript.ts`), which Chromium's debugger can
+ * still deliver to a hidden window as a key. Shift only modifies another
+ * key, so no command, field or control acts on it.
+ *
+ * The key goes to the frame's own page, never through Playwright's keyboard:
+ * that one goes wherever the window's focus is, which can still be on its
+ * way into the frame, and waits for a card that is moving (`cardArrived`).
+ */
+async function actInFrame(target: Locator): Promise<void> {
+  const element = await target.elementHandle();
+  const frame = await element.ownerFrame();
+  await element.dispose();
+  if (!frame) throw new Error("The pressed target is in no frame");
+  const session = await target.page().context().newCDPSession(frame);
+  const shift = { key: "Shift", code: "ShiftLeft", windowsVirtualKeyCode: 16, location: 1 };
+  await session.send("Input.dispatchKeyEvent", { ...shift, type: "rawKeyDown", modifiers: 8 });
+  await session.send("Input.dispatchKeyEvent", { ...shift, type: "keyUp" });
+  await session.detach();
 }
 
 /**
@@ -326,7 +409,7 @@ export const cardSurface = (page: Page) =>
   page.locator("[data-card-layer] [data-card-presentation]");
 
 /**
- * The shown card's revised line under its title ("Revised 14:02 · 2 parts
+ * The shown card's revised line under its title ("Revised 14:02 2 parts
  * new", "Rewritten 14:02"), absent on a card unchanged since the captain
  * last saw it (design skill ResponseCard, "revised line").
  */
@@ -515,6 +598,20 @@ export function riskChart(page: Page): RiskChartReader {
 /** INF-1879: every card's one leaving control is owned here, not by copied labels. */
 export const cardLeave = (page: Page, scope: Locator = shownEntry(page)) =>
   scope.locator("[data-card-leave]").and(shownEntry(page).locator("[data-card-leave]"));
+
+/** The line on an ended card saying how many picks are not sent, and the button that sends them. */
+export const unsentLine = (page: Page) => shownEntry(page).locator("[data-card-unsent-picks]");
+export const sendAnswers = (page: Page) =>
+  shownEntry(page).getByRole("button", { name: m.cardEndedSendAnswers() });
+
+/** What an open card says of the picks it started with from a card that ended, and the button that clears them. */
+export const broughtOver = (page: Page) => {
+  const part = shownEntry(page).locator("[data-card-brought-over]");
+  return {
+    line: part.getByRole("status"),
+    clear: part.getByRole("button", { name: m.cardBroughtOverClear(), exact: true }),
+  };
+};
 
 /** A live note's one footer button, Done or Got it (INF-2794); the minus only puts it aside. */
 export const noteDone = (page: Page, scope: Locator = shownEntry(page)) =>

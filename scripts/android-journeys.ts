@@ -6,9 +6,10 @@
  *   ANDROID_SHAPE=<shape> node scripts/android-journeys.ts <class>[,<class>...]
  *
  * First build once with `:app:fetchJourneyInputs` and the two APKs, install the instrumented test APK and push a copy
- * of it for the loopback bridge. Then for each class: start `scripts/phone-test-home.ts`, ask it for a join link, and
- * run the class on the emulator detached from the adb link (`runOnDevice`, scripts/android-instrument.ts): the app is
- * installed fresh, so no earlier join survives, and the class runs with `joinLink` and `control` as instrumentation
+ * of it for the loopback bridge. Then stop the emulator's keyboard correcting typed keys, and end the run in plain words
+ * if it still does (`requireTypedKeysAsSent`). Then for each class: start `scripts/phone-test-home.ts`, ask it for a join
+ * link, and run the class on the emulator detached from the adb link (`runOnDevice`, scripts/android-instrument.ts): the
+ * app is installed fresh, so no earlier join survives, and the class runs with `joinLink` and `control` as instrumentation
  * arguments beside a bridge that carries the link's ports, the control's and its stand-in push relay's from the
  * emulator's 127.0.0.1 to the computer's over the emulator's network, never through adb, so an adb drop leaves the class
  * running and its home in reach. A part that joins a second computer (`secondHome` in scripts/android-test-plan.ts) has
@@ -23,6 +24,9 @@
  * for the journeys that fold the emulator. The last lines name the build's milliseconds and each class's; a class's are
  * the times `scripts/android-part-times.json` keeps. A run with a failed class then names the failed classes and prints
  * each failed test's words from its JUnit report, so the job's log keeps them once the reports' artifact expires.
+ * `OLDER_ANDROID` names the API level of an older Android version's emulator (android.yml's older-android job). The run
+ * then refuses an emulator of another version or too small a heap, leaves the keyboard's settings alone, since those
+ * images' Gboard keeps none where API 36's does and the join journey types no key, and has the journey hold Home open.
  * While a class runs on the device, the runner follows the adb server's device list (`watchLink`). A class whose run saw
  * the device leave that list, or whose test run ended before every test reported, keeps the device's and the adb
  * server's own record of that moment (`keepLinkRecord`), and the log names what happened, whether the class passed.
@@ -51,7 +55,15 @@ import {
   FOLD_STATES_FILE,
   foldStatesFromZero,
 } from "./android-devices.ts";
-import { adbAsync, adbThroughDrop, BACK_MS, type DeviceList, type LinkWatch, watchLink } from "./android-adb-link.ts";
+import {
+  type AdbAnswer,
+  adbAsync,
+  adbThroughDrop,
+  BACK_MS,
+  type DeviceList,
+  type LinkWatch,
+  watchLink,
+} from "./android-adb-link.ts";
 import { keepAndroidJourneyPass, readAndroidJourneyPasses } from "./android-journey-passes.ts";
 import {
   DEVICE_BRIDGE_APK,
@@ -60,8 +72,9 @@ import {
   instrumentPassed,
   instrumentReport,
   readInstrumentOutput,
+  type InstrumentRun,
 } from "./android-instrument.ts";
-import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
+import { ANDROID_PARTS, type AndroidPartRow, OLDEST_API } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
 const PACKAGE = "com.getinfinitary.app";
@@ -131,6 +144,82 @@ async function alignFoldStates(scratch: string) {
     }
   }
   throw new Error("The framework did not come back within 3 minutes after the foldable's device states were renumbered");
+}
+
+const KEYBOARD = "com.google.android.inputmethod.latin";
+
+/**
+ * The setting that stops the emulator image's keyboard correcting a physical keyboard's words, and the file it is read
+ * from. Android 10's image holds Gboard 8, which has one setting for both kinds of keys and keeps it in the storage
+ * that opens with the lock screen.
+ */
+function keyCorrection(api: number) {
+  const [setting, storage] = api === OLDEST_API ? ["pref_key_auto_correction", "user"] : ["pref_key_pk_auto_correction", "user_de"];
+  return {
+    setting,
+    off: `<boolean name="${setting}" value="false" />`,
+    file: `/data/${storage}/0/${KEYBOARD}/shared_prefs/${KEYBOARD}_preferences.xml`,
+  };
+}
+
+const prop = (name: string) => adb("shell", "getprop", name).trim();
+const deviceApi = () => Number(prop("ro.build.version.sdk"));
+
+/** Types misspelled words and reads them back, before any journey does. */
+const TYPED_KEYS_CHECK = "com.getinfinitary.app.journeys.TypedKeysCheck";
+
+/**
+ * Stops the emulator's keyboard correcting what a journey types: `adb shell input text` arrives as a physical keyboard's
+ * keys, whose words Gboard corrects by a setting of its own, apart from the on-screen keys' one, that is on until it is
+ * set. The setting has no command, so it goes into Gboard's file as root. Gboard is held still meanwhile, since it writes
+ * the whole file from memory, and a write it was held in the middle of leaves the last whole file beside it as `.bak`.
+ * It is then ended, and Android starts it again with what the file says.
+ */
+function leaveTypedKeysAsSent(scratch: string) {
+  const correction = keyCorrection(deviceApi());
+  const local = join(scratch, "keyboard.sh");
+  const staged = "/data/local/tmp/keyboard.sh";
+  const lines = [
+    `f=${correction.file}`,
+    "waited=0",
+    'while [ ! -e "$f" ] && [ $waited -lt 60 ]; do sleep 1; waited=$((waited+1)); done',
+    `[ -e "$f" ] || { echo "The emulator's keyboard, ${KEYBOARD}, keeps no settings at $f" >&2; exit 1; }`,
+    `keyboard=$(pidof ${KEYBOARD})`,
+    '[ -z "$keyboard" ] || kill -STOP $keyboard',
+    '[ ! -e "$f.bak" ] || mv "$f.bak" "$f"',
+    `sed -i -e '/"${correction.setting}"/d' -e 's#</map>#    ${correction.off}\\n</map>#' "$f"`,
+    '[ -z "$keyboard" ] || kill -KILL $keyboard',
+  ];
+  writeFileSync(local, `${lines.join("\n")}\n`);
+  adb("push", local, staged);
+  adb("shell", `su 0 sh ${staged}`);
+}
+
+/**
+ * Fails the run before its first journey unless the keyboard kept the setting and leaves typed keys as they were sent, so
+ * a system image that renames the setting says so here instead of garbling a journey's words now and then.
+ */
+async function requireTypedKeysAsSent(deviceControl: number, scratch: string) {
+  const started = Date.now();
+  const kept = classResults(TYPED_KEYS_CHECK);
+  const watch = watchLink();
+  const run = { testClass: TYPED_KEYS_CHECK, arguments: {}, ports: [deviceControl], follow: [] };
+  const code = await runOnDevice(TYPED_KEYS_CHECK, run, watch, kept, scratch);
+  await watch.stop();
+  // Read after the check, which had the keyboard up: a keyboard that dropped the setting has written its file by then.
+  const correction = keyCorrection(deviceApi());
+  const missing = !adb("shell", `su 0 cat ${correction.file}`).includes(correction.off);
+  if (code === 0 && !missing) {
+    console.log(`The emulator's keyboard leaves typed keys as they were sent (checked in ${Date.now() - started} ms)`);
+    return;
+  }
+  if (code !== 0) for (const line of failureLines(TYPED_KEYS_CHECK, keptReports(kept))) console.error(line);
+  throw new Error(
+    `No journey ran, since the emulator's keyboard can rewrite what a journey types: ${
+      missing ? `Gboard did not keep the setting ${correction.setting}`
+      : `Gboard kept the setting ${correction.setting}, but the check that types misspelled words failed (above)`
+    }. This system image's Gboard may name the setting another way (docs/testing/typed-keys.md).`,
+  );
 }
 
 export async function startHome(
@@ -339,32 +428,17 @@ function keepLinkRecord(record: string, watched: { lists: readonly DeviceList[];
     writeFileSync(join(record, "device-log.txt"), `The device was not back within 3 minutes: ${back.error ?? back.stderr}\n`);
     return;
   }
-  const log = openSync(join(record, "device-log.txt"), "w");
+  keepDeviceLog(record);
+}
+
+/** Writes the device's whole log since boot, its kernel lines included, to `device-log.txt` in `folder`. */
+function keepDeviceLog(folder: string) {
+  const log = openSync(join(folder, "device-log.txt"), "w");
   try {
     spawnSync("adb", ["logcat", "-d", "-b", "all", "-v", "threadtime"], { stdio: ["ignore", log, log], timeout: 180_000 });
   } finally {
     closeSync(log);
   }
-}
-
-/**
- * Where this checkout's Gradle and Kotlin daemons register. Both tools otherwise share one registry among all of a
- * person's builds, so stopping its daemons would end another checkout's build on a shared computer.
- */
-const DAEMONS = join(REPO, "android/.gradle/journey-daemons");
-const OWN_DAEMONS = [
-  `-Dorg.gradle.daemon.registry.base=${DAEMONS}/gradle`,
-  `-Dkotlin.daemon.options=runFilesPath=${DAEMONS}/kotlin`,
-];
-
-/**
- * Ends the build's daemons, which may hold 4 GB each beside an emulator given 8 GB on a 16 GB runner. Gradle leaves its
- * Kotlin daemon running, which has no stop command, so that one is found by its registry on its command line. A later
- * kit class starts both again.
- */
-async function stopBuildDaemons() {
-  if ((await gradle(["--stop"])) !== 0) console.error("Gradle's daemon did not stop, so it keeps its memory");
-  spawnSync("pkill", ["-f", `KotlinCompileDaemon.*${DAEMONS}/kotlin`]);
 }
 
 const MEMORY_EVERY_MS = 15_000;
@@ -382,8 +456,17 @@ function logMemory(): NodeJS.Timeout | undefined {
   return setInterval(log, MEMORY_EVERY_MS);
 }
 
-function gradle(args: string[], env: NodeJS.ProcessEnv = process.env): Promise<number> {
-  const child = spawn("./gradlew", ["--stacktrace", ...OWN_DAEMONS, ...args], { cwd: join(REPO, "android"), stdio: "inherit", env });
+/**
+ * With no daemon, so Gradle and the Kotlin compiler it starts end with each build: kept, they hold 3 to 4 GB beside an
+ * emulator given 8 GB, and a hosted machine of 16 GB runs out while a later journey's home builds its panels
+ * (docs/testing/android-journeys-memory.md). `gradlew --stop` would also end the builds of anyone else on the computer.
+ */
+export function gradle(
+  args: string[],
+  env: NodeJS.ProcessEnv = process.env,
+  cwd = join(REPO, "android"),
+): Promise<number> {
+  const child = spawn("./gradlew", ["--no-daemon", "--stacktrace", ...args], { cwd, stdio: "inherit", env });
   return new Promise((done) => {
     child.once("error", () => done(1));
     child.once("exit", (code) => done(code ?? 1));
@@ -398,7 +481,9 @@ const TEST_APK = join(REPO, "android/app/build/outputs/apk/androidTest/debug/app
  * Runs one instrumented class on the emulator, detached from the adb link (scripts/android-instrument.ts): the app is
  * installed fresh, the class's script starts in a session of its own, and the runner asks each second whether it is
  * done. A drop only fails that question; the runner waits for the emulator to come back and asks again, so the class
- * runs on through it and is never run twice. Its raw output and the bridge's log are kept beside its JUnit report.
+ * runs on through it and is never run twice. Its raw output and the bridge's log are kept beside its JUnit report. A
+ * class that failed keeps its pictures there too, and one whose bridge ended before it started the device's log, which
+ * shows the apps that had started by then (`keepFailure`).
  */
 async function runOnDevice(
   testClass: string,
@@ -438,7 +523,45 @@ async function runOnDevice(
   for (const test of read.tests) console.log(`${test.className}.${test.name}: ${outcomeWord(test.code)}`);
   if (read.runFailure) console.error(`${testClass}: ${read.runFailure}`);
   // A run whose every test was skipped tested nothing, so it is no pass (`judgeResults`).
-  return instrumentPassed(read) && read.tests.some((test) => test.code === 0) ? 0 : 1;
+  if (instrumentPassed(read) && read.tests.some((test) => test.code === 0)) return 0;
+  await keepFailure(testClass, read, kept);
+  return 1;
+}
+
+/** Keeps in `kept` what tells why a class failed: its pictures, or the device's log for one whose bridge ended first. */
+export async function keepFailure(
+  testClass: string,
+  read: InstrumentRun,
+  kept: string,
+  run: (args: readonly string[]) => Promise<AdbAnswer> = adbAsync,
+) {
+  if (read.neverStarted) keepDeviceLog(kept);
+  else await keepJourneyPictures(testClass, kept, run);
+}
+
+/** Where `picture(name)` in Journey.kt and StylusJourney.kt writes: the app's external files folder on the emulator. */
+const DEVICE_PICTURES = `/sdcard/Android/data/${PACKAGE}/files/journey-pictures`;
+
+/**
+ * Copies a failed class's pictures off the emulator into `journey-pictures` beside its report, so the job's
+ * `android-journeys-job-<n>` artifact holds them. It runs before the next class's reinstall, which deletes the app's
+ * external files. A class that took no picture leaves no folder; a copy that fails is named in the log and fails nothing.
+ */
+export async function keepJourneyPictures(
+  testClass: string,
+  kept: string,
+  run: (args: readonly string[]) => Promise<AdbAnswer> = adbAsync,
+): Promise<number> {
+  const listed = await run(["shell", `ls ${DEVICE_PICTURES} 2>/dev/null`]);
+  const names = listed.status === 0 ? listed.stdout.split(/\s+/).filter((name) => name.endsWith(".png")) : [];
+  if (names.length === 0) return 0;
+  const pulled = await run(["pull", DEVICE_PICTURES, kept]);
+  if (pulled.status !== 0) {
+    console.error(`${testClass}: its ${names.length} pictures could not be copied off the emulator: ${pulled.stderr.trim()}`);
+    return 0;
+  }
+  console.log(`${testClass}: kept ${names.length} pictures in ${join(kept, "journey-pictures")}`);
+  return names.length;
 }
 
 const outcomeWord = (code?: number) =>
@@ -486,6 +609,32 @@ export function shapeArguments(shape: AndroidShape, deviceControl: string): Reco
   return args;
 }
 
+/** How long the join journey holds Home open on an older Android version, as INF-21216's runs did by hand. */
+export const HOLD_HOME_SECONDS = 30;
+
+/** The app heap an older version's emulator must give, in MB: the least a phone of 2 GB or more gives an app. */
+export const OLDER_HEAP_MB = 128;
+
+/**
+ * Why the emulator is not the older one the job was dealt, or undefined when it is. The API 29 image gives an app 16 MB
+ * on the default screen, which a journey can run out of where no phone would, so android.yml raises the heap.
+ */
+export function olderEmulatorFault(api: string, read: { sdk: string; heapSize: string; growthLimit: string }): string | undefined {
+  if (read.sdk !== api) return `The emulator runs API ${read.sdk || "unknown"}, not the API ${api} this job checks`;
+  // Android caps an app at the growth limit where the image sets one, and at the heap size otherwise.
+  const heap = read.growthLimit || read.heapSize;
+  if (!(Number(/^(\d+)m$/.exec(heap)?.[1]) >= OLDER_HEAP_MB))
+    return `The emulator gives an app ${heap || "an unknown heap"}, under the ${OLDER_HEAP_MB}m this job needs`;
+  return undefined;
+}
+
+function requireOlderEmulator(api: string) {
+  const read = { sdk: prop("ro.build.version.sdk"), heapSize: prop("dalvik.vm.heapsize"), growthLimit: prop("dalvik.vm.heapgrowthlimit") };
+  console.log(`older Android emulator: ${JSON.stringify(read)}`);
+  const fault = olderEmulatorFault(api, read);
+  if (fault) throw new Error(fault);
+}
+
 async function main() {
   const classes = (process.argv[2] ?? "").split(",").filter(Boolean);
   if (classes.length === 0) throw new Error("usage: node scripts/android-journeys.ts <class>[,<class>...]");
@@ -501,7 +650,6 @@ async function main() {
     process.exit(1);
   }
   const buildMs = Date.now() - building;
-  await stopBuildDaemons();
   // The emulator's own words about its postures, so a run's log shows what the installed emulator offers a foldable.
   if (process.env.ANDROID_SHAPE === "foldable") {
     try {
@@ -514,11 +662,15 @@ async function main() {
   if (shape !== BASE_SHAPE && !(shape in ANDROID_SHAPE_SPECS)) throw new Error(`No emulator shape is named ${shape}`);
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   if (shape === "foldable") await alignFoldStates(scratch);
+  const older = process.env.OLDER_ANDROID;
+  if (older) requireOlderEmulator(older);
+  if (onDevice && !older) leaveTypedKeysAsSent(scratch);
   const deviceControl = await startDeviceControl();
   // The test APK stays installed for every class, and the bridge runs from a copy of it the app's reinstall leaves alone.
   if (onDevice) {
     adb("install", "-r", "-t", TEST_APK);
     adb("push", TEST_APK, DEVICE_BRIDGE_APK);
+    if (!older) await requireTypedKeysAsSent(deviceControl.port, scratch);
   }
   const times: Record<string, number> = {};
   const failed: string[] = [];
@@ -536,7 +688,7 @@ async function main() {
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
-    const starts = [...(row?.settings ? ["--settings"] : []), ...(row?.call ? ["--call"] : [])];
+    const starts = [...(row?.settings ? ["--settings"] : []), ...(row?.call ? ["--call"] : []), ...(row?.browser ? ["--browser"] : [])];
     const { child, control } = await startHome(scratch, row?.live === true, starts);
     let watch: LinkWatch | undefined;
     try {
@@ -567,7 +719,7 @@ async function main() {
       const follow = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""]
         .filter(Boolean)
         .map((path) => ({ control, path }));
-      const deviceArguments = { joinLink: link, control, ...shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`) };
+      const deviceArguments = { joinLink: link, control, ...shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`), ...(older ? { holdHomeSeconds: HOLD_HOME_SECONDS } : {}) };
       watch = watchLink();
       const kept = classResults(testClass);
       const run = { testClass, arguments: deviceArguments, ports: [...new Set(ports)], follow };

@@ -47,6 +47,9 @@ description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原
 無法讀取的位置不允許任何類型。
 某種類型一旦不在清單中，它的連線會立即關閉。
 
+`this-computer-users` 防不住轉送：如果有人讓另一台電腦的連線經由受管理的電腦轉送，那台電腦就會被當作受管理的電腦上的另一個帳號，並且可以接手工作。
+Miko Crew 無法可靠地分辨這兩種情況，因此如果不允許任何其他電腦執行工作，請把 `work-computers` 和 `this-computer-users` 都從清單中去掉。
+
 每個範例都帶有這份清單：在 Mac 描述檔中，刪除 `disableRemoteAccess` 以及清單前後那兩行註解；在 Windows 上，啟用 **Allow only some kinds of remote access**，每行填一種類型；使用檔案時，從 `managed-policy.json` 刪除 `disableRemoteAccess`，並把 `remote-access.json` 加到 `managed-policy.d`。
 在 Windows 上，把這項原則設為 **已停用**，或啟用它但不填任何一行，都不會限制任何連線，與 **尚未設定** 相同；若要不允許任何種類，請啟用 **Turn off remote access**（`disableRemoteAccess`）。
 
@@ -142,7 +145,7 @@ Hook 的回答方式和 Claude Code 中相同：在操作之前，結束代碼 2
 無法啟動的 Hook，或執行時間超過其 `timeout` 秒數（省略時為 60）的 Hook，會停止這項操作，或在操作之後把它的結果判為失敗。
 
 請把 Hook 執行的每個程式安裝在絕對路徑下、只有管理員可以寫入的資料夾中，因為誰能變更這個程式，誰就能決定 Hook 做什麼。
-Miko Crew 無法依所寫內容執行的 Hook 會停止它涵蓋的每項操作，因此出錯時絕不會放過任何操作：沒有寫出絕對路徑的程式或指令碼、來自專案資料夾的檔案、不是規則運算式的 `matcher`，或不在 1 到 600 秒之間的 `timeout`。
+Miko Crew 無法依所寫內容執行的 Hook 會停止它涵蓋的每項操作，因此出錯時絕不會放過任何操作：沒有寫出絕對路徑的程式或指令碼、來自專案資料夾的檔案、不是規則運算式的 `matcher`、不是 `bash` 的 `shell`，或不在 1 到 600 秒之間的 `timeout`。
 Miko Crew 不讀取 Claude Code 的 `if` 篩選條件，所以帶有這種條件的 Hook 會在其 `matcher` 涵蓋的每項操作上執行。
 
 所有位置的 Hook 會合併在一起，無論有多少個位置列出同一個 Hook，它都只執行一次。

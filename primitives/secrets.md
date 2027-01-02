@@ -17,6 +17,12 @@ Do not copy platform root keys into the store they unlock.
 Do not use task names, project labels, working directories, process names or task-channel bearer files as authenticated secret authority.
 The captain selected program-and-exact-operation authority in INF-1093; ordinary task shells remain unrestricted and there is no cross-task isolation guarantee.
 INF-7339 added one task-sized yes, Allow for this task: one program with exactly these secrets for one task, any arguments or script, held only in the protected owner's memory and confirmed by the person in the first mate's computer's own window; it covers runs on that computer, or, since INF-10598's plan, on the one computer that runs work the program ran on, whose build binds the next run in place ([`../docs/secrets.md`](../docs/secrets.md), "Allow for this task").
+Upstream's project-sized yes, For this project, is held off in Miko Crew ([`../docs/secrets.md`](../docs/secrets.md), "For this project").
+The task it names is the app's own channel's word for who asked,
+so any same-user program holding that task's channel can use the allowance while it lasts;
+that is the accepted boundary,
+not a task identity.
+Do not use secret permission as deployment, purchase, submission, release or merge consent.
 
 ## Owner and entry points
 
@@ -75,6 +81,9 @@ a brokered use whose one Allow keeps a hidden copy for that connection and varia
 tried by starting the program before anything is saved ([`../docs/secrets.md`](../docs/secrets.md),
 "Handing a kept secret to a connection").
 The card says that a later replacement of the secret goes to that connection too, until the connection is removed.
+It hands one to a service's key field the same way ([`../docs/secrets.md`](../docs/secrets.md), "The other places a key goes").
+A service that takes a key registers a `KeyPlace` ([`../src/core/secrets/keyPlaces.ts`](../src/core/secrets/keyPlaces.ts)) with its own check that the key works.
+The ask, the card, the confirmation, the copy, Replace and Forget come with it.
 Only a trusted controller can call `approve`; AXI has no approval, value getter, policy writer or global export.
 The optional [`../src/core/axi/secretsCommands.ts`](../src/core/axi/secretsCommands.ts) table uses the existing launcher, isolated command process and task channel independently of a browser.
 The channel organizes replies, not security principals.
@@ -100,6 +109,11 @@ The journal makes each use durable: after a restart a consumed use with no recor
 ## Authority
 
 Protected rules apply conjunctively to all required secrets and operation facts; Never precedes Ask, then an exact-run Allow, then Always allowed, and no match asks.
+A run also needs no card when each secret it names is covered on its own,
+by a grant,
+a saved Allow or its task's allowance (`coverageOf` in [`../src/core/secrets/coverage.ts`](../src/core/secrets/coverage.ts)),
+and no saved Never or Ask meets it;
+a project's yes is held off in Miko Crew and covers nothing.
 Rules live in a record checked by a custody key, with its head in custody, and are saved only with fresh local authentication of that exact revision; an Allow rule always names one operation, except Always allowed.
 Always allowed is a separate saved kind, in its own `grants` list of the record, that the person turns on per crew-visible secret: it covers any program the crew runs inside the working copy of a task of a picked project, on a picked computer, with no card.
 A per-secret `alwaysAllowed` list that another build saved in the record is kept and never applied.
@@ -125,7 +139,9 @@ Changed code, dependencies, configuration, sealed records, policy or destination
 An unknown external effect is not retried; reconciliation or provider idempotency is required.
 Cleanup failure is unknown, not a claim of secure erasure.
 Removing a local record, ending future access and revoking a provider credential are distinct outcomes.
-Pending and transient permissions must not survive restart, while explicitly saved rules and a task's Allow for this task may authorize new operations, never replay an interrupted effect.
+Pending and transient permissions must not survive restart,
+while explicitly saved rules, a task's Allow for this task and a project's For this project may authorize new operations,
+never replay an interrupted effect.
 Settings and secure entry use the host capability the app supplies on macOS, Linux and Windows; each consumer migration remains separate work.
 Encrypted recovery needs a separately held recovery key; platform/non-exportable keys use their owner's recovery or enrollment.
 The private archive, native file choices, history-preserving restore coordinator and Settings recovery controls share the protected owner ([`../docs/secrets.md`](../docs/secrets.md), "Recovery boundary").

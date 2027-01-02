@@ -10,6 +10,7 @@ import {
   openKeptApart,
   readKept,
 } from "./packedSession.ts";
+import { bytesBetween, leavePicturesInFile, withPictureOf } from "./savedPictures.ts";
 
 /**
  * The one reader of a rolling session's record (W1 S11; the session
@@ -64,8 +65,8 @@ import {
  * sidechains, its own injected lines) is not the conversation and is left
  * out.
  *
- * No imports beyond Node's own: the offline scripts load this file through
- * Node's type stripping.
+ * No imports beyond Node's own, `lineScan.ts` and `savedPictures.ts`, which have
+ * none either: the offline scripts load this file through Node's type stripping.
  */
 
 type JsonRecord = Record<string, unknown>;
@@ -87,19 +88,26 @@ export const CLAUDE_SEAT_TOOL_SERVER = "mikocrew";
 
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
+/** The server a Claude crewmate's own file and command tools are on while its working copy is inside an environment. */
+export const CLAUDE_INSIDE_TOOL_SERVER = "inside";
+
+export const CLAUDE_INSIDE_TOOL_PREFIX = `mcp__${CLAUDE_INSIDE_TOOL_SERVER}__`;
+
 /**
  * Every prefix a Claude transcript names the app's tools by: this build's,
- * and the server's names in earlier versions, which a conversation recorded
- * or resumed from one still carries.
+ * the server's names in earlier versions, which a conversation recorded or
+ * resumed from one still carries, and the one of the tools that stand in for
+ * the client's own inside an environment.
  */
-const CLAUDE_SEAT_TOOL_PREFIXES = [
+const CLAUDE_APP_TOOL_PREFIXES = [
   CLAUDE_SEAT_TOOL_PREFIX,
   "mcp__infinitary__",
   "mcp__firstmate__",
+  CLAUDE_INSIDE_TOOL_PREFIX,
 ] as const;
 
 export function bareToolName(name: string): string {
-  const prefix = CLAUDE_SEAT_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));
+  const prefix = CLAUDE_APP_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));
   return prefix ? name.slice(prefix.length) : name;
 }
 
@@ -601,24 +609,30 @@ class SessionTail {
   take(size: number, each: (entry: JsonRecord) => void, max = Number.POSITIVE_INFINITY): boolean {
     for (let step = max; size > this.offset; step *= 2) {
       const to = Math.min(size, this.offset + step);
-      const taken = this.takeLines(wholeLinesBetween(this.path, this.offset, to), each);
+      const taken = this.takeOf(bytesBetween(this.path, this.offset, to), each);
       if (taken || to === size) return taken;
     }
     return false;
   }
 
-  /** `take` for the whole lines in `bytes`, read from `offset` on. */
+  /**
+   * `take` for the whole lines in `bytes`, read from `offset` on, their
+   * pictures left in the file.
+   */
   takeOf(bytes: Buffer, each: (entry: JsonRecord) => void): boolean {
-    return this.takeLines(wholeLinesOf(bytes), each);
-  }
-
-  private takeLines({ lines, bytes }: WholeLines, each: (entry: JsonRecord) => void): boolean {
-    if (bytes === 0) return false;
-    this.offset += bytes;
-    for (const line of lines) {
-      const entry = parseLine(line);
-      if (entry) each(entry);
+    const from = this.offset;
+    let start = 0;
+    for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, start)) {
+      const line = bytes.subarray(start, end);
+      const entry = parseLine(line.toString("utf8"));
+      if (entry) {
+        leavePicturesInFile(entry, this.path, line, from + start);
+        each(entry);
+      }
+      start = end + 1;
+      this.offset = from + start;
     }
+    if (start === 0) return false;
     return true;
   }
 }
@@ -629,6 +643,9 @@ class SessionTail {
  * larger slice.
  */
 const AHEAD_SLICE = 512 * 1024;
+
+/** How much a read takes in at a time: a long session's bytes make no one string or buffer. */
+const READ_SLICE = 8 * 1024 * 1024;
 
 /**
  * A session followed as it grows, whichever backend writes it: each `read`
@@ -670,7 +687,7 @@ export class SessionFollower {
     if (!look) return { entries: this.entries(), generation: this.generation, file: null };
     this.follow(look.ino, look.size);
     if (this.tail.dialect === null) return { entries: [], generation: this.generation, file: null };
-    if (this.tail.take(look.size, this.push)) this.generation = ++lastGeneration;
+    while (this.tail.take(look.size, this.push, READ_SLICE)) this.generation = ++lastGeneration;
     return {
       entries: this.entries(),
       generation: this.generation,
@@ -853,21 +870,7 @@ export function nextLines(path: string, from: number, size: number): WholeLines 
 
 /** The whole lines between byte `from` and `to`. */
 export function wholeLinesBetween(path: string, from: number, to: number): WholeLines {
-  let file: KeptFile;
-  try {
-    file = openKept(path);
-  } catch {
-    return NO_LINES;
-  }
-  try {
-    const buffer = Buffer.alloc(to - from);
-    const read = file.read(buffer, 0, buffer.length, from);
-    return wholeLinesOf(buffer.subarray(0, read));
-  } catch {
-    return NO_LINES;
-  } finally {
-    file.close();
-  }
+  return wholeLinesOf(bytesBetween(path, from, to));
 }
 
 /** How much of a session's tail a read back from its end takes at a time. */
@@ -1090,7 +1093,9 @@ function userContent(content: unknown): unknown {
     }
     if (typed.type === "image") {
       const source = typed.source as JsonRecord | undefined;
-      return [{ type: "image", data: source?.data ?? "", mimeType: source?.media_type ?? "" }];
+      return [
+        withPictureOf(source, { type: "image", data: "", mimeType: source?.media_type ?? "" }),
+      ];
     }
     return [];
   });

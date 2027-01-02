@@ -23,6 +23,7 @@ export function inertForges(
     },
     signOut: () => {},
     checkHealth: async () => {},
+    projectBlock: async () => undefined,
     close: () => {},
   };
 }

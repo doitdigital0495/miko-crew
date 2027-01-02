@@ -1,0 +1,12 @@
+{
+  "pathFaultDenied": "your account is not allowed to use it",
+  "pathFaultFileMessage": "Miko Crew could not read {file}: {cause}. Your saved work has not been changed.",
+  "pathFaultFileNext": "Let your account read that file, then open Miko Crew again.",
+  "pathFaultFileTitle": "Miko Crew could not read your saved work",
+  "pathFaultFolderMessage": "Miko Crew could not use the folder {folder} for temporary files: {cause}. Your saved work has not been changed.",
+  "pathFaultFolderNext": "Make sure that folder exists, has free space and lets your account write to it, then open Miko Crew again.",
+  "pathFaultFolderTitle": "Miko Crew could not use its temporary folder",
+  "pathFaultFull": "it has no free space",
+  "pathFaultMissing": "it is missing",
+  "pathFaultReadOnly": "it is read-only"
+}

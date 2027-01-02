@@ -25,7 +25,7 @@ import { actionSignature } from "../../../yeses/integrationYeses";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { actionToolViewField } from "../../store";
 import { mcpIntegration } from "./mcpIntegration";
-import { MOLLIE_TOOL_EFFECTS, mollieEffect, mollieStartsOff, signedOutByAuth } from "./mollie";
+import { MOLLIE_TOOL_EFFECTS, mollieEffect, mollieStartsOff } from "./mollie";
 
 /**
  * Built-in read-only Mollie connector (docs/integrations.md, "Mollie"; INA-143
@@ -370,12 +370,18 @@ describe("Mollie read-only MCP connector", () => {
       }
       const staleToken = String(planned?.body.access_token ?? "");
 
-      // Commit replacement authorization B while A's renewal response is still held in flight.
+      // Sign in again while A's renewal response is still held in flight: B is kept only once it ends.
       world.mollie.onRenewal = undefined;
       nextGrant = undefined;
       const tokensBeforeB = new Set(world.mollie.access);
       world.advance(10_000);
-      await world.service.signInAgain(row.id);
+      const signedInAgain = world.service.signInAgain(row.id);
+      await vi.waitFor(() =>
+        expect([...world.mollie.access].some((t) => !tokensBeforeB.has(t))).toBe(true),
+      );
+      releaseRenewal();
+      await staleCall.catch(() => undefined);
+      await signedInAgain;
       const tokenB = [...world.mollie.access].find((t) => !tokensBeforeB.has(t));
       expect(tokenB).toBeTruthy();
       expect(tokenB).not.toBe(staleToken);
@@ -386,10 +392,7 @@ describe("Mollie read-only MCP connector", () => {
         updatedAt: e.updatedAt,
       }));
 
-      // Release A's stale renewal response; B must stay healthy and keep its own token & custody.
-      releaseRenewal();
-      await staleCall.catch(() => undefined);
-
+      // A's renewal changed nothing of B: it stays healthy and keeps its own token and custody.
       expect(world.service.view().integrations.find((e) => e.id === row.id)?.health).toBe("ok");
       expect(readFileSync(signInsPath, "utf8")).toBe(signInB);
       expect(
@@ -411,8 +414,8 @@ describe("Mollie read-only MCP connector", () => {
     }
 
     // Delayed HTTP 401 from an older link's in-flight callTool reaching `signedOutBy` AFTER
-    // Sign in again commits B: pause Sign in again at the browser (after `stop`), open link A
-    // via a normal call whose `/mcp` response is held, commit B (`installLink` replaces links.get),
+    // Sign in again commits B: pause Sign in again at the browser, make a normal call over link A,
+    // still open, whose `/mcp` response is held, commit B (which stops link A),
     // then answer link A's held request with 401 so `call` catches UnauthorizedError -> signedOutBy.
     const delayed = await mollieWorld({ lifetime: 3600 });
     await delayed.add();
@@ -443,7 +446,7 @@ describe("Mollie read-only MCP connector", () => {
     const reauthB = delayed.service.signInAgain(rowA.id);
     await browserReady;
 
-    // While Sign in again waits at the browser, open link A and hold its tools/call HTTP response.
+    // While Sign in again waits at the browser, call over link A and hold its tools/call HTTP response.
     let heldCallReply: import("node:http").ServerResponse | undefined;
     let callHeld!: () => void;
     const callHeldPromise = new Promise<void>((resolve) => {
@@ -453,8 +456,8 @@ describe("Mollie read-only MCP connector", () => {
     delayed.mollie.hold = (bearer, reply) => {
       if (bearer === tokenA) {
         mcpRequestsA += 1;
-        // Let initialize / initialized / tools/list pass; hold the tools/call request.
-        if (mcpRequestsA >= 4 && !heldCallReply) {
+        // Let the tools/list the call makes first pass; hold the tools/call request.
+        if (mcpRequestsA >= 2 && !heldCallReply) {
           heldCallReply = reply;
           callHeld();
           return true;
@@ -474,7 +477,7 @@ describe("Mollie read-only MCP connector", () => {
     expect(tokenB).toBeTruthy();
 
     // Answer link A's held tools/call with HTTP 401 so link A retries /mcp, receives final 401,
-    // and hits `call`'s `signedOutBy(id, error, link.auth)`. B must stay healthy with tokenB.
+    // and hits `call`'s `signedOutBy(id, error, turn)`. B must stay healthy with tokenB.
     heldCallReply?.writeHead(401, { "www-authenticate": "Bearer" }).end();
     const resA = await inFlightA;
     expect(resA.refused).toBe("refused");
@@ -790,33 +793,6 @@ describe("Mollie read-only MCP connector", () => {
     expect(mollieEffect("create_payment")).toBe("changes");
     expect(mollieStartsOff("list_payments")).toBe(false);
     expect(mollieStartsOff("create_payment")).toBe(true);
-    let signedOutCount = 0;
-    const stale = signedOutByAuth(
-      true,
-      true,
-      "auth-B",
-      "auth-A",
-      () => new Error("stale-auth"),
-      () => {
-        signedOutCount += 1;
-        return new Error("signed-out");
-      },
-    );
-    expect(stale?.message).toBe("stale-auth");
-    expect(signedOutCount).toBe(0);
-    const current = signedOutByAuth(
-      true,
-      true,
-      "auth-B",
-      "auth-B",
-      () => new Error("stale-auth"),
-      () => {
-        signedOutCount += 1;
-        return new Error("signed-out");
-      },
-    );
-    expect(current?.message).toBe("signed-out");
-    expect(signedOutCount).toBe(1);
 
     // An ordinary MCP tool whose raw name contains "@" without explicit consentId keeps standard signature and view behavior.
     const ordinaryAtSpec = {

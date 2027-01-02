@@ -1,7 +1,9 @@
 import { join } from "node:path";
 import type { KnownForgeHost } from "@shared/forge";
+import { SHARE_RUNBOOK_ID } from "@shared/listingShare";
 import { desktopConventions } from "@shared/platform";
 import { BATCHED_PULL_REQUESTS_OFFER, FSEVENTSD_WATCH_OFFER } from "@shared/runbooks";
+import { sharedListOffered } from "@shared/sharedList";
 import type { HostCapabilities } from "../host";
 import type { AppPaths } from "../paths";
 import { PluginRecords } from "../plugins/pluginRecords";
@@ -58,7 +60,9 @@ export async function startHomeRunbooks({
     () => !policy.current().effective.disablePersonalResources,
     () => policy.current().effective.runbooks,
     (computer) => pluginRecords.blocked(computer),
+    { stopped: () => pluginRecords.stopped(), view: (id) => pluginRecords.view(id) },
   );
+  if (!sharedListOffered()) runbooks.withhold(SHARE_RUNBOOK_ID);
   // Runbooks from a project's own folder (docs/runbooks.md, "From a project"); the project files' reader reads them.
   const projectRunbooks = new ProjectRunbooks({
     root: join(paths.userData, "project-runbooks"),

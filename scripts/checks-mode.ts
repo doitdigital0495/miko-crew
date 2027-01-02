@@ -27,7 +27,8 @@ const DISPATCHES = "POST /repos/{owner}/{repo}/actions/workflows";
  */
 const PULL_REQUEST_CHECKS =
   "open your pull request: its check \"Pull request · Code checks (Linux)\" (ci.yml's code-checks job) runs it, and that run is the push's proof. " +
-  `Before a pull request exists, start ci.yml on your branch: ${DISPATCHES}/ci.yml/dispatches with {"ref":"<branch>"}.`;
+  `Before a pull request exists, start ci.yml on your branch: ${DISPATCHES}/ci.yml/dispatches with {"ref":"<branch>"}. ` +
+  `A branch built on a batch's or practice version, whose check leaves out the typecheck, asks there for its branch check instead, with {"ref":"<branch>","inputs":{"branch_check":"true"}}.`;
 const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   journeys: {
     name: "A committed journey",

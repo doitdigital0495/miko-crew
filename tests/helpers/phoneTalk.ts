@@ -9,6 +9,8 @@ import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "../e2e/mockProvider";
 export const TALK_WRITES: readonly string[] = [
   "miko:converse",
   "miko:conversation:take-back",
+  "miko:firstmate:interrupt",
+  "miko:firstmate:try-again",
   "miko:task:run",
   "miko:task:steer",
   "miko:task:interrupt",

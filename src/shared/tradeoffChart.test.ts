@@ -229,9 +229,11 @@ describe("a review question's tradeoff table", () => {
 </fieldset>`;
     const rings = (html: string) =>
       [...html.matchAll(/<i (data-miko-tradeoff-ring[^>]*)>/g)].map((m) => m[1]);
-    expect(rings(withTradeoffCharts(body))).toEqual(Array(4).fill('data-miko-tradeoff-ring="box"'));
+    expect(rings(withTradeoffCharts(body))).toEqual(
+      new Array(4).fill('data-miko-tradeoff-ring="box"'),
+    );
     expect(rings(withTradeoffCharts(question(THREE)))).toEqual(
-      Array(3).fill("data-miko-tradeoff-ring"),
+      new Array(3).fill("data-miko-tradeoff-ring"),
     );
   });
 

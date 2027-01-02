@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { changeRequestHostAt } from "@shared/forgeKinds";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
@@ -6,11 +7,12 @@ import {
   INTEGRATIONS_MCP_WORDS,
   INTEGRATIONS_SIGN_IN_HOST,
   type IntegrationView,
+  integrationIsPanel,
 } from "@shared/integrations";
 import { parseOutlookRuns } from "@shared/outlook";
 import { useRef } from "react";
 import { menuItemForUseOn, type UseOnProject, UseOnTag } from "../accounts/UseOnPanel";
-import { Badge, Button, RowMenu, StatusDot, type StatusDotTone } from "../design";
+import { Badge, Button, RowMenu, StatusDot, type StatusDotTone, WorkingMark } from "../design";
 import { bankConsentNotice } from "./BankSetup";
 import { forgeRowView } from "./ForgeSection";
 import { type GoogleClientState, googleNextWords } from "./GoogleClientSetup";
@@ -47,6 +49,11 @@ export function integrationRowSub(
   const runsAt = integration.runsAt;
   return [
     integration.paused ? m.settingsIntegrationsPaused() : null,
+    integration.cloud
+      ? m.integrationsCloudRunning({
+          count: integration.cloud.tasks.filter((task) => task.running).length,
+        })
+      : null,
     // A server's row names its kind; a kind's public host listed among its servers (gitlab.com) needs none.
     integration.host && !changeRequestHostAt(integration.host)?.publicHostIsServerRow
       ? INTEGRATION_KIND_NAMES[integration.kind]
@@ -62,7 +69,7 @@ export function integrationRowSub(
     actions,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(FACT_GAP);
 }
 
 /** A row's title: a code host's sign-in names who it is signed in as, "GitHub · octo". */
@@ -76,7 +83,7 @@ export function integrationRowTitle(
   const name = integration.name.endsWith(suffix)
     ? integration.name.slice(0, -suffix.length)
     : integration.name;
-  return `${name} · ${integration.account}`;
+  return `${name}${FACT_GAP}${integration.account}`;
 }
 
 /** A row's dot and its words: a sign-in's for a kind that signs in, a connection's for an MCP server. */
@@ -95,7 +102,16 @@ function integrationRowView(
     const held = integration.blocked ? m.integrationsMcpBlocked() : m.integrationsMcpHeld();
     return { tone: "danger", label: held, reauth: false, badge: held, problem: held };
   }
-  if (integration.kind !== "mcp") {
+  if (integrationIsPanel(integration.kind)) {
+    const panel = m.settingsIntegrationsYourPanel();
+    return { tone: "ok", label: panel, reauth: false, badge: panel, problem: null };
+  }
+  // A key, not a sign-in: its field stands under the row, so the row offers no button.
+  if (integration.cloud && integration.health === "needs_reauth") {
+    const refused = m.integrationsCloudRefused();
+    return { tone: "danger", label: refused, reauth: false, badge: refused, problem: refused };
+  }
+  if (integration.kind !== "mcp" && !integration.cloud) {
     const row = forgeRowView({ name: integration.name, state: integration.health });
     return {
       ...row,
@@ -120,7 +136,8 @@ function integrationRowView(
       problem: signedOut,
     };
   }
-  const problem = integration.health === "unavailable" ? m.settingsIntegrationsUnreachable() : null;
+  const problem =
+    integration.health === "unavailable" ? m.settingsIntegrationsCouldNotConnect() : null;
   return {
     tone:
       integration.health === "ok" ? "ok" : integration.health === "unavailable" ? "danger" : "ring",
@@ -139,11 +156,13 @@ export function IntegrationRow({
   way,
   open,
   busy,
+  working = false,
   onToggle,
   onSignIn,
   onCheck,
   onPause,
   onRemove,
+  onFirst,
   onEditCommand,
   onRename,
   useOn,
@@ -161,11 +180,15 @@ export function IntegrationRow({
   way?: "cli" | undefined;
   open: boolean;
   busy: boolean;
+  /** A press from its menu is with the first mate's computer, which alone can answer it. */
+  working?: boolean;
   onToggle: () => void;
   onSignIn: () => void;
   onCheck: () => void;
   onPause: (paused: boolean) => void;
   onRemove: () => void;
+  /** Use first: new tasks try this account before the others; absent on the first one. */
+  onFirst?: (() => void) | undefined;
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
   /** Offers Rename, whose form hands focus back to the menu's button. */
   onRename?: ((trigger: HTMLButtonElement) => void) | undefined;
@@ -178,6 +201,8 @@ export function IntegrationRow({
 }) {
   const row = integrationRowView(integration, way);
   const bankEnding = bankConsentNotice(integration);
+  // A panel has no sign-in to check or end: it leaves the list with its offer.
+  const fromPanel = integrationIsPanel(integration.kind);
   const signInWords = integration.firstSignIn
     ? m.settingsIntegrationsSignIn()
     : m.settingsIntegrationsSignInAgain();
@@ -186,6 +211,8 @@ export function IntegrationRow({
     const trigger = menu.current?.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');
     if (trigger) open(trigger);
   };
+  // A button in the row already says it is working.
+  const onButton = client ? busy || clientChecking : row.reauth && (way === "cli" || busy);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: the pointer's way to open the row; the arrow at its end is the keyboard's.
     <div
@@ -271,7 +298,7 @@ export function IntegrationRow({
           </Button>
         )}
         {!client && row.reauth && way === "cli" && (
-          <Button variant="primary" size="sm" onClick={onCheck}>
+          <Button variant="primary" size="sm" pending={working} onClick={onCheck}>
             {m.settingsIntegrationsCheckNow()}
           </Button>
         )}
@@ -286,6 +313,7 @@ export function IntegrationRow({
             {signInWords}
           </Button>
         )}
+        {working && !onButton && <WorkingMark />}
       </span>
       <span className="fm-forges-menu" ref={menu}>
         <RowMenu
@@ -296,7 +324,9 @@ export function IntegrationRow({
               id: "pause",
               label: m.settingsMenuPaused(),
               checked: integration.paused === true,
-              detail: m.settingsIntegrationsPauseDetail(),
+              detail: integration.cloud
+                ? m.integrationsCloudPauseDetail()
+                : m.settingsIntegrationsPauseDetail(),
               onSelect: () => onPause(!integration.paused),
             },
             ...(useOn && integration.takesUseOn
@@ -309,7 +339,17 @@ export function IntegrationRow({
                     : menuItemForUseOn(integration.useOn, useOn.onOpen),
                 ]
               : []),
-            { separator: true },
+            ...(onFirst
+              ? [
+                  {
+                    id: "use-first",
+                    label: m.integrationsCloudUseFirst(),
+                    detail: m.integrationsCloudUseFirstDetail(),
+                    onSelect: onFirst,
+                  },
+                ]
+              : []),
+            ...(fromPanel ? [] : [{ separator: true as const }]),
             ...(onRename
               ? [
                   {
@@ -331,7 +371,9 @@ export function IntegrationRow({
                   },
                 ]
               : []),
-            { id: "check", label: m.settingsIntegrationsCheckNow(), onSelect: onCheck },
+            ...(fromPanel
+              ? []
+              : [{ id: "check", label: m.settingsIntegrationsCheckNow(), onSelect: onCheck }]),
             ...(onEditCommand
               ? [
                   {
@@ -343,16 +385,20 @@ export function IntegrationRow({
                   },
                 ]
               : []),
-            { separator: true },
-            {
-              id: "remove",
-              label:
-                integration.kind === "mcp"
-                  ? INTEGRATIONS_MCP_WORDS.remove
-                  : m.settingsIntegrationsSignOutRemove(),
-              tone: "danger",
-              onSelect: onRemove,
-            },
+            ...(fromPanel
+              ? []
+              : [
+                  { separator: true as const },
+                  {
+                    id: "remove",
+                    label:
+                      integration.kind === "mcp" || integration.cloud
+                        ? INTEGRATIONS_MCP_WORDS.remove
+                        : m.settingsIntegrationsSignOutRemove(),
+                    tone: "danger" as const,
+                    onSelect: onRemove,
+                  },
+                ]),
           ]}
         />
       </span>

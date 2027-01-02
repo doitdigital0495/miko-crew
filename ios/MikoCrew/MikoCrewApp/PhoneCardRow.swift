@@ -35,6 +35,20 @@ enum PhoneCardRowMotion {
     /// The chevron toward a side with no card shows this share as bright.
     static let hintAtEnd = 0.35
 
+    /// The finger's sideways travel or speed, in window points, in the row's own direction. The row holds its offset and
+    /// lean as SwiftUI's `offset` and `rotationEffect` take them, which a right-to-left layout mirrors, so there a right
+    /// drag moves the row left unless it is turned around here (INF-16968). The next card already rests at the left in a
+    /// right-to-left layout, so a right drag there brings it in, as a right-to-left pager does.
+    static func along(_ screen: CGFloat, rightToLeft: Bool) -> CGFloat { rightToLeft ? -screen : screen }
+
+    /// The way a release of the row at `moved` heads: 1 to the next card, -1 to the one before.
+    static func heading(_ moved: CGFloat) -> Int { moved < 0 ? 1 : -1 }
+
+    /// The row's lean, in degrees, for its travel `moved` on a card `width` wide.
+    static func leaning(_ moved: CGFloat, width: CGFloat) -> Double {
+        lean * Double(max(-leanReach, min(leanReach, moved / (width * slideOn))))
+    }
+
     /// The one fade Reduce Motion keeps (--dur-fade).
     static var fade: Animation {
         let (a, b, c, d) = PhoneTheme.glide
@@ -163,8 +177,8 @@ struct PhoneCardRowSlot: Identifiable {
     /// A card beside the shown one is built only while the row moves; while it is still, its edge is a plain surface with
     /// its body loading behind it (INF-3460).
     var built = true
-    /// A revision builds the card's pane again to draw its new body (INF-2565), so its offer is part of who it is.
-    var id: String { "\(built ? "" : "edge:")\(card.id):\(card.offerID ?? card.body):\(card.isPast)" }
+    /// A revision builds the card's pane again to draw its new body (INF-2565), so what its face draws is part of who it is.
+    var id: String { "\(built ? "" : "edge:")\(card.id):\(card.faceID):\(card.isPast)" }
 }
 
 /// The edge of a card beside the shown one while the row is still: only its surface, which is all its 8 points show.
@@ -224,7 +238,7 @@ struct PhoneCardRowHint: View {
     var body: some View {
         // The chevron is drawn only while it shows, so accessibility never finds a second Forward beside the pager's.
         if row.hint > 0 {
-            Image(systemName: row.heading > 0 ? "chevron.right" : "chevron.left")
+            Image(systemName: row.heading > 0 ? "chevron.forward" : "chevron.backward")
                 .font(.system(size: 20, weight: .semibold)).foregroundStyle(PhoneTheme.secondary)
                 .padding(PhoneTheme.space3)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: row.heading > 0 ? .trailing : .leading)

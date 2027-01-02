@@ -1,9 +1,9 @@
+import { askingTaskOf } from "@shared/allowMenu";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import {
   AHEAD_CARD_WORDS,
   ALLOW_VALUE,
-  ASK_ROW_WORDS,
   allowFieldOf,
   INTEGRATION_ASK_WORDS,
   integrationApprovalLabel,
@@ -11,15 +11,20 @@ import {
 import { placeOf } from "@shared/placeFacts";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { WHOLE_ACTION } from "../integrations/scopes";
+import { inputLines } from "./callInput";
 import { escapeCardText } from "./cardText";
 import { HOST_CARD_PRIORITY } from "./hostCards";
 import {
   type ApprovalCardOptions,
-  inputLines,
+  askKey,
+  type CardTask,
   moreWaitingFold,
+  rowTag,
   screenedWords,
+  warningLine,
   withMono,
 } from "./integrationApprovalCard";
+import { askerRows, rowWhy } from "./integrationYeses";
 
 /**
  * The card for a crewmate's rows asked ahead to one connection (INF-7339
@@ -33,30 +38,31 @@ import {
  */
 export function integrationAheadCard(
   listed: readonly IntegrationAsk[],
-  task: { id: string; title: string },
+  task: CardTask,
   options: ApprovalCardOptions = {},
 ): Card {
   const text = escapeCardText;
   const first = listed[0];
   if (!first) throw new Error("An approval card lists at least one ask.");
+  const asking = askingTaskOf(task);
   const reasons = [...new Set(listed.map((ask) => ask.reason ?? ""))];
   // One reason the rows share is said once; rows of different reasons say their own.
   const shared = reasons.length === 1 ? reasons[0] : undefined;
   const rows = listed.map((ask, index) =>
     [
-      `<li class="miko-ask${removes(ask) ? " miko-ask-removes" : ""}" data-miko-ask-row="${text(ask.id)}">`,
+      `<li class="miko-ask${removes(ask) ? " miko-ask-removes" : ""}" data-miko-ask-row="${text(askKey(ask))}">`,
       '<div class="miko-ask-head">',
       `<span class="miko-ask-n">${index + 1}</span>`,
       `<span class="miko-ask-name miko-ask-call">${aheadLine(ask)}</span>`,
-      options.joined?.has(ask.id)
-        ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>`
-        : "",
+      rowTag(ask, options.joined),
       `<label class="miko-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${text(AHEAD_CARD_WORDS.allow)}</label>`,
       "</div>",
       !shared && ask.reason ? `<p class="miko-ask-why">${text(ask.reason)}</p>` : "",
+      rowWhy(ask, listed),
+      warningLine(ask),
       `<details class="miko-grants-more" data-miko-ask-whole><summary>${text(AHEAD_CARD_WORDS.example)}</summary>`,
       ask.description ? `<p>${text(ask.description)}</p>` : "",
-      `<div data-miko-call>${inputLines(ask.input)}</div>`,
+      `<div data-miko-call>${inputLines(ask.input, listed.length > 1 ? askKey(ask) : undefined)}</div>`,
       "</details>",
       "</li>",
     ].join(""),
@@ -66,11 +72,12 @@ export function integrationAheadCard(
     taskId: task.id,
     author: "host",
     priority: HOST_CARD_PRIORITY,
-    title: AHEAD_CARD_WORDS.title(first.place),
+    title: m.allowTitleAhead({ task: asking.short, place: first.place }),
     meta: task.title,
     answeredBy: "crewmate",
     body: [
       '<dl class="miko-grants" data-miko-ask-facts>',
+      askerRows(asking, listed),
       shared ? `<dt>${text(INTEGRATION_ASK_WORDS.reason)}</dt><dd>${text(shared)}</dd>` : "",
       `<dt>${text(AHEAD_CARD_WORDS.needs)}</dt>`,
       `<dd><ol class="miko-asks" data-miko-ahead>${rows.join("")}</ol></dd>`,
@@ -79,6 +86,7 @@ export function integrationAheadCard(
         screenedWords(
           AHEAD_CARD_WORDS.note,
           listed.map((ask) => ask.scope),
+          task,
         ),
       )}</p>`,
       moreWaitingFold(options.more),

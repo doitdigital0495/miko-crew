@@ -1,4 +1,10 @@
-import { SHOWN_ENTRY } from "./stack";
+import type { Card } from "@shared/cards";
+import { expect } from "vitest";
+import { page } from "vitest/browser";
+import { fakeBridge } from "./bridge";
+import { seededHome, subscribed } from "./freshHome";
+import { answerStack, bodyDrawn, inCardBody, SHOWN_ENTRY } from "./stack";
+import { openWindow } from "./window";
 
 /**
  * The card from issue #627, as the card-body-room tests show it: an intake
@@ -82,3 +88,57 @@ export const box = (element: Element) => element.getBoundingClientRect();
 export const frames = async (count: number) => {
   for (let i = 0; i < count; i++) await new Promise((done) => requestAnimationFrame(done));
 };
+
+/**
+ * Where the footer's count and Decline stand, how many rows the buttons' row
+ * takes, and whether its buttons fit one row at their whole labels' widths.
+ */
+export function footer() {
+  const comment = part("[data-card-comment-row]") as HTMLElement;
+  const actions = part("[data-card-actions]") as HTMLElement;
+  const buttons = [...actions.querySelectorAll("button")];
+  const tops = new Set(buttons.map((b) => Math.round(box(b).top)));
+  const field = comment.querySelector("[data-card-reply]") as HTMLElement;
+  const style = getComputedStyle(actions);
+  const room =
+    actions.clientWidth -
+    Number.parseFloat(style.paddingInlineStart) -
+    Number.parseFloat(style.paddingInlineEnd);
+  const oneRow =
+    buttons.reduce((sum, b) => sum + box(b).width, 0) +
+    Number.parseFloat(style.columnGap) * (buttons.length - 1);
+  return {
+    lifted: comment.querySelector("[data-card-declines]") !== null,
+    countLifted: comment.querySelector("[data-card-footer-queue]") !== null,
+    rows: tops.size,
+    fits: oneRow <= room + 0.5,
+    field: box(field).width,
+  };
+}
+
+/** The issue's card, open in the default window with its words drawn. */
+export async function openIssueCard() {
+  const home = subscribed(
+    await seededHome({
+      title: TITLE,
+      taskTitle: TASK_TITLE,
+      body: BODY,
+      files: FILES,
+      actions: ACTIONS,
+    }),
+  );
+  const bridge = fakeBridge(home);
+  answerStack(bridge, home);
+  bridge.answer("miko:cards:saved-files", { files: [], batch: null });
+  await page.viewport(1200, 800);
+  await openWindow(bridge);
+  await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  await bodyDrawn(TITLE);
+  const lineHeight = await inCardBody(TITLE, () =>
+    Number.parseFloat(getComputedStyle(document.querySelector("p") as Element).lineHeight),
+  );
+  const shownCard = (home["miko:cards:list"] as Card[]).find(
+    (each) => each.title === TITLE,
+  ) as Card;
+  return { bridge, lineHeight, shownCard };
+}

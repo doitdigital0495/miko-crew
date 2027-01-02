@@ -221,6 +221,7 @@ function decisionsOn(
     availableModels: () => [{ provider: "anthropic-claude", id: model, slot: "low" }],
     quotaModels: () => undefined,
     selectAccount: () => ACCOUNT,
+    managed: () => true,
     flagshipAccountId: () => null,
     runtimeFor: async () => {
       throw new Error("only Claude is signed in");

@@ -47,6 +47,9 @@ Khi nhiều nơi đặt danh sách, chỉ những loại mà nơi nào cũng li�
 Nơi không đọc được thì không cho phép loại nào.
 Kết nối thuộc một loại bị bỏ khỏi danh sách sẽ đóng ngay.
 
+`this-computer-users` không chặn được việc chuyển tiếp: nếu ai đó chuyển tiếp một kết nối từ máy tính khác qua máy tính được quản lý, máy tính khác đó được tính là một tài khoản khác trên máy được quản lý và có thể nhận công việc.
+Miko Crew không thể phân biệt hai trường hợp này một cách đáng tin cậy, nên ở nơi không máy tính nào khác được phép chạy công việc, hãy bỏ cả `work-computers` lẫn `this-computer-users` khỏi danh sách.
+
 Mỗi mẫu đều có danh sách này: trong hồ sơ Mac, xóa `disableRemoteAccess` và hai dòng chú thích bao quanh danh sách; trên Windows, bật **Allow only some kinds of remote access** và ghi mỗi loại trên một dòng; với tệp, xóa `disableRemoteAccess` khỏi `managed-policy.json` và thêm `remote-access.json` vào `managed-policy.d`.
 Trên Windows, đặt chính sách đó thành **Disabled**, hoặc bật nó mà không có dòng nào, không giới hạn gì, giống như **Not Configured**; để không cho phép loại nào, hãy bật **Turn off remote access** (`disableRemoteAccess`).
 
@@ -142,7 +145,7 @@ Hook trả lời giống như trong Claude Code: trước một thao tác, mã t
 Hook không khởi động được, hoặc chạy quá `timeout` của nó tính bằng giây (60 khi bỏ trống), sẽ dừng thao tác, hoặc làm kết quả thất bại khi đã chạy xong.
 
 Cài mỗi chương trình mà hook chạy ở một đường dẫn tuyệt đối, trong một thư mục chỉ quản trị viên mới ghi được, vì ai đổi được chương trình thì người đó quyết định hook làm gì.
-Hook mà Miko Crew không chạy được đúng như đã viết sẽ dừng mọi thao tác nó bao quát, để một lỗi không bao giờ cho thao tác lọt qua: một chương trình hoặc script ghi thiếu đường dẫn tuyệt đối, một tệp trong thư mục của dự án, một `matcher` không phải biểu thức chính quy, hoặc một `timeout` không nằm trong khoảng 1 đến 600 giây.
+Hook mà Miko Crew không chạy được đúng như đã viết sẽ dừng mọi thao tác nó bao quát, để một lỗi không bao giờ cho thao tác lọt qua: một chương trình hoặc script ghi thiếu đường dẫn tuyệt đối, một tệp trong thư mục của dự án, một `matcher` không phải biểu thức chính quy, một `shell` khác `bash`, hoặc một `timeout` không nằm trong khoảng 1 đến 600 giây.
 Miko Crew không đọc bộ lọc `if` của Claude Code, nên hook có bộ lọc này chạy ở mọi thao tác mà `matcher` của nó bao quát.
 
 Hook của mọi nơi được kết hợp, và mỗi hook chạy một lần dù bao nhiêu nơi nêu nó.

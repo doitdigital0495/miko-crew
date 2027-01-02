@@ -1,12 +1,15 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { ACTIONS, type ActionActor, type ActionName } from "@shared/actions";
 import { APP_FOLLOW_ONLY } from "@shared/appFollow";
 import { cardStackVersion } from "@shared/cardStackVersion";
+import type { Card } from "@shared/cards";
 import { isCustomApiProvider } from "@shared/customApi";
 import { computerPresenceOf } from "@shared/devices";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
+import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -24,7 +27,6 @@ import { panelSettingsNow } from "@shared/panelSettings";
 import { type PanelRead, panelNamed } from "@shared/panelSignIns";
 import { type AuthPromptView, providerServesRole } from "@shared/providers";
 import { releaseNoteToShow } from "@shared/releaseTracking";
-import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
@@ -35,14 +37,14 @@ import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browser
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
+import { contractChange, offeredChanges } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
-import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
+import { batchNameFiles, saveWithBatchName } from "./dispatcher/batchNameSave";
 import { browserHandlers, NO_TASK_BROWSERS } from "./dispatcher/browserHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import {
@@ -50,7 +52,7 @@ import {
   catalogLines,
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
-import { type CatalogQueueOptions, createCatalogQueue } from "./dispatcher/catalogQueue";
+import { ChangeLines } from "./dispatcher/changeLines";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
@@ -58,15 +60,22 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import {
+  answerBrowserFrames,
+  answerBrowserPush,
+  pairedBrowserHandlers,
+} from "./dispatcher/pairedBrowserHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
+import { refusalAsAnswer } from "./dispatcher/remoteLoginRefusal";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import type { CoreEventSink } from "./events";
-import { SignInRequiredError, signInRefusal } from "./forge";
+import { blockedProjectError, SignInRequiredError, signInRefusal } from "./forge";
 import {
   configureWithAccount,
   setupWithAccount,
@@ -74,12 +83,14 @@ import {
 } from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
+import { setAsideHandlers } from "./homeMove/setAsideHome";
 import type { HostCapabilities } from "./host";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
+import { withPlaceQuestion } from "./orchestrator/placeQuestion";
 import { projectFilterOf } from "./orchestrator/projectFilter";
 import { removeOverflowFiles } from "./overflow";
-import type { OwnWindow } from "./ownWindow";
+import { type OwnWindow, START_AT_LOGIN_ANSWER_MS } from "./ownWindow";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";
@@ -98,6 +109,8 @@ import { taskRowChannels } from "./tasks/taskRowChannels";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, pickerAt, type ViewWindows } from "./viewWindows";
+import { firstCommitNotSignedLine } from "./workspace/firstCommit";
+import { projectRefused } from "./workspace/forgeAuth";
 import { projectPageFile } from "./workspace/projectPage";
 
 /**
@@ -110,28 +123,6 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 
 /** A Crewmate tab read answered with the lines from the first one that moved (`crewmate-transcript-tails.md`). */
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
-
-/**
- * Remote Login refusals always carry their typed kind and lines; other failures reject.
- * `uncertain` goes only to a caller that sent a field of the same contract change
- * (`joined-ubuntu-update`), since an older view's strict reader refuses it.
- */
-async function refusalAsAnswer<T>(
-  run: () => Promise<T>,
-  readsUncertain = false,
-): Promise<T | RemoteLoginRefusedAnswer> {
-  try {
-    return await run();
-  } catch (caught) {
-    if (caught instanceof RemoteLoginRefusedError)
-      return {
-        refused: caught.refusal,
-        lines: [...caught.lines],
-        ...(readsUncertain && caught.uncertain ? { uncertain: true as const } : {}),
-      };
-    throw caught;
-  }
-}
 
 /**
  * The core's inbound side (daemon study D1): one transport-agnostic entry
@@ -155,33 +146,6 @@ export type CoreDispatch = <C extends CoreInvokeChannel>(
    */
   viewer?: BrowserViewer,
 ) => Promise<InvokeResponse<C>>;
-
-/**
- * The requests that need to know who watches: the pictures go to it alone.
- * Only a window asks them, so `infinitary-axi` reaches none (`commandReaches`).
- */
-export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "miko:browser:watch",
-  "miko:browser:unwatch",
-  "miko:browser:size",
-  // This computer's window, named by its own connection: it says it is
-  // open, and holds the crew's saved work while it installs an update.
-  "miko:own-window:here",
-  "miko:update:hold",
-  // A Copy value's value goes to the window that was asked to write it, alone.
-  "miko:own-window:secret-copy",
-  // A window in a program of its own, named by its connection, says whether it is in front
-  // and whether someone is at its computer.
-  "miko:window:front",
-  "miko:window:someone-here",
-  // A call is the window's that started it: its voice and state go back there alone.
-  "miko:call:start",
-  "miko:call:audio",
-  "miko:call:card",
-  "miko:call:moved",
-  "miko:call:output",
-  "miko:call:end",
-]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
 const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
@@ -220,8 +184,6 @@ export type CoreDispatcherOptions = {
   customApiFile?: CustomApiFileSource;
   /** The windows the first mate asks; a test hands its own. */
   viewWindows?: ViewWindows;
-  /** Time limit and slow-hold logging overrides for the Settings queue; a test hands its own. */
-  catalogQueue?: CatalogQueueOptions;
 };
 
 export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispatch {
@@ -233,6 +195,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     card: T,
   ): T =>
     card.taskId && services.browserDisabled?.(card.taskId) ? withoutBrowserAttachment(card) : card;
+  /** An open card as the captain's screens draw it. */
+  const drawn = (card: Card): Card =>
+    withPlaceQuestion(withoutDisabledBrowser(card), services.tasks);
   const browserViews = new BrowserViews(() => services.browsers);
   const customApiFile = () => {
     if (!options.customApiFile) throw new Error("This computer reads no connection file.");
@@ -271,7 +236,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     }
     if (ownWindow.open())
       return (
-        await ownWindow.ask({ kind: "start-at-login", ...(set === undefined ? {} : { set }) })
+        await ownWindow.ask(
+          { kind: "start-at-login", ...(set === undefined ? {} : { set }) },
+          { ms: START_AT_LOGIN_ANSWER_MS, words: m.settingsStartAtLoginUnanswered() },
+        )
       ).enabled;
     const remembered = readStartAtLogin(services.paths.userData) ?? false;
     if (set !== undefined && set !== remembered) throw new Error(OWN_WINDOW_WORDS.noWindowForLogin);
@@ -290,12 +258,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   /**
    * What the Scheduler says of a change to a rule this dispatcher runs: the
    * words of its trail, in place of a feed line of the Scheduler's own
-   * (docs/automation.md, "Where it shows"). Only a catalog change sets it,
-   * and those run one at a time (`catalogTail`).
+   * (docs/automation.md, "Where it shows"). Each catalog change has its own,
+   * since two may run at once (`dispatcher/changeLines.ts`).
    */
-  const automation: { said: string | undefined } = { said: undefined };
+  const automation = new AsyncLocalStorage<{ said?: string }>();
   const say = (text: string) => {
-    automation.said = text;
+    const change = automation.getStore();
+    if (change) change.said = text;
   };
 
   /**
@@ -389,7 +358,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       platform: host.app.platform,
       protocolVersion: PROTOCOL_VERSION,
       capabilities: [...HOME_CAPABILITIES],
-      changes: [...CONTRACT_CHANGES.names],
+      changes: [...offeredChanges()],
     }),
     "miko:converse": async (turn) => {
       // Acceptance (including thread replies) stamps first-run state inside Firstmate.
@@ -406,7 +375,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:conversation:last-turn": () => services.tasks.capture.lastTurn(),
     "miko:conversation:thread": (request) => services.tasks.capture.conversation(request),
     "miko:pictures:sent": (owner, number) => services.tasks.capture.sentPicture(owner, number),
-    "miko:conversation:state": () => ({ busy: services.firstmate.isBusy() }),
+    "miko:conversation:state": () => ({
+      busy: services.firstmate.isBusy(),
+      turn: services.firstmate.stop.offer.read(),
+    }),
+    "miko:firstmate:interrupt": async ({ turnId }) => ({
+      outcome: await services.firstmate.stop.interrupt(turnId),
+    }),
+    "miko:firstmate:try-again": ({ askId }) => ({
+      outcome: services.firstmate.stop.tryAgain(askId) ? "trying" : "gone",
+    }),
     "miko:task:abort": async (taskId) => {
       await services.supervisor.sessions.abort(taskId);
       return { ok: true as const };
@@ -467,6 +445,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const result = await setupWithAccount(services, spec);
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
+        if (result.firstCommitNotSigned)
+          services.broadcastEvent({
+            type: "firstmate_note",
+            ...firstCommitNotSignedLine(result.repo.name, result.firstCommitNotSigned),
+          });
         if (result.created) {
           await services.projectContributions.discover(result.repo.id).catch((error: unknown) => {
             services.broadcastEvent({
@@ -514,6 +497,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
                 context: `${where.name ?? "This project"} could not be cloned. Sign in, then try again.`,
               }),
             );
+          if (projectRefused(spec.origin, caught, services.forges.knownHosts())) {
+            const block = await services.homeForges.projectBlock(spec.origin, {
+              ...(spec.forgeAccount ? { account: spec.forgeAccount } : {}),
+            });
+            if (block) throw blockedProjectError(block, where.name ?? "This project");
+          }
         }
         throw caught;
       }
@@ -568,8 +557,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return await saveFollowingFolder(services, repoId, changes, () =>
-          configureWithAccount(services, before, repoId, changes),
+        return await saveWithBatchName(services, repoId, changes, (rest) =>
+          saveFollowingFolder(services, repoId, rest, () =>
+            configureWithAccount(services, before, repoId, rest),
+          ),
         );
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
@@ -580,6 +571,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         throw caught;
       }
     },
+
+    "miko:repos:batch-name-files": (repoId, name) => batchNameFiles(services, repoId, name),
 
     "miko:repos:apply-file-settings": async (repoId, commit) => {
       await services.projectFiles.applySettings(repoId, commit);
@@ -640,6 +633,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Every build offers them on the Mac where Firstmate lives, + A phone
     // included (docs/devices.md, "Settings -> Devices").
     "miko:devices:shown": () => ({ shown: true }),
+    ...pairedBrowserHandlers(services),
     "miko:devices:stop": (linkId) => {
       services.devices.stop(linkId);
       return { ok: true as const };
@@ -745,15 +739,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["miko:accounts:custom:recheck"](accountId, deviceId),
 
-    "miko:cards:list": () => services.supervisor.cards.ended.stack().map(withoutDisabledBrowser),
+    "miko:cards:list": () => services.supervisor.cards.ended.stack().map(drawn),
     "miko:cards:sync": async (version) => {
-      const cards = services.supervisor.cards.ended.stack().map(withoutDisabledBrowser);
+      const cards = services.supervisor.cards.ended.stack().map(drawn);
       const current = await cardStackVersion(cards);
       return { stale: current !== version, version: current };
     },
     "miko:cards:places": () => {
       const { places, rows } = services.supervisor.cards.places();
-      return { places, rows: rows.map(withoutDisabledBrowser) };
+      return { places, rows: rows.map(drawn) };
     },
 
     // INF-2553: a captain's choice or close goes out to every view before its
@@ -784,13 +778,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "miko:cards:show": (cardId) => {
       const { cards } = services.supervisor;
-      if (cards.has(cardId)) cards.showOpenCard(cardId);
+      const aside = cards.ended.get(cardId)?.minimized === true;
+      if (cards.has(cardId) || aside) cards.showOpenCard(cardId);
       const open = cards.shown(cardId);
-      if (open) return open;
+      if (open) return withPlaceQuestion(open, services.tasks);
       const past = cards.past(cardId);
       if (!past) throw new Error(`No card ${cardId}. Read its id from the task record.`);
-      services.broadcastEvent({ type: "past_card_shown", cardId });
-      return past;
+      if (!aside) services.broadcastEvent({ type: "past_card_shown", cardId });
+      return withPlaceQuestion(past, services.tasks);
     },
     // Pointing, as show-card does (primitives/app-actions.md): the window
     // opens the record or the Settings page, and nothing is stored.
@@ -823,6 +818,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:cards:drafts": () => services.cardDrafts.read(),
     "miko:cards:review-models": (cardId, actionId) =>
       services.supervisor.cardActions.reviewModels.read(cardId, actionId),
+    "miko:cards:build-menu": (cardId, actionId, computer) =>
+      services.supervisor.cardActions.buildMenus.read(
+        cardId,
+        actionId,
+        computer,
+        services.devices.names.own() ?? services.ownComputerName,
+      ),
     "miko:cards:draft": (cardId, change) => services.cardDrafts.change(cardId, change),
 
     ...cardMediaHandlers(services),
@@ -854,7 +856,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "miko:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
-    "miko:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
+    "miko:cards:past": (cardId) => {
+      const past = services.supervisor.cards.past(cardId);
+      return past ? withPlaceQuestion(past, services.tasks) : null;
+    },
     "miko:cards:show-past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);
       if (!past)
@@ -862,7 +867,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           `No closed card ${cardId}. Read the card id from the task's closing resolution (tasks by key); a card still on the stage is already shown.`,
         );
       services.broadcastEvent({ type: "past_card_shown", cardId });
-      return past;
+      return withPlaceQuestion(past, services.tasks);
     },
 
     // What's new (docs/release-notes.md "Reading a note again"): the notes the
@@ -891,6 +896,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...starHandlers(services),
 
     "miko:settings:listings:get": (fresh) => services.listings.view(fresh),
+    "miko:settings:listings:find": (ask) => services.listings.find(ask),
+    "miko:settings:listings:look": (id) => services.listings.look(id),
+    "miko:settings:listings:picture": (ask) => services.listings.picture(ask),
+    "miko:settings:listings:add": (id) => services.listings.add(id),
 
     "miko:cards:seen": (cardId, offerId) => {
       services.supervisor.cards.seen(cardId, offerId);
@@ -967,8 +976,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       request.kind === "personal"
         ? services.runbooks.personalFolder()
         : services.runbooks.view(request.id, host.temporaryDir?.() ?? tmpdir()),
-    // Both name the window that asks, which only its own connection does (`answerViewer`).
+    // Each names the window that asks, which only its own connection does (`answerViewer`).
     "miko:own-window:here": refuse(OWN_WINDOW_ONLY),
+    "miko:own-window:unsent-words": refuse(OWN_WINDOW_ONLY),
     "miko:update:hold": refuse(OWN_WINDOW_ONLY),
     "miko:own-window:secret-copy": refuse(OWN_WINDOW_ONLY),
     "miko:window:front": refuse(WINDOW_ONLY),
@@ -978,7 +988,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:call:card": refuse(CALL_WINDOW_ONLY),
     "miko:call:moved": refuse(CALL_WINDOW_ONLY),
     "miko:call:output": refuse(CALL_WINDOW_ONLY),
-    "miko:call:end": refuse(CALL_WINDOW_ONLY),
+    // The first mate's own end; a window's comes with its viewer (`answerViewer`).
+    "miko:call:end": (callId) => {
+      services.calls.end(callId);
+      return { ok: true };
+    },
     ...localYesHandlers(services),
 
     "miko:update:check": () => services.updateChecker.checkNow(),
@@ -1010,24 +1024,30 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // to it has stopped; a stable build has none and leaves its folder
       // alone (docs/knowledge.md). Pending reply checks and their cases go
       // too, with the captain's words they hold (docs/decision-models.md).
-      // The Claude client's own copies stay. A task folder, a folder of the
-      // first mate's or a long text's file that refused removal fails the
-      // purge only after every other part has gone.
+      // The Claude client's own copies stay. A folder or file of any part
+      // that refused removal fails the purge only after every other part has
+      // gone.
       const { purged: purgedTasks, refusal } = await services.supervisor.purgeAllTasks();
+      const refusals: unknown[] = refusal === undefined ? [] : [refusal];
       services.corrections?.cases.purge();
-      const [firstmateRefusal] = await services.firstmate.reset();
+      refusals.push(...(await services.firstmate.reset()));
       // Right after the reset, which drops every message sent until then: one
       // sent from here on is kept, and so is the file its long text went to.
-      const [textRefusal] = await removeOverflowFiles();
+      refusals.push(...(await removeOverflowFiles()));
       services.activity.clear();
-      services.knowledge?.purge();
-      await services.personal.purge();
-      // The captain's purge answer on INF-8658: kept working files go with the tasks.
-      await services.keptFiles.removeAll();
+      refusals.push(...((await services.knowledge?.purge()) ?? []));
+      refusals.push(...(await services.personal.purge()));
       // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
-      await services.cardLinks.endWhereCardGone();
-      const refused = refusal ?? firstmateRefusal ?? textRefusal;
-      if (refused !== undefined) throw refused;
+      // Before the waits below, which can be long: a quit during one would leave them open.
+      await services.cardLinks
+        .endWhereCardGone()
+        .catch((refused: unknown) => refusals.push(refused));
+      // The captain's purge answer on INF-8658: kept working files go with the tasks.
+      await services.keptFiles.removeAll().catch((refused: unknown) => refusals.push(refused));
+      // The tasks' working copies went to the trash, where an earlier
+      // delete's leftovers may stand too.
+      refusals.push(...(await services.workspace.emptyTrash()));
+      if (refusals.length > 0) throw refusals[0];
       return { purgedTasks };
     },
 
@@ -1053,6 +1073,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:retention:kept-files:set": (length) => services.keptFiles.setLength(length),
     "miko:retention:kept-files:remove": () => services.keptFiles.removeAll(),
     "miko:retention:kept-files:computers": () => services.keptFiles.computers(),
+
+    ...setAsideHandlers(services),
 
     ...knowledgeHandlers(services),
 
@@ -1085,6 +1107,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:tasks:crewmate:picture": (taskId, ref) =>
       services.taskProtocol.crewmatePicture(taskId, ref),
+
+    "miko:tasks:secret": (taskId, ask) =>
+      services.taskProtocol.secret(taskId, ask, services.crewLive.writing(taskId)),
 
     "miko:tasks:search": (query, read) => services.taskProtocol.search(query, read),
     "miko:tasks:keys": (keys) => services.taskProtocol.byKeys(keys),
@@ -1180,6 +1205,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:card-links:preview": (cardId, choices, look) =>
       services.cardLinks.preview(cardId, choices, look),
+
+    "miko:card-links:post": (cardId, choices, look) =>
+      services.cardLinks.post(cardId, choices, look),
+
+    "miko:card-links:post-switch": (on) => services.cardLinks.postSwitch(on),
 
     "miko:card-links:create": (cardId, choices, look) =>
       services.cardLinks.create(cardId, choices, look),
@@ -1338,7 +1368,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:live-voice:sample": (pick) => services.voiceSamples.hear(pick),
     "miko:live-voice:key:set": (key) => services.liveVoice.setKey(key),
     "miko:live-voice:key:remove": () => services.liveVoice.removeKey(),
+    "miko:live-voice:openai-key:set": (key) => services.liveVoice.setOpenAiKey(key),
+    "miko:live-voice:openai-key:remove": () => services.liveVoice.removeOpenAiKey(),
     "miko:call:shown": () => ({ shown: true }),
+    "miko:call:now": () => services.calls.now,
 
     "miko:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);
@@ -1400,10 +1433,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           `${services.flagship.labelOf(accountId) ?? "That account"} is a ${name} account, and your first mate answers with ${services.flagship.providerNameOf(model.provider)}. Choose a ${name} model for your first mate first.`,
         );
       }
+      const from = services.settings.getFirstmateAccount();
       services.settings.setFirstmateAccount(accountId);
       // An explicit pin is a policy rebind: applied now if idle, else at the
       // next idle boundary.
-      await services.firstmate.applyAccountSetting();
+      await services.firstmate.applyAccountSetting(from);
       // An open Intelligence tab shows the pick, whoever made it.
       emit("miko:models:changed", { ok: true });
       return services.settings.getFirstmateAccount();
@@ -1427,6 +1461,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:usage:tasks": (query) => services.usage.tasks(query),
     "miko:usage:task-costs": (query) => services.usage.taskCosts(query),
     "miko:usage:wrapped": (query) => services.usage.wrapped(query),
+    "miko:usage:wrapped-refusal": (query) => services.usage.wrappedRefusal(query),
     "miko:usage:reporting": () => services.usage.reporting(),
 
     "miko:plugins:fetch": (call) => services.pluginFetch(call),
@@ -1446,11 +1481,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     viewWindows,
   });
 
-  // A rapid succession of Settings writes is one ordered trail while each
-  // finishes within the queue limit; once a write passes the limit, the queue
-  // releases so later writes can run beside it while its caller still awaits
-  // its own result.
-  const catalogTail = createCatalogQueue(options.catalogQueue);
+  // A rapid succession of Settings writes is one ordered trail. Without
+  // this seam, awaited snapshots can attribute the next write to both calls.
+  const changeLines = new ChangeLines(
+    (deviceId) => services.devices.list().find((device) => device.id === deviceId)?.name,
+  );
   // A large model download must not hold unrelated Settings writes behind it.
   // Its own queue still takes the readiness snapshot after the previous download.
   let voiceTail = Promise.resolve();
@@ -1487,6 +1522,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       silencesHeard.from(actor.deviceId, request as InvokeRequest<"miko:work:silent">[0]);
       return { ok: true } as InvokeResponse<C>;
     }
+    if (channel === "miko:work:memory-stopped")
+      return {
+        kept: services.memoryStops.heard(
+          actor.deviceId,
+          request as InvokeRequest<"miko:work:memory-stopped">[0],
+        ),
+      } as InvokeResponse<C>;
     if (channel === "miko:work:tailscale") {
       const [status, network] = parseInvokeRequest("miko:work:tailscale", rawArgs);
       deviceTailscale.reportedFromWork(actor.deviceId, status, network);
@@ -1512,15 +1554,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     rawArgs: unknown,
     viewer: BrowserViewer,
   ): Promise<unknown> => {
-    if (channel === "miko:browser:watch") {
-      const [taskId] = parseInvokeRequest("miko:browser:watch", rawArgs);
-      return browserViews.watch(viewer, taskId);
-    }
-    if (channel === "miko:browser:unwatch") {
-      const [taskId] = parseInvokeRequest("miko:browser:unwatch", rawArgs);
-      browserViews.unwatch(viewer, taskId);
-      return { ok: true };
-    }
+    if (channel === "miko:browsers:frame-mount" || channel === "miko:browsers:frame-unmount")
+      return answerBrowserFrames(services, channel, rawArgs, viewer);
+    if (channel === "miko:browsers:push-key" || channel === "miko:browsers:push")
+      return answerBrowserPush(services, channel, rawArgs, viewer);
+    const watched = browserViews.answer(channel, rawArgs, viewer);
+    if (watched) return watched;
     if (channel === "miko:own-window:here") {
       parseInvokeRequest("miko:own-window:here", rawArgs);
       if (ownWindow) {
@@ -1532,6 +1571,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           () => {},
         );
       }
+      return { ok: true };
+    }
+    if (channel === "miko:own-window:unsent-words") {
+      const [holds] = parseInvokeRequest("miko:own-window:unsent-words", rawArgs);
+      services.unsentWords.hear(viewer, holds);
       return { ok: true };
     }
     if (channel === "miko:own-window:secret-copy") {
@@ -1553,6 +1597,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         onGone: (listener) => viewer.onGone(listener),
         ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
+        device: viewer.device,
       });
     }
     if (channel === "miko:call:audio") {
@@ -1672,6 +1717,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     const lines = catalogLines(channel, actor ?? { kind: "captain" });
     if (invokeContract[channel].effect !== "change" || lines.length === 0)
       return dispatch(channel, rawArgs, actor);
+    // The microphone stays open until a call ends, so its end waits behind no Settings write.
+    if (channel === "miko:call:end") return dispatch(channel, rawArgs, actor);
     // A sign-in waits on a person for minutes, and nothing in line may hold
     // its first step: it runs at once, in no queue (`waitsOnPerson`).
     if (lines.every((name) => ACTIONS[name].waitsOnPerson))
@@ -1728,6 +1775,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       );
       return result;
     }
-    return catalogTail.enqueue(channel, actor, () => dispatch(channel, rawArgs, actor));
+    return changeLines.ask(channel, rawArgs, lines[0] as ActionName, actor, () =>
+      dispatch(channel, rawArgs, actor),
+    );
   }
 }

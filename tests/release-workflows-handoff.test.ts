@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { createHash, generateKeyPairSync } from "node:crypto";
 import {
   cpSync,
@@ -10,13 +10,11 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
-import { basename, dirname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { hostEnv } from "../src/core/hostEnv";
+import { describe, expect, it, vi } from "vitest";
 import { pathWithOwnPython } from "./helpers/ownPython";
+import { publicationCheckout } from "./helpers/publicationCheckout";
 import {
   envOf,
   jobStarts,
@@ -35,7 +33,7 @@ import {
   workflowValue,
 } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
-import { standInGh } from "./helpers/standInGh";
+import { type GitHubAnswer, standInGh } from "./helpers/standInGh";
 
 // INF-2267: portable workflow contracts keep the integration cohort and its isolation;
 // native executable and bundle checks remain in the Mac-listed release-contract file.
@@ -435,16 +433,45 @@ describe("the signed channel workflow", () => {
 
     const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
+    /** A job's tooling checkout, laid out from the files it names, for the script that names it. */
+    const withTooling = (jobSteps: Step[], temp: string) => {
+      const tooling = join(temp, "workflow-tooling");
+      const checkout = jobSteps.find((candidate) => candidate.with?.path === ".release-tooling");
+      for (const pattern of String(checkout?.with?.["sparse-checkout"]).trim().split("\n"))
+        cpSync(join(root, pattern), join(tooling, pattern), { recursive: true });
+      return (script: string, env: Record<string, string>) =>
+        run(script.replaceAll(".release-tooling/", '"$TOOLING"/'), { ...env, TOOLING: tooling });
+    };
+    /** The signing job's own read of the stand-in record. */
+    const readRecord = (
+      record: ReturnType<typeof standInGh>,
+      temp = scratchDir("miko-crew-handoff-signing-"),
+    ) => {
+      const output = join(temp, "recorded-output");
+      writeFileSync(output, "");
+      const result = withTooling(signingSteps, temp)(step("recorded").run ?? "", {
+        ...jobEnv("release", resolveOutputs()),
+        ...envOf(step("recorded"), { secrets }),
+        PATH: `${record.bin}:${process.env.PATH}`,
+        RUNNER_TEMP: temp,
+        GITHUB_OUTPUT: output,
+        GITHUB_REPOSITORY: recordRepository,
+      });
+      return { ...result, outputs: outputsOf(output) };
+    };
+
     /**
      * The signing job's record read, then its two handoff steps, on a run's files;
      * their outputs and the job's. With a stand-in record the job's own read
      * runs against it; otherwise `adopted` stands for a retry whose record
-     * keeps the bytes published first.
+     * keeps the bytes published first, and `kept` for a signing job run again
+     * whose earlier attempt kept its checked zip.
      */
     const produce = (options: {
       dryRun?: boolean;
       direct?: boolean;
       adopted?: boolean;
+      kept?: boolean;
       attempt?: string;
       record?: ReturnType<typeof standInGh>;
     }) => {
@@ -457,18 +484,9 @@ describe("the signed channel workflow", () => {
       writeFileSync(distZip, bytes);
       let read: { outputs: Record<string, string> } = { outputs: {} };
       if (record && !dryRun) {
-        const output = join(temp, "recorded-output");
-        writeFileSync(output, "");
-        const result = run(step("recorded").run ?? "", {
-          ...env,
-          ...envOf(step("recorded"), { secrets }),
-          PATH: `${record.bin}:${process.env.PATH}`,
-          RUNNER_TEMP: temp,
-          GITHUB_OUTPUT: output,
-          GITHUB_REPOSITORY: recordRepository,
-        });
+        const result = readRecord(record, temp);
         expect(result.status, result.stderr).toBe(0);
-        read = { outputs: outputsOf(output) };
+        read = { outputs: result.outputs };
       } else if (adopted) {
         // A retry's record keeps the bytes published first, which differ from its rebuild.
         const published = join(temp, "recorded", env.ZIP_NAME ?? "");
@@ -476,7 +494,12 @@ describe("the signed channel workflow", () => {
         writeFileSync(published, Buffer.concat([bytes, Buffer.from("published first")]));
         read = { outputs: { zip: published, sha256: sha(published) } };
       }
-      const recorded = read.outputs.zip ?? distZip;
+      const keptZip = join(temp, "kept-zip", "zip", env.ZIP_NAME ?? "");
+      if (options.kept) {
+        mkdirSync(dirname(keptZip), { recursive: true });
+        writeFileSync(keptZip, Buffer.concat([bytes, Buffer.from("kept by an earlier attempt")]));
+      }
+      const recorded = read.outputs.zip ?? (options.kept ? keptZip : distZip);
       const builtDmg = dryRun || direct;
       const dmg = join(temp, "dmg", env.DMG_NAME ?? "");
       if (builtDmg) {
@@ -485,6 +508,7 @@ describe("the signed channel workflow", () => {
       }
       const steps = {
         recorded: read,
+        kept: { outputs: options.kept ? { zip: keptZip, sha256: sha(keptZip) } : {} },
         checksum: { outputs: { sha256: sha(distZip) } },
         dmg: { outputs: builtDmg ? { path: dmg } : {} },
         visibility: { outputs: dryRun ? {} : { direct: String(direct) } },
@@ -597,6 +621,84 @@ describe("the signed channel workflow", () => {
       );
     });
 
+    // docs/alpha.md, "The update check": GitHub's Re-run failed jobs keeps the
+    // update check that passed, so a signing job run again hands over the zip
+    // that check tested, not its own rebuild; alpha run 302's was refused.
+    it("hands publication the zip an earlier attempt kept, not this attempt's rebuild, and the record's before either", () => {
+      const produced = produce({ kept: true, attempt: "2" });
+      const kept = sha(produced.recorded);
+      expect(kept).not.toBe(sha(produced.distZip));
+      const update = { result: "success", outputs: { zip_sha256: kept } };
+      const outputs = accepted(consume(produced, { update, github: { run_attempt: "2" } }));
+      expect(sha(outputs.zip ?? "")).toBe(kept);
+      expect(produced.job.sha256).toBe(kept);
+
+      const both = produce({ adopted: true, kept: true, attempt: "2" });
+      expect(readFileSync(both.recorded, "utf8")).toMatch(/published first$/);
+      expect(both.job.sha256).toBe(sha(both.recorded));
+    });
+
+    it("checks the kept zip as the job checks its own, and stops when a gate refuses it", () => {
+      const env = jobEnv("release", resolveOutputs());
+      const check = (options: { zip?: boolean; refuses?: string } = {}) => {
+        const temp = scratchDir("miko-crew-handoff-kept-");
+        const bin = join(temp, "bin");
+        mkdirSync(join(temp, "scripts"), { recursive: true });
+        mkdirSync(bin);
+        const zip = join(temp, "kept-zip", "zip", env.ZIP_NAME ?? "");
+        mkdirSync(dirname(zip), { recursive: true });
+        if (options.zip !== false) writeFileSync(zip, bytes);
+        const asked = join(temp, "asked");
+        writeFileSync(asked, "");
+        // Apple's tools and the checked-out release's own gates, each noting what it was asked.
+        const gate = (name: string) =>
+          `#!/bin/bash\necho "${name} $*" >> "${asked}"\n[[ "${name}" != "${options.refuses}" ]]\n`;
+        for (const name of ["ditto", "node"])
+          writeFileSync(join(bin, name), gate(name), { mode: 0o755 });
+        for (const name of ["verify-app.sh", "check-app-launch.sh"])
+          writeFileSync(join(temp, "scripts", name), gate(name), { mode: 0o755 });
+        const output = join(temp, "output");
+        writeFileSync(output, "");
+        const result = spawnSync(
+          "bash",
+          ["--noprofile", "--norc", "-e", "-c", step("kept").run ?? ""],
+          {
+            cwd: temp,
+            encoding: "utf8",
+            env: {
+              PATH: `${bin}:${process.env.PATH}`,
+              ...release.env,
+              ...env,
+              RUNNER_TEMP: temp,
+              GITHUB_OUTPUT: output,
+            },
+          },
+        );
+        return {
+          status: result.status,
+          asked: readFileSync(asked, "utf8").trim().split("\n"),
+          outputs: outputsOf(output),
+          app: join(temp, "kept-verify", release.env?.APP_NAME ?? ""),
+          zip,
+        };
+      };
+      const passed = check();
+      expect(passed.status).toBe(0);
+      expect(passed.outputs).toEqual({ zip: passed.zip, sha256: sha(passed.zip) });
+      expect(passed.asked.slice(1)).toEqual([
+        `verify-app.sh ${passed.app} --signed --gatekeeper`,
+        `node scripts/release-notes.ts verify-package --catalog ${passed.app}/Contents/Resources/release-notes.json --version ${version} --source ${source}`,
+        `check-app-launch.sh ${passed.app} ${version}`,
+      ]);
+      for (const refuses of ["verify-app.sh", "node", "check-app-launch.sh"]) {
+        const refusal = check({ refuses });
+        expect(refusal.status, refuses).not.toBe(0);
+        expect(refusal.outputs, refuses).toEqual({});
+      }
+      // Re-run all jobs may resolve another version, whose zip the earlier one is not.
+      expect(check({ zip: false })).toMatchObject({ status: 0, outputs: {}, asked: [""] });
+    });
+
     it("hands no disk image without direct downloads, and a rehearsal's checked zip and image", () => {
       const homebrewOnly = accepted(consume(produce({ direct: false })));
       expect(homebrewOnly.dmg).toBe("");
@@ -616,7 +718,7 @@ describe("the signed channel workflow", () => {
     it("builds the disk image beside the zip's steps, and its waiting step reports how it ended", () => {
       const resolve = resolveOutputs();
       const env = jobEnv("release", resolve);
-      const background = (verifyStatus: number) => {
+      const background = (verifyStatus: number, held: Record<string, string> = {}) => {
         const temp = scratchDir("miko-crew-handoff-dmg-");
         const work = join(temp, "source");
         const bin = join(temp, "bin");
@@ -630,7 +732,7 @@ describe("the signed channel workflow", () => {
         const gate = join(temp, "notarization-done");
         const submission = "7cb8517c-e1ac-435c-a45c-f3c87fa03fa2";
         const tools: Record<string, string> = {
-          [join(bin, "ditto")]: 'for last; do :; done; mkdir -p "$last"',
+          [join(bin, "ditto")]: 'echo "ditto $*"; for last; do :; done; mkdir -p "$last"',
           [join(bin, "codesign")]: "exit 0",
           // notarytool's normal output for an upload, and its JSON for a read.
           [join(bin, "xcrun")]: [
@@ -669,7 +771,10 @@ describe("the signed channel workflow", () => {
           return { result, outputs: outputsOf(output) };
         };
         const started = stepRun("dmg", {
-          steps: { "asc-key": { outputs: { key_path: join(temp, "AuthKey.p8") } } },
+          steps: {
+            "asc-key": { outputs: { key_path: join(temp, "AuthKey.p8") } },
+            kept: { outputs: held },
+          },
           secrets: { APP_STORE_CONNECT_KEY_ID: "KEY", APP_STORE_CONNECT_ISSUER_ID: "ISSUER" },
           needs: { resolve: { outputs: resolve } },
         });
@@ -688,6 +793,11 @@ describe("the signed channel workflow", () => {
       );
       expect(readFileSync(passed.started.outputs.path ?? "", "utf8")).toBe("image\n");
       expect(existsSync(`${passed.started.outputs.path}.sha256`)).toBe(true);
+      // The image holds the app of the zip handed over: this attempt's, or the one an earlier attempt kept.
+      const unpacked = join(passed.temp, env.ZIP_NAME ?? "");
+      expect(passed.done.result.stdout).toContain(`ditto -x -k ${unpacked} `);
+      const again = background(0, { zip: "/kept-zip/zip/MikoCrew.zip" });
+      expect(again.done.result.stdout).toContain("ditto -x -k /kept-zip/zip/MikoCrew.zip ");
       const failed = background(3);
       expect(failed.done.result.status).not.toBe(0);
       expect(failed.done.result.stdout).toContain("checked");
@@ -774,8 +884,7 @@ describe("the signed channel workflow", () => {
 
     // The velocity review's fix 3, the captain's pick "start the update check
     // from the zip": the update check tests the zip before the signing job
-    // ends, so the upload publishes only the zip it tested. A signing job run
-    // again in a later attempt builds another zip.
+    // ends, so the upload publishes only the zip it tested.
     it("publishes only the zip the update check tested", () => {
       const produced = produce({});
       const tested = (sha256: string) => ({ result: "success", outputs: { zip_sha256: sha256 } });
@@ -832,10 +941,7 @@ describe("the signed channel workflow", () => {
       const sharePage = join(temp, "share-page-release");
       mkdirSync(sharePage);
       writeFileSync(join(sharePage, `share-page-${produced.resolve.version}.tar.gz`), bytes);
-      const tooling = join(temp, "workflow-tooling");
-      const checkout = uploadSteps.find((candidate) => candidate.with?.path === ".release-tooling");
-      for (const pattern of String(checkout?.with?.["sparse-checkout"]).trim().split("\n"))
-        cpSync(join(root, pattern), join(tooling, pattern), { recursive: true });
+      const runStep = withTooling(uploadSteps, temp);
       const outputs: Record<string, Record<string, string>> = {
         "handoff-check": accepted(consumed),
       };
@@ -858,11 +964,10 @@ describe("the signed channel workflow", () => {
         if (candidate.if && workflowValue(candidate.if, contexts) !== true) continue;
         const output = join(temp, `${id}-output`);
         writeFileSync(output, "");
-        results[id] = run(candidate.run.replaceAll(".release-tooling/", '"$TOOLING"/'), {
+        results[id] = runStep(candidate.run, {
           ...release.env,
           ...jobEnv("upload", produced.resolve),
           ...envOf(candidate, contexts),
-          TOOLING: tooling,
           PATH: `${places.bin}:${process.env.PATH}`,
           RUNNER_TEMP: temp,
           GITHUB_OUTPUT: output,
@@ -1347,386 +1452,72 @@ describe("the signed channel workflow", () => {
     it("refuses to read a record whose tag names another commit", () => {
       const record = standInGh(source);
       record.seed(recordRepository, tag, "f".repeat(40), { [zipName]: "elsewhere" });
-      const temp = scratchDir("miko-crew-handoff-signing-");
-      const resolve = resolveOutputs();
-      const result = run(step("recorded").run ?? "", {
-        ...jobEnv("release", resolve),
-        ...envOf(step("recorded"), { secrets }),
-        PATH: `${record.bin}:${process.env.PATH}`,
-        RUNNER_TEMP: temp,
-        GITHUB_OUTPUT: join(temp, "output"),
-        GITHUB_REPOSITORY: recordRepository,
-      });
+      const result = readRecord(record);
       expect(result.status).not.toBe(0);
       expect(result.stderr).toMatch(/names f{40}, not this release's source/);
     });
-  });
-});
 
-/**
- * A scratch source checkout as the publication job lays it out: the
- * workflow's own fetch-back script and fetcher under .release-tooling, the
- * source's real Linux recipe renderer, and recorded stand-ins for the Mac gates, which
- * need the signed app a Mac opens. Each gate writes one line to the log: its
- * name, whether it was handed a token, and its arguments. Its ditto unpacks
- * an app folder for the gates.
- */
-function publicationCheckout(folder: string) {
-  const checkout = join(folder, "checkout");
-  const bin = join(folder, "bin");
-  const log = join(folder, "gates.log");
-  mkdirSync(join(checkout, "scripts"), { recursive: true });
-  mkdirSync(join(checkout, ".release-tooling", "scripts"), { recursive: true });
-  mkdirSync(bin, { recursive: true });
-  for (const script of ["fetch-back-copies.sh", "fetch-without-credential.sh"])
-    cpSync(join(root, "scripts", script), join(checkout, ".release-tooling", "scripts", script));
-  // The renderer and what it reads, from where the source checkout keeps them.
-  for (const file of [
-    "scripts/linux-recipes.ts",
-    "packaging/release-source.json",
-    "packaging/linux/aur/PKGBUILD.in",
-    "packaging/linux/nix/package.nix.in",
-  ])
-    cpSync(join(root, file), join(checkout, file));
-  for (const gate of ["verify-app.sh", "check-app-launch.sh", "verify-mac-dmg.sh"])
-    writeFileSync(
-      join(checkout, "scripts", gate),
-      `#!/bin/bash\necho "${gate} token=\${GH_TOKEN:+set} $*" >> "${log}"\n`,
-      { mode: 0o755 },
-    );
-  writeFileSync(join(bin, "ditto"), '#!/bin/bash\nmkdir -p "$4/Infinitary.app"\n', { mode: 0o755 });
-  const gated = () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n") : []);
-  return { checkout, bin, log, gated };
-}
-
-/**
- * The publication job's fetch-back as the virtual Mac runs it: one step
- * reads every place's copies at once (INF-4347's review: one after another
- * they took 3.3, 3.0, 1.7 and 0.8 minutes of each alpha). Alpha run
- * 42565170037 failed its tap check when GitHub, during its own incident,
- * answered six keyless requests for the tap's Ubuntu package 504 in a row,
- * though every copy was right (INF-3224). The step runs here in a scratch
- * checkout, with the workflow's own script and fetcher where the job's
- * tooling checkout keeps them and the real curl, shasum and Linux recipe
- * renderer, against a stand-in release server that holds every place's copies
- * and answers a file the way GitHub did before it serves it. The record is
- * read through a stand-in gh, which fetches from the same server.
- */
-describe("the publication job's fetch-back", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
-  const { jobOf, step } = signedChannel(release, verify);
-  // Alpha run 42565170037's names and the places it fetched back from.
-  const version = "0.6.5-alpha.378";
-  const tag = `v${version}`;
-  const zipName = `Infinitary-${version}-universal.zip`;
-  const dmgName = `Infinitary-${version}-mac-universal.dmg`;
-  const debName = `infinitary-${version}-linux-amd64.deb`;
-  const token = "a-token-that-only-reads";
-  const places = {
-    record: `/record/${tag}`,
-    cloudflare: `/releases/v${version}`,
-    tap: `/infinitary-labs/homebrew-tap/releases/download/infinitary-alpha-v${version}`,
-    "old-tap": `/kunchenguid/homebrew-tap/releases/download/firstmate-3000-alpha-v${version}`,
-  } as const;
-  type Place = keyof typeof places;
-  const every = Object.keys(places) as Place[];
-  const placeOf = (path: string) => every.find((place) => path.startsWith(`${places[place]}/`));
-  const shaOf = (body: Buffer | string) => createHash("sha256").update(body).digest("hex");
-
-  let server: Server;
-  let asked: string[];
-  // What the server answers a path before it serves the file, in order.
-  let answers: Record<string, number[]>;
-  // The release's files, set by each run before the step asks for them.
-  let files: Record<string, Buffer>;
-  // While set, each place's first request waits until every place in it has
-  // asked; a place that never asks breaks the wait, and the server then
-  // refuses every request, as a check run one place after another would meet.
-  let together: { places: Set<Place>; waiting: (() => void)[]; broken: boolean } | null;
-
-  /** A published file, or its checksum sidecar as the upload job writes it. */
-  const bodyOf = (name: string) => {
-    const file = name.replace(/\.sha256$/, "");
-    const body = files[file];
-    if (body === undefined || file === name) return body;
-    return Buffer.from(`${shaOf(body)}  ${file}\n`);
-  };
-
-  beforeEach(async () => {
-    asked = [];
-    answers = {};
-    files = {};
-    together = null;
-    server = createServer((request, response) => {
-      const path = request.url ?? "";
-      asked.push(path);
-      const answer = () => {
-        const body = bodyOf(basename(path));
-        response.statusCode = together?.broken
-          ? 404
-          : (answers[path]?.shift() ?? (body === undefined ? 404 : 200));
-        response.end(response.statusCode === 200 ? body : "");
-      };
-      const place = placeOf(path);
-      if (!together || together.broken || !place || !together.places.delete(place)) return answer();
-      together.waiting.push(answer);
-      if (together.places.size === 0) for (const waiting of together.waiting.splice(0)) waiting();
+    // INF-19644: alpha run 52026433086 failed on the hourly limit both taps'
+    // keys share. A read refused for it once counted as "no release yet",
+    // which would upload this attempt's bytes beside the ones already held.
+    it("waits out a spent limit while it reads what each place holds, then keeps what they hold", () => {
+      const places = standInGh(source);
+      places.seed(tapRepository, tapTag, "f".repeat(40), { [deb]: "deb published first" });
+      const produced = produce({ record: places });
+      const consumed = consume(produced);
+      places.refuse([tapRepository, oldTapRepository], [{ kind: "hourly", seconds: 360 }]);
+      const outputs = succeeded(uploadAfterChecks(produced, consumed, places));
+      expect(places.refusals()).toEqual([{ kind: "hourly", after: 0 }]);
+      expect(places.waited()).toBe(361);
+      const files = JSON.parse(outputs.files?.files ?? "{}") as Record<string, string>;
+      expect(files[deb]).toBe(shaOf("deb published first"));
+      expect(held(releaseFiles(places, oldTapRepository, oldTapTag))[deb]).toBe(files[deb]);
     });
-    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-  });
 
-  afterEach(async () => {
-    await new Promise((resolve) => server.close(resolve));
-  });
-
-  /**
-   * The fetch-back step as its job runs it, with the job's and the step's own
-   * environment, in a release whose every place is switched on: direct
-   * downloads and the old-cask switch.
-   */
-  async function fetchBack(pauses: Record<string, string>) {
-    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    const folder = scratchDir("miko-crew-fetch-back-");
-    const { checkout, bin, log, gated } = publicationCheckout(folder);
-    const temp = join(folder, "temp");
-    mkdirSync(join(temp, "expected"), { recursive: true });
-    const packages = join(folder, "packages");
-    const linux = join(folder, "linux");
-    mkdirSync(packages);
-    for (const name of [
-      debName,
-      `infinitary-${version}-linux-x86_64.rpm`,
-      `infinitary-${version}-linux-x86_64.AppImage`,
-      `infinitary-${version}-linux-arm64.deb`,
-      `infinitary-${version}-linux-aarch64.rpm`,
-      `infinitary-${version}-linux-arm64.AppImage`,
-    ])
-      writeFileSync(join(packages, name), `the package ${name}`);
-    const rendered = spawnSync(
-      process.execPath,
-      [
-        join(root, "scripts", "linux-recipes.ts"),
-        "release",
-        "--version",
-        version,
-        "--packages",
-        packages,
-        "--out",
-        linux,
-      ],
-      { encoding: "utf8", env: { ...hostEnv(), RECIPE_HOST: "downloads" } },
-    );
-    expect(rendered.status, rendered.stderr).toBe(0);
-    const linuxNames = readFileSync(join(linux, "assets.txt"), "utf8").trim().split("\n");
-    files = {
-      [zipName]: Buffer.from("the signed zip"),
-      [dmgName]: Buffer.from("the disk image"),
-      // INF-5230's piece 1: an alpha's Windows installer, on the record and Cloudflare only.
-      [`Infinitary-${version}-windows-x64-setup.exe`]: Buffer.from("the Windows installer"),
-      [`Infinitary-${version}-windows-x64.zip`]: Buffer.from("the Windows app zip"),
-      ...Object.fromEntries(linuxNames.map((name) => [name, readFileSync(join(linux, name))])),
-    };
-    // The upload job's list and the Linux names, as the job's earlier step writes them.
-    writeFileSync(
-      join(temp, "expected", "files.sha256"),
-      Object.entries(files)
-        .map(([name, body]) => `${shaOf(body)}  ${name}\n`)
-        .join(""),
-    );
-    writeFileSync(
-      join(temp, "expected", "linux.txt"),
-      linuxNames.map((name) => `${name}\n`).join(""),
-    );
-    // The record's reader: gh release download, from the stand-in server.
-    writeFileSync(
-      join(bin, "gh"),
-      [
-        "#!/bin/bash",
-        `echo "gh token=\${GH_TOKEN:+set} $*" >> "${log}"`,
-        '[[ "$1 $2" == "release download" ]] || exit 1',
-        "TAG=$3; shift 3; PATTERNS=()",
-        'while (($#)); do case $1 in --repo) shift 2 ;; --pattern) PATTERNS+=("$2"); shift 2 ;; --dir) DIR=$2; shift 2 ;; *) exit 1 ;; esac; done',
-        `for NAME in "\${PATTERNS[@]}"; do curl --silent --fail --output "$DIR/$NAME" "${origin}/record/$TAG/$NAME" || exit 1; done`,
-      ].join("\n"),
-      { mode: 0o755 },
-    );
-    const resolve = {
-      channel: "alpha",
-      dry_run: "false",
-      old_cask: "true",
-      version,
-      tag_name: tag,
-      zip_name: zipName,
-      download_base: `${origin}/`,
-      download_url: `${origin}${places.tap}/${zipName}`,
-      old_download_url: `${origin}${places["old-tap"]}/${zipName}`,
-    };
-    const contexts = {
-      needs: { resolve: { outputs: resolve }, release: { outputs: { direct: "true" } } },
-      secrets: { GITHUB_TOKEN: token },
-    };
-    const env = (values: Record<string, string> | undefined) =>
-      Object.fromEntries(
-        Object.entries(values ?? {}).map(([name, value]) => [
-          name,
-          workflowString(value, contexts),
-        ]),
+    const hour: GitHubAnswer = { kind: "hourly", seconds: 3600 };
+    it.each<[why: string, answers: GitHubAnswer[], waited: number]>([
+      ["refuses the key itself", [{ kind: "forbidden" }], 0],
+      ["spends a second hour's limit, past the job's 70 minutes of waiting", [hour, hour], 3601],
+    ])("uploads nothing when GitHub %s before saying what a tap holds", (_why, answers, waited) => {
+      const places = standInGh(source);
+      places.seed(tapRepository, tapTag, "f".repeat(40), { [deb]: "deb published first" });
+      const produced = produce({ record: places });
+      const consumed = consume(produced);
+      places.refuse([tapRepository, oldTapRepository], answers);
+      const uploaded = uploadAfterChecks(produced, consumed, places);
+      expect(uploaded.results.adopt?.status).toBe(1);
+      expect(uploaded.results.adopt?.stderr).toContain(
+        `GitHub did not say whether tap holds ${tapTag}, so nothing was uploaded.`,
       );
-    const found = step("fetch-back");
-    const outputs = join(temp, "outputs");
-    const child = spawn("bash", ["--noprofile", "--norc", "-e", "-c", found.run ?? ""], {
-      cwd: checkout,
-      env: {
-        ...hostEnv(),
-        PATH: `${bin}:${hostEnv().PATH}`,
-        HOME: folder,
-        ...env(jobOf(release, "publish").env),
-        ...env(found.env),
-        APP_NAME: "Infinitary.app",
-        GITHUB_REPOSITORY: "infinitary-labs/infinitary",
-        GITHUB_OUTPUT: outputs,
-        RUNNER_TEMP: temp,
-        ...pauses,
-      },
+      expect(places.waited()).toBe(waited);
+      expect(uploaded.results.private).toBeUndefined();
+      expect(places.published(recordRepository, tag)).toBeNull();
+      expect(Object.keys(releaseFiles(places, tapRepository, tapTag) ?? {})).toEqual([deb]);
+      expect(releaseFiles(places, oldTapRepository, oldTapTag)).toBeNull();
+      expect(cloudflare(consumed)).toEqual({});
     });
-    let output = "";
-    child.stdout.on("data", (chunk) => (output += chunk));
-    child.stderr.on("data", (chunk) => (output += chunk));
-    const status = await new Promise<number | null>((done) => child.on("close", done));
-    const outcomes = existsSync(outputs) ? readFileSync(outputs, "utf8").trim().split("\n") : [];
-    return { status, output, outcomes, gated: gated(), linux: join(temp, "linux-release") };
-  }
 
-  /** The files a place holds: the disk image, Windows installer and Windows zip only on the record and Cloudflare. */
-  const windowsZipName = `Infinitary-${version}-windows-x64.zip`;
-  const heldBy = (place: Place) =>
-    Object.keys(files).filter(
-      (name) =>
-        place === "record" ||
-        place === "cloudflare" ||
-        (name !== dmgName && name !== windowsZipName && !name.endsWith(".exe")),
-    );
+    it("hands over the recorded zip once a spent limit resets, and nothing when GitHub does not say what is recorded", () => {
+      const record = () => {
+        const places = standInGh(source);
+        places.seed(recordRepository, tag, source, { [zipName]: "published first" });
+        return places;
+      };
+      const spent = record();
+      spent.refuse([recordRepository], [{ kind: "hourly", seconds: 600 }]);
+      const waited = readRecord(spent);
+      expect(waited.status, waited.stderr).toBe(0);
+      expect(waited.outputs.sha256).toBe(shaOf("published first"));
+      expect(spent.waited()).toBe(601);
 
-  /** Each Mac gate that ran, with the folder it read, whatever order the places ran in. */
-  const gatesRun = (gated: string[]) =>
-    gated
-      .filter((line) => !line.startsWith("gh "))
-      .map((line) => {
-        const [gate, , target] = line.split(" ");
-        return `${gate} ${basename(dirname(target ?? ""))}`;
-      })
-      .sort();
-  const everyGate = [
-    "check-app-launch.sh homebrew-extract",
-    "check-app-launch.sh public-extract",
-    "check-app-launch.sh recorded-extract",
-    "verify-app.sh homebrew-extract",
-    "verify-app.sh public-extract",
-    "verify-app.sh recorded-extract",
-    "verify-mac-dmg.sh public-verify",
-    "verify-mac-dmg.sh recorded-verify",
-  ];
-
-  it("reads every place at once, checks each copy, and hands the token only to the record's reader", async () => {
-    // Each place's first request waits for every other place's.
-    together = { places: new Set(every), waiting: [], broken: false };
-    const breaker = setTimeout(() => {
-      if (!together || together.places.size === 0) return;
-      together.broken = true;
-      for (const waiting of together.waiting.splice(0)) waiting();
-    }, 8_000);
-    // A refusal is not tried again after a pause, so a broken wait fails at once.
-    const { status, output, outcomes, gated, linux } = await fetchBack({
-      FETCH_REFUSAL_PAUSE_SECONDS: "0",
+      const forbidden = record();
+      forbidden.refuse([recordRepository], [{ kind: "forbidden" }]);
+      const refused = readRecord(forbidden);
+      expect(refused.status).toBe(1);
+      expect(refused.stderr).toContain(
+        `GitHub did not say whether ${recordRepository} holds the release ${tag}.`,
+      );
+      expect(refused.outputs).toEqual({});
     });
-    clearTimeout(breaker);
-    expect(status, output).toBe(0);
-    expect(together.broken, "a place asked only after another place's check ended").toBe(false);
-    expect(outcomes).toEqual(every.map((place) => `${place}=passed`));
-    for (const place of every)
-      for (const name of heldBy(place)) {
-        expect(asked).toContain(`${places[place]}/${name}`);
-        expect(asked).toContain(`${places[place]}/${name}.sha256`);
-      }
-    // No tap carries the Windows installer or the Windows app zip, so neither tap's check asks for them.
-    for (const place of ["tap", "old-tap"] as const) {
-      expect(
-        asked.filter((path) => path.startsWith(`${places[place]}/`) && /\.exe/.test(path)),
-      ).toEqual([]);
-      expect(
-        asked.filter(
-          (path) => path.startsWith(`${places[place]}/`) && path.includes(windowsZipName),
-        ),
-      ).toEqual([]);
-    }
-    expect(output.match(new RegExp(`${zipName.replaceAll(".", "\\.")}: OK`, "g"))).toHaveLength(4);
-    // The Mac gates ran on what came back from each place but Firstmate 3000's.
-    expect(gatesRun(gated)).toEqual(everyGate);
-    for (const line of gated.filter((each) => each.split(" ")[0]?.endsWith(".sh")))
-      expect(line, "a check other than the record's reader held the token").toMatch(/^\S+ token= /);
-    const reads = gated.filter((line) => line.startsWith("gh "));
-    expect(reads).toHaveLength(Object.keys(files).length);
-    for (const line of reads) expect(line).toMatch(/^gh token=set release download /);
-    // The Linux release the tap writer and the feeds read is laid out from the record's copies.
-    for (const name of readFileSync(join(linux, "assets.txt"), "utf8").trim().split("\n"))
-      expect(shaOf(readFileSync(join(linux, name))), name).toBe(shaOf(files[name] ?? ""));
-    expect(output).toContain(
-      "fetch-back-copies: every copy on record cloudflare tap old-tap passed",
-    );
-  }, 20_000);
-
-  it.each(["cloudflare", "tap", "old-tap"] as const)(
-    "%s waits out the release server's 504s while every place is still checked",
-    async (place) => {
-      // GitHub's reading in run 42565170037: the Ubuntu package's first try
-      // and its five retries all answered 504.
-      const deb = `${places[place]}/${debName}`;
-      answers[deb] = [504, 504, 504, 504, 504, 504];
-      const { status, output, outcomes, gated } = await fetchBack({ FETCH_PAUSE_SECONDS: "0" });
-      expect(status, output).toBe(0);
-      expect(asked.filter((path) => path === deb)).toHaveLength(7);
-      expect(output.match(/gave HTTP 504 after \d+s; the host is not answering/g)).toHaveLength(6);
-      expect(outcomes).toEqual(every.map((each) => `${each}=passed`));
-      for (const each of every)
-        for (const name of heldBy(each)) expect(asked).toContain(`${places[each]}/${name}`);
-      expect(gatesRun(gated)).toEqual(everyGate);
-    },
-  );
-
-  it("fails naming the place whose copy is refused, or whose host is still not answering once its patience is spent", async () => {
-    // A 404 is the answer a private or missing asset gets: no patience covers it.
-    const deb = `${places.tap}/${debName}`;
-    answers[deb] = [404, 404, 404, 404, 404, 404, 404];
-    const refused = await fetchBack({
-      FETCH_PATIENCE_SECONDS: "3600",
-      FETCH_PAUSE_SECONDS: "0",
-      FETCH_REFUSAL_PAUSE_SECONDS: "0",
-    });
-    expect(refused.status).not.toBe(0);
-    expect(refused.output).toContain(`${deb} answered HTTP 404 on six tries`);
-    expect(refused.output).toContain("fetch-back-copies: tap failed; nothing moves");
-    expect(asked.filter((path) => path === deb)).toHaveLength(6);
-    // The other places were still read and checked; the tap's app was not gated.
-    expect(refused.outcomes).toEqual([
-      "record=passed",
-      "cloudflare=passed",
-      "tap=failed",
-      "old-tap=passed",
-    ]);
-    expect(gatesRun(refused.gated)).toEqual(everyGate.filter((gate) => !gate.includes("homebrew")));
-
-    asked = [];
-    answers = { [deb]: [504, 504] };
-    const unanswered = await fetchBack({ FETCH_PATIENCE_SECONDS: "0", FETCH_PAUSE_SECONDS: "0" });
-    expect(unanswered.status).not.toBe(0);
-    expect(unanswered.output).toMatch(
-      /still gave HTTP 504 after \d+s of waiting; the host is not answering, so the file is unchecked/,
-    );
-    expect(asked.filter((path) => path === deb)).toHaveLength(1);
-    expect(unanswered.outcomes).toContain("tap=failed");
-    expect(gatesRun(unanswered.gated)).toEqual(
-      everyGate.filter((gate) => !gate.includes("homebrew")),
-    );
   });
 });

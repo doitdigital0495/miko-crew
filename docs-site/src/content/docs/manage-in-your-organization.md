@@ -47,6 +47,9 @@ When several places set the list, only the kinds every one lists stay allowed, a
 A place that cannot be read allows no kind.
 A connection of a kind that leaves the list closes at once.
 
+`this-computer-users` does not hold against a forward: if someone passes a connection from another computer on through the managed computer, that computer counts as another account there and can take work.
+Miko Crew cannot reliably tell the two apart, so where no other computer may run work, leave out both `work-computers` and `this-computer-users`.
+
 Each sample carries the list: in the Mac profile, delete `disableRemoteAccess` and the two lines of the comment around the list; on Windows, enable **Allow only some kinds of remote access** and put one kind on each line; with files, delete `disableRemoteAccess` from `managed-policy.json` and add `remote-access.json` to `managed-policy.d`.
 On Windows, setting that policy to **Disabled**, or enabling it with no line, limits nothing, the same as **Not configured**; to allow no kind there, enable **Turn off remote access** (`disableRemoteAccess`).
 
@@ -142,7 +145,7 @@ A hook answers as it does in Claude Code: before an action, exit code 2 or `deny
 A hook that cannot start, or runs past its `timeout` in seconds (60 when left out), stops the action, or fails its result after it.
 
 Install each program a hook runs at an absolute path, in a folder only administrators can write, since whoever can change the program decides what the hook does.
-A hook Miko Crew cannot run as written stops every action it covers, so a mistake never lets an action through: a program or script named without its absolute path, a file from the project's folder, a `matcher` that is not a regular expression, or a `timeout` that is not between 1 and 600 seconds.
+A hook Miko Crew cannot run as written stops every action it covers, so a mistake never lets an action through: a program or script named without its absolute path, a file from the project's folder, a `matcher` that is not a regular expression, a `shell` other than `bash`, or a `timeout` that is not between 1 and 600 seconds.
 Miko Crew does not read Claude Code's `if` filter, so a hook with one runs at every action its `matcher` covers.
 
 The hooks of every place are joined, each hook running once however many places name it.

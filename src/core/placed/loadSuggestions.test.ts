@@ -12,7 +12,7 @@ import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerLoads } from "./computerLoads";
-import { LoadLine, workLoadLine } from "./loadLine";
+import { LoadLine } from "./loadLine";
 import {
   capSuggestionBytes,
   computeSuggestion,
@@ -23,6 +23,7 @@ import {
   type SuggestionRun,
 } from "./loadSuggestions";
 import { readProcesses } from "./processResources";
+import { workLoadLine } from "./workLoadLine";
 
 const MIB = 1024 ** 2;
 
@@ -1013,6 +1014,7 @@ child.on("exit", () => process.exit(0));
       currentRows = [];
       line.observe(obs, currentRows);
       expect(line.forTask("task-1").suggest?.("build")?.memoryBytes).toBe(4000 * MIB);
+      await line.written();
     } finally {
       line.dispose();
     }

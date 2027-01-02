@@ -177,7 +177,7 @@ extension PhoneJourney {
         picture("language-\(tag)-batches-card")
         tapOnPhone(app.buttons["panel-card-hide"], repeatDiscarded: false)
         XCTAssertTrue(card.waitForAbsence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(title, try XCTUnwrap(words["title"]).uppercased(), "The Batches panel's title in \(tag)")
+        XCTAssertEqual(title, try XCTUnwrap(words["title"]), "The Batches panel's title in \(tag)")
         for control in controls {
             XCTAssertTrue(control.shown, "The Batches panel's \(control.what) in \(tag) is \(control.expected); its buttons read \(panelWords)")
         }
@@ -186,10 +186,11 @@ extension PhoneJourney {
         XCTAssertTrue(column, "The Batches card's Change column in \(tag) is \(change); its words read \(cardWords)")
     }
 
-    private func relaunch(_ arguments: [String]) async throws {
+    func relaunch(_ arguments: [String]) async throws {
         app.terminate()
-        // Each language setting is a key and its value; the earlier launch's go before this one's.
-        let keys: Set = ["-AppleLanguages", "-AppleLocale", "-NSSurroundLocalizedStrings", "-NSDoubleLocalizedStrings"]
+        // Each language or text size setting is a key and its value; the earlier launch's go before this one's.
+        let keys: Set = ["-AppleLanguages", "-AppleLocale", "-NSSurroundLocalizedStrings", "-NSDoubleLocalizedStrings",
+                         "-UIPreferredContentSizeCategoryName"]
         var kept: [String] = [], index = 0
         while index < app.launchArguments.count {
             if keys.contains(app.launchArguments[index]) { index += 2; continue }

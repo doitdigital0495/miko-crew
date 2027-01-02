@@ -30,19 +30,19 @@ Z telefonu můžete:
 
 Vaše práce zůstává vaše. Vaše zprávy a odpovědi jdou jen do vašeho vlastního počítače, přes šifrované spojení, které důvěřuje jen klíči vašeho počítače. Aby k vám karty z počítače docházely i při zavřené aplikaci, telefon se také zaregistruje u přenosové služby Miko Crew pro upozornění, která předává zapečetěné karty, aniž by je mohla přečíst. Aplikace nic neposílá poskytovatelům AI, nepotřebuje žádný účet a nezobrazuje reklamy.
 
+Některé karty mohou používat vaši kameru nebo mikrofon, dokud jsou otevřené, třeba malá hra, která sleduje vaše pohyby. Pokaždé to na kartě povolujete vy, aplikace to ukazuje po celou dobu, kdy je to zapnuté, a nic z toho, co karta vidí nebo slyší, se neodešle, dokud v ní něco nestisknete.
+
 Jak začít: nainstalujte Miko Crew z webu getinfinitary.com na svůj počítač Mac, s Windows nebo s Linuxem, pak otevřete Nastavení, Zařízení, „Telefon“ a naskenujte kód touto aplikací.
 
 Ještě nemáte počítač? Klepněte na „Prohlédnout si ukázku“ a vyzkoušejte aplikaci na smyšlené práci.
 
 ## What's New
 
-- Aplikace a její widget na ploše se znovu otevírají na iPhonu a iPadu se systémem iOS 18 až 25.
-- Úkol má nově záložku „Časová osa“, která ukazuje, kam šel jeho čas: práce, kontroly, posouzení, čekání na vás a další.
-- Karta s plánem připraveným ke schválení má nově tlačítko „Kritizovat“: nezávislý kritik plán přečte a plán se upraví dřív, než se rozhodnete.
-- Když je váš počítač mimo dosah, můžete v Nastavení v části „Váš počítač“ zkusit jeho jinou adresu.
-- Když je aplikace zaměřená na projekt, záložka „Panely“ vynechá panely přiřazené k jiným projektům.
-- Vaše posádka teď umí vytvářet obrázky, například ikony a ilustrace, s vaším placeným tarifem Codex nebo předplatným Grok.
-- Přejetí přes karty teď kartu otočí, i když je telefon zaneprázdněný.
+- Opravili jsme zamrzání, ke kterému při nečinnosti aplikace mohlo docházet přibližně jednou za minutu.
+- V Nastavení v sekci Komunita můžete najít a přidat sdílené příručky a panely.
+- Dřívější úkoly najdete podle slov v jejich zprávách, kartách a hlášeních.
+- Když potáhnutím odpovíte na kartu sloučení, vaše volba zůstane zachována, pokud se změní jen stav kontrol.
+- Zrušením poznámky se teď zruší i výběr textu na kartě.
 
 Některé z těchto změn vyžadují nejnovější verzi Miko Crew na vašem počítači.
 

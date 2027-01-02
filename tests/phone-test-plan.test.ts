@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { nearLimitLines } from "../scripts/near-limit";
 import {
   PHONE_DEVICE_START_MS,
   PHONE_JOB_BUDGET_MS,
@@ -16,8 +17,8 @@ import {
   joinPhonePassWork,
   keepPhonePasses,
   macTestFilter,
-  PHONE_APP,
   PHONE_DEVICES,
+  PHONE_PACKAGE_TESTS_PASS,
   PHONE_PART_TIMES,
   PHONE_PARTS,
   PHONE_PASS_TIMES,
@@ -32,6 +33,7 @@ import {
   type PhonePassWork,
   type PhoneWork,
   packageTestFilter,
+  packageTestsRunning,
   packageTestsStarted,
   partDevices,
   partIdentifier,
@@ -43,12 +45,14 @@ import {
   partTestStarted,
   partTimes,
   phoneAnimationWaits,
+  phoneAttemptWork,
   phoneCasesEnded,
   phoneExecutionArguments,
   phoneJobMs,
   phoneJobs,
   phoneLanePlan,
   phoneLanes,
+  phoneLimitUses,
   phonePasses,
   phonePassesLeft,
   phonePassMs,
@@ -58,8 +62,6 @@ import {
   phoneSimulatorSkip,
   phoneTestSelection,
   phoneTestsStarted,
-  phoneWork,
-  phoneWorkPast,
   readPhonePasses,
   readPhonePlan,
   runDeviceLanes,
@@ -802,6 +804,42 @@ describe("the native test's outer deadline", () => {
   });
 });
 
+// INF-19681, the captain: "slow tests get fixed early", his pick "Build it at 85%". Each line is a passed case of a real
+// branch request, and each allowance twice the part's recorded time then.
+describe("a phone part near its time limit", () => {
+  const drafts = "-[MikoCrewUITests.PhoneJourney testDraftsAcrossHomes]";
+  const ran = (test: string, seconds: string) =>
+    [
+      `Test Case '${test}' started.`,
+      `Test Case '${test}' passed (${seconds} seconds).`,
+      "Test Suite 'PhoneJourney' passed at 2026-12-25 12:00:00.000.",
+    ].join("\n");
+
+  it("is named past 85% of the whole minutes XCTest allows its test", () => {
+    // XCTest stopped this part's test at 420 seconds, not 371.
+    expect(nearLimitLines(phoneLimitUses("talk-drafts", ran(drafts, "405.465"), 371.126))).toEqual([
+      "The slowest passing run of these tests used more than 85% of its time limit:",
+      "- talk-drafts, MikoCrewUITests.PhoneJourney testDraftsAcrossHomes: 405.5 s of 420.0 s (96.5%)",
+      "Split the test or make it do less work. A test docs/test-cohorts.md covers takes the limit that page’s rule gives.",
+    ]);
+  });
+
+  it("keeps its room when it is near only the allowance before that rounding", () => {
+    const merge = "-[MikoCrewUITests.PhoneJourney testMergeCard]";
+    expect(nearLimitLines(phoneLimitUses("cards-merge", ran(merge, "313.643"), 362.238))).toEqual(
+      [],
+    );
+  });
+
+  it("reads no failed case, whose part already fails", () => {
+    const failed = readFileSync(
+      "tests/fixtures/phone-test-plan/cards-swipe-failed-xcodebuild.log",
+      "utf8",
+    );
+    expect(phoneLimitUses("cards-swipe", failed, 180)).toEqual([]);
+  });
+});
+
 // INF-12060: once every test a part selected has ended, its xcodebuild has a minute more (`PHONE_WRAP_UP_BUDGET_MS`).
 // The first log is the iPhone panels-files part whose simulator froze in run 48717586309: after its failure xcodebuild
 // printed its own lines and then nothing for eight minutes. The second is the iPhone cards-swipe part failing on purpose
@@ -903,6 +941,22 @@ describe("the end of a part's selected tests", () => {
     };
     await each([]);
     expect(sequences).toBe(109_601);
+  });
+});
+
+// The goal of the fix for phone runs 52509903587 and 52570575011: a `swift test` ended at its limit names the tests still
+// running. The log is a real run of every package test on a phone Mac whose one sign-in over SSH was held so that it
+// never ended, cut to these tests' lines.
+describe("the package tests still running when swift test is ended", () => {
+  it("are the ones that started and never passed, failed or were skipped", () => {
+    const hung = readFileSync(
+      "tests/fixtures/phone-test-plan/package-tests-hung-swift-test.log",
+      "utf8",
+    );
+    expect(packageTestsRunning(hung)).toEqual({
+      tests: ["asksOnceAboutTheHomesKeyAndStopsOnAnother()"],
+      suites: ["SSHJoinTests"],
+    });
   });
 });
 
@@ -1568,82 +1622,53 @@ describe("a gate's end", () => {
     expect(readPhonePasses(record).sort()).toEqual(jobs.map(phonePassName).sort());
     expect(phonePassesLeft(jobs, readPhonePasses(record))).toEqual([]);
   });
-});
 
-// INF-4326 (INF-4241's guard, the captain's "a guard that counts screen reads and launches per part, never seconds"):
-// each pass counts its work from XCTest's own activity lines, and every gate names a part past its recorded amount in
-// scripts/phone-work.json. The log is the iPhone's relaunch-first part in phone run 43667234857, one pair: the fresh
-// launch, then the dark and the light relaunch (a part main has since dropped; the log is still XCTest's own lines),
-// with the app's identifier changed to the one the app has since its move to the company's Apple team.
-describe("a part's work", () => {
-  const log = readFileSync("tests/fixtures/phone-test-plan/relaunch-first-xcodebuild.log", "utf8");
-  const lines = log.split("\n");
-  it("counts each top-level look into the screen and each launch, never the looks inside a tap", () => {
-    const work = phoneWork(log);
-    expect(work.launches).toBe(3);
-    expect(work.reads).toBeGreaterThan(0);
-    // One find the test asked for less is one read less.
-    const find = lines.findIndex((line) => /^ {4}t = +[\d.]+s Find the /.test(line));
-    expect(phoneWork(lines.filter((_, at) => at !== find).join("\n")).reads).toBe(work.reads - 1);
-    // A tap's own find, inside its action, is the tap's.
-    const inTap = lines.findIndex((line) => /^ {4}t = +[\d.]+s {5}Find the /.test(line));
-    expect(inTap).toBeGreaterThan(-1);
-    expect(phoneWork(lines.filter((_, at) => at !== inTap).join("\n")).reads).toBe(work.reads);
-    // Seconds are never read: the same work at another pace counts the same.
-    expect(phoneWork(log.replace(/t = +[\d.]+s/g, "t =    99.99s"))).toEqual(work);
-  });
-  // A launch is the tested app's own: a log of an app under another identifier counts none.
-  it("counts the launches of the app the Xcode project builds", () => {
-    const project = readFileSync("ios/MikoCrew/MikoCrew.xcodeproj/project.pbxproj", "utf8").split(
-      "\n",
-    );
-    const app = project
-      .filter((line) => line.includes("INFOPLIST_FILE = Info.plist;"))
-      .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]);
-    expect(app.length).toBeGreaterThan(0);
-    expect(new Set(app)).toEqual(new Set([PHONE_APP]));
-    expect(phoneWork(log.replaceAll(PHONE_APP, "com.example.other")).launches).toBe(0);
-  });
-  it("names each pass past its recorded amount or with none, and nothing for a pass with no work read", () => {
-    const work = phoneWork(log);
-    const jobs = phonePasses(["iphone"], {
-      parts: ["talk-tasks", "join-read", "weak-link"],
-      repeats: ["talk-tasks"],
+  // A rerun of a job whose package tests alone failed would otherwise run nothing and turn its failed check green.
+  it("reruns the failed package tests when every pass passed in an earlier attempt", async () => {
+    const record = join(scratchDir("infinitary-phone-passes-"), "phone-passes", "passes.json");
+    const jobs = phonePasses(["iphone"], { parts: everyPart.slice(0, 2) });
+    expect(phoneAttemptWork(jobs, readPhonePasses(record), true)).toEqual({
+      left: jobs,
+      packageTests: true,
     });
-    const ends = jobs.map(
-      (job): PhonePassEnd => ({
-        outcome: "passed",
-        ms: 1,
-        ...(job.part === "weak-link"
-          ? {}
-          : { work: job.round === 3 ? { ...work, reads: work.reads + 1 } : work }),
-      }),
-    );
-    const record = { "talk-tasks": { iphone: work } };
-    expect(phoneWorkPast(jobs, ends, record)).toEqual([
-      `iphone join-read made ${work.reads} screen reads and ${work.launches} app launches, and has no recorded amount`,
-      `iphone talk-tasks round 3 made ${work.reads + 1} screen reads and ${work.launches} app launches, past its recorded ${work.reads} and ${work.launches}`,
-    ]);
-    const launched = ends.map((end) =>
-      end.work ? { ...end, work: { ...end.work, reads: 0, launches: work.launches + 1 } } : end,
-    );
+    // The first attempt passes every pass while its package tests fail.
+    const first = phoneAttemptWork(jobs, readPhonePasses(record), true);
+    keepPhonePasses(record, readPhonePasses(record), first.left, await gate(first.left), false);
+    const rerun = phoneAttemptWork(jobs, readPhonePasses(record), true);
+    expect(rerun).toEqual({ left: [], packageTests: true });
+    // The rerun's package tests fail again: the next rerun still owes them.
+    keepPhonePasses(record, readPhonePasses(record), rerun.left, [], false);
+    expect(phoneAttemptWork(jobs, readPhonePasses(record), true)).toEqual({
+      left: [],
+      packageTests: true,
+    });
+    // Once they pass, a further rerun owes nothing.
+    keepPhonePasses(record, readPhonePasses(record), rerun.left, [], true);
+    expect(readPhonePasses(record)).toContain(PHONE_PACKAGE_TESTS_PASS);
+    expect(phoneAttemptWork(jobs, readPhonePasses(record), true)).toEqual({
+      left: [],
+      packageTests: false,
+    });
+    // A dealt job that leaves the package tests to the request's first job never owes them.
+    expect(phoneAttemptWork(jobs, jobs.map(phonePassName), false)).toEqual({
+      left: [],
+      packageTests: false,
+    });
+    // The package tests' name in the record leaves the passes left as they were.
     expect(
-      phoneWorkPast(jobs, launched, { ...record, "join-read": { iphone: work } }),
-    ).toHaveLength(4);
+      phoneAttemptWork(jobs, [phonePassName(jobs[0]!), PHONE_PACKAGE_TESTS_PASS], true),
+    ).toEqual({ left: [jobs[1]], packageTests: false });
   });
-  it("has a recorded amount for every part on each device it runs on, except the parts on the Mac", () => {
-    const record = JSON.parse(readFileSync("scripts/phone-work.json", "utf8"));
-    for (const part of onDevices) {
-      expect(Object.keys(record[part.name] ?? {}).sort(), part.name).toEqual(
-        [...partDevices(part.name)].sort(),
-      );
-      for (const device of partDevices(part.name))
-        expect(record[part.name][device], `${part.name} on the ${device}`).toEqual({
-          reads: expect.any(Number),
-          launches: expect.any(Number),
-        });
-    }
-    expect(Object.keys(record).sort()).toEqual(onDevices.map((part) => part.name).sort());
+
+  it("keeps the package tests apart from a failed part, so a rerun runs the part alone", async () => {
+    const record = join(scratchDir("infinitary-phone-passes-"), "phone-passes", "passes.json");
+    const jobs = phonePasses(["iphone"], { parts: everyPart.slice(0, 2) });
+    const failing = phonePassName(jobs[0]!);
+    keepPhonePasses(record, [], jobs, await gate(jobs, failing), true);
+    expect(phoneAttemptWork(jobs, readPhonePasses(record), true)).toEqual({
+      left: [jobs[0]],
+      packageTests: false,
+    });
   });
 });
 

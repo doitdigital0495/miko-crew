@@ -23,8 +23,7 @@ Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, tr�
 Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng, nên muốn đăng nhập Google trong trình duyệt của tác vụ thì máy tính đó cần có Google Chrome; nếu không có, dòng bên dưới ô địa chỉ sẽ cho biết.
 Trên máy tính do tổ chức của bạn quản lý, quản trị viên có thể yêu cầu dùng Chrome hoặc Edge: khi đó mỗi trình duyệt khởi động với một hồ sơ mới theo chính sách trình duyệt của tổ chức, và nếu không dùng được cái nào, trình duyệt không mở, đồng thời thủy thủ và thẻ Trình duyệt cho biết lý do.
 Cửa sổ của nó luôn được thu nhỏ, và việc thủy thủ chụp ảnh trang không bao giờ đưa nó lên màn hình của bạn.
-Nó có thể hiện ra trong chốc lát khi một trang web mở trang thứ hai, và trên Linux cũng vậy khi trình duyệt mở ra.
-Trên Linux, một lần nhấp vào trang cũng có thể đưa nó lên trước và cho nó nhận bàn phím, và khi đó Miko Crew yêu cầu Chrome thu nhỏ nó lại.
+Nó có thể hiện ra trong chốc lát khi một trang web mở trang thứ hai; trên Linux, Chrome và Edge chạy không có cửa sổ, nên không có gì hiện ra.
 Không có gì mà một trang yêu cầu tự mở trong trình duyệt của bạn hay trong ứng dụng khác.
 Một lần đăng nhập cố truy cập ứng dụng trên máy tính của bạn, chẳng hạn ứng dụng xác thực, bị từ chối khi thủy thủ đang điều khiển.
 Khi bạn đang điều khiển, dòng phía trên trang sẽ hỏi bạn trước, hoặc cho biết trang đã cố mở ứng dụng khác.
@@ -37,6 +36,7 @@ Trình duyệt của một thủy thủ có thể mở:
 
 Khi thủy thủ đang điều khiển, trình duyệt từ chối trang nào yêu cầu camera, micrô, bộ nhớ tạm hoặc thông báo của bạn.
 Một trang yêu cầu passkey sẽ được báo là không có, nên trang đó đưa ra cách khác, chẳng hạn mật khẩu hoặc mã.
+Trên Linux, điều này cũng đúng khi bạn đang điều khiển, nên trang nào bạn đăng nhập bằng khóa bảo mật thì ở đó cần dùng cách khác của trang.
 Khi một trang cần đăng nhập, mã hoặc thanh toán, thủy thủ sẽ hỏi bạn ([bên dưới](#when-a-page-needs-you)).
 
 Trình duyệt dừng khi thủy thủ đóng nó, khi bạn nhấn **Dừng trình duyệt**, khi tác vụ của nó đóng, sau 30 phút không dùng trong lúc không ai theo dõi, hoặc khi Miko Crew thoát.
@@ -138,6 +138,7 @@ Thẻ biến mất, thủy thủ tiếp tục, và mọi chữ còn lại trong 
 
 Khi một thủy thủ đề nghị bạn đăng nhập, hoặc tạo tài khoản, những gì bạn đăng nhập vào được giữ trong hồ sơ trình duyệt riêng của máy tính đó.
 Nó áp dụng cho toàn bộ trang web, nên một lần đăng nhập ở trang đăng nhập riêng của example.com cũng dùng được cho các trang khác của nó, chẳng hạn developer.example.com.
+Trên một trang cục bộ, chẳng hạn localhost:5173, lần đăng nhập đã giữ chỉ dùng được ở đúng cổng mà bạn đã giữ, nên một ứng dụng cục bộ đổi cổng sẽ cần đăng nhập lại.
 Khi bạn nhấn **Trả lại quyền điều khiển**, một câu hỏi phía trên trang hỏi các tác vụ sau được làm gì, chẳng hạn “Đăng nhập example.com của bạn được giữ trên máy tính này. Các tác vụ sau:”:
 
 - **Dùng mà không cần hỏi** đứng đầu và được chọn sẵn cho một trang mới.
@@ -150,7 +151,7 @@ Một quy tắc áp dụng cho các tác vụ thuộc mọi dự án trên máy 
 Một trình duyệt dùng một trang đã đăng nhập chỉ mở trang đó và các trang đăng nhập mà nó đã đi qua; mọi trang khác mở ở trạng thái chưa đăng nhập.
 Một tác vụ giữ các trang đã đăng nhập mà nó được dùng khi trình duyệt của nó tự dừng hoặc ứng dụng khởi động lại, cho đến khi bạn nhấn **Dừng trình duyệt** hoặc tác vụ đóng.
 Khi bạn đăng nhập vì bất kỳ lý do nào khác, chẳng hạn sau khi tự nhấn **Tiếp quản**, việc đăng nhập thường chỉ kéo dài cho đến khi trình duyệt đó dừng.
-Dòng dưới trang cho biết trường hợp nào, chẳng hạn “tạm thời · giữ những gì bạn đã đăng nhập cho đến khi trình duyệt dừng”.
+Dòng dưới trang cho biết trường hợp nào, chẳng hạn “tạm thời giữ những gì bạn đã đăng nhập cho đến khi trình duyệt dừng”.
 
 Mỗi máy tính giữ các đăng nhập riêng, và không đăng nhập nào được sao chép sang máy tính khác hay vào một tệp.
 Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ, nên chúng an toàn đúng bằng mức an toàn của tài khoản đăng nhập và ổ đĩa của chính máy tính đó.
@@ -194,6 +195,7 @@ Danh sách nằm dưới **Trang riêng tư** trong Cài đặt → **Tích hợ
 
 Một trang đã liệt kê mở qua https hoặc http, từ bất kỳ trang nào, như trong một trình duyệt thông thường.
 Nó không bao giờ đến được một chương trình chỉ lắng nghe bên trong chính máy tính đó.
+Một liên kết đến trang đã liệt kê trong thẻ hoặc trong chuỗi trao đổi của thẻ cũng mở trong trình duyệt mặc định của bạn, qua https hoặc http ([Liên kết trong thẻ](/vi/cards-and-decisions/#links-in-a-card)).
 
 ## Mua hàng và đặt chỗ là việc của bạn {#purchases-and-bookings-are-yours}
 
@@ -227,3 +229,23 @@ Bạn theo dõi và tiếp quản nó từ bất kỳ cửa sổ nào, như vớ
 Máy tính đó giữ các trang đã đăng nhập riêng, và danh sách [trang riêng tư](#private-sites) cũng áp dụng ở đó.
 Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của Miko Crew không đến được máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
+
+## Từ điện thoại hoặc máy tính bảng của bạn {#from-your-phone-or-tablet}
+
+Các ứng dụng Miko Crew cho iPhone, iPad và Android cũng hiện trình duyệt của tác vụ, nên bạn có thể đăng nhập một trang khi chỉ có điện thoại bên mình.
+Nhấn nút của thẻ yêu cầu, chẳng hạn “Mở trình duyệt và đăng nhập”, hoặc **Mở trình duyệt** trên một thẻ, hoặc chọn **Trình duyệt** trong hồ sơ của tác vụ.
+
+Mỗi lần bạn tiếp quản, điện thoại sẽ hỏi Face ID, vân tay hoặc mật mã của bạn trước.
+Nếu bạn đã tiếp quản trên màn hình khác, điện thoại sẽ hiện trang và hỏi một lần trước khi bạn có thể dùng trang ở đó.
+Sau đó trang được dàn lại cho vừa điện thoại:
+
+- chạm để nhấn, kéo bằng một ngón tay để cuộn, và chụm hoặc mở hai ngón tay để thu phóng hình;
+- chạm vào một ô để nhập, bằng bàn phím và mật khẩu đã lưu của điện thoại;
+- giữ một ngón tay trên trang để sao chép và dán.
+
+**Trả lại quyền điều khiển** hỏi các tác vụ sau được làm gì, như trên máy tính, rồi thủy thủ làm tiếp.
+
+Nếu bạn rời ứng dụng, bạn vẫn giữ quyền điều khiển, và cửa sổ nào của bạn cũng có thể trả lại.
+Trình chuyển ứng dụng không hiện trang đó, và điện thoại không lưu hình của trang hay những gì bạn nhập.
+Để dùng mã khóa hoặc đưa tệp cho trang, hãy tiếp quản từ một máy tính.
+Nếu trang cũng cho đăng nhập bằng mã ngắn, thủy thủ có thể đề nghị cách đó trên thẻ của mình.

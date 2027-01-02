@@ -17,6 +17,20 @@ Con Amazon Bedrock enviado a través de la dirección de tu organización, va a 
 
 Tus inicios de sesión se quedan en tu computadora.
 
+## Lo que Claude Code envía por su cuenta {#what-claude-code-sends-on-its-own}
+
+En el trabajo con Claude, el propio Claude Code también envía informes sobre su funcionamiento, a menos que los desactives: las métricas de uso a Anthropic y a servicios de registro de otras empresas, y los informes de errores al servicio de seguimiento de errores de otra empresa.
+Antes de leer una página web, Claude también envía a Anthropic el nombre del sitio, para comprobarlo en una lista de sitios no seguros.
+Lo que desactivaste para Claude Code sigue desactivado en Miko Crew, tanto si lo dice tu archivo de ajustes, `~/.claude/settings.json`, como tu shell: `DISABLE_TELEMETRY`, `DISABLE_ERROR_REPORTING`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` y los demás interruptores que enumera [la página de uso de datos de Claude Code](https://code.claude.com/docs/en/data-usage).
+Esa comprobación de sitios está desactivada cuando el archivo establece `skipWebFetchPreflight` en `true`.
+Un cambio en el archivo se aplica la próxima vez que se inicia Claude, y uno en tu shell, la próxima vez que se inicia Miko Crew.
+El archivo es el lugar más seguro para un interruptor: Miko Crew consulta tu shell una sola vez al iniciarse, y si tarda más de tres segundos en responder, sus interruptores pueden quedar fuera.
+Cada computadora que ejecuta trabajo sigue la elección hecha en esa computadora.
+Miko Crew sigue mostrando lo que cuesta el trabajo de Claude: Claude Code se lo informa a Miko Crew en la misma computadora, y a nadie más.
+Con `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` activado, Claude Code también le cuenta menos a Miko Crew: un modelo que Anthropic ofrece solo a tu cuenta puede faltar entre tus modelos, y tu asignación de Claude puede quedar sin leer mientras no haya nadie frente a la Mac.
+
+Con Antigravity, tus tripulantes siguen la elección de **Enable Telemetry** guardada con tu cuenta de Google.
+
 ## Búsquedas web de tu tripulación {#web-searches-your-crew-makes}
 
 Cuando un tripulante busca en la web, salen las palabras que busca, hacia una fuente que permites en **Búsqueda web** en Configuración → **Inteligencia**, y con ellas tu clave de API cuando esa fuente es un servicio que agregaste.
@@ -33,6 +47,20 @@ Nada más de tu proyecto va con ellas.
 Desactiva **Generación de imágenes** en Ajustes → **Inteligencia** y no sale nada.
 Consulta [Generación de imágenes](/es/subscriptions-and-quota/#image-generation).
 
+## Vídeos que crea tu tripulación {#videos-your-crew-makes}
+
+Cuando un tripulante crea un vídeo, su indicación y la imagen inicial que nombra, si la hay, salen hacia xAI a través de tu suscripción de Grok, y el vídeo vuelve.
+Nada más de tu proyecto va con ellas.
+Desactiva **Generación de vídeos** en Ajustes → **Inteligencia** y no sale nada.
+Consulta [Generación de vídeos](/es/subscriptions-and-quota/#video-generation).
+
+## El código en un sandbox en la nube {#code-in-a-cloud-sandbox}
+
+Cuando dejas que las tareas de un proyecto, o una de ellas, se ejecuten en un sandbox en la nube, el código del proyecto, los archivos de la tarea y los comandos van al proveedor que permitiste: E2B, boat.dev o Agent37.
+Van a tu propia cuenta allí, y solo después de que lo permites para ese proyecto.
+Tus inicios de sesión se quedan en tu computadora, y un secreto entra en un sandbox solo para una ejecución que permites.
+Consulta [Sandboxes en la nube](/es/projects/#cloud-sandboxes).
+
 ## Tus proyectos van donde se alojan {#your-projects-go-where-they-live}
 
 Un tripulante trabaja en una copia de trabajo de tu proyecto en tu computadora.
@@ -45,7 +73,11 @@ Cuando un tripulante prepara una copia de trabajo o hace su tarea, puede obtener
 
 Las computadoras y los teléfonos que agregas hablan con la computadora donde vive tu primer oficial.
 Configuración → **Dispositivos** dice cómo la encuentran.
-**Por internet** dice «Nunca. Miko Crew no abre esta computadora a internet».
+**Por internet** dice que Miko Crew abre esta computadora a internet solo mientras **Permitir que cualquier dispositivo abra tu dirección web** está activado.
+Está desactivado hasta que lo actives; mientras está activado, los desconocidos pueden llegar a esa página, pero solo entra un navegador que conectes con un código de un solo uso.
+
+Cuando activas las notificaciones en un navegador que vinculaste, tu computadora envía el título y las primeras palabras de cada tarjeta nueva al servicio de notificaciones de ese navegador, operado por Google, Mozilla, Microsoft o Apple.
+Van cifradas de extremo a extremo, así que solo ese navegador puede leerlas: el servicio sabe que llegó una, pero nunca lo que dice.
 
 Un inicio de sesión que escribes para otra computadora va a esa computadora una vez.
 La computadora donde vive tu primer oficial no guarda ninguna copia.
@@ -117,15 +149,14 @@ Esa búsqueda no envía ningún contenido tuyo ni ningún identificador.
 La primera búsqueda de cada día, y la primera de cada mes, también dicen que son la primera, para que el servidor que publica las versiones pueda contar cuántas computadoras usan Miko Crew.
 Esto ocurre diga lo que diga el interruptor **Diagnósticos**, y ni una copia para Windows ni una instalada con Homebrew lo envían.
 Solo descarga una versión nueva cuando eliges actualizar.
+Si esa descarga va lenta o se corta, Miko Crew puede obtener el mismo archivo de GitHub, que entonces ve la dirección de internet de la que proviene la solicitud, como cualquier sitio web.
 También puedes presionar **Buscar actualizaciones** tú mismo.
 Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/).
 
 ## Paneles y manuales compartidos {#shared-panels-and-runbooks}
 
-Miko Crew lee la lista pública de paneles y manuales que la gente comparte, un único archivo en GitHub, cuando la abres o pides añadir uno.
-La solicitud es igual desde todas las computadoras: no lleva cuenta, ID ni recuento, ni nada sobre ti o tu trabajo.
-GitHub ve la dirección de internet de la que proviene, como cualquier sitio web.
-Cuando pides agregar uno de la lista, sus archivos vienen del repositorio público de su autor en GitHub.
+Miko Crew no tiene una lista pública de paneles y manuales compartidos, así que no lee ninguna ni cuenta lo que agregas.
+Cuando pides agregar un panel o un manual desde una dirección web, sus archivos vienen de esa dirección, que ve la dirección de internet de la que sale la solicitud, como cualquier sitio web.
 
 ## Dictado {#dictation}
 
@@ -134,9 +165,16 @@ La primera vez que lo usas, pregunta antes de una descarga única de su modelo d
 Aunque tu primer oficial se ejecute en otra computadora, el audio no sale de la computadora en la que dictas.
 Cada computadora tiene su propia tecla de dictado, su propio interruptor y su propio modelo de voz.
 
+## Una tarjeta que usa tu cámara o tu micrófono {#a-card-that-uses-your-camera-or-microphone}
+
+Lo que una tarjeta ve u oye con una cámara o un micrófono que permitiste se queda en esa computadora o ese teléfono hasta que presionas algo en la tarjeta.
+Al presionar, puede enviarse un poco de eso como parte de tu respuesta, como una puntuación, un movimiento o un momento de sonido.
+Va a tu primer oficial o al tripulante que escribió la tarjeta, y por tanto al proveedor a través del que piensan.
+Consulta [Una tarjeta que usa tu cámara o tu micrófono](/es/cards-and-decisions/#a-card-that-uses-your-camera-or-microphone).
+
 ## Llamadas con tu primer oficial {#calls-with-your-first-mate}
 
-Una llamada es la única vez que tu voz sale de tu computadora.
+Una llamada envía tu voz mientras hablas.
 Mientras dura una llamada que iniciaste, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van al modelo de voz en vivo que elegiste, con tu propio inicio de sesión o tu clave: a xAI para Grok Voice, a Google para Gemini, a OpenAI para GPT-Live y GPT-Realtime, a Amazon para Nova Sonic, o a OpenRouter, que los pasa a xAI.
 GPT-Live, que solo habla, no recibe la lista de tus tarjetas abiertas.
 Elegir un modelo también hace una breve llamada de prueba, que envía palabras fijas, no tu voz.
@@ -146,6 +184,7 @@ Una llamada desde tu teléfono o tableta envía tu voz a tu computadora por la m
 Miko Crew guarda como texto en tu computadora las palabras oídas y dichas, y nunca guarda el sonido.
 En las versiones alfa, también guarda durante una semana una nota de los primeros 20 segundos de cada llamada, para averiguar por qué una llamada empieza cortada: qué tan fuerte fue cada décima de segundo y cuándo habló cada lado, con cuántas palabras pero nunca las palabras ni el sonido.
 Una clave de Gemini se queda en tu computadora, en [Secretos](/es/secrets/), e Miko Crew solo la envía a Google, para listar sus modelos en vivo y abrir cada llamada.
+Una clave de OpenAI que agregas en Voz en vivo también se queda ahí y solo se envía a OpenAI, para comprobarla y abrir cada llamada.
 
 ## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}
 
@@ -163,7 +202,7 @@ Diagnósticos envía eventos de uso anónimos:
 - hasta dónde ha avanzado la configuración inicial,
 - y, desde un iPhone, iPad o teléfono Android que agregaste, que se abrió la app, que se configuró, que se envió un mensaje y que se respondió una tarjeta.
 
-Un teléfono Android también envía el nivel de calidad en el que se asentó la escena de la tripulación: completo, ligero o austero.
+Un teléfono Android también envía su versión de Android, cómo terminó la última ejecución de la app, por ejemplo con normalidad o por un fallo, y el nivel de calidad en el que se asentó la escena de la tripulación: completo, ligero o austero.
 Cada evento lleva la versión de la app y un identificador de instalación aleatorio.
 El identificador no está ligado a nada sobre ti ni sobre tu computadora, y se reemplaza cada vez que Diagnósticos se desactiva y se vuelve a activar.
 No se envía ningún texto que hayas escrito, ningún nombre ni ninguna ruta: nunca una conversación, código ni una tarjeta.
@@ -186,6 +225,16 @@ Tu clic en **Enviar comentarios** la publica, públicamente, con tu propia cuent
 - Antes de tu clic, una sola cosa va a GitHub: una búsqueda de incidencias parecidas, cuyas palabras pasan la misma comprobación.
 
 Consulta [Obtener ayuda](/es/get-help/#send-feedback-from-the-app).
+
+## Un panel o manual que compartes {#a-panel-or-runbook-you-share}
+
+Compartir es algo que empiezas tú: pulsa **Compartir** en un panel o manual que hiciste, o pídeselo a tu primer oficial.
+Una tarjeta muestra cada archivo, la ficha y la cuenta de GitHub, y tu clic en **Compartir públicamente** los publica para que cualquiera los lea.
+
+- Los archivos van a un repositorio público tuyo en GitHub, y un pull request los incluye en el proyecto público de Miko Crew.
+- Tu cuenta de GitHub también recibe una copia de ese proyecto, que GitHub necesita para el pull request.
+- Miko Crew detiene lo que contenga una clave, una ruta a tu carpeta personal o un dato personal que conoce, salvo que digas que ese dato debe ser público.
+- Antes de tu clic, Miko Crew solo lee de GitHub: tu cuenta, tu repositorio con ese nombre y las fichas que ya están allí.
 
 ## Una denuncia que envías desde tu teléfono {#a-report-you-send-from-your-phone}
 

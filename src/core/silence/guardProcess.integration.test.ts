@@ -82,9 +82,13 @@ async function guarded(dataDir = scratchDir("miko-crew-guarded-"), speed = SPEED
     pauses: () => pausesOf(pid, (source) => child.send(source)),
     /** Whether it still runs what it is sent, once it does. */
     answers: async () => {
+      const from = answers.length;
       child.send("7 * 6");
       // Not `expect.poll`, which refuses a case that runs beside others.
-      await vi.waitFor(() => expect(answers).toContain(42), { timeout: 60_000, interval: 100 });
+      await vi.waitFor(() => expect(answers.slice(from)).toContain(42), {
+        timeout: 60_000,
+        interval: 100,
+      });
     },
   };
 }
@@ -125,18 +129,46 @@ describe.runIf(canPause())("a server the system pauses", () => {
     if (pauses.letGo()) await next.answers();
   });
 
+  // A journey whose server was ended while it started a program left five programs behind.
+  it.runIf(process.platform === "linux")(
+    "leaves a program the server had just started running",
+    async () => {
+      const server = await guarded();
+      const pauses = server.pauses();
+      const made = join(server.dataDir, "made");
+      const go = join(server.dataDir, "go");
+      server.child.send(
+        `process.getBuiltinModule("node:child_process").spawn("sh", ["-c", 'until [ -e "$1" ]; do sleep 0.05; done; echo ran > "$0"', ${JSON.stringify(made)}, ${JSON.stringify(go)}], { stdio: "ignore" })`,
+      );
+      await server.answers();
+      try {
+        pauses.held();
+        writeFileSync(go, "");
+        await vi.waitFor(() => expect(readFileSync(made, "utf8")).toBe("ran\n"), {
+          timeout: 15_000,
+          interval: 50,
+        });
+      } finally {
+        // Nothing but this ends the program when the check fails.
+        pauses.letGo();
+        writeFileSync(go, "");
+      }
+      await server.answers();
+    },
+  );
+
   // The captain's "100% sure", where it is decided: past the last wake, one look before the end.
   it("is not ended when it comes back between the last wake and the end", async () => {
     // Slow enough that this test lets it go well inside the ten seconds between the two.
     const speed = 4;
     const server = await guarded(undefined, speed);
     const pauses = server.pauses();
-    pauses.held();
+    pauses.heldUntilLetGo();
     await vi.waitFor(() => expect(server.noted()).toContain("is woken (5)"), {
       timeout: 180_000,
       interval: 50,
     });
-    expect(pauses.letGo()).toBe(true);
+    expect(pauses.letGo(), `let go while its guard had noted:\n${server.noted()}`).toBe(true);
     await server.answers();
     await sleep(6 * silenceTimesAt(speed).every);
     expect(server.noted()).not.toMatch(/is ended/);

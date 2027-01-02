@@ -141,8 +141,8 @@ The Edit menu's Redo item reaches the page only when the platform has something 
   Then the foot row appears (hint, count, send).
   A first word that starts with `/` and could still be `/feedback` shows the foot row too, its hint naming the command: "/feedback: tell the Miko Crew project about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
   The text keeps the send control's column clear at every height, so it wraps at the same width in both layouts and cannot flip between them.
-- The input is pinned by its bottom, `--prompt-floor` above the floor: at least `--space-9` in a page 864 px tall or taller.
-  A shorter page gives back up to 84 px of it, all of it at 720 px (`docs/renderer.md`, "Short windows").
+- The input is pinned by its bottom, `--prompt-floor` above the floor: at least `--space-9` in a page 1248 px tall or taller.
+  A shorter page gives back up to 84 px of it, all of it at 960 px and below (`docs/renderer.md`, "Short windows").
   With no card up it stands on a collapsed side panel header it shares columns with rather than cover it, and while a card is up that header steps aside instead (`docs/renderer.md`, "Collapsed headers under the input").
   A `ResizeObserver` on the shell writes `--prompt-rise` (its height over one line, plus the last turn's `LAST_TURN_RISE` while a turn shows) on the document, and the height over one line alone as `--prompt-growth`, which a side rail that ends above the input follows (`docs/renderer.md`, "Expanded panels beside the input").
   It never goes through the store, so a new line never re-renders the stage: `HomeMate` and `HomeScreen` subscribe only to whether there is a draft.
@@ -173,6 +173,8 @@ A round is one thing the captain did and what came back: a message and the reply
   Neither carries quotation marks.
   Each line is one line; a line too long for its row ends on the last whole word that fits beside an ellipsis, never part way through a word, and resting on a cut line shows its whole text.
   The cut follows the row's width as the window or a side rail changes it, the line keeps all its words for a reader, and only a first word too wide for the row is cut part way (`src/renderer/src/design/core/wholeWords.ts`).
+  Lines that share a row, such as a card round's name and words, are cut together in the room the row gives each, and cut again when something joins the row, such as the working mark.
+  A line mixing both reading directions ends on the last whole word drawn before the ellipsis, wherever that word stands in the text.
   A press anywhere on a round opens the conversation (below) at that round, unless it ended a drag that selected words, so no press on the strip opens a card: a card opens from its tile in the conversation (INF-6623's plan, the captain's Approve and build: "always open up the conversation first"); the captain's words take no Tab stop and draw no underline or focus ring.
   Each round has one Tab stop, a button that opens the conversation at its round: a message's reply line, the older one included, or a card round's name (below); it takes the focus ring and no other chrome; the working words are not a button.
   While a card or another stack entry is up, only the newest round shows, so a card keeps about the room it had with one round.
@@ -182,7 +184,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A press of a button draws Chose “…” in the filled bubble, matching the conversation (INF-9586's plan, option A); a line typed under a card draws in the same filled bubble.
   A line typed under the first mate's own card is also a message: its row keeps the reply line under it.
   On a card round the card's name is the round's button: it opens the conversation at that round like the rest of the row, takes the reply line's label on rest, and lights with its round, never on its own; in a message round that names a card the name is plain text.
-  Putting a card aside, a card taken down, and a choice its author or its script made are not rounds, as in the conversation.
+  Putting a card aside, a card taken down, a choice its author or its script made and Interrupt on the quiet card with nothing in its field are not rounds, as in the conversation.
   The strip reads the conversation's newest rounds (`miko:conversation:thread`,
   the newest 12,
   since a call's turn may hold several) again whenever a message,
@@ -246,6 +248,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A taken-back message draws Reverted in `--fg-3` before its bubble, which drops to 4% with its words struck in `--fg-3`.
   Its line is the undo turn's closing words: that turn reads no message, so the core keeps its line on the message taken back and sends `firstmate_reply` with that message's `askId` (`TakeBacks.replyTargets`), and a window draws it on whichever round holds that message.
   A message withdrawn before any turn read it gets a typed line from the core (`withdrawn` on the reply, `TakeBacks`), which the window words Reverted before your first mate read it; a message a turn was reading keeps no line until the undo turn's arrives.
+  A message whose turn the captain interrupted gets one too (`interrupted` on the reply), worded Interrupted, with Try again beside it ("Interrupting your first mate").
   A line whose `askId` names neither round is not drawn.
   A round from a core without the change carries no `askId` or `sentAt`, and draws no revert icon.
   The iPhone and iPad app offers the same take back and replacement: the revert icon beside the newest bubble, and a long press on it for Revert your last message and Edit your last message, which recalls the words as Up does (`docs/ios.md`, "Talk and tasks").
@@ -293,6 +296,11 @@ A round is one thing the captain did and what came back: a message and the reply
   There is one conversation: opening it again shows it at the round asked.
   Everything holds the captain's acts oldest at the top and the newest at the foot: their messages with the first mate's whole reply as written, unboxed beside its mark; a press of a card's own button as a small tile naming the card, then "Chose" and the button's words; and a line typed under a card as its tile, the line, and the card author's first answer under it.
   A day line separates days, a time shows where the minute changes, the captain's words are whole in the grey bubble, and a problem reads in `--danger`.
+  Each word that is exactly a recorded task's key links as it does on a card,
+  in every round's words, a call's live ones once they settle, and in Cards' "You replied" line,
+  with its summary placed outside the conversation's column (`KEY_SURFACE` in `TaskKey.tsx`);
+  a click opens the task's record in front of the conversation and Esc returns to it,
+  and a card tile keeps its key as text.
   A message taken back draws Reverted before its struck bubble, as on the strip; a replacement draws an Edited mark under its bubble that unfolds the words it replaced (`takenBack` and `replaces` on a message round).
   A call's turn draws as one round under one key,
   the messages it sent in one bubble with every answer the record keeps,
@@ -317,6 +325,8 @@ A round is one thing the captain did and what came back: a message and the reply
   leaves them where it stopped,
   and scrolling back to the newest round follows again.
   A round is a `captain_asks` row, a `card_observations` action whose actor is the captain, or a `card_messages` line of the captain's; a choice a card's own script made, a card put aside or taken down, and anything an agent did alone are not rounds.
+  Interrupt on the quiet card is none either, as from the message box, so the message it interrupted stays the newest round with Try again;
+  a press that sent words, notes, files or pictures from the card's field is one.
   A line typed under the first mate's own card is saved both as a message and as a card line that message names (`typed_card_id`, `typed_line`), and it draws once, as a line under that card; one saved before that link existed draws twice.
   A card deleted with its task takes its tile rounds with it, and a message typed under a card now gone draws as a plain message.
   A home that cannot answer the read shows the two rounds the strip holds and says only those could be read.
@@ -364,11 +374,13 @@ A round is one thing the captain did and what came back: a message and the reply
   Trim it, or paste the long part so it goes as a file.”
   File previews are transport context, not typed input; even four previews can accompany a full typed draft.
   Recall restores file chips; a failed send preserves them.
-- The first mate's reads reach only a project's folder, never the retained paste file: it carries the preview and pointer verbatim into `user_words` and tells the crewmate to read the whole file.
+- The first mate's reads reach only a project's folder, never the retained paste file:
+  the app copies the preview and pointer with the message into new work whose call leaves `user_words` out,
+  the first mate keeps them verbatim in any `user_words` it writes, and it tells the crewmate to read the whole file.
   When characters were cut, the first mate's copy carries one more line under the pointer (`CUT_FILE_FIRSTMATE_HINT` in `src/core/overflow.ts`): only the part above reached it, so when the ask needs the rest it starts a crewmate from the message and never asks for the text again.
   That line is the rule's one home in what the first mate is served.
   The first mate's copy is a message from the main box, a reply on a card the first mate answers, and the files any choice carries to the first mate, including a choice on a crewmate's card that the app carries out or that closes an answer task; a crewmate's copy has no line, since a crewmate opens the file.
-  Records display that text plainly, the line included.
+  Records display that text plainly, the line included; words the app copies into new work leave the line out.
 
 ## Files
 
@@ -508,6 +520,7 @@ Another key pressed with one of them before then is that key's shortcut, and it 
 Another key pressed once a hold has started talking drops what the hold recorded, then does its own work; Escape drops it as it always does.
 A key the window takes before the page, such as ⌘L or a size key, never reaches the page, and Chromium then holds back every key's release until the next key goes down, so the window tells the page that it took a key, never which (`miko:keyboard:taken`), and the press ends there.
 The window losing focus ends a press too, so a right ⌘+Tab to another app records nothing.
+An update waits while a dictation records or becomes words, and until those words are sent or cleared (`docs/alpha.md`, "Words not yet sent").
 Off disables the picker but keeps its key, leaves key events alone, and changes the hint to "message your first mate".
 The computer keeps the key, switch and whether it has already asked for microphone access in `dictation.json` beside `models/` (`ComputerDictation`).
 Its local core keeps them while running, even beside a command or while the window shows another first mate; with no local core the shell keeps them itself.
@@ -516,14 +529,21 @@ ends the speech model wherever it runs (the voice helper or the window's worker)
 hides voice notices,
 and denies microphone access in the main process,
 except to a window while it holds a call with the first mate (`docs/live-voice.md`,
-"Audio").
+"Audio") or a card's allowed capture (`docs/live-prototype-security.md`,
+"Camera and microphone").
 While a call is on, the dictation key dictates nothing: it mutes and unmutes the call (`docs/live-voice.md`, "Mute").
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
-A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
+A computer with no graphics card that can run the speech model,
+one without 16-bit shader work included,
+has no dictation:
+the hint reads "message your first mate" and the key does nothing,
+as on a Mac without WebGPU (`docs/architecture.md` section 8,
+"Where speech runs" and "A graphics card without 16-bit shaders").
 A recording the graphics card has no memory for says so under the input,
 that dictation needs about 2.5 GB of graphics card memory and you can still type,
 after the voice helper has tried another card where the computer has one (`docs/architecture.md` section 8,
-"A graphics card too small for the model");
+"A graphics card too small for the model").
+Where only a recording shows that the card cannot run the model, the line says dictation cannot run on this computer's graphics card;
 any other failed recording says it could not be transcribed.
 A transcription that outlasts its time limit ends the speech model and shows the could-not-transcribe line (`shellTranscribeFailed`);
 the next press starts a fresh one (`docs/architecture.md` section 8,
@@ -539,9 +559,11 @@ On Linux the lines name the desktop instead of macOS, and access off says to tur
 Any other failure to open the microphone keeps the line that says it is unavailable and you can still type.
 A line about access stays through later holds until one works, and the window reads macOS again when it comes back, so access turned on in System Settings takes the line down without a restart.
 The macOS prompt carries the app's own sentence (`NSMicrophoneUsageDescription` in `electron-builder.yml`, which the local app's config inherits).
-Since macOS asks once for dictation and calls alike,
+Since macOS asks once for dictation, calls and cards alike,
 the sentence says that dictation turns speech into text on this computer,
 that a call sends it to the live voice model the person picked (`docs/live-voice.md`),
+that a card sends what it hears only when the person presses something in it (`docs/live-prototype-security.md`,
+"Camera and microphone"),
 and that Miko Crew never keeps the sound.
 A "Microphone access" card an earlier version raised comes down at the next launch.
 Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS`; the e2e launcher sets `granted` unless a spec names another.
@@ -591,6 +613,52 @@ Enter sends the draft as that message's replacement (`replaces` on the turn), wh
 Esc drops the mark and keeps the draft, so Enter sends it as a new message; a second Esc does what Esc did before.
 The mark stays while the draft is edited, even once the minute ends, and goes with a send or an emptied field; Up marks nothing past the minute, for a send the core refused, or on a view whose changes are off.
 A send the core did not take puts everything back in an empty composer; if the captain has started a new draft, that draft is never overwritten, and the unsent turn waits in `lastSent` for Up.
+
+A send that is made while the disk does not confirm the save is no failed send:
+the first mate acts on it,
+so the field stays empty and the line under the input says "This change is made,
+but the disk did not confirm it was saved.
+A power cut could undo it."
+The same line says so for any other change the window asked,
+such as a card's press,
+a panel's or a setting's (`miko:save:unconfirmed`,
+`asMade` in `src/core/dispatcher/onceOnDisk.ts`):
+the change stays shown,
+and nothing asks for it again.
+A press answers before the work it starts is saved,
+such as adding a project,
+so every window and phone is told when that work's save is not confirmed.
+Settings has no message box, so there the line stands at the foot of the window (`SettingsSaveNotice`),
+as it does on each page of the phone layout that covers the message box (`PhoneSaveNotice`).
+So does the line that says why a change was not made once the part of Settings it was made in was left.
+It stays until it is dismissed or another line takes its place, and a phone says it in its change notice.
+
+## Interrupting your first mate
+
+The captain can end the first mate's turn from the message box of any computer's window, and from the card overlay's (`src/renderer/src/app/interrupt.ts`).
+The first mate's computer decides what is offered and tells every window (`miko:firstmate:turn`,
+`src/core/orchestrator/interruptOffer.ts`),
+so windows whose clocks differ show the same;
+a window whose first mate's computer is too old to tell shows no control.
+What the press does to the turn is `docs/firstmate-runaway-hardening.md`, "The person's stop"; it undoes nothing the turn already did, and a call goes on.
+
+- **The button** is a neutral 32 px icon button with a filled rounded square, just before Call or Submit, in the foot row of a long draft and beside Submit while recording.
+  It shows at once for a turn that reads the captain's message and after 30 seconds for any other (`INTERRUPT_OFFER_MS`), and stays until the turn ends.
+  Over an empty field it stands on the field's end, so the centered hint does not move; a hint that would run under it takes a shorter form, down to "message" (`hintInset`, `ComposerField`).
+- **The keys.** ⌃C in the message box on a Mac, and Ctrl+C elsewhere while nothing is selected there, since Ctrl+C copies a selection; Esc never interrupts, and holding the key presses once.
+  Interrupt your first mate (`firstmate.interrupt`, `docs/keyboard.md`) does the same from command search and says when the first mate is not working.
+  Both work from the turn's start, before the button shows.
+- **The quiet line.**
+  After 3 minutes without a word (`QUIET_LINE_MS`), a line under the box says for how long, with its own Interrupt (`QuietNotice`).
+  It goes by itself at the first mate's next sign of life, and any other notice keeps its place above it.
+  It never says the app will end the turn, since only a press does.
+- **A press** asks nothing first, names the turn the window showed and puts the cursor in the message box; the draft, its files and its Replaces your last message mark stay.
+  Until the turn ends, the button is at rest and the first mate's line reads Interrupting…
+- **Try again** stands beside Interrupted on the round above the box and in the conversation (`TryAgain`), and puts that message back to the first mate; a press in one window takes it from the others.
+
+A window that may change nothing on its first mate's computer shows none of these.
+
+The iPhone, iPad and Android apps offer the same three in their own message box (`docs/ios.md`, "Talk and tasks"; `docs/android.md`, "The message box and the Conversation").
 
 ## At launch
 
@@ -661,12 +729,22 @@ Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps
   Enter sends the replacement,
   Esc keeps the words,
   no mark past the minute or for a refused send),
+  `firstmateAgent.interruptOffer.test.ts` (when a turn is offered and when it is quiet),
+  `tests/browser/interrupt-first-mate.test.tsx` (the Interrupt button's place in the box,
+  its key,
+  the quiet line and Try again),
+  `tests/browser/card-overlay-interrupt.test.tsx` (the same in the overlay's box),
+  `tests/e2e/interrupt-first-mate.spec.ts` (a turn that hangs is ended,
+  then Try again has the message answered),
   `tests/e2e/take-back.spec.ts` (the revert icon,
   Up then Enter,
   the command and the conversation's marks,
   with a scripted first mate),
   `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it,
   both lines end on a whole word with the bubble hugging its words),
+  `tests/browser/last-turn-card-round-words.test.tsx` (a card round's name and words end on whole words at every width,
+  before and after the working mark arrives,
+  in both reading directions and in Arabic that goes on in English),
   `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run,
   a card coming up during the leave included),
   and `tests/e2e/last-turn.spec.ts` (renderer lane:
@@ -687,7 +765,7 @@ Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps
   `tests/e2e/multiline-composer.spec.ts` (application lane:
   the long paste's chip and its file,
   and the shell keys with undo and Ctrl+P),
-  `tests/browser/waiting-pastes.test.tsx` (a long paste's and a text file's chip open whole,
+  `tests/browser/waiting-pastes.test.tsx` and `waiting-pastes-elsewhere.test.tsx` (a long paste's and a text file's chip open whole,
   what Remove from message takes,
   and the exact text sent,
   in the main box,

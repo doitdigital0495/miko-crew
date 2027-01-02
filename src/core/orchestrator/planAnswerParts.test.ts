@@ -283,7 +283,9 @@ describe("plan parts that answer", () => {
       "Finds the answer and changes nothing",
     ]);
     expect(rows.get("check")).not.toContain('name="careful"');
-    expect(rows.get("guard")).toContain('<input type="checkbox" name="careful" value="guard">');
+    expect(rows.get("guard")).toContain(
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="miko-tick-1">',
+    );
     const answersOnly = await plannerWithPlanCard({ parts: [check], required_actions: [] });
     expect(shownBody(answersOnly)).not.toContain('name="careful"');
     expect(shownBody(answersOnly)).not.toContain("miko-plan-careful-prompt");

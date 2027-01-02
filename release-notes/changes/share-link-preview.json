@@ -1,0 +1,13 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-link-preview",
+      "reason": "Miko Crew holds this off: sharing a card as a link is not offered, because this project has no service for it."
+    },
+    {
+      "id": "share-link-rename",
+      "reason": "Miko Crew holds this off: sharing a card as a link is not offered, because this project has no service for it."
+    }
+  ]
+}

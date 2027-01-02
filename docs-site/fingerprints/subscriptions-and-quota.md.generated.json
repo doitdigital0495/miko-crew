@@ -6,9 +6,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -16,11 +16,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -28,9 +30,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -38,11 +40,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -50,9 +52,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -64,9 +68,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -74,11 +78,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -86,9 +92,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -96,11 +102,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -108,9 +114,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -122,9 +130,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -132,11 +140,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -144,9 +154,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -154,11 +164,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -166,9 +176,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -180,9 +192,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -190,11 +202,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -202,9 +216,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -212,11 +226,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -224,9 +238,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -238,9 +254,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -248,11 +264,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -260,9 +278,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -270,11 +288,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -282,9 +300,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -296,9 +316,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -306,11 +326,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -318,9 +340,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -328,11 +350,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -340,9 +362,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -354,9 +378,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -364,11 +388,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -376,9 +402,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -386,11 +412,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -398,9 +424,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -412,9 +440,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -422,11 +450,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -434,9 +464,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -444,11 +474,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -456,9 +486,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -470,9 +502,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -480,11 +512,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -492,9 +526,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -502,11 +536,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -514,9 +548,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -528,9 +564,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -538,11 +574,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -550,9 +588,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -560,11 +598,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -572,9 +610,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 
@@ -586,9 +626,9 @@
 
     "#add-a-subscription": "73bc52ccb00609c4",
 
-    "#name-your-accounts": "2ce803ba0a3e4a56",
+    "#name-your-accounts": "a4bab5c4beda001f",
 
-    "#more-than-one-claude-subscription": "128b403c969dd821",
+    "#more-than-one-claude-subscription": "8a2a56be354c2bf2",
 
     "#your-google-ai-plan-through-antigravity": "21938a223776e4c0",
 
@@ -596,11 +636,13 @@
 
     "#claude-code-access-through-a-hub": "5a1b4514abd1dc77",
 
+    "#claude-code-behind-a-company-proxy": "d1522f5343de092f",
+
     "#amazon-bedrock-through-your-organization": "3b86c0964b60a29f",
 
-    "#choose-which-account-does-what": "5785930a463517b7",
+    "#choose-which-account-does-what": "93b1cd24038969ba",
 
-    "#new-models": "5d5406dd54d5150f",
+    "#new-models": "d4115c5f400fc7a9",
 
     "#crew-speed": "3758de6aba77817f",
 
@@ -608,9 +650,9 @@
 
     "#decision-models": "6911fb4b8c902a49",
 
-    "#when-an-allowance-runs-out": "3382f07079098240",
+    "#when-an-allowance-runs-out": "cdea68a076677ead",
 
-    "#saved-codex-resets": "550ee9c3a54512c4",
+    "#saved-codex-resets": "8962801c6d8cae67",
 
     "#sign-in-again": "8db1c0aa66b73938",
 
@@ -618,11 +660,11 @@
 
     "#your-organizations-certificates": "789db5f41795b07a",
 
-    "#reasoning-on-your-own-server": "59f03c7971b7f61e",
+    "#reasoning-on-your-own-server": "2e25568e172855dd",
 
     "#a-custom-apis-allowance": "759be070121af234",
 
-    "#a-spending-budget": "07929e4c2e8d62cb",
+    "#a-spending-budget": "f1a4ef668318861d",
 
     "#connections-from-a-file": "386a70504a5f5f91",
 
@@ -630,9 +672,11 @@
 
     "#usage": "28d5a40f3902cedb",
 
-    "#web-search": "198b9d50cca3a882",
+    "#web-search": "366443cdbc934a98",
 
     "#image-generation": "64ceed9b489525de",
+
+    "#video-generation": "85aecc59a230b0b7",
 
     "#long-conversations": "0c43661755683170"
 

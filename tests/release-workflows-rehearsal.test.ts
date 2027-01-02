@@ -586,7 +586,7 @@ describe("the signed channel workflow", () => {
         expect(ran.indexOf("handoff-check")).toBeLessThan(ran.indexOf("private"));
       }
       // The fetch-back's one key is the record's read-only token; its
-      // keyless checks run without it (tests/release-workflows-handoff.test.ts).
+      // keyless checks run without it (tests/release-workflows-fetch-back.test.ts).
       expect(
         Object.entries(step("fetch-back").env ?? {}).filter(([, value]) =>
           value.includes("secrets."),
@@ -662,7 +662,7 @@ describe("the signed channel workflow", () => {
         (match) => match[1],
       ),
     );
-    const launchStages = ["launch", "zip"];
+    const launchStages = ["launch", "kept", "zip"];
     expect(launches).toEqual(launchStages.map(() => "$VERSION"));
     for (const id of launchStages) expect(step(id).run).toContain("scripts/check-app-launch.sh");
     expect(step("fetch-back").run).toContain(".release-tooling/scripts/fetch-back-copies.sh ");
@@ -698,13 +698,25 @@ describe("the signed channel workflow", () => {
     // connection to Apple, after the alpha run 43170881035 lost its disk
     // image's upload to a connect timeout (tests/installer-notarize.test.ts).
     const notarizer = "scripts/notarize.ts";
+    // Its read of what the record holds waits out a spent GitHub limit
+    // (INF-19644; tests/release-workflows-handoff.test.ts runs the step).
+    const patience = "scripts/gh-patience.sh";
+    // A signing job run again finds the zip an earlier attempt kept with the
+    // workflow's own finder and what it loads, which that older commit may
+    // predate (docs/alpha.md, "The update check";
+    // tests/release-zip-rerun.bounded.test.ts runs it from this checkout).
+    const finder = [
+      "scripts/release-zip.mjs",
+      "scripts/ci-job-names.mjs",
+      "scripts/github-patience.mjs",
+    ];
     // The publish job's install restores Electron's and git's downloads
     // through the workflow's own action as well, which an older alpha's
     // commit may predate (docs/testing.md, "Downloads from GitHub's release
     // server").
     const downloads = [".github/actions/electron-download/"];
     // Its keyless fetch-backs go through the workflow's own fetcher, which an
-    // older alpha's commit predates (INF-3224; tests/release-workflows-handoff.test.ts).
+    // older alpha's commit predates (INF-3224; tests/release-workflows-fetch-back.test.ts).
     // Its fetch-back's checks are the workflow's own too, with every place's
     // at once (INF-4347's review).
     const fetcher = ["scripts/fetch-without-credential.sh", "scripts/fetch-back-copies.sh"];
@@ -726,7 +738,7 @@ describe("the signed channel workflow", () => {
       "packaging/brand.json",
     ];
     for (const [job, jobSteps, tooling] of [
-      ["release", signingSteps, [...gate, notarizer, zipsReader]],
+      ["release", signingSteps, [...gate, notarizer, patience, ...finder, zipsReader]],
       ["publish", publishSteps, [...gate, ...packageCheck, ...downloads, ...fetcher, ...feeds]],
     ] as const) {
       const fetched = jobSteps.findIndex(

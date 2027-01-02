@@ -47,9 +47,11 @@ const MODES = [
 type Outcome = "sent" | "asked" | "refused";
 
 describe("R2: one answer through github_write and the integrations call", () => {
-  it("gives every kept write the same answer through both tools, under each typed yes and crew's mode", async () => {
-    let cases = 0;
-    for (const caller of CALLERS)
+  // One case a crewmate kind: all four in one ran near the time limit on a slow computer.
+  it.each(CALLERS)(
+    "gives every kept write of %s the same answer through both tools, under each typed yes and crew's mode",
+    async (caller) => {
+      let cases = 0;
       for (const [target, input] of Object.entries(TARGETS))
         for (const held of HELD)
           for (const crew of MODES) {
@@ -66,21 +68,23 @@ describe("R2: one answer through github_write and the integrations call", () => 
               // A shipping task's own write raises no ask to click. A named action reads its input
               // before any card, so a body github_write refuses raises none either, and no typed
               // yes can be clicked for this project.
-              const ownWrite = caller === "task-1" && target === "own";
+              // An answer task's card offers no lasting yes, so the place's comes from another task's card.
+              const giver = caller === "task-3" && held === "place" ? "task-side-effect" : caller;
+              const ownWrite = giver === "task-1" && target === "own";
               if (ownWrite) {
                 const bad = { ...input, body: "Fixed." };
                 const answer = await integrations
-                  .forTask(caller)
+                  .forTask(giver)
                   .call("GitHub", "write", bad, undefined, REASON);
                 expect(answer.text, label).toContain("body must be JSON text");
-                expect(asksOf(caller), label).toEqual([]);
+                expect(asksOf(giver), label).toEqual([]);
               } else {
-                await call();
-                const ask = asksOf(caller).at(-1);
-                expect(ask?.always, label).toBe("place");
+                await integrations.forTask(giver).call("GitHub", "write", input, undefined, REASON);
+                const ask = asksOf(giver).at(-1);
+                expect(ask?.always, label).toBe(giver === "task-3" ? "none" : "place");
                 const choice = held === "task" ? "task" : "always";
                 expect(
-                  await integrations.sendAsk(caller, ask?.id ?? "", choice),
+                  await integrations.sendAsk(giver, ask?.id ?? "", choice),
                   label,
                 ).toMatchObject({ ok: true });
               }
@@ -106,7 +110,9 @@ describe("R2: one answer through github_write and the integrations call", () => 
             // under Ask first or a reviewer's block it asks whatever yes is held.
             const modeKeeps =
               crew.mode === "ask" || ("verdict" in crew && crew.verdict !== "allow");
-            const expected: Outcome = held === "none" || modeKeeps ? "asked" : "sent";
+            // A task that only answers asks whatever lasting yes is saved: only its own card's task yes lets it go.
+            const covers = caller === "task-3" ? held === "task" : held !== "none";
+            const expected: Outcome = covers && !modeKeeps ? "sent" : "asked";
             if (caller === "task-1" && target === "own") {
               // The shipping task's own write is not kept: github_write sends it at once in every mode.
               // A yes runs the call too where no mode comes before it, and any other call names
@@ -123,10 +129,19 @@ describe("R2: one answer through github_write and the integrations call", () => 
               // Under Ask first both cards offer Only this time alone.
               const once = presented.slice(-2).map((ask) => ask.once === true);
               expect(once, label).toEqual(crew.mode === "ask" ? [true, true] : [false, false]);
+              // Both cards say the task is the one reason exactly where a shipping task's write
+              // would have gone: on its own project, or on a lasting yes.
+              const only =
+                caller === "task-3" && !modeKeeps && (target === "own" || held !== "none");
+              expect(
+                presented.slice(-2).map((ask) => ask.why?.reason === "only-answers"),
+                label,
+              ).toEqual([only, only]);
             }
           }
-    expect(cases).toBe(4 * 2 * 4 * 4);
-  });
+      expect(cases).toBe(2 * 4 * 4);
+    },
+  );
 });
 
 /**
@@ -233,7 +248,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   };
 
   async function worldOf(crew: (typeof MODES)[number]) {
-    const world = await oneCard();
+    const world = await oneCard(true, undefined, true);
     const row = world.integrations.view().integrations[0];
     // Actions that start off are turned on: this check is about who is asked, not what is off.
     world.integrations.configure(row?.id ?? "", {
@@ -250,7 +265,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   it("names the tool's call exactly where the tool makes it at once, explains a path no host takes, asks for the rest, and never sends", async () => {
     let cases = 0;
     let made = 0;
-    const off = await (await oneCard()).integrations
+    const off = await (await oneCard(true, undefined, true)).integrations
       .forTask("task-1")
       .call("GitHub", "write", CALLS["a removal"], undefined, REASON);
     expect(off.text).toContain("GitHub's action delete_comment is off.");
@@ -305,7 +320,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
           expect(sent.length === 1 && viaTool.presented.length === asked, label).toBe(named);
           if (!named) continue;
           const call =
-            /Call github_(read|write) with method (\S+), path (\S+?)( and the same body)?\.$/.exec(
+            /Call infinitary-forge-axi (read|write) with method (\S+), path (\S+?)( and the same body)?\.$/.exec(
               answer.text,
             );
           expect(call?.[1], label).toBe(reads ? "read" : "write");

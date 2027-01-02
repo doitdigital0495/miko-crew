@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { addedItemSchema } from "./addedItems";
 import { cardSectionAskSchema, cardSectionDeclarationSchema } from "./cardSections";
 import { fileNameMatcher, fileNamePatternSchema } from "./fileNamePatterns";
 import { RUNBOOK_WAKES } from "./pullComments";
@@ -44,6 +45,8 @@ export const runbookMatchSchema = z.strictObject({
   sideEffect: z.array(z.boolean()).optional(),
   /** Whether the task is an unsafe data reader (`shape.unsafe_data_reader`, docs/agents-reach.md). */
   reader: z.array(z.boolean()).optional(),
+  /** Whether the crewmate is served a builder's short text (docs/orchestrator-contract.md, "What a builder is served"). */
+  builder: z.array(z.boolean()).optional(),
   /**
    * Patterns of file names: the section reaches only a review, and only while
    * the change it reads touches a match (docs/runbooks.md, "Reach by file names").
@@ -61,6 +64,8 @@ export type RunbookFacts = {
   sideEffect?: boolean;
   /** Absent reads as false, as `sideEffect` does. */
   reader?: boolean;
+  /** Absent reads as false, as `sideEffect` does. */
+  builder?: boolean;
   /**
    * The names of the files the task's project tracks, which a runbook's
    * `files` reads; absent when no runbook asks or they could not be read, and
@@ -269,6 +274,11 @@ export const runbookViewSchema = z.strictObject({
    */
   policyLocked: z.literal(true).optional(),
   /**
+   * An added runbook's author, source and version, and what the public list
+   * last said of it (docs/personal-panels.md, "Updates and withdrawals").
+   */
+  added: addedItemSchema.optional(),
+  /**
    * The name of the runbook the policy keeps on in this built-in's place
    * (`runbooks`, docs/managed-policy.md): the built-in is kept off, and its
    * row says which runbook replaces it, with no switch.
@@ -318,6 +328,13 @@ export function runbookPanelSlice(runbookId: string, folder: string): string {
   return `${runbookId}:${folder}`;
 }
 
+/** The moment the first mate reads a runbook's guide, as its guide index says it. */
+export function guideMoment(
+  manifest: Pick<RunbookManifest, "firstmateWhen" | "description">,
+): string {
+  return manifest.firstmateWhen ?? manifest.description;
+}
+
 export function crewSectionsOf(manifest: Pick<RunbookManifest, "crew">): RunbookSection[] {
   if (!manifest.crew) return [];
   return Array.isArray(manifest.crew) ? manifest.crew : [manifest.crew];
@@ -333,7 +350,7 @@ export function runbookMatches(
   if (changes && !facts.changes?.some(fileNameMatcher(changes))) return false;
   return Object.entries(known).every(([key, values]) =>
     (values as readonly (string | boolean)[]).includes(
-      key === "sideEffect" || key === "reader"
+      key === "sideEffect" || key === "reader" || key === "builder"
         ? facts[key] === true
         : ((facts[key as keyof typeof known] as string | undefined) ?? ""),
     ),

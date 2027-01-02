@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
 import { callAskSchema, sharedCallSchema } from "../callShare";
+import { captureKindsSchema, captureStartedSchema } from "../capture";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -33,6 +34,10 @@ export type WindowControl = z.infer<typeof windowControlSchema>;
 /** Whether the window fills the screen, so its middle button reads Restore. */
 export const windowStateSchema = z.strictObject({ maximized: z.boolean() });
 export type WindowState = z.infer<typeof windowStateSchema>;
+
+/** Whether no display shows more of the window than a thin strip (src/main/parkedWindow.ts). */
+export const parkedWindowSchema = z.strictObject({ parked: z.boolean() });
+export type ParkedWindow = z.infer<typeof parkedWindowSchema>;
 
 /**
  * Whether someone is at this computer (docs/ambient-music.md, "When nobody is
@@ -372,11 +377,29 @@ export const shellChannels = {
     request: z.tuple([]),
     response: okSchema,
   },
+  // The page paints itself fully opaque, so the asking window's see-through
+  // material can go, or is about to let the desktop through again and needs it
+  // back first (docs/translucent-window.md, "Truly solid"). Answered once the
+  // window switched.
+  "miko:window:solid": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: okSchema,
+  },
   "miko:window:state": {
     effect: "read",
     surface: "host",
     request: z.tuple([]),
     response: windowStateSchema,
+  },
+  // Whether the asking window is parked past a display's edge
+  // (src/main/parkedWindow.ts); its first mate and crew stop drawing while it is.
+  "miko:window:parked": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: parkedWindowSchema,
   },
   // Whether someone is at this computer, as its main process hears it
   // (src/main/presence.ts); the window pauses its ambient music while nobody is.
@@ -475,6 +498,22 @@ export const shellChannels = {
     surface: "host",
     request: z.tuple([]),
     response: z.object({ access: micAccessSchema }),
+  },
+  // A card's camera and microphone on the computer whose window the captain pressed Allow in
+  // (docs/live-prototype-security.md, "Camera and microphone"): the start and
+  // end of the one capture it lets the asking window open. The start's answer can wait for a
+  // person to answer macOS about the camera; an end from the same window ends that wait too.
+  "miko:capture:begin": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([captureKindsSchema]),
+    response: captureStartedSchema,
+  },
+  "miko:capture:end": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([]),
+    response: okSchema,
   },
   // The card a click on its notification asked this window to open, once:
   // taking it clears it (src/main/notifiedCard.ts). This computer's

@@ -1,16 +1,17 @@
 import type { FreshAuthentication } from "./approvals";
-import type { Evaluation } from "./authority";
 import type { SecretBroker } from "./brokers";
 import type { SecretCustody } from "./custody";
+import type { RunEnvironment } from "./insideRecipient";
 import type { LinkedSecretSource } from "./linkedSource";
+import type { YesProject } from "./projectUses";
 import type { ProtectedSecrets } from "./protected";
-import type { RecipientFacts, WorkingCopy } from "./recipient";
-import type { UseComputer } from "./requests";
-import type { PreparedSecret } from "./vault";
+import type { WorkingCopy } from "./recipient";
 
 export type ProtectedSecretsOptions = {
   /** The owner's private folder, outside every project: `<userData>/secrets`. */
   dir: string;
+  /** Where each use's private folder is made (`homeSecretRunsDir`); absent, inside `dir`. */
+  runsDir?: string;
   custody: SecretCustody;
   /** Absent on a computer that cannot confirm the person (a headless start): human Allow waits. */
   authentication?: FreshAuthentication;
@@ -30,7 +31,22 @@ export type ProtectedSecretsOptions = {
    * never the request, so Always allowed covers the crew's runs inside the
    * projects the person picked (docs/secrets.md, "Always allowed").
    */
-  projectOf?: (task: string) => string | undefined;
+  projectKeyOf?: (task: string) => string | undefined;
+  /** Whether two tasks are of one project, for how many others were allowed the same today (`whySecretAsks`). */
+  sameProject?: (task: string, other: string) => boolean;
+  /**
+   * The project a task is in now, read from the task's record at each
+   * question and never from a request (docs/secrets.md, "For this project"),
+   * so a moved task follows its new project. None for a task in no project
+   * that could hold a yes: no project's, or one since removed.
+   */
+  projectOf?: (task: string) => YesProject | undefined;
+  /**
+   * The environment a task's programs run in here, none for a task in a
+   * working copy (docs/secrets.md, "In a task's environment"). It throws for
+   * one that is not open, so its run never starts on the computer instead.
+   */
+  environmentOf?: (task: string) => Promise<RunEnvironment | undefined>;
   /**
    * Whether the paired device an enrolled key came from may still approve
    * (`approvesSecretUses`): a computer whose Can control your first mate is
@@ -43,32 +59,6 @@ export type ProtectedSecretsOptions = {
    * controller's first Add sets it; an ordinary start never creates custody.
    */
   initialize?: boolean;
-};
-
-/** What a trusted approval screen shows: checked facts, and the requester's words beside them. */
-export type UseDescription = {
-  request: string;
-  /** The operation key a saved Allow names (`recipient.ts`), so a card can save this exact run. */
-  operation: string;
-  /** Every key a saved decision may name for this run (`PreparedRecipient.operations`). */
-  operations: string[];
-  /** `operation` names the project, so a saved Allow follows it (`operationKeys`). */
-  follows?: true;
-  facts: RecipientFacts;
-  /** The computer the program runs on, when it is not this one. */
-  computer?: UseComputer;
-  secrets: PreparedSecret[];
-  reason: string;
-  evaluation: Evaluation;
-  /**
-   * The task Allow for this task would cover, when the card may offer it
-   * (docs/secrets.md, "Allow for this task"): a task asked, the program runs
-   * on this computer or on a computer that runs a covered run in place, and
-   * no saved Ask covers the run.
-   */
-  forTask?: string;
-  /** The task allowance this use ran under, with no card. */
-  allowance?: string;
 };
 
 export type RecoveryRestore =

@@ -91,6 +91,7 @@ export const LEDGER: Ledger = {
   "miko:standby:saved-addresses": windowOnly,
   "miko:devices:link-at": windowOnly,
   "miko:own-window:here": windowOnly,
+  "miko:own-window:unsent-words": windowOnly,
   "miko:own-window:answer": windowOnly,
   "miko:own-window:focused": windowOnly,
   "miko:own-window:secret-copy": windowOnly,
@@ -143,7 +144,9 @@ export const LEDGER: Ledger = {
 
   "settings/DevicesTabView.tsx": [
     ...olderHandover,
-    { count: 5, kind: "window" },
+    { count: 7, kind: "window" },
   ],
+  // The localhost link names the computer the browser runs on, so only a window on the first mate's own computer shows it.
+  "settings/BrowsersSection.tsx": [{ count: 3, kind: "window" }],
   "settings/ownComputerNames.ts": [{ count: 2, kind: "window" }],
 };

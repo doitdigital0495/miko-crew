@@ -50,6 +50,7 @@ import {
 import {
   bitbucketDraftAsks,
   type DataCenterReviewerJson,
+  dataCenterApprovals,
   dataCenterReview,
   dataCenterReviewers,
   dataCenterUser,
@@ -657,6 +658,8 @@ export class DataCenterForge implements Forge {
               () => this.defaultReviewers(request),
             )
           : undefined;
+    const approvals =
+      open && options?.approvals ? dataCenterApprovals(request.reviewers) : undefined;
     const change = this.changeOf(request);
     return {
       number: request.id,
@@ -681,6 +684,7 @@ export class DataCenterForge implements Forge {
       ...withAuthor(pullAuthor(request.author?.user?.name, request.author?.user?.name)),
       readiness,
       ...(review ? { review } : {}),
+      ...(approvals ? { approvals } : {}),
       mergeable: null,
       mergeableState: readiness,
     };

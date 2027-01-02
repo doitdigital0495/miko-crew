@@ -44,8 +44,8 @@ function world() {
     });
   /** What the pass reads of one crewmate. */
   const passFacts = (id: string) => ({
-    stuck: inbox.stuck(id),
-    outage: inbox.outage(id),
+    stuck: inbox.holds.stuck(id),
+    outage: inbox.holds.outage(id),
     fresh: inbox.deliverable(id, INBOX_ATTEMPT_MAX, SINCE).map((row) => row.text),
     parts: tasks.graph.openChildren(id).map((child) => child.id),
     report: tasks.turns.newestReportWait(id),
@@ -70,19 +70,19 @@ it("answers for each crewmate in one projection what each answers alone", () => 
         at(60, () => {
           const row = inbox.enqueue(id, "Add the totals row.");
           inbox.markDelivered([row]);
-          inbox.releaseAfterProviderFailure([row], { refusal: "overloaded" });
+          inbox.holds.releaseAfterProviderFailure([row], { refusal: "overloaded" });
         }),
       stuck: (id) =>
         at(3, () => {
           const row = inbox.enqueue(id, "Add the totals row.");
           inbox.markDelivered([row]);
-          inbox.releaseAfterProviderFailure([row], { refusal: "overloaded" });
-          inbox.holdStuck(id);
+          inbox.holds.releaseAfterProviderFailure([row], { refusal: "overloaded" });
+          inbox.holds.holdStuck(id);
         }),
       "crash-held": (id) =>
         at(3, () => {
           inbox.enqueue(id, "Rename the sheet.");
-          inbox.holdStuck(id, 2);
+          inbox.holds.holdStuck(id, 2);
           inbox.enqueue(id, "And its tab.");
         }),
       escalated: (id) => at(2, () => inbox.markEscalated(inbox.enqueue(id, "Try once more."))),
@@ -247,7 +247,7 @@ it("reads each lane on its own, never the whole inbox, until the lanes index is 
       crewmate(id);
       at(2, () => inbox.enqueue(id, "Use the new column order."));
     }
-    at(3, () => inbox.holdStuck("orders"));
+    at(3, () => inbox.holds.holdStuck("orders"));
     const read = () => tasks.readProjection(() => ids.map((id) => facts(id)));
     const built = read();
     db.exec("DROP INDEX inbox_lanes");

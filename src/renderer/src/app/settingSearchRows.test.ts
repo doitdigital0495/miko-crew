@@ -29,6 +29,7 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     grouping: true,
     presence: true,
     severalProjects: [],
+    dictation: true,
     sectionLabel: (id) => SECTIONS[id],
     ...over,
   };
@@ -90,6 +91,8 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("group crew animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
+  // A paired web browser has no dictation (docs/browser-door.md, "What stays with the app").
+  expect(items("voice", facts({ dictation: false }))).toEqual([]);
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);
@@ -134,4 +137,17 @@ it("finds a row by its words in the window's language and by its English ones", 
   expect(items("integrations command", facts({ sectionLabel: () => "Integrationen" }))).toContain(
     "inbox",
   );
+});
+
+// docs/fork-brand.md, "What Miko Crew holds back": no public list, so no way into one.
+it("names Community's lists only for a first mate that has a public list", () => {
+  const lists = ["community-runbooks", "community-panels"];
+  const found = (thisMac: ThisMac) =>
+    settingSearchRows("community", facts({ thisMac }))
+      .map((row) => row.setting.item)
+      .filter((item) => item !== undefined && lists.includes(item));
+  for (const mac of [HOME, VIEW]) {
+    expect(found(mac), mac.role).toEqual([]);
+    expect(found({ ...mac, sharedList: true }), mac.role).toEqual(lists);
+  }
 });

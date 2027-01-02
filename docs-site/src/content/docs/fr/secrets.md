@@ -21,12 +21,19 @@ Quand votre second vit sur un Mac, la ligne sous la liste y indique « Conserv�
 Sur un ordinateur qui le contrôle, la ligne nomme plutôt ce Mac-là, comme « Conservés sur Mac mini, là où vit votre second. Votre équipage les utilise sans jamais les voir. »
 Sous Linux et Windows, elle indique que votre équipage ne les utilise qu’avec votre approbation, mais que tout programme que vous exécutez peut y accéder tant que le stockage de secrets de votre système est déverrouillé.
 
-Sous Linux sans écran ou après un démarrage avec le trousseau verrouillé, Miko Crew utilise si possible le TPM de l’ordinateur dès que vous déverrouillez le trousseau.
-Sans stockage des secrets, un ordinateur qui utilise le TPM ne conserve aucune copie dans le trousseau.
+Sous Linux sans écran ou après un démarrage avec le trousseau verrouillé, Miko Crew utilise si possible le TPM de l’ordinateur.
+Si le trousseau est verrouillé, déverrouillez-le d’abord une fois.
+Sans stockage des secrets ou sans trousseau, un ordinateur qui utilise le TPM ne conserve aucune copie dans le trousseau.
 Le TPM ouvre les secrets au démarrage.
 Les programmes lancés sous votre compte peuvent alors les lire.
 Chiffrez le disque pour les protéger en cas de vol de l’ordinateur.
 systemd 250–255: Les autres membres du groupe tss peuvent aussi les ouvrir.
+
+Sur Ubuntu 24.04, par exemple, la carte de redémarrage peut proposer `sudo usermod -aG tss` suivi du nom de votre compte.
+Votre compte aura alors accès à l’ensemble du TPM.
+Choisissez **Exécuter via SSH** depuis un ordinateur qui contrôle votre second, ou choisissez **Copier la ligne**, exécutez la commande puis choisissez **Je l’ai exécutée moi-même**.
+Si la commande réussit, redémarrez l’ordinateur Linux et déverrouillez le trousseau une fois pour que le TPM puisse ouvrir les secrets lors des prochains redémarrages.
+Si la carte indique plutôt des paquets manquants, installez-les d’abord.
 
 Les secrets restent sur l’ordinateur où vit votre second.
 Sur un ordinateur qui contrôle votre second depuis ailleurs, **Réglages**, puis **Secrets** affiche les mêmes secrets.
@@ -86,11 +93,15 @@ Demandez-lui-en une, et il vous apporte une carte, comme « Ouvrir Déploiement
 
 ## Autoriser une utilisation {#allow-a-use}
 
-Quand un équipier veut utiliser un secret, Miko Crew affiche une carte, comme « Donner la clé App Store Connect à python3 ? », avec la tâche qui l’a demandé au-dessus du titre.
+Quand un équipier veut utiliser un secret, Miko Crew affiche une carte dont le titre nomme la tâche qui le demande, comme « Autoriser “Publier la version” à utiliser clé App Store Connect ? ».
 La carte indique exactement ce qui le recevrait :
 
+- **Pourquoi cette demande** : pourquoi la question vous est posée maintenant, comme la première utilisation du secret par cette tâche.
 - **Secret** : chaque secret, et le nom sous lequel le programme le reçoit.
 - **Exécute** : la commande exacte.
+- **S’exécute dans** : le conteneur ou la machine virtuelle propre à la tâche, quand ses commandes [s’y exécutent](/fr/projects/#working-copies).
+  Le programme y démarre, et le secret n’est pas protégé des autres programmes qui s’y trouvent pendant l’exécution.
+  Dans une [sandbox cloud](/fr/projects/#cloud-sandboxes), le secret quitte vos ordinateurs, donc Miko Crew demande à chaque fois, quoi que vous ayez autorisé avant.
 - **Raison de l’équipier** : la raison de l’équipier, dans ses propres mots.
 
 **Tout ce qui a été vérifié** liste ce que Miko Crew a vérifié sur le programme, et ce qu’il n’a pas pu vérifier.
@@ -107,7 +118,8 @@ Choisissez ensuite :
   Tout ce qui diffère demande de nouveau.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.
 
-Une ligne au-dessus des boutons indique jusqu’où va chacun.
+Les choix qui autorisent partagent un seul bouton **Autoriser**, qui commence sur **Autoriser pour cette tâche** quand la carte le propose ; sa flèche ouvre les autres ([Choisir quelle autorisation donner](/fr/cards-and-decisions/#choose-which-yes)).
+La ligne au-dessus du bouton indique jusqu’où va celui qu’il nomme.
 
 Chaque autorisation vous demande d’abord de confirmer : sur un Mac avec Touch ID ou votre mot de passe, sous Linux avec votre mot de passe, et sous Windows avec Windows Hello ou votre mot de passe Windows.
 Là où Windows Hello est configuré, Windows vous demande votre visage, votre empreinte ou votre code PIN à la place de votre mot de passe.
@@ -144,6 +156,21 @@ Appuyez dessus sur l’ordinateur où vit votre second : un téléphone ou un au
 Ce que vous y aviez réglé sur Toujours autoriser reste, et vous pouvez ajouter un nouveau serveur d’une même pression.
 Si le programme ne démarre pas avec la clé, rien ne change.
 La connexion garde sa propre copie : **Remplacer** la met aussi à jour là-bas, tandis que **Oublier** l’y laisse jusqu’à ce que vous retiriez la connexion.
+
+### Quand un autre service en a besoin {#when-another-service-needs-one}
+
+Votre second peut aussi donner un secret gardé à tout ce qui demande une clé dans Réglages, pour que vous n’ayez jamais à l’y coller :
+
+- un service de **Recherche web**, Gemini ou OpenAI sous **Voix en direct**, un modèle de décision et les **Rapports d’utilisation**
+- le bot Discord, votre propre client Google et votre propre application pour un serveur MCP
+- un hébergeur de code, comme GitLab, et une API personnalisée
+
+La carte nomme le secret, ce qui le reçoit et chaque adresse à laquelle la clé est envoyée.
+**Autoriser** vous demande de confirmer une fois ; Miko Crew essaie ensuite la clé là-bas et n’en garde une copie que si elle fonctionne.
+La copie sert sans autre question jusqu’à ce que vous la retiriez dans Réglages.
+Google et un serveur MCP vous demandent toujours de vous connecter dans votre navigateur ensuite.
+**Remplacer** met aussi à jour la copie là-bas, tandis que **Oublier** l’y laisse et indique où.
+Vous pouvez toujours saisir une clé vous-même dans Réglages.
 
 ## Décisions enregistrées {#saved-decisions}
 
@@ -253,6 +280,7 @@ Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de burea
 Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
 Après chaque démarrage de Miko Crew, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
+**Enregistrer une sauvegarde chiffrée** et **Restaurer depuis une sauvegarde** sont aussi désactivés, car tous deux ont besoin que cet ordinateur confirme que c’est vous.
 Une utilisation que vous avez enregistrée avec **Toujours autoriser** s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
@@ -296,6 +324,7 @@ Si votre second vit sur un ordinateur Linux sans écran, l'invite du stockage de
 Si ce stockage est GNOME Keyring, ouvrez **Réglages**, puis **Secrets** sur l'ordinateur depuis lequel vous contrôlez votre second : **Configurer le trousseau** demande deux fois un nouveau mot de passe de trousseau, et **Déverrouiller** demande le mot de passe du trousseau.
 Le mot de passe va une seule fois à l'ordinateur sans écran et n'est conservé nulle part.
 Avec un autre stockage des secrets, Secrets indique que seul l'écran de cet ordinateur l'ouvre.
+Si cet ordinateur a un TPM qui fonctionne et pas encore de trousseau, Miko Crew utilise le TPM, et il n'y a aucun trousseau à configurer.
 
 Si Miko Crew ne peut plus lire ce qu’il a gardé, Secrets affiche **Récupération nécessaire** et n’autorise aucune utilisation.
 **Options de récupération** ouvre **Sauvegarde et restauration**, pour restaurer depuis une sauvegarde.

@@ -6,7 +6,7 @@ import { ALLOCATION_LIMIT, limitAllocations } from "../../../tests/helpers/alloc
 import { longSession } from "../../../tests/helpers/longSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type SessionCopier, sessionCopierCore } from "./sessionCopyThread";
-import { SessionRecordStore } from "./sessionRecordStore";
+import { type SessionRecordEntry, SessionRecordStore } from "./sessionRecordStore";
 
 const SESSION = "11111111-2222-4333-8444-555555555555";
 
@@ -50,7 +50,7 @@ describe("a conversation larger than one allocation can hold", () => {
 
     expect(entries).toHaveLength(lines.length);
     expect(entries.at(-1)).toMatchObject({ type: last.type });
-    expect(JSON.stringify(entries.at(-1))).toBe(JSON.stringify(last));
+    expect(store.json(entries.at(-1) as SessionRecordEntry)).toBe(JSON.stringify(last));
   });
 
   it("is copied whole from the client's file", async () => {

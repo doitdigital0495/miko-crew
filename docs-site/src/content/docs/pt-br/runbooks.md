@@ -65,7 +65,9 @@ Sete começam desativados até você ativá-los: **Batched pull requests**, **Pu
   Cada resposta ou fechamento espera o seu clique, a menos que você tenha permitido.
   Ele também define o que um tripulante que lê uma issue pode propor e as escolhas que o cartão dele dá a você, como **Receber uma solicitação de pull** em uma ideia: nada é registrado, e o tripulante pede para responder, do jeito do projeto, que uma solicitação de pull é bem-vinda.
   Veja [Um passo que espera o trabalho](/pt-br/tasks-and-crewmates/#a-step-that-waits-on-work).
-- **Heartbeat**: quando um trabalho começa a esperar sem nada que o mencione, ou depois de um longo período de calma, seu imediato revisa o trabalho em espera, faz ele avançar ou pergunta a você uma vez.
+- **Heartbeat**: quando um trabalho iniciado não avança de verdade por 2 horas, ou depois de um longo período de calma, seu imediato olha o que o está segurando, faz ele avançar ou pergunta a você uma vez.
+  Ele olha de novo cada vez que essa espera dobra, e nunca traz de volta um trabalho que você adiou, a menos que algo nele tenha mudado.
+  Quando algo fora do controle da sua tripulação, como um serviço que recusa todos os pedidos, bloqueia um trabalho em andamento por mais de um dia, ele diz a você uma vez o que o bloqueia, há quanto tempo, e quais são as alternativas e o custo de cada uma.
   Ele traz uma automação que você pode pausar em Ajustes → **Automação**, e desativar o manual a remove.
 - **Self-improvement**: revisões de como foi o seu trabalho que propõem mudanças na sua configuração, cada uma em um cartão em que você escolhe o que acontece com cada achado.
   Ele traz uma revisão semanal da tripulação nas manhãs de segunda-feira, e um cartão de planejamento em que o seu imediato oferece a cada projeto de código seu uma revisão de desenvolvimento, uma revisão de arquitetura e uma manutenção do backlog, cada uma em um dia útil próprio.
@@ -84,7 +86,7 @@ Sete começam desativados até você ativá-los: **Batched pull requests**, **Pu
 - **Advanced architecture**: mapeia as partes de um projeto e como elas se conectam, e mostra o que uma mudança mexe nesse mapa.
   É um experimento.
 - **Formal verification**: quando uma mudança cria ou altera uma regra que precisa valer em todos os casos, como quem pode fazer o quê ou em que ordem as coisas podem acontecer, um tripulante verifica essa regra no código real do seu projeto, com o método mais forte que servir: uma prova, uma verificação de cada ordem de eventos ou de cada caso até um limite, ou então em muitos casos gerados, e o cartão de merge dele nomeia a regra, como ela foi verificada e o que ficou sem verificar.
-  O cartão mostra isso em um bloco chamado Formal verification que lista cada regra em uma linha que começa, em inglês, por como ela foi verificada, como Property test · 2,000 cases tried, e só escreve Proof para uma prova de verdade; tocar na linha mostra o que a verificação encontrou, cada ponto sem verificar tem sua própria linha Not checked, e o rodapé do cartão conta as regras verificadas.
+  O cartão mostra isso em um bloco chamado Formal verification que lista cada regra em uma linha que começa, em inglês, por como ela foi verificada, como Property test 2,000 cases tried, e só escreve Proof para uma prova de verdade; tocar na linha mostra o que a verificação encontrou, cada ponto sem verificar tem sua própria linha Not checked, e o rodapé do cartão conta as regras verificadas.
   Uma mudança sem uma regra assim custa só uma linha no relatório.
   É um experimento.
 
@@ -132,6 +134,8 @@ Peça ao seu imediato para copiar um manual incluído, como “Copie Common work
 1. Seu imediato copia o manual inteiro para **Sua pasta de manuais**, com um nome novo.
 2. A cópia aparece em **Seus** e começa desativada, então nada muda ainda.
 3. Mude a cópia você mesmo, ou peça ao seu imediato para mudá-la.
+   Testing rules, Rigor levels e Commit and PR naming guardam regras separadas, mais curtas, para os tripulantes que mudam seus projetos, nos arquivos cujo nome começa com `builder`.
+   Faça sua mudança ali também, ou esses tripulantes não vão segui-la.
 4. Ative a cópia.
    O manual incluído é desativado ao mesmo tempo.
 
@@ -142,9 +146,6 @@ Para voltar atrás, desative sua cópia e ative o incluído.
 
 Peça ao seu imediato para adicionar um manual de um endereço da web ou de uma pasta, como “Adicione o manual do endereço da web ou da pasta que alguém compartilhou.”
 
-Você também pode pedir um da lista pública de manuais que as pessoas compartilham, como “Encontre um manual para notas de standup.”
-Seu imediato oferece o que encontrar, e o cartão então diz a conta do GitHub do autor e a versão listada.
-
 Nada é adicionado até você responder ao cartão dele, que tem o nome do manual como título, como “Adicionar Release notes?”.
 O cartão diz de onde o manual vem, quem o criou, o que ele alcança e qualquer manual incluído que ele desativa.
 
@@ -152,9 +153,9 @@ O cartão diz de onde o manual vem, quem o criou, o que ele alcança e qualquer 
 - **Não adicionar** recusa e apaga o que foi baixado.
 
 Um cartão que você deixa de lado mantém a oferta esperando.
-Uma atualização de um manual adicionado pergunta de novo a você no mesmo tipo de cartão.
+Uma atualização de um manual adicionado pergunta de novo a você, e [Atualizar ou remover o que você adicionou](/pt-br/panels/#update-or-remove-what-you-added) diz como você fica sabendo.
 
-Para remover um manual adicionado, peça ao seu imediato para removê-lo pelo nome.
+Para remover um manual adicionado, pressione **Remover** na linha dele em **Ajustes**, **Manuais**, ou peça ao seu imediato para removê-lo pelo nome.
 Um manual incluído que ele desativou continua desativado até você ativá-lo de novo.
 
 Só um manual incluído ou um dos seus traz automações, então um manual adicionado ou um manual de um projeto que as tenha mostra o motivo, sem interruptor, e não orienta ninguém.

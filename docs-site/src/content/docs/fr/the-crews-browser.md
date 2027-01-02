@@ -23,8 +23,7 @@ Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navig
 Google refuse la connexion dans un navigateur intégré à une app : une connexion à Google dans le navigateur d’une tâche demande donc Google Chrome sur cet ordinateur ; sans lui, la ligne sous le champ d’adresse le dit.
 Sur un ordinateur géré par votre organisation, son administrateur peut imposer Chrome ou Edge : chaque navigateur démarre alors avec un profil neuf, sous la stratégie de navigateur de l’organisation, et si aucun n’est utilisable, le navigateur ne s’ouvre pas, et l’équipier et l’onglet Navigateur disent pourquoi.
 Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
-Elle peut apparaître un instant quand un site ouvre une deuxième page, et sous Linux aussi quand le navigateur s’ouvre.
-Sous Linux, un clic dans la page peut aussi la faire passer au premier plan et lui donner le clavier, et Miko Crew demande alors à Chrome de la réduire à nouveau.
+Elle peut apparaître un instant quand un site ouvre une deuxième page ; sous Linux, Chrome et Edge fonctionnent sans fenêtre, donc rien n’apparaît.
 Rien de ce que demande une page ne s’ouvre de lui-même dans votre propre navigateur ni dans une autre app.
 Une connexion qui tente d’atteindre une app de votre ordinateur, comme un authentificateur, est refusée pendant que l’équipier pilote.
 Quand vous avez le contrôle, la ligne au-dessus de la page vous le demande d’abord, ou dit que la page a tenté d’ouvrir une autre app.
@@ -37,6 +36,7 @@ Le navigateur d’un équipier peut ouvrir :
 
 Pendant que l’équipier pilote, le navigateur refuse une page qui demande votre caméra, votre micro, votre presse-papiers ou vos notifications.
 Un site qui demande une clé d’accès apprend qu’il n’y en a pas, et propose donc un autre moyen, comme un mot de passe ou un code.
+Sous Linux, c’est aussi le cas quand vous avez le contrôle : un site où vous vous connectez avec une clé de sécurité doit alors passer par son autre moyen.
 Quand une page a besoin d’une connexion, d’un code ou d’un paiement, l’équipier vous le demande ([voir plus bas](#when-a-page-needs-you)).
 
 Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand Miko Crew quitte.
@@ -138,7 +138,8 @@ La carte disparaît, l’équipier poursuit, et les mots laissés dans le champ 
 
 Quand un équipier vous demande de vous connecter ou de créer un compte, ce à quoi vous vous connectez reste dans le profil de navigateur propre à cet ordinateur.
 La connexion couvre tout le site : une connexion faite sur la page de connexion distincte d’example.com sert aussi à ses autres pages, comme developer.example.com.
-Quand vous appuyez sur **Rendre le contrôle**, une question au-dessus de la page demande ce que les tâches suivantes peuvent faire, comme « Votre connexion à example.com reste sur cet ordinateur. Les tâches suivantes : » :
+Sur une page locale, comme localhost:5173, une connexion conservée ne fonctionne que sur le port exact pour lequel vous l’avez conservée : une app locale qui change de port demande donc une nouvelle connexion.
+Quand vous appuyez sur **Rendre le contrôle**, une question au-dessus de la page demande ce que les tâches suivantes peuvent faire, comme « Votre connexion à example.com reste sur cet ordinateur. Tâches suivantes : » :
 
 - **L’utiliser sans demander** vient en premier et est choisi pour un nouveau site.
   Une tâche suivante ouvre le site connecté, sans carte, et son Activité le signale à chaque fois.
@@ -150,7 +151,7 @@ Une règle s’applique aux tâches de tous les projets sur cet ordinateur.
 Un navigateur qui utilise un site connecté n’ouvre que ce site et les pages de connexion par lesquelles il est passé ; tout autre site s’ouvre déconnecté.
 Une tâche garde les sites connectés qu’elle peut utiliser quand son navigateur s’arrête de lui-même ou que l’app redémarre, jusqu’à ce que vous appuyiez sur **Arrêter le navigateur** ou que la tâche se ferme.
 Quand vous vous connectez pour une autre raison, par exemple après avoir appuyé vous-même sur **Prendre le contrôle**, la connexion ne dure en général que jusqu’à l’arrêt de ce navigateur.
-La ligne sous la page indique laquelle, comme « temporaire · garde ce à quoi vous vous êtes connecté jusqu’à son arrêt ».
+La ligne sous la page indique laquelle, comme « temporaire garde ce à quoi vous vous êtes connecté jusqu’à son arrêt ».
 
 Chaque ordinateur garde ses propres connexions, et aucune n’est copiée vers un autre ordinateur ni dans un fichier.
 Elles restent dans le profil de navigateur de cet ordinateur, pas dans le stockage protégé, et sont donc aussi sûres que la session et le disque de cet ordinateur.
@@ -194,6 +195,7 @@ La liste se trouve sous **Sites privés** dans Réglages → **Intégrations**, 
 
 Un site listé s’ouvre en https ou en http, depuis n’importe quelle page, comme dans un navigateur ordinaire.
 Il n’atteint jamais un programme qui n’écoute qu’à l’intérieur de l’ordinateur lui-même.
+Un lien vers un site listé dans une carte ou dans son fil s’ouvre aussi dans votre navigateur par défaut, en https ou en http ([Liens dans une carte](/fr/cards-and-decisions/#links-in-a-card)).
 
 ## Les achats et les réservations vous reviennent {#purchases-and-bookings-are-yours}
 
@@ -227,3 +229,23 @@ Vous le regardez et en prenez le contrôle depuis n’importe quelle fenêtre, c
 Cet ordinateur garde ses propres sites connectés, et la liste des [sites privés](#private-sites) s’y applique aussi.
 Une page là-bas qui demande un fichier pendant que vous avez le contrôle attend l’équipier, car le sélecteur de fichiers de Miko Crew ne peut pas joindre cet ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
+
+## Depuis votre téléphone ou votre tablette {#from-your-phone-or-tablet}
+
+Les apps Miko Crew pour iPhone, iPad et Android affichent aussi le navigateur d’une tâche : vous pouvez donc vous connecter à un site avec votre seul téléphone sous la main.
+Appuyez sur le bouton d’une carte de demande, comme « Ouvrir le navigateur et se connecter », ou sur **Ouvrir le navigateur** sur une carte, ou choisissez **Navigateur** dans le dossier de la tâche.
+
+Chaque fois que vous prenez le contrôle, votre téléphone demande d’abord Face ID, votre empreinte ou votre code.
+Si vous avez pris le contrôle sur un autre écran, votre téléphone affiche la page et le demande une fois avant que vous puissiez l’y utiliser.
+La page s’adapte ensuite à votre téléphone :
+
+- touchez pour appuyer, faites glisser un doigt pour défiler et pincez pour agrandir l’image ;
+- touchez un champ pour écrire, avec le clavier et les mots de passe enregistrés de votre téléphone ;
+- gardez un doigt sur la page pour copier et coller.
+
+**Rendre le contrôle** demande ce que les tâches suivantes peuvent faire, comme sur votre ordinateur, et l’équipier continue.
+
+Si vous quittez l’app, vous gardez le contrôle, et chacune de vos fenêtres peut le rendre.
+Le sélecteur d’apps ne montre pas la page, et votre téléphone n’enregistre ni les images de la page ni ce que vous tapez.
+Pour utiliser une clé d’accès ou donner un fichier à la page, prenez le contrôle depuis un ordinateur.
+Si un site permet aussi de se connecter avec un code court, l’équipier peut vous le proposer sur sa carte.

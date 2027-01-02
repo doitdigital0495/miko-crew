@@ -1,5 +1,4 @@
 import { execFile } from "node:child_process";
-import { readFile, realpath } from "node:fs/promises";
 import { promisify } from "node:util";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
@@ -14,7 +13,7 @@ const execFileAsync = promisify(execFile);
  * administrator: in a user namespace that maps the lent ids, this account is
  * root over them. Only folders change owner: emptying one asks nothing of
  * its files, and a file can be a hard link whose other name lies elsewhere.
- * It enters every folder below, mounts included, so `holdsMount` goes first.
+ * It enters every folder below, mounts included, so `folderMounts` goes first.
  *
  * Needs util-linux 2.38 or later and `newuidmap`. Never throws: what could
  * not be taken back is still another account's when the caller looks again.
@@ -36,29 +35,4 @@ export async function takeBackFolders(folder: string): Promise<void> {
       said ?? caught,
     );
   }
-}
-
-/**
- * Whether the kernel lists a mount at this folder or below it. Only its own
- * table says so for certain: a walk cannot enter another account's folder,
- * and a folder mounted from the same disk looks like any other to it. True
- * when the table cannot be read; other systems keep no such table, so a walk
- * there goes by each folder's device.
- */
-export async function holdsMount(folder: string): Promise<boolean> {
-  if (hostPlatform() !== "linux") return false;
-  try {
-    const inside = `${await realpath(folder)}/`;
-    const table = await readFile("/proc/self/mountinfo", "utf8");
-    return table.split("\n").some((line) => `${mountPointOf(line)}/`.startsWith(inside));
-  } catch {
-    return true;
-  }
-}
-
-/** The fifth field, where the kernel writes a space, tab, newline and backslash as octal. */
-function mountPointOf(line: string): string {
-  return (line.split(" ")[4] ?? "").replace(/\\([0-7]{3})/g, (_, octal: string) =>
-    String.fromCharCode(Number.parseInt(octal, 8)),
-  );
 }

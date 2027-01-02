@@ -1,9 +1,16 @@
 import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
 import type { AccountBudget } from "@shared/budget";
+import { isCustomApiProvider } from "@shared/customApi";
 import { hereAs } from "@shared/deviceNames";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
-import { allowanceProviderOf, type QuotaProviderView, savedResetsNow } from "@shared/quota";
+import {
+  allowanceProviderOf,
+  learnsCredits,
+  type QuotaProviderView,
+  savedResetsNow,
+} from "@shared/quota";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { SpendLine } from "../accounts/AccountSpend";
@@ -11,7 +18,7 @@ import { rowSaysMonth } from "../accounts/accountSpendWords";
 import { menuItemForUseOn, type UseOnOffer, UseOnPanel, UseOnTag } from "../accounts/UseOnPanel";
 import { PrivateText } from "../app/PrivateText";
 import type { RowMenuItem } from "../design";
-import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
+import { Button, Input, NamesFold, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
 import { useHereAs } from "../devices/useFirstMatePlace";
@@ -66,7 +73,11 @@ export function keepGoingItem(
   updateOff?: string,
 ): RowMenuItem {
   const provider = allowanceProviderOf(account.providerId);
-  const off = !account.keepGoingOnCredits && quotaRow?.credits?.state === "off";
+  // A learned state is one refusal's word, which only another try can change.
+  const off =
+    !account.keepGoingOnCredits &&
+    quotaRow?.credits?.state === "off" &&
+    !(provider && learnsCredits(provider));
   return {
     id: "keep-going",
     label: m.settingsSubscriptionsMenuKeepGoing(),
@@ -227,12 +238,9 @@ export type AccountOff = {
   reader?: string;
 };
 
-/** A row's mono tag beside its name: the first mate's account, or its allowance reader. */
+/** A row's tag beside its name: the first mate's account, or its allowance reader. */
 const TAG_STYLE: React.CSSProperties = {
-  fontFamily: "var(--font-mono)",
   fontSize: 10,
-  letterSpacing: "var(--tracking-label)",
-  textTransform: "uppercase",
   color: "var(--fg-2)",
   border: "1px solid var(--line-2)",
   borderRadius: "var(--radius-s)",
@@ -260,6 +268,7 @@ export function AccountRow({
   onSetEnabled,
   onDisconnect,
   onSignIn,
+  onTryAgain,
   onSignInAnother,
   onRetry,
   onShowModels,
@@ -299,6 +308,8 @@ export function AccountRow({
   onSetEnabled: (enabled: boolean) => void;
   onDisconnect: () => void;
   onSignIn: () => void;
+  /** Tries an address that refused the request again; absent where the row names none. */
+  onTryAgain?: () => void;
   /**
    * Signs in with another account of the provider's, skipping the sign-in
    * its program already holds (Antigravity's "Sign in with another Google
@@ -395,7 +406,7 @@ export function AccountRow({
   ) {
     view.sub = [view.sub, m.settingsSubscriptionsClaudeSignIn({ here: place })]
       .filter(Boolean)
-      .join(" · ");
+      .join(FACT_GAP);
   }
   const repeated =
     view.dotLabel === m.settingsSubscriptionsPaused() &&
@@ -481,6 +492,7 @@ export function AccountRow({
       <div
         className="fm-subs-row"
         data-account-row={account.id}
+        data-custom-api-row={isCustomApiProvider(account.providerId) ? "" : undefined}
         data-row-kind={view.kind}
         data-hold={standingCutOff(account, Date.now())?.class}
         data-paused={account.enabled ? undefined : "true"}
@@ -547,7 +559,7 @@ export function AccountRow({
               <>
                 <span className="fm-subs-label">
                   <span className="fm-subs-name" data-account-name="">
-                    <span className="fm-subs-prov-inline">{providerName} · </span>
+                    <span className="fm-subs-prov-inline">{`${providerName}${FACT_GAP}`}</span>
                     <PrivateText text={account.label} />
                   </span>
                   {/* A one-at-a-time provider's account in use shows by its lit stop, in a group. */}
@@ -638,6 +650,17 @@ export function AccountRow({
           {rowSaysMonth(account) && (
             <SpendLine className="fm-subs-credits" accountId={account.id} />
           )}
+          {view.tryAgain && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onTryAgain}
+              off={Boolean(off.signIn)}
+              note={off.signIn}
+            >
+              {m.accountsGatewayTryAgain()}
+            </Button>
+          )}
           {view.signIn && (
             <Button
               variant="secondary"
@@ -687,6 +710,9 @@ export function AccountRow({
                 <div key={detail} className="fm-subs-model-check-detail">
                   {detail}
                 </div>
+              ))}
+              {modelCheck.lists?.map(({ label, names }) => (
+                <NamesFold key={label} label={label} names={names} />
               ))}
             </>
           )}

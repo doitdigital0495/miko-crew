@@ -4,9 +4,9 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
+import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
 import { hostEnv, withTaskShell } from "../hostEnv";
@@ -597,7 +597,7 @@ export class AntigravitySession implements ModelSession {
     // The program runs a crewmate's commands itself, so its heavy runs are the task's through it.
     const releaseRoot =
       acp.pid && this.spec.owner !== FIRSTMATE_SESSION_ID
-        ? processRoots.add(acp.pid, this.spec.owner, true)
+        ? processRoots.add(acp.pid, this.spec.owner, "session")
         : undefined;
     acp.onNotification((method, params) => this.onNotification(acp, method, params));
     acp.onExit(() => {
@@ -911,6 +911,8 @@ export class AntigravitySession implements ModelSession {
   private noteShell(call: Record<string, unknown>): void {
     const callId = typeof call.toolCallId === "string" ? call.toolCallId : "";
     if (!callId || call.kind !== "execute") return;
+    // The program starts its commands inside its own process group, beside the helpers it keeps.
+    if (this.live?.acp.pid) processRoots.runsCommand(this.live.acp.pid);
     const args = toolArgsOf(call);
     const text = (...keys: string[]) =>
       keys.map((key) => args[key]).find((value): value is string => typeof value === "string");
@@ -1118,13 +1120,11 @@ export class AntigravitySession implements ModelSession {
       this.fail(turn, caught);
       return;
     }
-    if (this.turn !== turn) return;
-    if (turn.cancel) {
-      this.finish(turn, { cancelled: true, cut: turn.cancel.cut });
-      return;
-    }
+    if (!this.stillRuns(turn)) return;
     const blocks: Record<string, unknown>[] = [];
-    const lead = this.instructionsHeld ? undefined : this.instructionsText();
+    const lead = this.instructionsHeld ? undefined : await this.instructionsText();
+    // The files are read off the main thread, so a stop can land meanwhile.
+    if (!this.stillRuns(turn)) return;
     if (lead) blocks.push({ type: "text", text: lead });
     blocks.push(...this.gate.words());
     blocks.push(...promptBlocks(text, images));
@@ -1134,6 +1134,14 @@ export class AntigravitySession implements ModelSession {
     if (await this.send(turn, live, blocks)) {
       if (lead) this.instructionsHeld = true;
     }
+  }
+
+  /** Whether the turn still goes on; one cancelled while it waited is finished here. */
+  private stillRuns(turn: Running): boolean {
+    if (this.turn !== turn) return false;
+    if (!turn.cancel) return true;
+    this.finish(turn, { cancelled: true, cut: turn.cancel.cut });
+    return false;
   }
 
   /** Sends the turn's prompt and reads its answer: answers whether the program took it. */
@@ -1316,7 +1324,7 @@ export class AntigravitySession implements ModelSession {
    * the working copy's, the person's under the opt-in, then the runbook
    * skills none of them names (FI3-789, as Pi and Claude serve them).
    */
-  private instructionsText(): string | undefined {
+  private instructionsText(): Promise<string | undefined> {
     return antigravityInstructionsText({
       spec: this.spec,
       instructions: this.instructions,

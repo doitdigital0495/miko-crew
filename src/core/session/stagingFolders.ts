@@ -25,14 +25,22 @@ export const SHARED_STAGING: readonly string[] = [
   "runbook-skills",
 ];
 
+/** Whether a name at the top of a record folder is staged skills rather than the record. */
+export function isStaging(top: string): boolean {
+  return top === STAGED_FOLDER || SHARED_STAGING.includes(top);
+}
+
 /** Whether a slash-separated path under `sessions/` belongs to staged skills. */
 export function isStagedRecordPath(name: string): boolean {
   const [top = ""] = name.split("/");
-  return top === STAGED_FOLDER || SHARED_STAGING.includes(top);
+  return isStaging(top);
 }
 
 /** The staging folders an open session of this process holds, by resolved path. */
 const held = new Set<string>();
+
+/** The staging folders a release is still removing, by resolved path. */
+const removing = new Map<string, Promise<void>>();
 
 /** How many open Antigravity sessions of this process hold each `sessions/antigravity` folder. */
 const heldAntigravity = new Map<string, number>();
@@ -81,6 +89,11 @@ async function removeRealDir(path: string): Promise<void> {
  * open at once: staged into one shared folder, each rebuilt it from nothing
  * under the other, and an attach failed on a folder the other had just made
  * (INF-2054).
+ * With `conversation`, the id its record keeps, the folder is named after it,
+ * so the path in the model's instructions reads the same each time that
+ * conversation opens. While another open session still holds that folder the
+ * claim takes a new name instead: a changed path costs the model its earlier
+ * reasoning at most, a shared folder its skills.
  * The session holds its folder until it releases it at its end, which
  * removes that folder (and the empty `staged/` parent when no other session
  * holds one). Each claim also sweeps any leftover unheld folders from an
@@ -89,20 +102,35 @@ async function removeRealDir(path: string): Promise<void> {
  * lock, a work computer's running lock), so what it holds is every folder in
  * use.
  */
-export async function claimStagingFolder(recordDir: string): Promise<StagingFolder> {
+export async function claimStagingFolder(
+  recordDir: string,
+  conversation?: string,
+): Promise<StagingFolder> {
   const root = join(recordDir, STAGED_FOLDER);
-  const dir = join(root, randomUUID());
+  // The id is read from a file, so only one that is a plain name becomes a path.
+  const own =
+    conversation && /^[\w-]{1,64}$/.test(conversation) ? join(root, conversation) : undefined;
+  const dir = own && !held.has(resolve(own)) ? own : join(root, randomUUID());
   const key = resolve(dir);
+  // Held before the first wait, so two claims of one conversation never take one folder.
   held.add(key);
+  // A release of this name still removing its folder would take what is staged next with it.
+  await removing.get(key);
+  // What an earlier opening staged under this name goes, as every ended session's does.
+  await rm(dir, { recursive: true, force: true }).catch(() => {});
   await removeStaging(recordDir);
   let released = false;
   return {
     dir,
     release: async () => {
+      // A second release must not let go of the claim a later opening made of this name.
       if (released) return;
       released = true;
       held.delete(key);
-      await removeRealDir(dir);
+      const gone = removeRealDir(dir);
+      removing.set(key, gone);
+      await gone;
+      if (removing.get(key) === gone) removing.delete(key);
       // Remove empty `staged/` only when it is a real directory with no remaining entries.
       const stat = await lstat(root).catch(() => undefined);
       if (stat && !stat.isSymbolicLink() && stat.isDirectory()) {

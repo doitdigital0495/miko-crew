@@ -115,7 +115,7 @@ describe("radar care evaluation preparation", () => {
 
   // Source: INF-11293's approved plan, "One run on a scratch project with a direction". Each
   // crewmate case observes a real builder reading the care runbook's radar section against its
-  // direction, so its builder must be served that section and the direction it names.
+  // direction, so its builder must be served that section, as the guide its directions name, and the direction.
   it.each(evaluation.cases.filter(({ role }) => role === "builder"))(
     "$id serves its builder its direction and no radar section, held in Miko Crew",
     async (test) => {
@@ -129,6 +129,7 @@ describe("radar care evaluation preparation", () => {
         const served = JSON.stringify(host.spec.instructions);
         expect(served).not.toContain("Directions that read the risk radar");
         expect(served).not.toContain("A standing direction may name a risk radar reading");
+        expect(host.prompt).not.toContain("infinitary-task-axi guide risk-radar");
         expect(host.prompt).toContain(test.directions![0]!.text);
         expect(host.tasks.get(host.ids.BUILD!)?.branch).toEqual(expect.any(String));
       } finally {

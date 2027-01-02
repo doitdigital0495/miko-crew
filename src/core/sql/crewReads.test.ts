@@ -1,13 +1,16 @@
 import { join } from "node:path";
 import { SQL_AGENT_VIEWS } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setup } from "../../../tests/helpers/firstmateHarness";
+import { setup, toolsOf } from "../../../tests/helpers/firstmateHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedTasks } from "../helper/placedTasks";
 import { toolCallbacks } from "../helper/toolCallbacks";
 import { SQL_TOOL } from "../pi/sqlTool";
+import { TASKS_QUERY_TOOL, TASKS_QUERY_TOOL_DESCRIPTION } from "../pi/taskTools";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
+import { seedTask } from "../tasks/seedTask";
+import type { TaskQueryInput } from "../tasks/taskQuery";
 import { TaskService } from "../tasks/taskService";
 import { AgentSql } from "./agentSql";
 import { SqlEngine } from "./sqlEngine";
@@ -19,6 +22,8 @@ import { SqlEngine } from "./sqlEngine";
  * first mate keeps every agent view.
  */
 const HELD = ["v_cards_v1", "v_card_answers_v1", "v_card_threads_v1", "v_captain_messages_v1"];
+
+type Found = { rows: { task_id: string; match?: { in: string } }[] };
 
 let dir: string;
 let core: AppDatabase;
@@ -84,15 +89,57 @@ describe("what a crewmate reads of the person's words", () => {
     expect(callbacks.onReadConversation).toBeUndefined();
   });
 
+  // Intent: INA-807, 1 January 2027: the word search answered a crewmate the
+  // person's own message, which the conversation tool and the views keep from it.
+  it("finds the person's words for the first mate's search and never for a crewmate's", async () => {
+    const { supervisor, tasks, db } = setup();
+    for (const [id, title] of [
+      ["asked", "Color audit"],
+      ["reported", "Check the palette"],
+      ["mine", "Fix a typo"],
+    ] as const)
+      seedTask(tasks, { id, title, status: "running" });
+    db.prepare(
+      "INSERT INTO captain_asks (id, at, text, turn_state, task_id) VALUES ('a1', 1, 'the zanzibar account stays private', 'closed', 'asked')",
+    ).run();
+    tasks.turns.recordReport("reported", {
+      text: "The palette matches the one zanzibar uses.",
+      summary: "Checked",
+    });
+    tasks.searchIndex?.catchUpAll();
+    const ids = (answer: { rows: { task_id: string }[] }) => answer.rows.map((row) => row.task_id);
+    const hooks = supervisor.toolHooks.crewmateHooks({ id: "mine" } as never, undefined as never);
+    const ask = (input: TaskQueryInput) =>
+      Promise.resolve(hooks.onQueryTasks?.(input)).then((answer) => answer as never as Found);
+    const found = await ask({ text: "zanzibar" });
+    expect(ids(found)).toEqual(["reported"]);
+    expect(found.rows[0]?.match).toMatchObject({ in: "report" });
+    expect(JSON.stringify(found)).not.toContain("private");
+    // A later page names its own rows, so it is asked about the message's task by id.
+    const page = await ask({ text: "zanzibar", ids: ["asked", "reported"] });
+    expect(page.rows.map((row) => row.match?.in)).toEqual([undefined, "report"]);
+    expect(tasks.select({ text: "zanzibar", limit: 10, skip: 0 }).ids).toContain("asked");
+  });
+
+  it("tells a crewmate its search reads reports, and the first mate the person's words too", () => {
+    expect(TASKS_QUERY_TOOL.description).toContain("ranked by words in reports;");
+    expect(TASKS_QUERY_TOOL_DESCRIPTION).toContain("answers, messages and replies");
+  });
+
   it("hands a crewmate here neither the conversation read nor words saying it has one", async () => {
     const { agent, specs, crewSpecs } = setup();
     await agent.converse("start the color work");
-    await specs[0]?.tools
-      .find((tool) => tool.name === "spawn_crewmate")
-      ?.run({ title: "Color audit", goal: "Audit the colors", user_words: "start the color work" });
+    await toolsOf(specs)
+      .get("spawn_crewmate")
+      ?.execute("spawn_crewmate", {
+        title: "Color audit",
+        goal: "Audit the colors",
+        user_words: "start the color work",
+        shape: { kind: "fix" },
+      });
     await vi.waitFor(() => expect(crewSpecs).toHaveLength(1));
     const spec = crewSpecs[0];
-    const names = spec?.tools.map((tool) => tool.name);
+    const names = [...toolsOf(crewSpecs).keys()];
     expect(names).toContain("tasks");
     expect(names).not.toContain("conversation");
     const told = JSON.stringify(spec?.instructions);

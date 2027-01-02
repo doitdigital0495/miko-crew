@@ -1,5 +1,6 @@
 import type { Card } from "@shared/cards";
 import { ANY_SPELLING } from "@shared/codeNames";
+import { FACT_GAP } from "@shared/factGap";
 import { currentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -20,16 +21,17 @@ import {
   type WebReadAsk,
   type WriteAsk,
 } from "@shared/writeAsk";
+import { inputLines } from "./callInput";
 import { escapeCardText } from "./cardText";
 import { HOST_CARD_PRIORITY } from "./hostCards";
-import { APPROVAL_CARD_META, inputLines, moreWaitingFold } from "./integrationApprovalCard";
+import { APPROVAL_CARD_META, askKey, moreWaitingFold, rowTag } from "./integrationApprovalCard";
 
-const ASK_ROW = new RegExp(`data-${ANY_SPELLING}-(?:ask|build)-row="([^"]*)"`, "g");
+const ASK_ROW = new RegExp(`data-${ANY_SPELLING}-(?:(?:ask|build)-row|ask-drawn)="([^"]*)"`, "g");
 
 /**
  * The asks an approval card drew, by the row marks it carries, each with
- * the revision of its words (`askKey`); undefined on a card of one ask,
- * whose action names it.
+ * the revision of its words (`askKey`); undefined on a card of one ask its
+ * asker never changed, whose action names it.
  */
 export function offeredAsks(body: string): string[] | undefined {
   const keys = [...body.matchAll(ASK_ROW)].map((match) =>
@@ -40,13 +42,6 @@ export function offeredAsks(body: string): string[] | undefined {
       .replace(/&amp;/g, "&"),
   );
   return keys.length > 0 ? keys : undefined;
-}
-
-/** An ask as a card's row mark names it: its id, and a reword's revision after a `#`. */
-export function askKey(ask: WriteAsk): string {
-  return ask.kind !== "integration" && ask.kind !== "web" && ask.kind !== "build" && ask.revision
-    ? `${ask.id}#${ask.revision}`
-    : ask.id;
 }
 
 /**
@@ -91,6 +86,8 @@ export function readerApprovalCard(
     (ask): ask is Exclude<WriteAsk, BuildRowAsk> => ask.kind !== "build",
   );
   const builds = listed.filter((ask): ask is BuildRowAsk => ask.kind === "build");
+  // A card of one call shows it whole.
+  const fold = (ask: WriteAsk) => (listed.length > 1 ? askKey(ask) : undefined);
   const rows = writes.map((ask, index) =>
     [
       `<li class="miko-ask" data-miko-ask-row="${text(askKey(ask))}">`,
@@ -99,16 +96,14 @@ export function readerApprovalCard(
       ask.kind !== "integration"
         ? `<span class="miko-ask-name miko-ask-call miko-mono">${text(readerAskCall(ask))}</span>`
         : `<span class="miko-ask-name">${text(`${ask.place}: ${ask.label ?? ask.action}`)}</span>`,
-      options.joined?.has(ask.id)
-        ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>`
-        : "",
+      rowTag(ask, options.joined),
       `<label class="miko-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
       ask.kind === "integration" ? `<p class="miko-ask-why">${text(callEffect(ask))}</p>` : "",
       ask.kind === "integration"
-        ? inputLines(ask.input)
+        ? inputLines(ask.input, fold(ask))
         : ask.kind !== "web" && ask.body !== undefined
-          ? inputLines(ask.body)
+          ? inputLines(ask.body, fold(ask))
           : "",
       // The reason comes from a model reading strangers' words, so it is named as the crewmate's.
       ask.kind === "integration" && ask.reason
@@ -272,11 +267,11 @@ function buildRowLines(
     '<div class="miko-ask-head">',
     `<span class="miko-ask-n">${n}</span>`,
     `<span class="miko-ask-name miko-ask-call">${text(ask.title)}</span>`,
-    joined ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>` : "",
+    joined ? `<span class="miko-ask-joined">${text(m.secretsRowsJoined())}</span>` : "",
     "</div>",
     '<p class="miko-build-facts">',
     `<a class="miko-mono" href="${text(ask.issueUrl)}">${text(m.cardReaderOfferIssue({ number: String(ask.issue) }))}</a>`,
-    words ? ` · ${text(words.label)}` : "",
+    words ? `${FACT_GAP}${text(words.label)}` : "",
     "</p>",
     '<dl class="miko-ask-input">',
     `<dt>${text(m.cardReaderOfferGoal())}</dt><dd>${text(ask.goal)}</dd>`,

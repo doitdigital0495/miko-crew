@@ -10,8 +10,13 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { presentationBodyLimit, presentationCommentLimit } from "../../src/core/forge/presentation";
 import { autoMergeStandIn } from "./githubStubAutoMerge";
+import { fileAnswer } from "./githubStubFiles";
+import { appLimits } from "./githubStubLimits";
+import { isGraphqlRead, runStatus } from "./githubStubReads";
+import { runningRuns } from "./githubStubRuns";
 import {
   type GitHubStub,
+  newestReviewsOf,
   STUB_REVIEW_REFUSAL,
   type StubAccount,
   type StubAsyncMerge,
@@ -92,6 +97,8 @@ export async function startGitHubStub(
 ): Promise<GitHubStub> {
   const webHost = options.host ?? "github.com";
   const log: string[] = [];
+  const branchesAsked: string[] = [];
+  const writes: string[] = [];
   const openedIssues: Array<{ path: string; body: string }> = [];
   /** The open issue's state, which a PATCH closes or opens again. */
   let openIssueState: "open" | "closed" = "open";
@@ -141,18 +148,6 @@ export async function startGitHubStub(
   // The default branch's version follows its check files, as a commit id follows its tree, so
   // two stand-ins with different files never share the app's answer for one version.
   let checkFilesVersion = createHash("sha1").update("{}").digest("hex");
-  const fileAnswer = (text: string | undefined, path: string) =>
-    text === undefined
-      ? { status: 404, json: { message: "Not Found" } }
-      : {
-          status: 200,
-          json: {
-            type: "file",
-            path,
-            encoding: "base64",
-            content: Buffer.from(text).toString("base64"),
-          },
-        };
   const dispatches: StubDispatch[] = [];
   const cancelledRuns = new Set<number>();
   let anyPull: StubPull | null = null;
@@ -174,8 +169,10 @@ export async function startGitHubStub(
     { name: "linux-checks", status: "completed", conclusion: "success" },
   ];
   let evidenceHead: string | undefined;
+  const evidenceRuns = runningRuns();
   let workflowReadFailure: { status: number; message: string } | undefined;
   const pullReadFailures = new Map<number, { status: number; message: string }>();
+  const pullReadHolds = new Map<number, { asked: number; released: Promise<void> }>();
   const measurementZip = readFileSync("tests/fixtures/forge/measurement.zip");
   let rejected = false;
   let device: {
@@ -214,6 +211,7 @@ export async function startGitHubStub(
   let projects = [{ fullName: "octo/meterlab", private: true, updatedAt: "2026-09-20T10:00:00Z" }];
   /** Further accounts (`addAccount`), by the token each one's sign-in carries. */
   const accounts = new Map<string, StubAccount>();
+  const limits = appLimits();
   const signedRequests: { request: string; token: string }[] = [];
   const listed = (list: { fullName: string; private?: boolean; updatedAt?: string }[]) =>
     list.map((project) => ({
@@ -229,6 +227,8 @@ export async function startGitHubStub(
   let onBranchDelete: (branch: string) => void = () => {};
   const deletedBranches: string[] = [];
   let openedChecks: StubCheckRun[] | undefined;
+  /** A pushed branch's own checks, by the commit they run at. */
+  const commitChecks = new Map<string, StubCheckRun[]>();
   let openedReview: StubReview | undefined;
   let openedFiles: string[] | undefined;
   const readied: number[] = [];
@@ -307,6 +307,15 @@ export async function startGitHubStub(
 
   const server: Server = createServer((req, res) => {
     void read(req)
+      .then(async (bytes) => {
+        const numbered = /\/pulls\/(\d+)$/.exec(req.url ?? "")?.[1];
+        const hold = req.method === "GET" && numbered && pullReadHolds.get(Number(numbered));
+        if (hold) {
+          hold.asked += 1;
+          await hold.released;
+        }
+        return bytes;
+      })
       .then((bytes) => {
         const raw = bytes.toString("utf8");
         const url = new URL(req.url ?? "/", "http://stub");
@@ -317,6 +326,8 @@ export async function startGitHubStub(
         const enterprise = /^\/api\/v3(?=\/)/.test(url.pathname);
         const method = req.method ?? "GET";
         log.push(`${method} ${url.pathname}`);
+        if (method !== "GET" && !(path === "/graphql" && isGraphqlRead(raw)))
+          writes.push(`${method} ${url.pathname}`);
         const send = (status: number, json: unknown) => {
           res.writeHead(status, { "content-type": "application/json" });
           res.end(JSON.stringify(json));
@@ -413,6 +424,11 @@ export async function startGitHubStub(
         signedRequests.push({ request: `${method} ${url.pathname}`, token });
         /** The further account this request's sign-in is, if it is one. */
         const account = accounts.get(token);
+        const refused = limits.refusal(path, token);
+        if (refused) {
+          send(refused.status, { message: refused.message });
+          return;
+        }
         // INF-285 F4: native evidence uses the same local endpoint override as the API.
         if (webHost === "github.com" && method === "POST" && path === "/user-attachments/assets") {
           const projectId = Number(url.searchParams.get("repository_id"));
@@ -484,6 +500,7 @@ export async function startGitHubStub(
           // GitHub's review state of one pull request, which its REST reading does not carry.
           if (asked.query?.includes("reviewDecision")) {
             const review = reviewsHeld.get(asked.variables?.number ?? -1);
+            const newestReviews = newestReviewsOf(review);
             send(200, {
               data: {
                 repository: {
@@ -498,12 +515,8 @@ export async function startGitHubStub(
                           : { __typename: "User", login: who.login },
                       })),
                     },
-                    latestOpinionatedReviews: {
-                      nodes: (review?.changesBy ?? []).map((login) => ({
-                        state: "CHANGES_REQUESTED",
-                        author: { login },
-                      })),
-                    },
+                    latestOpinionatedReviews: newestReviews,
+                    counted: newestReviews,
                   },
                 },
               },
@@ -719,6 +732,7 @@ export async function startGitHubStub(
             conclusion: "failure",
             html_url: `https://${webHost}/${owner}/${name}/actions/runs/10`,
           };
+          if (evidenceRuns.answer(rest, run, send)) return;
           const job = {
             id: 20,
             run_id: 10,
@@ -941,6 +955,7 @@ export async function startGitHubStub(
           }
           const head = url.searchParams.get("head") ?? "";
           const branch = head.slice(head.indexOf(":") + 1);
+          branchesAsked.push(branch);
           const found = opened.get(branch);
           if (
             found &&
@@ -1082,7 +1097,8 @@ export async function startGitHubStub(
           });
           // Checks that finished on an earlier head say nothing of this one: its own start again.
           const moved = own?.checksHead !== undefined && own.checksHead !== sha;
-          const runs = own ? (moved ? (openedChecks ?? checkRuns) : own.checks) : checkRuns;
+          const pushed = own ? openedChecks : commitChecks.get(sha);
+          const runs = own && !moved ? own.checks : pushed;
           const listed = (runs ?? checkRuns).map(({ run, ...check }) =>
             run === undefined ? check : { ...check, check_suite: { id: run } },
           );
@@ -1433,6 +1449,8 @@ export async function startGitHubStub(
       INFINITARY_GITHUB_ENTERPRISE_API_URL: `${base}/api/v3`,
     },
     requests: () => [...log],
+    branchesAsked: () => [...branchesAsked],
+    writes: () => [...writes],
     openedIssues: () => [...openedIssues],
     commentsOn: (number) => (issueComments.get(number) ?? []).map((row) => row.body),
     openIssueState: () => openIssueState,
@@ -1501,6 +1519,9 @@ export async function startGitHubStub(
     serveNext: (pull) => {
       queued.push({ ...pull });
     },
+    serveAttachment: (address, { bytes, type }) => {
+      evidence.set(address.split("/").at(-1) as string, { bytes, mediaType: type });
+    },
     serveNumbered(pull: {
       number: number;
       branch: string;
@@ -1542,10 +1563,23 @@ export async function startGitHubStub(
       if (failure) pullReadFailures.set(number, failure);
       else pullReadFailures.delete(number);
     },
+    holdPullReads: (number) => {
+      let release = () => {};
+      const hold = { asked: 0, released: new Promise<void>((resolve) => (release = resolve)) };
+      pullReadHolds.set(number, hold);
+      return {
+        waiting: () => hold.asked,
+        release: () => {
+          pullReadHolds.delete(number);
+          release();
+        },
+      };
+    },
     reruns: () => [...reruns],
     cancelledCheckRuns: () => [...cancelledCheckRuns],
-    serveWorkflowEvidence: (headSha) => {
+    serveWorkflowEvidence: (headSha, running) => {
       evidenceHead = headSha;
+      evidenceRuns.set(running);
     },
     rejectSignIn: () => {
       rejected = true;
@@ -1593,6 +1627,7 @@ export async function startGitHubStub(
     addAccount: (next) => {
       accounts.set(next.token, { ...next, projects: [...next.projects] });
     },
+    limitApps: limits.set,
     signedRequests: () => signedRequests.map((entry) => ({ ...entry })),
     setOpenChanges: (next) => {
       openChanges = next;
@@ -1616,6 +1651,9 @@ export async function startGitHubStub(
         closed: pull.closed === true,
         draft: pull.draft === true,
       })),
+    setCommitChecks: (sha, runs) => {
+      commitChecks.set(sha, runs);
+    },
     setOpenedChecks: (runs) => {
       openedChecks = runs;
     },
@@ -1646,18 +1684,6 @@ export async function startGitHubStub(
     },
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
-}
-
-/**
- * A workflow run's status from its check runs, as GitHub reads one: finished
- * once every check run is, in progress once a machine runs one, and otherwise
- * what its check runs say - `pending` for a run a concurrency group holds,
- * `queued` for one waiting for a machine.
- */
-function runStatus(checks: readonly StubCheckRun[]): string {
-  if (checks.every((check) => check.status === "completed")) return "completed";
-  if (checks.some((check) => check.status === "in_progress")) return "in_progress";
-  return checks.find((check) => check.status !== "completed")?.status ?? "in_progress";
 }
 
 /**

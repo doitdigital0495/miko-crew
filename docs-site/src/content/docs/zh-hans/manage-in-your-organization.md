@@ -47,6 +47,9 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 无法读取的位置不允许任何类型。
 某种类型一旦不在列表中，它的连接会立即关闭。
 
+`this-computer-users` 防不住转发：如果有人让另一台电脑的连接经由被管理的电脑转发，那台电脑就会被当作被管理的电脑上的另一个账户，并且可以接手工作。
+Miko Crew 无法可靠地区分这两种情况，因此如果不允许任何其他电脑运行工作，请把 `work-computers` 和 `this-computer-users` 都从列表中去掉。
+
 每个示例都带有这个列表：在 Mac 描述文件中，删除 `disableRemoteAccess` 以及列表前后那两行注释；在 Windows 上，启用“**Allow only some kinds of remote access**”，每行填写一种类型；使用文件时，从 `managed-policy.json` 中删除 `disableRemoteAccess`，并把 `remote-access.json` 添加到 `managed-policy.d`。
 在 Windows 上，把该策略设为“**已禁用**”，或启用它但不填任何一行，都不会限制任何连接，与“**未配置**”相同；若要不允许任何种类，请启用“**Turn off remote access**”（`disableRemoteAccess`）。
 
@@ -142,7 +145,7 @@ Miko Crew 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运�
 无法启动的钩子，或运行时间超过其 `timeout` 秒数（省略时为 60）的钩子，会停止这项操作，或在操作之后把它的结果判为失败。
 
 请把钩子运行的每个程序安装在绝对路径下、只有管理员可以写入的文件夹中，因为谁能更改这个程序，谁就能决定钩子做什么。
-Miko Crew 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`，或不在 1 到 600 秒之间的 `timeout`。
+Miko Crew 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`、不是 `bash` 的 `shell`，或不在 1 到 600 秒之间的 `timeout`。
 Miko Crew 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件的钩子会在其 `matcher` 涵盖的每项操作上运行。
 
 所有位置的钩子会合并在一起，无论有多少个位置列出同一个钩子，它都只运行一次。

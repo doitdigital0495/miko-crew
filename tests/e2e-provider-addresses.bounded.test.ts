@@ -32,7 +32,9 @@ vi.mock("../scripts/heavy-run-place", () => ({
 vi.mock("./e2e/micPreflight", () => ({ checkMicrophone: async () => {} }));
 vi.mock("./helpers/runTempRoot", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./helpers/runTempRoot")>()),
-  openRunTempRoot: async () => ({ root: "" }),
+  openRunTempRoot: async () => ({
+    root: (await import("./helpers/scratchDirs")).scratchDir("miko-crew-provider-addresses-root-"),
+  }),
 }));
 
 /**

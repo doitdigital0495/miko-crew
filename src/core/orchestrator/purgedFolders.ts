@@ -1,5 +1,6 @@
 import { join } from "node:path";
-import { rm } from "../plainFs";
+import { FolderHoldsMount } from "../folderMounts";
+import { removeUnlocking } from "../removePastRefusals";
 import type { SettingsStore } from "../storage/settingsStore";
 
 /**
@@ -51,7 +52,8 @@ export class PurgedFolderHolds {
  * still closing then has its folder removed as it stands and again once it
  * closes. Every other folder is tried, so one refusal never leaves the rest;
  * the answer is the refusals, in order. Each folder with a session stays in
- * `holds` until a removal after that session's close.
+ * `holds` until a removal after that session's close, and each something is
+ * mounted in until a start that finds nothing mounted there.
  */
 export async function removePurgedFolders(
   folders: readonly PurgedFolder[],
@@ -95,6 +97,8 @@ export async function removePurgedFolders(
       () => true,
       (caught: unknown) => {
         refusals.push(caught);
+        // No record names it any more, so only a hold has the next start try again.
+        if (caught instanceof FolderHoldsMount) holds?.hold([folder.taskId]);
         return false;
       },
     );
@@ -131,9 +135,9 @@ export async function removeLeftPurgedFolders(
   }
 }
 
-/** Through `plainFs`, so an `.asar` file a crewmate left in its folder is removed as the file it is. */
-function removeFolder(dir: string): Promise<void> {
-  return rm(dir, { recursive: true, force: true, maxRetries: REMOVAL_RETRIES });
+async function removeFolder(dir: string): Promise<void> {
+  const refusals = await removeUnlocking(dir, { maxRetries: REMOVAL_RETRIES });
+  if (refusals.length > 0) throw refusals[0];
 }
 
 function ended(close: Promise<void>): Promise<void> {

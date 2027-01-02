@@ -6,6 +6,7 @@ import { isHeldEntry, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { setCallLevels } from "../voice/callLevels";
 import { readMicAccess, settledMicLine } from "../voice/micAccess";
+import { microphone } from "../voice/microphone";
 import { CallCapture, CallPlayback } from "./callAudio";
 import { turnsAfterRecord, turnsEnded, turnsFromWords, turnsPaced, turnTaken } from "./callTurns";
 import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
@@ -21,6 +22,8 @@ import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
 /**
  * Why a call is over without the captain ending it, as the line under the
  * message box says it: a call that was on dropped, or one could not start.
+ * The account's limit reads as `limited` before or during the call alike,
+ * since only another model or more credit helps either.
  * Two lines are the card overlay's alone, which opens no Settings and no
  * question of macOS: no live voice model is picked (`no-model`), and macOS
  * has not asked for the microphone yet (`mic-first`).
@@ -30,6 +33,7 @@ export type CallProblem =
   | "not-started"
   | "unavailable"
   | "busy"
+  | "limited"
   | "no-model"
   | "mic-first";
 
@@ -79,6 +83,12 @@ export const callOn = (call: Pick<CallView, "state">): boolean => call.state !==
  * does. This page draws it and asks the holder to act on it.
  */
 export const useSharedCall = create<{ call: SharedCall | null }>(() => ({ call: null }));
+
+/**
+ * The last call a page of this program held, kept once it is over: the first
+ * mate's computer may still name it as on for a moment after it ended here.
+ */
+export const useLastHeldCall = create<{ callId: string | null }>(() => ({ callId: null }));
 
 /** Whether a call is on in this page or another of this program. */
 export function anyCallOn(): boolean {
@@ -153,6 +163,8 @@ export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): bool
  * answer that comes after the hang-up opens nothing.
  */
 type Attempt = {
+  /** Lets this window's microphone go (../voice/microphone). */
+  releaseMicrophone: () => void;
   id: string | null;
   /** Stops telling the other pages how this call stands. */
   unshare: () => void;
@@ -280,6 +292,27 @@ function asked(ask: CallAsk): void {
   else endCall();
 }
 
+/** Lets go of this page's microphone, kept for the call another page holds. */
+let releaseShared: (() => void) | null = null;
+
+/**
+ * A call another page holds uses this computer's microphone, so it takes it
+ * from a card here as this page's own call does
+ * (docs/live-voice/who-has-the-microphone.md).
+ */
+function holdForShared(): void {
+  if (useSharedCall.getState().call) releaseShared ??= microphone.claim("call");
+}
+
+function heardShared(call: SharedCall | null): void {
+  useSharedCall.setState({ call });
+  if (call?.callId) useLastHeldCall.setState({ callId: call.callId });
+  holdForShared();
+  if (call) return;
+  releaseShared?.();
+  releaseShared = null;
+}
+
 /**
  * This page's part in the one call of this program: it draws a call
  * another page holds and acts on what other pages ask of the call it holds.
@@ -291,15 +324,18 @@ export function followSharedCall(): () => void {
     const before = useSharedCall.getState().call;
     if (call) dropEndedTurns();
     else if (before) keepEndedTurns(before.turns);
-    useSharedCall.setState({ call });
+    heardShared(call);
   });
+  // Dictation here can end while the call goes on elsewhere: the call has the microphone next.
+  const stopFree = microphone.onFree(holdForShared);
   const stopAsked = api.onCallAsked(asked);
   void api
     .sharedCall()
-    .then((call) => useSharedCall.setState({ call }))
+    .then(heardShared)
     .catch(() => {});
   return () => {
     stopShared();
+    stopFree();
     stopAsked();
   };
 }
@@ -359,6 +395,7 @@ function heard(call: Attempt, live: CallLive): void {
   if (call.id === null) {
     if (live.kind !== "state" || live.state !== "connecting") return;
     call.id = live.callId;
+    useLastHeldCall.setState({ callId: live.callId });
     // Hung up before the core had named the call: it ends as soon as it has a name.
     if (call.over) tellEnd(live.callId);
     else useCallStore.setState({ callId: live.callId });
@@ -442,7 +479,11 @@ async function ranMove(
     ...(live.cardId ? { id: live.cardId } : {}),
     ...(live.card ? { title: live.card } : {}),
   };
-  const run = await runVoiceMove(live.move, named, live.value);
+  const asked = live.section && {
+    section: live.section,
+    ...(live.words ? { words: live.words } : {}),
+  };
+  const run = await runVoiceMove(live.move, named, live.value, asked);
   if (over()) return;
   if (!run.ran) {
     void api
@@ -451,6 +492,7 @@ async function ranMove(
     return;
   }
   const from = run.from ? { from: run.from } : {};
+  const words = run.words ? { words: run.words } : {};
   let answered = false;
   const answer = () => {
     if (answered || over()) return;
@@ -458,7 +500,7 @@ async function ranMove(
     const cardId = cardInFront() ?? null;
     const view = run.view ? { view: run.view, ...(run.column ? { column: run.column } : {}) } : {};
     void api
-      .callMoved(live.callId, live.moveId, { ran: true, cardId, ...from, ...view })
+      .callMoved(live.callId, live.moveId, { ran: true, cardId, ...from, ...view, ...words })
       .catch(() => {});
   };
   const { target, leaves, brings } = run;
@@ -502,7 +544,7 @@ const ARRIVAL_WAIT_MS = 1_500;
  */
 function problemOf(reason: CallEnd, wasLive: boolean): CallProblem | null {
   if (reason === "hung-up" || reason === "no-model") return null;
-  if (reason === "unavailable" || reason === "busy") return reason;
+  if (reason === "unavailable" || reason === "busy" || reason === "limited") return reason;
   return wasLive ? "dropped" : "not-started";
 }
 
@@ -521,6 +563,7 @@ function finish(call: Attempt, reason: CallEnd): void {
   // A card another page named was for this call: the next call hears it named again.
   namedElsewhere = undefined;
   hushed = false;
+  call.releaseMicrophone();
   setCallLevels(null);
   keepEndedTurns(useCallStore.getState().turns);
   useCallStore.setState({
@@ -566,7 +609,14 @@ function follow(call: Attempt, cardAtStart: string | undefined): void {
 /** Starts a call; answers why it could not start, or null once it is on or was hung up. */
 export async function startCall(): Promise<CallEnd | null> {
   if (current || useSharedCall.getState().call !== null) return null;
+  const releaseMicrophone = microphone.claim("call");
+  if (!releaseMicrophone) {
+    // A dictation the person already let go of still waits for the computer's answer.
+    useCallStore.setState({ problem: problemOf("failed", false) });
+    return "failed";
+  }
   const call: Attempt = {
+    releaseMicrophone,
     id: null,
     unshare: () => {},
     over: null,

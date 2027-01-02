@@ -67,7 +67,8 @@ recorded references,
 import and purge,
 `taskArchive.ts`).
 Two more parts sit behind the service's own methods of the same names: `close`, `dropWithChildren` and `dropEffects` in [`../src/core/tasks/recordCloses.ts`](../src/core/tasks/recordCloses.ts), and a crewmate's `noteProgress`, `fileFollowup`, `crewFilingOrigin` and `markOpened` in [`../src/core/tasks/crewFilings.ts`](../src/core/tasks/crewFilings.ts); `taskCardClicksSince` reads the captain's task card clicks in [`../src/core/tasks/taskCardClicks.ts`](../src/core/tasks/taskCardClicks.ts).
-`TaskStore` ([`../src/core/storage/taskRecords.ts`](../src/core/storage/taskRecords.ts)) sits beneath it; `TaskStore.listReady` is the ready query.
+`TaskStore` ([`../src/core/storage/taskRecords.ts`](../src/core/storage/taskRecords.ts)) sits beneath it and saves a record through [`../src/core/storage/taskRecordWrites.ts`](../src/core/storage/taskRecordWrites.ts);
+`TaskStore.listReady` is the ready query.
 Conversation associations: `turns.setSessionFile` writes the resume pointer and conversation row together; by-key `tasks` reads list recorded conversations and retained older files, and name an earlier stronger-model attempt without copying its sessions ([task record](../docs/task-record.md), "Conversations on a task").
 Graph writes: `create`, `setParent`, `moveToProject`, `fileFollowup`, `updateFields`, `close` and `dropWithChildren` on the service, with `graph.link`, `graph.unlink`, `starts.startAgain` and `placement.setGate`.
 Derived reads, all on `graph`: `flagsOf` (`blocked`, `held`, `ready`, `deadBlocker`), `basisHolds` / `basisOf`, `builtOn`, `verdictReviewOf`, `closeRefusal`, `blockersHoldingClose`, `blockerRefusal`.
@@ -160,7 +161,7 @@ Dropped work starts again as a fresh task joined by `replaced-by` (`TaskService.
 
 - Every captain ask lands on a task through capture ([task capture](../docs/task-capture.md)).
 - The sequences guide's feature and bugfix shapes: a parent with plan, implement, reproduce and fix steps.
-- Crewmate follow-ups (`file_followup`), joined by `discovered-from` and triaged by the first mate.
+- Crewmate follow-ups (`file_followup`), joined by `discovered-from`; `filedPriority` sets each one's priority and `firstmateReadsFiling` says which the first mate triages unasked.
 - A change's independent review child, started on request at any care, joined to its builder by the parent edge ([delivery rigor](../docs/delivery-rigor.md)).
 - Program parts filed by `ProgramRunner` as child tasks.
 

@@ -5,7 +5,7 @@ import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type TaskGraph, TaskGraphRefusal } from "./taskGraph";
-import type { TaskServiceOptions } from "./taskService";
+import type { TaskServiceOptions } from "./taskServiceOptions";
 import { carryProjectTags } from "./taskTags";
 import { keyOrId, type TaskWriter } from "./taskWriter";
 

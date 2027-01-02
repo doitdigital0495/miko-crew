@@ -1,0 +1,12 @@
+{
+  "pathFaultDenied": "غير مسموح لحسابك باستخدامه",
+  "pathFaultFileMessage": "لم يتمكن Miko Crew من قراءة {file}: {cause}. لم يتغير عملك المحفوظ.",
+  "pathFaultFileNext": "اسمح لحسابك بقراءة هذا الملف، ثم افتح Miko Crew مرة أخرى.",
+  "pathFaultFileTitle": "لم يتمكن Miko Crew من قراءة عملك المحفوظ",
+  "pathFaultFolderMessage": "لم يتمكن Miko Crew من استخدام المجلد {folder} للملفات المؤقتة: {cause}. لم يتغير عملك المحفوظ.",
+  "pathFaultFolderNext": "تأكد من أن هذا المجلد موجود وفيه مساحة حرة ويسمح لحسابك بالكتابة فيه، ثم افتح Miko Crew مرة أخرى.",
+  "pathFaultFolderTitle": "لم يتمكن Miko Crew من استخدام مجلده المؤقت",
+  "pathFaultFull": "لا توجد فيه مساحة حرة",
+  "pathFaultMissing": "غير موجود",
+  "pathFaultReadOnly": "للقراءة فقط"
+}

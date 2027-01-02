@@ -1,10 +1,18 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type { FmEvent } from "@shared/events";
+import { said, saidLine } from "@shared/i18n/said";
+import { newestListed } from "@shared/newestListed";
+import type { PanelRemoveAnswer } from "@shared/personal/panelRemoval";
+import { sharedListOffered } from "@shared/sharedList";
 import { BUILTIN_SURFACES } from "@shared/surfaces";
+import { versionNote } from "@shared/versionNotes";
+import type { ItemLink } from "../listings/madeItems";
+import type { ShareHost } from "../listings/shareCommand";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
+import { panelRemovedLine } from "../personal/panelLines";
 import { bindPanelRemoval, type PanelRemovalParts } from "../personal/panelRemoval";
 import type { PersonalExtensions } from "../personal/personalExtensions";
 import type { PersonalStore } from "../personal/personalStore";
@@ -16,8 +24,14 @@ import {
   type ProjectRunbooks,
 } from "../projectFiles/projectRunbooks";
 import type { Runbooks } from "../runbooks/runbooks";
-import { ListingIndex, startDailyListingRead } from "./listingIndex";
-import { PluginInstaller } from "./pluginInstaller";
+import { AddedListings, WITHDRAWN_CONSENT } from "./addedListings";
+import { communityLists } from "./communityLists";
+import { type AddCounter, addsCounted } from "./listedCount";
+import { ListingFacts } from "./listingFacts";
+import { LISTINGS_URL, ListingIndex, startDailyListingRead } from "./listingIndex";
+import { ListingNotes } from "./listingNotes";
+import { ListingPictures, PUBLIC_FILES_URL } from "./listingPictures";
+import { PluginInstaller, readTitle } from "./pluginInstaller";
 import type { PluginRecords } from "./pluginRecords";
 
 /**
@@ -37,7 +51,9 @@ export async function startHomePlugins({
   preferences,
   tasks,
   ticker,
-  listingsUrl,
+  sharing,
+  addedChanged,
+  listRead,
 }: {
   pluginRecords: PluginRecords;
   runbooks: Runbooks;
@@ -62,12 +78,60 @@ export async function startHomePlugins({
   preferences: Pick<ShellPreferencesService, "get" | "clearPanel">;
   tasks: PanelRemovalParts["tasks"];
   ticker: Pick<Ticker, "register" | "now">;
-  /** The stand-in public list an unpackaged run names (`StandIns.listingsUrl`). */
-  listingsUrl?: string;
+  sharing: {
+    /** The stand-in public list an unpackaged run names (`StandIns.listingsUrl`). */
+    listUrl: string | undefined;
+    /** What the captain made, and their github.com sign-in. */
+    made: Pick<ShareHost, "items" | "login"> & { links: () => readonly ItemLink[] };
+    /** Where a finished add by listing is counted. */
+    counter: AddCounter;
+  };
+  /** Tells every window its rows of added items read differently now. */
+  addedChanged: () => void;
+  /** Hears each answer of the public list, already kept. */
+  listRead: () => void;
 }) {
+  const titleOf = (id: string) =>
+    readTitle(join(paths.pluginsDir, id), id, pluginRecords.get(id)?.kind);
+  // A stand-in list stands in for the file host too, so an isolated run reaches nobody.
+  const filesUrl = sharing.listUrl ? new URL("files/", sharing.listUrl).href : PUBLIC_FILES_URL;
+  const notes = new ListingNotes({ filesUrl });
+  const added = new AddedListings({
+    records: pluginRecords,
+    runbooks: {
+      servingChanged: () => runbooks.servingChanged(),
+      turnBackOn: (id) => {
+        // One the policy keeps off or locks stays as the policy has it.
+        if (!runbooks.locked(id) && !pluginRecords.blocked().has(id)) runbooks.set(id, true);
+      },
+    },
+    titleOf,
+    noteOf: async (listing) =>
+      versionNote((await notes.changes(listing)) ?? "", newestListed(listing).version),
+    refresh: () => personal.refresh(),
+    cards: {
+      raise: (card) => supervisor.cards.hostCards.raiseHostCard(card),
+      withdraw: (id, reason) => supervisor.cards.hostCards.withdrawHostCard(id, reason),
+    },
+    broadcast: broadcastEvent,
+    changed: addedChanged,
+  });
   const listings = new ListingIndex({
     file: paths.listingsFile,
-    ...(listingsUrl ? { url: listingsUrl } : {}),
+    ...(sharing.listUrl ? { url: sharing.listUrl } : {}),
+    now: ticker.now,
+    read: async (listed) => {
+      listRead();
+      await added.read(listed);
+    },
+  });
+  const listUrl = sharing.listUrl ?? LISTINGS_URL;
+  const facts = new ListingFacts({ dir: paths.listingFactsDir, listUrl, now: ticker.now });
+  const listingPictures = new ListingPictures({
+    dir: paths.listingPicturesDir,
+    // The registry writes both files side by side.
+    detailsUrl: new URL("details.json", listUrl).href,
+    filesUrl,
     now: ticker.now,
   });
   // Install by talking (Phase A, A2a): the installer stages a plugin and
@@ -75,7 +139,8 @@ export async function startHomePlugins({
   // click on it (a host effect only his click on the card's controls runs).
   const pluginInstaller = new PluginInstaller({
     records: pluginRecords,
-    listings,
+    ...(sharedListOffered() ? { listings } : {}),
+    counted: addsCounted({ counter: sharing.counter, login: sharing.made.login }),
     ...(pluginRecords.policy ? { policy: pluginRecords.policy } : {}),
     runbooks,
     pluginsDir: paths.pluginsDir,
@@ -114,8 +179,46 @@ export async function startHomePlugins({
   };
   projectRunbooks?.bindCards(projectCards);
   projectPanels?.bindCards(projectCards);
+  const removeRunbook = (id: string) =>
+    pluginInstaller.install({ source: "path", spec: id, action: "remove" });
+  const removePanel = bindPanelRemoval({
+    personal,
+    pluginInstaller,
+    preferences,
+    broadcastEvent,
+    tasks,
+    runbooks,
+  });
+  /** Removes an added panel by its record, on or off its rail, never one of the captain's own under the same id. */
+  const removeAddedPanel = async (id: string): Promise<PanelRemoveAnswer> => {
+    const off = await personal.offPanel(id, "installed");
+    if (off) return removePanel(id, off);
+    const shown = personal.snapshot().extensions.find((panel) => panel.id === id);
+    if (shown?.source === "installed" && !shown.runbook) return removePanel(id);
+    // Their own panel holds the id, so its place and saved data stay with it.
+    const by = pluginRecords.get(id)?.name ?? null;
+    const taken = await pluginInstaller.uninstallPanel(id);
+    if (!taken.removed) return { removed: false, why: "unknown" };
+    const title = taken.title ?? id;
+    broadcastEvent({ type: "personalized", text: panelRemovedLine(title, by) });
+    return { removed: true, title, committed: false };
+  };
+  const failed = (id: string) => async (error: unknown) => {
+    const why = error instanceof Error ? error.message : String(error);
+    const title = await titleOf(id);
+    broadcastEvent({
+      type: "firstmate_note",
+      ...saidLine(said("feedAddedChangeFailed", { title, why })),
+    });
+  };
   supervisor.hostOps.setPluginConsent({
     add: (id) => {
+      // A harmful withdrawal's card names the item it stopped (docs/personal-panels.md, "Updates and withdrawals").
+      if (id.startsWith(WITHDRAWN_CONSENT)) {
+        const item = id.slice(WITHDRAWN_CONSENT.length);
+        void added.turnOn(item).catch(failed(item));
+        return;
+      }
       // A project runbook's card names its id and the commit it showed (docs/runbooks.md, "From a project").
       if (projectRunbooks && id.startsWith(PROJECT_RUNBOOK_CONSENT)) {
         void projectRunbooks.add(id);
@@ -133,27 +236,55 @@ export async function startHomePlugins({
         });
       });
     },
-    decline: (id) =>
-      projectRunbooks && id.startsWith(PROJECT_RUNBOOK_CONSENT)
-        ? projectRunbooks.decline(id)
-        : projectPanels && id.startsWith(PROJECT_PANEL_CONSENT)
-          ? projectPanels.decline(id)
-          : void pluginInstaller.decline(id),
+    decline: (id) => {
+      if (id.startsWith(WITHDRAWN_CONSENT)) {
+        const item = id.slice(WITHDRAWN_CONSENT.length);
+        const removal: Promise<unknown> =
+          pluginRecords.get(item)?.kind === "runbook"
+            ? removeRunbook(item)
+            : removeAddedPanel(item);
+        void removal.catch(failed(item));
+        return;
+      }
+      if (projectRunbooks && id.startsWith(PROJECT_RUNBOOK_CONSENT)) projectRunbooks.decline(id);
+      else if (projectPanels && id.startsWith(PROJECT_PANEL_CONSENT)) projectPanels.decline(id);
+      else void pluginInstaller.decline(id);
+    },
   });
   await pluginInstaller.reconcile();
-  startDailyListingRead(listings, ticker);
+  // The kept answer is heard again first: a quit may have come between keeping it and acting on it.
+  void listings
+    .hearKept()
+    .catch((error: unknown) => console.warn("[infinitary] the shared list was not heard:", error))
+    .then(() =>
+      startDailyListingRead(
+        {
+          refreshDaily: async () => {
+            await Promise.all([listings.refreshDaily(), facts.refresh("daily")]);
+          },
+        },
+        ticker,
+      ),
+    );
   return {
-    listings,
-    pluginInstaller,
-    removeRunbook: (id: string) =>
-      pluginInstaller.install({ source: "path", spec: id, action: "remove" }),
-    removePanel: bindPanelRemoval({
-      personal,
-      pluginInstaller,
-      preferences,
-      broadcastEvent,
-      tasks,
-      runbooks,
+    listings: communityLists({
+      listings,
+      facts,
+      pictures: listingPictures,
+      notes,
+      installer: pluginInstaller,
+      records: pluginRecords,
+      made: sharing.made,
+      ...(pluginRecords.policy ? { policy: pluginRecords.policy } : {}),
     }),
+    pluginInstaller,
+    removeRunbook,
+    removePanel,
+    added: {
+      panels: () => added.panels(),
+      removePanel: removeAddedPanel,
+      update: (id: string) => pluginInstaller.update(id),
+      turnOn: (id: string) => added.turnOn(id),
+    },
   };
 }

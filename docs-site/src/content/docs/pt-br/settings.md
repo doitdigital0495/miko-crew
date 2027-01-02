@@ -37,7 +37,7 @@ Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o
 | **Integrações** | Seus logins do GitHub, do GitLab e do Bitbucket, serviços que você conecta, como o Google, e o que cada um pode fazer sem perguntar a você | [Integrações](/pt-br/integrations/) |
 | **Segredos** | Valores que sua tripulação usa mas nunca vê, e os sites em que você fez login no navegador de uma tarefa | [Segredos](/pt-br/secrets/) |
 | **Dispositivos** | Seus outros computadores e celulares, e como eles encontram o computador onde seu imediato mora | [Seus outros computadores](/pt-br/your-other-computers/), [iPhone e iPad](/pt-br/iphone-and-ipad/) |
-| **Comunidade** | O projeto no GitHub | [Abaixo](#community) |
+| **Comunidade** | Manuais e painéis que você adicionou, e o projeto no GitHub | [Abaixo](#community) |
 
 Em um computador que controla seu imediato de outro lugar, Aparência, Teclado e Painéis pertencem a esse computador, e as outras seções ao computador em que seu imediato vive.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
@@ -47,9 +47,12 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Abrir ao fazer login** inicia seu imediato quando você faz login no computador onde ele mora.
 - **Mostrar no Dock**, no Mac, esconde o ícone do Dock quando está desligado, e a janela continua.
 - **Avisar quando meu imediato precisar de mim** manda um aviso discreto para decisões e relatórios enquanto a janela está em segundo plano.
+  Vale só para seus computadores: celulares e tablets seguem os próprios ajustes de notificação.
   As notas do próprio Miko Crew, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
 - **Mostrar dados pessoais** fica desligado desde o início, então e-mails, endereços de rede e chaves aparecem como barras cinza, e você pode compartilhar, gravar ou transmitir a tela sem mostrá-los.
   Aponte para uma barra para ver o que ela oculta e clique nela, ou pressione Return sobre ela, para mostrá-la; Esc a oculta de novo.
+  Senhas e outros segredos na aba **Tripulante** de uma tarefa e nos relatórios salvos dela também são barras.
+  Cada um espera seu próprio clique, mesmo com a chave ligada.
   ⌥⌘S (Ctrl+Alt+S no Linux e no Windows) liga ou desliga a chave.
   As imagens ficam como foram desenhadas, e nada do que seu imediato e sua tripulação leem muda.
   As notificações e os pedidos de Touch ID, senha ou Windows Hello dizem [e-mail oculto] e afins no lugar deles.
@@ -57,6 +60,8 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Ele começa desativado; ativado, lista cada hook das suas configurações de usuário do Claude Code, das configurações `.claude` dos seus projetos e os que você adiciona ali, com o comando exato e os arquivos que ele executa.
   Nenhum é executado até você pressionar o **Ativar** dele, e um hook pode parar uma chamada ou marcar o resultado dela como falha.
   Se o comando ou os arquivos de um hook mudarem depois, ele mostra **Alterado**, e a versão que você ativou continua sendo executada até você pressionar **Ativar de novo**.
+  Um programa na sua pasta pessoal ou na do projeto, como o Python, é executado onde está instalado, e não a partir de uma cópia; se ele mudar, o hook para todas as chamadas que cobre até você pressionar **Ativar de novo**.
+  Nos seus outros computadores, a mesma versão precisa estar instalada no mesmo lugar; caso contrário, o hook para lá todas as chamadas que cobre.
   Cada arquivo que um comando executa tem um botão **Ler** que mostra o texto dele, e a linha diz que os hooks são executados no computador que executa o tripulante, na cópia de trabalho dele.
   Em um computador que a sua organização gerencia, os hooks dela aparecem primeiro em **Definidos pela sua organização**, com onde cada um foi definido; eles são executados antes dos seus em qualquer modelo, com Hooks ativado ou não, e você não pode alterá-los.
   Em um tripulante do Claude, um hook que as configurações gerenciadas do próprio Claude Code também têm fica a cargo do Claude Code, que responde a ele pelas próprias regras e o executa junto com os seus.
@@ -72,6 +77,12 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Um computador com uma versão mais antiga continua apagando a pasta temporária de uma tarefa quando ela fecha, e deixa os outros arquivos onde estão até o tempo acabar.
   Alguns arquivos saem pela própria regra, seja qual for a escolha: arquivos do Google depois de 30 dias, a cópia de trabalho de uma tarefa quando ela fecha e os arquivos que o Miko Crew cria para si.
   Outros estão fora do alcance do Miko Crew: os arquivos dos próprios programas de IA, os rascunhos que eles deixam na pasta temporária do seu computador, o que os provedores de IA guardam, os logs no host do seu projeto e seus backups.
+- **Cópias antigas de uma mudança** aparece quando um computador guarda o que uma mudança do seu imediato pôs de lado.
+  Quando seu imediato se muda para outro computador ou assume o trabalho em um, o que havia lá antes é posto de lado, não excluído, e pode ocupar muito espaço.
+  Cada linha mostra o computador, a data e o máximo de espaço que você recupera; pode ser menos, porque cópias em um Mac podem compartilhar espaço.
+  Pressione **Remover** e depois **Excluir para sempre**: o que só existe nessa cópia, como um branch que você nunca enviou, também se perde.
+  Os arquivos de trabalho que você escolheu manter ficam, assim como os arquivos de um trabalho em segundo plano que você pediu para continuar rodando.
+  Uma cópia de que a mudança ainda precisa não tem **Remover** ainda, e um computador fora de alcance ou com uma versão mais antiga não aparece.
 - **Excluir dados das tarefas** remove todas as tarefas, com a cópia de trabalho, as notas, os cartões e os arquivos de trabalho mantidos de cada uma, e o conhecimento que sua tripulação registrou.
   Seus projetos, logins e ajustes ficam.
   Pressione **Excluir** e depois **Confirmar exclusão**.
@@ -111,6 +122,7 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
   A linha mostra alguns deles; pressione **Mostrar todos os 15 temas** para ver os demais.
   A escolha muda na hora as cores da janela, dos cartões e dos painéis, e as setas do teclado passam de uma opção para outra.
   Para ter um tema seu, descreva-o ao seu imediato, como "um terminal verde antigo": ele salva o tema em **Seus** e o aplica na hora, e o Miko Crew mantém todas as cores fáceis de ler.
+  Um tema seu também pode mudar a aparência do Miko Crew: peça cantos retos, linhas mais fortes, nenhum brilho, texto dos cartões mais branco ou uma barra de rolagem mais larga.
   **Descrever o seu** começa essa mensagem, e **Remover** apaga o tema seu que está em uso.
   Seus temas estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o usava volta para **Escuro** ou **Claro**.
 
@@ -142,7 +154,7 @@ Ela fica desligada até você ligá-la.
   Ele começa em **Miko Crew**.
 - **Sua própria música** tem **Descrever a sua**, que começa uma mensagem para o seu imediato.
   Descreva a música que você quer, e seu imediato a escreve como um estilo, listado em **Seus**, em **Estilo**.
-  **Remover** aparece enquanto um dos seus próprios estilos está escolhido, e o tira da lista.
+  **Remover** aparece enquanto um dos seus próprios estilos está escolhido. Antes, ele pergunta na mesma linha: só o **Remover** ao lado de **Cancelar** tira o estilo da lista.
   Seus estilos também estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o tocava passa a tocar **Miko Crew**.
 - **Volume** define o quanto a música toca alto.
 - **Pausar quando você sair**, em um Mac ou um PC com Windows, pausa a música enquanto sua tela está desligada ou bloqueada, para que ela não mantenha seu computador acordado.
@@ -168,8 +180,11 @@ Veja [Manuais](/pt-br/runbooks/).
 
 ## Comunidade {#community}
 
-Comunidade tem a página do projeto no GitHub.
-O botão abre a página no seu navegador.
+Comunidade tem duas abas e abre na última que você usou, até você fechar a janela.
+
+- **Adicionados** lista cada manual e painel que você adicionou de outro lugar, com **Remover**.
+- **GitHub** tem a página do projeto no GitHub.
+  O botão abre a página no seu navegador.
 
 - **Miko Crew no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
   O Miko Crew nunca dá estrelas por você.

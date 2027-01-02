@@ -1,5 +1,6 @@
 import type {
   PanelDropReview,
+  PanelFoundTask,
   PanelProps,
   PanelReads,
   PanelTaskAsks,
@@ -12,13 +13,16 @@ import type {
 import {
   Button,
   DROP_WORDS,
+  FACT_GAP,
   focusWithRing,
-  KeyCap,
+  NamedLines,
+  namedLinesText,
   nowGroupOf,
   RowMenu,
   type RowMenuItem,
   TaskPriorityMark,
   TaskStatusMark,
+  taskMatchLine,
   taskPriorityLabelPart,
   taskStatusLabel,
   taskStatusOf,
@@ -57,6 +61,7 @@ import {
   boardPinText,
   dropAskOf,
   moveContextOf,
+  stopLinesOf,
 } from "../boardMoves";
 import { BoardPager, focusWhenAble, pageRangeWords } from "../boardParts";
 import { BoardTagChips, BoardTagTable } from "../boardTags";
@@ -64,7 +69,6 @@ import {
   BOARD_COLUMN_PAGE,
   BOARD_EMPTY_WORDS,
   BOARD_FOCUS_COLUMNS,
-  BOARD_LANE_LABELS,
   BOARD_LIST_PAGE,
   BOARD_WAITING_SHOWN,
   type BoardEarlier,
@@ -74,7 +78,6 @@ import {
   type BoardTile,
   type BoardView,
   boardChipsOf,
-  boardCountOf,
   boardEarlierOf,
   boardNavMove,
   boardPageOf,
@@ -82,8 +85,10 @@ import {
   boardTagRowsOf,
   boardTilesOf,
   failedInBacklog,
+  laneName,
   newInBacklog,
   type TilePoint,
+  tileStatusOf,
 } from "../boardTiles";
 import * as m from "../messages.generated";
 
@@ -92,14 +97,13 @@ import * as m from "../messages.generated";
  * `components/now/TaskBoard`): the Tasks panel's one card view, put up on
  * the stack by its header's Open task board, its key and its commands, and
  * drawn in its own page like any panel's card. It is a focused board:
- * under the app's title row, one row of its own (the count, the project
- * chips, Find) and the views - Board, Backlog, Done · 7d, Your asks, and
- * Earlier matches while Find has words - then Waiting on you, at most three tiles
+ * under the app's title row, one row of its own - the views (Board,
+ * Backlog, Done, 7d, Your asks, Earlier matches while Find has words,
+ * Dropped, 7d), the project chips and Find - then Waiting on you, at most three tiles
  * of it, above the view: the Board's three columns of work not yet done,
  * Backlog, Queued and Working, five tiles a page, or one lane as a list
  * of twenty rows a page. Your asks (../boardAsksView.tsx) takes Waiting on
- * you's place: your messages that started work, ten a page. The foot's Dropped · N opens dropped work as a
- * list too. Nothing draws more than a page, and every count is the whole
+ * you's place: your messages that started work, ten a page. Nothing draws more than a page, and every count is the whole
  * lane's. It reads the same board the Tasks panel paints, and names its
  * lanes and every tile's status with the panel's words.
  *
@@ -238,24 +242,6 @@ function focusAskOf(data: StoreValue): FocusAsk | null {
   return ASKS.includes(focus as FocusAsk) ? (focus as FocusAsk) : null;
 }
 
-/** What a message is handed in place of the `index`th part the board draws itself, such as a key cap. */
-function fill(index: number): string {
-  return `\uE000${index}\uE001`;
-}
-
-/** A worded sentence with each `fill` replaced by the part it stands for. */
-function filled(worded: string, parts: readonly ReactNode[]): ReactNode[] {
-  return worded
-    .split(/\uE000(\d+)\uE001/)
-    .map((piece, i) => (i % 2 === 0 ? piece : parts[Number(piece)]));
-}
-
-/** A lane's name in a sentence: "Done · 7d", "Waiting on you". */
-function laneName(lane: BoardLane): string {
-  const label = BOARD_LANE_LABELS[lane];
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
-
 /** How long Find waits for the earlier matches before saying they cannot be read. */
 const EARLIER_WAIT_MS = 5_000;
 
@@ -300,7 +286,7 @@ type PendingMove = BoardAsk & {
 type LiveLine = { text: string; tone: "said" | "refused" };
 
 /** What Find's words found earlier: the answer once it came, or that none came. */
-type Found = { query: string; tasks: PanelTaskRow[] | null; failed: boolean };
+type Found = { query: string; tasks: PanelFoundTask[] | null; failed: boolean };
 
 /** Where the focused tile was: a live change that takes it away puts focus on the nearest one. */
 type FocusedAt = { taskId: string; key: string; lane: BoardLane; index: number };
@@ -316,6 +302,7 @@ function signatureOf(task: PanelTaskRow): string {
     task.children,
     task.waitingCardId,
     task.captainWait ?? false,
+    task.queueWait?.startNow ?? null,
     task.startedAt,
     task.updatedAt,
   ]);
@@ -515,7 +502,6 @@ export default function TaskBoardCard({
     return moved;
   }, [listed, pending, columnsOfView]);
   const lane = (name: BoardLane) => tiles.get(name) ?? [];
-  const showProject = chips.length > 0 && projectId === null;
   const projectName = (task: PanelTaskRow) =>
     board?.projects.find((project) => project.id === task.projectId)?.name ?? "";
 
@@ -877,12 +863,15 @@ export default function TaskBoardCard({
         // effects its record lists, and the app checks them again.
         if (move.op === "drop-task") {
           const detail = await readDetail(reads, task.id);
-          const reviewed = dropAskOf(task.key, detail?.dropEffects);
+          const reviewed = dropAskOf(task.key, detail?.dropEffects, detail?.openQuestions);
           if (reviewed.kind === "refused") {
             refused(task.id, reviewed.text);
             return;
           }
-          asking = { ...asking, sentence: reviewed.sentence, review: reviewed.review };
+          asking = { ...asking, lines: reviewed.lines, review: reviewed.review };
+        } else if (move.op === "stop-task") {
+          const detail = await readDetail(reads, task.id);
+          asking = { ...asking, lines: stopLinesOf(task.key, detail?.openQuestions) };
         }
         setPending(asking);
         say(
@@ -896,14 +885,16 @@ export default function TaskBoardCard({
   };
 
   const askedOn = pending ? `${pending.taskId}:${pending.target}` : null;
-  useEffect(() => {
-    if (!askedOn) return;
-    requestAnimationFrame(() =>
+  const showAsked = useCallback(
+    () =>
       rootRef.current
         ?.querySelector("[data-board-pending]")
         ?.scrollIntoView({ block: "nearest", inline: "nearest" }),
-    );
-  }, [askedOn]);
+    [],
+  );
+  useEffect(() => {
+    if (askedOn) requestAnimationFrame(showAsked);
+  }, [askedOn, showAsked]);
 
   const cancelPending = () => {
     if (!pending) return;
@@ -924,11 +915,11 @@ export default function TaskBoardCard({
     }
     if (pending.op === "start-task") {
       setPending({ ...pending, busy: true, held: true });
-      accepted(task, pending.from, boardDoneText(task.key, pending.op));
+      accepted(task, pending.from, boardDoneText(task, pending.op));
       return;
     }
     setPending(null);
-    accepted(task, pending.from, boardDoneText(task.key, pending.op));
+    accepted(task, pending.from, boardDoneText(task, pending.op));
   };
   // A held Start stays in Queued until the shared board agrees, or the attempt fails.
   useEffect(() => {
@@ -965,7 +956,7 @@ export default function TaskBoardCard({
       }
       const move = boardMoveOf(task, from, over, moveContextOf(task));
       say(
-        move.kind === "ask" ? move.sentence : move.text,
+        move.kind === "ask" ? namedLinesText(move.lines) : move.text,
         move.kind === "refused" ? "refused" : "said",
       );
     },
@@ -1089,7 +1080,7 @@ export default function TaskBoardCard({
           ).then((why) => (why ? refused(task.id, why) : say(boardPinText(task.key, pinned))));
         } else if (entry.id === "continue") {
           void run(task, "continue-task").then((why) =>
-            why ? refused(task.id, why) : say(boardDoneText(task.key, "continue-task")),
+            why ? refused(task.id, why) : say(boardDoneText(task, "continue-task")),
           );
         } else if (entry.target) {
           void perform(task, tileLane, entry.target);
@@ -1105,10 +1096,19 @@ export default function TaskBoardCard({
       };
     });
 
-  const face = (task: PanelTaskRow, word: string, row = false) => {
+  const face = (task: PanelFoundTask, word: string, tileLane: BoardLane, row = false) => {
     const reading = taskStatusOf(task);
-    const project = projectName(task);
-    const wait = showsKanbanWait(task, row);
+    const status = tileStatusOf(task, tileLane, reading);
+    const wait = showsKanbanWait(task, tileLane, row);
+    const facts = [
+      task.program &&
+        m.nowPanelBoardPartsFinished({
+          closed: String(task.children.closed),
+          count: task.children.total,
+        }),
+      status.reason,
+    ].filter(Boolean);
+    const match = taskMatchLine(task.match);
     return (
       <>
         <span className="fm-board-tile-head">
@@ -1117,37 +1117,34 @@ export default function TaskBoardCard({
           <span className="fm-board-tile-key">{task.key}</span>
           {word && (
             <span className="fm-board-tile-word" data-board-word={word.split(" ")[0]}>
-              {`· ${word}`}
-            </span>
-          )}
-          {showProject && project && (
-            <span className="fm-board-tile-project" data-board-project="">
-              {project}
+              {word}
             </span>
           )}
         </span>
         <span className="fm-board-tile-title" data-board-title="">
           {task.title}
         </span>
-        <span
-          className="fm-board-tile-status"
-          data-board-status=""
-          data-board-structured-wait={wait ? "" : undefined}
-          data-board-queue-wait={task.queueWait?.line === reading.reason ? "" : undefined}
-          data-board-failed={reading.reason === "Could not start" ? "" : undefined}
-        >
-          {wait ? (
-            <KanbanWait task={task} word={reading.word} />
-          ) : (
-            <>
-              <span className="fm-board-tile-word-status">{reading.word}</span>
-              {task.program &&
-                ` · ${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
-              {reading.reason && ` · ${reading.reason}`}
-            </>
-          )}
-        </span>
+        {(wait || status.word || facts.length > 0) && (
+          <span
+            className="fm-board-tile-status"
+            data-board-status=""
+            data-board-structured-wait={wait ? "" : undefined}
+            data-board-queue-wait={task.queueWait?.line === reading.reason ? "" : undefined}
+            data-board-failed={reading.reason === "Could not start" ? "" : undefined}
+          >
+            {wait ? (
+              <KanbanWait task={task} word={status.word} />
+            ) : (
+              <>
+                {status.word && <span className="fm-board-tile-word-status">{status.word}</span>}
+                {status.word && facts.length > 0 && FACT_GAP}
+                {facts.join(FACT_GAP)}
+              </>
+            )}
+          </span>
+        )}
         {!wait &&
+          !status.plain &&
           task.queueWait &&
           (reading.mark === "queued" || reading.mark === "backlog") &&
           reading.reason !== task.queueWait.line && (
@@ -1155,6 +1152,12 @@ export default function TaskBoardCard({
               {task.queueWait.line}
             </span>
           )}
+        {match && (
+          <span id={`match-${task.id}`} className="fm-board-tile-match" data-board-match="">
+            {`${match.place}${FACT_GAP}`}
+            <bdi>{match.snippet}</bdi>
+          </span>
+        )}
         {!row && task.crewFiling?.verdict && (
           // The first mate's verdict on a crew filing left for Start: a kanban
           // tile only, so list rows stay one line. Cut to one line here, it reads
@@ -1183,6 +1186,7 @@ export default function TaskBoardCard({
     const reading = taskStatusOf(task);
     const label = taskStatusLabel(reading);
     const project = projectName(task);
+    const waits = showsKanbanWait(task, tileLane, row);
     const asking = pending?.taskId === task.id ? pending : null;
     // Only the Board's tiles are picked up; a list moves by its rows' menus.
     const movable = Boolean(task.key) && view === "board" && boardMovable(tileLane) && !asking;
@@ -1212,11 +1216,12 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
+          aria-label={`${task.key}, ${task.title}, ${project}, ${waits ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
-              showsKanbanWait(task, row) ? `wait-${task.id}` : "",
+              waits ? `wait-${task.id}` : "",
               !row && task.crewFiling?.verdict ? `verdict-${task.id}` : "",
+              taskMatchLine(task.match) ? `match-${task.id}` : "",
             ]
               .filter(Boolean)
               .join(" ") || undefined
@@ -1268,7 +1273,7 @@ export default function TaskBoardCard({
             letGo(event.currentTarget);
           }}
         >
-          {face(task, word, row)}
+          {face(task, word, tileLane, row)}
         </button>
         {items.length > 0 && (
           <span className="fm-board-more" data-board-more={task.id}>
@@ -1284,7 +1289,9 @@ export default function TaskBoardCard({
         )}
         {asking && (
           <div className="fm-board-confirm" data-board-confirm={asking.op}>
-            <p className="fm-board-confirm-text">{asking.sentence}</p>
+            <div className="fm-board-confirm-text" data-board-confirm-text="">
+              <NamedLines lines={asking.lines} scroll onOpened={showAsked} />
+            </div>
             <div className="fm-board-confirm-acts">
               <span data-board-confirm-act="cancel">
                 <Button
@@ -1321,13 +1328,13 @@ export default function TaskBoardCard({
   const failed = failedInBacklog(tiles);
   const laneHead = (name: BoardLane, extra?: ReactNode) => (
     <div className="fm-board-lane-head" data-board-lane-head={name}>
-      <span className="fm-board-lane-label">{BOARD_LANE_LABELS[name]}</span>
+      <span className="fm-board-lane-label">{laneName(name)}</span>
       <span className="fm-board-n" data-board-count={name}>
         {lane(name).length}
       </span>
       {name === "backlog" && failed > 0 && (
         <span className="fm-board-n" data-board-failed={name}>
-          {`· ${m.nowPanelSummaryFailed({ count: failed })}`}
+          {m.nowPanelSummaryFailed({ count: failed })}
         </span>
       )}
       {extra}
@@ -1344,7 +1351,6 @@ export default function TaskBoardCard({
   );
 
   const fresh = newInBacklog(tiles);
-  const dropped = lane("dropped");
   const waitingAll = lane("waiting");
 
   const column = ({ lane: name, page: at }: DrawnLane) => (
@@ -1394,10 +1400,9 @@ export default function TaskBoardCard({
             name,
             <>
               {name === "backlog" && fresh > 0 && (
-                <span
-                  className="fm-board-n"
-                  data-board-new=""
-                >{`· ${m.nowPanelBoardNewCount({ count: fresh })}`}</span>
+                <span className="fm-board-n" data-board-new="">
+                  {m.nowPanelBoardNewCount({ count: fresh })}
+                </span>
               )}
               {name === "dropped" && (
                 <span className="fm-board-lane-note">{m.nowPanelBoardReadOnly()}</span>
@@ -1430,7 +1435,7 @@ export default function TaskBoardCard({
   };
 
   /**
-   * A view's button: Board, Backlog · N, Done · 7d · N, Earlier matches · N,
+   * A view's button: Board, Backlog N, Done, 7d N, Earlier matches N,
    * with the key of the command that shows the same list after its count.
    */
   const viewTab = (target: BoardView, label: string, extra?: string) => {
@@ -1457,7 +1462,6 @@ export default function TaskBoardCard({
     );
   };
   const findKey = keys["board-find"];
-  const droppedKey = keys["board-dropped"];
   const earlierCount = earlier ? `${earlier.tiles.length}${earlier.capped ? "+" : ""}` : undefined;
 
   return (
@@ -1471,68 +1475,68 @@ export default function TaskBoardCard({
     >
       <style>{styles}</style>
       <div className="fm-board-chrome" data-board-chrome="">
-        <span className="fm-board-n" data-board-total="">
-          {boardCountOf(tiles)}
-        </span>
-        {chips.length > 0 && (
-          <div className="fm-board-chips" data-board-chips="">
-            {chips.map((chip) => (
-              <button
-                key={chip.id ?? "all"}
-                type="button"
-                className="fm-board-chip"
-                // A chip's handle is its project's key, as on the Tasks panel.
-                data-board-chip={chip.id === null ? "all" : chip.label}
-                aria-pressed={projectId === chip.id ? "true" : "false"}
-                onClick={() => void point.focusProject(chip.id).catch(() => false)}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-        )}
-        <span className="fm-board-find-field">
-          <input
-            ref={findRef}
-            type="search"
-            className="fm-board-find"
-            data-board-find=""
-            placeholder={m.nowPanelBoardFindPlaceholder()}
-            aria-label={m.nowPanelBoardFindLabel()}
-            aria-keyshortcuts={findKey?.["aria-keyshortcuts"]}
-            autoComplete="off"
-            value={place.query}
-            onChange={(event) => patch({ query: event.currentTarget.value, pages: {} })}
-            onKeyDown={(event) => {
-              if (event.key !== "ArrowDown" || event.nativeEvent.isComposing || !stop) return;
-              event.preventDefault();
-              tileOf(stop)?.focus();
-            }}
-          />
-          {/* The key that brings the caret here, at the empty field's far end as
-              the placeholder is; the stylesheet lets it go once Find has focus or words. */}
-          {findKey && <CommandKey target="find" drawn={findKey.keys} />}
-        </span>
+        <nav className="fm-board-views" data-board-views="" aria-label={m.nowPanelBoardViews()}>
+          {viewTab("board", m.nowPanelBoardViewBoard())}
+          {viewTab(
+            "backlog",
+            m.nowPanelBoardViewBacklog(),
+            [
+              String(lane("backlog").length),
+              ...(fresh > 0 ? [m.nowPanelBoardNewCount({ count: fresh })] : []),
+              ...(failed > 0 ? [m.nowPanelSummaryFailed({ count: failed })] : []),
+            ].join(FACT_GAP),
+          )}
+          {viewTab("landed", m.nowPanelBoardViewLanded(), String(lane("landed").length))}
+          {asksRead && viewTab("asks", m.nowPanelBoardViewAsks(), String(askRows.length))}
+          {tagRows.length > 0 && viewTab("tags", m.nowPanelGroupByTag())}
+          {typed && viewTab("earlier", m.nowPanelBoardViewEarlier(), earlierCount)}
+          {viewTab("dropped", laneName("dropped"), String(lane("dropped").length))}
+        </nav>
+        <div className="fm-board-narrowing">
+          {chips.length > 0 && (
+            <div className="fm-board-chips" data-board-chips="">
+              {chips.map((chip) => (
+                <button
+                  key={chip.id ?? "all"}
+                  type="button"
+                  className="fm-board-chip"
+                  // A chip's handle is its project's key, as on the Tasks panel.
+                  data-board-chip={chip.id === null ? "all" : chip.label}
+                  aria-pressed={projectId === chip.id ? "true" : "false"}
+                  onClick={() => void point.focusProject(chip.id).catch(() => false)}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <span className="fm-board-find-field">
+            <input
+              ref={findRef}
+              type="search"
+              className="fm-board-find"
+              data-board-find=""
+              placeholder={m.nowPanelBoardFindPlaceholder()}
+              aria-label={m.nowPanelBoardFindLabel()}
+              aria-keyshortcuts={findKey?.["aria-keyshortcuts"]}
+              autoComplete="off"
+              value={place.query}
+              onChange={(event) => patch({ query: event.currentTarget.value, pages: {} })}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown" || event.nativeEvent.isComposing || !stop) return;
+                event.preventDefault();
+                tileOf(stop)?.focus();
+              }}
+            />
+            {/* The key that brings the caret here, at the empty field's far end as
+                the placeholder is; the stylesheet lets it go once Find has focus or words. */}
+            {findKey && <CommandKey target="find" drawn={findKey.keys} />}
+          </span>
+        </div>
       </div>
       {view !== "tags" && (
         <BoardTagChips chips={tagChips} held={heldTag} onPress={(tagId) => pressTag(tagId)} />
       )}
-      <nav className="fm-board-views" data-board-views="" aria-label={m.nowPanelBoardViews()}>
-        {viewTab("board", m.nowPanelBoardViewBoard())}
-        {viewTab(
-          "backlog",
-          m.nowPanelBoardViewBacklog(),
-          [
-            String(lane("backlog").length),
-            ...(fresh > 0 ? [m.nowPanelBoardNewCount({ count: fresh })] : []),
-            ...(failed > 0 ? [m.nowPanelSummaryFailed({ count: failed })] : []),
-          ].join(" · "),
-        )}
-        {viewTab("landed", m.nowPanelBoardViewLanded(), String(lane("landed").length))}
-        {asksRead && viewTab("asks", m.nowPanelBoardViewAsks(), String(askRows.length))}
-        {tagRows.length > 0 && viewTab("tags", m.nowPanelGroupByTag())}
-        {typed && viewTab("earlier", m.nowPanelBoardViewEarlier(), earlierCount)}
-      </nav>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between the tiles inside */}
       <div
         ref={bodyRef}
@@ -1559,7 +1563,6 @@ export default function TaskBoardCard({
               {laneHead(
                 "waiting",
                 <>
-                  <span className="fm-board-lane-note">{m.nowPanelBoardWaitingNote()}</span>
                   {waitingAll.length > band.length && (
                     <button
                       type="button"
@@ -1578,7 +1581,6 @@ export default function TaskBoardCard({
                 empty("waiting")
               )}
             </div>
-            <hr className="fm-board-rule" />
           </>
         )}
         {view === "tags" ? (
@@ -1586,7 +1588,7 @@ export default function TaskBoardCard({
         ) : view === "asks" ? (
           <BoardAsksView
             page={askPage}
-            face={(task, word) => face(task, word, true)}
+            face={(task, word) => face(task, word, "earlier", true)}
             onOpen={open}
             onFold={(askId) =>
               setFoldsOpen((was) => {
@@ -1605,41 +1607,13 @@ export default function TaskBoardCard({
           drawn.map(list)
         )}
       </div>
-      <div className="fm-board-foot" data-board-foot="">
-        <button
-          type="button"
-          className="fm-board-dropped-toggle"
-          data-board-dropped-toggle=""
-          aria-pressed={view === "dropped" ? "true" : "false"}
-          aria-keyshortcuts={droppedKey?.["aria-keyshortcuts"]}
-          data-key-command={droppedKey?.["data-key-command"]}
-          onClick={() => showView(view === "dropped" ? "board" : "dropped")}
-        >
-          {m.nowPanelBoardDroppedToggle({ count: dropped.length })}
-          {droppedKey && <CommandKey target="dropped" drawn={droppedKey.keys} />}
-        </button>
-        {dragging && (
+      {dragging && (
+        <div className="fm-board-foot" data-board-foot="">
           <div className="fm-board-tray" data-board-drop-tray="" {...dropProps("drop")}>
             {DROP_WORDS.task}
           </div>
-        )}
-        {/* The tiles' keys; By tag draws no tiles, and its rows open with Enter alone. */}
-        {view === "asks" && (
-          <span className="fm-board-hint" data-board-hint="">
-            {filled(m.nowPanelBoardAsksHint({ enter: fill(0) }), [
-              <KeyCap key="enter">{"Enter"}</KeyCap>,
-            ])}
-          </span>
-        )}
-        {view !== "tags" && view !== "asks" && (
-          <span className="fm-board-hint" data-board-hint="">
-            {filled(m.nowPanelBoardHint({ enter: fill(0), space: fill(1) }), [
-              <KeyCap key="enter">{"Enter"}</KeyCap>,
-              <KeyCap key="space">{"Space"}</KeyCap>,
-            ])}
-          </span>
-        )}
-      </div>
+        </div>
+      )}
       <p
         className="fm-board-live"
         data-board-live={live.text ? live.tone : undefined}
@@ -1659,6 +1633,7 @@ export default function TaskBoardCard({
             dragged,
             tiles.get(dragging?.from ?? "queued")?.find((entry) => entry.task.id === dragged.id)
               ?.word ?? "",
+            dragging?.from ?? "queued",
           )}
         </div>
       )}
@@ -1675,6 +1650,7 @@ const VIEW_COMMANDS: Partial<Record<BoardView, string>> = {
   landed: "board-done",
   tags: "board-tags",
   asks: "board-asks",
+  dropped: "board-dropped",
 };
 
 /**
@@ -1704,6 +1680,23 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
   // only when that says more than the task it waits on: a further task, a time or an update.
   const stops = waitStopsOf(task);
   const chain = stops ? waitChainWords(stops.line, now) : undefined;
+  // A set start time alone says when it starts, as its Tasks row does.
+  const starts =
+    task.waits?.length === 1 && task.queueWait?.starts !== undefined
+      ? task.queueWait.line
+      : undefined;
+  const names = starts ?? wait.names;
+  const event = starts ? undefined : (chain ?? wait.event);
+  const lead = [
+    word,
+    task.program &&
+      m.nowPanelBoardPartsFinished({
+        closed: String(task.children.closed),
+        count: task.children.total,
+      }),
+  ]
+    .filter(Boolean)
+    .join(FACT_GAP);
   return (
     <span
       className="fm-board-wait"
@@ -1712,21 +1705,16 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
       id={`wait-${task.id}`}
     >
       <span className="fm-board-wait-head">
-        <span className="fm-board-tile-word-status">
-          {word}
-          {task.program &&
-            ` · ${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
-        </span>
-        {/* A flex item drops a leading plain space, so the dot's space before it is a no-break one. */}
-        <span className="fm-board-wait-names">{`\u00a0· ${wait.names}`}</span>
+        {lead && <span className="fm-board-tile-word-status">{lead}</span>}
+        <span className="fm-board-wait-names">{lead ? `${FACT_GAP}${names}` : names}</span>
       </span>
-      {(chain ?? wait.event) && (
+      {event && (
         <span
           className="fm-board-wait-event"
           data-board-wait-event=""
           data-board-wait-chain={chain ? "" : undefined}
         >
-          {chain ?? wait.event}
+          {event}
         </span>
       )}
     </span>
@@ -1735,12 +1723,14 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
 
 function showsKanbanWait(
   task: PanelTaskRow & { startNotice?: { reason: string } },
+  lane: BoardLane,
   row: boolean,
 ): boolean {
   const reading = taskStatusOf(task);
   return (
     !row &&
     Boolean(task.waits?.length) &&
+    !tileStatusOf(task, lane, reading).plain &&
     !reading.outOfReach &&
     reading.mark !== "starting" &&
     reading.mark !== "interrupted" &&

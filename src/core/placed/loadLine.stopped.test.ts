@@ -6,14 +6,10 @@ import { readLoadJournal } from "../../../tests/helpers/loadJournal";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerLoads } from "./computerLoads";
 import { LineStoppedNotice } from "./lineStoppedNotice";
-import {
-  JOURNAL_FILE,
-  type LineJournalEntry,
-  type LoadJournalEntry,
-  LoadLine,
-  workLoadLine,
-} from "./loadLine";
+import type { LineJournalEntry, LoadJournalEntry } from "./loadJournal";
+import { JOURNAL_FILE, LoadLine } from "./loadLine";
 import { processesFromPs } from "./processResources";
+import { workLoadLine } from "./workLoadLine";
 
 // #1536, as INF-13593 reproduced it: one background pass whose save of the holds
 // failed, or whose listener threw after a save, refused every later heavy run
@@ -100,6 +96,7 @@ describe("a heavy-run line whose holds could not be kept (#1536)", () => {
 
     chmodSync(folder, 0o700);
     firstRunEnds(made);
+    await made.written();
     expect(made.reading().stopped).toBeUndefined();
     const second = await made.forTask("second").claim({ pid: pid(1), demand });
     expect(second.state).toBe("running");
@@ -162,6 +159,7 @@ describe("a heavy-run line whose holds could not be kept (#1536)", () => {
     chmodSync(folder, 0o500);
     restores.push(() => chmodSync(folder, 0o700));
     firstRunEnds(work.line);
+    await work.line.written();
 
     const home = new ComputerLoads({
       local: { snapshot: () => ({ runs: [] }), reconsider: () => {}, taskIds: () => [] },

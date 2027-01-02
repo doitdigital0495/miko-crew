@@ -65,7 +65,9 @@ Seven start off until you turn them on: **Batched pull requests**, **Pull reques
   Each reply or close waits for your click unless you allowed it.
   It also sets what a crewmate reading an issue may propose and the choices its card gives you, such as **Welcome a pull request** on an idea: nothing is filed, and the crewmate asks to reply that a pull request is welcome, the project's own way.
   See [A step that waits on work](/tasks-and-crewmates/#a-step-that-waits-on-work).
-- **Heartbeat**: when work starts waiting with nothing to bring it up, or after a long quiet spell, your first mate looks over the waiting work, moves it on or asks you once.
+- **Heartbeat**: when started work makes no real progress for 2 hours, or after a long quiet spell, your first mate looks at what holds it up, moves it on or asks you once.
+  It looks again each time that wait doubles, and never raises work you put off unless something about it changed.
+  When something outside your crew's control, such as a service refusing every request, has blocked running work for more than a day, it tells you once what blocks it, for how long, and the ways around it with their cost.
   It brings an automation you can pause in Settings → **Automation**, and turning the runbook off removes it.
 - **Self-improvement**: reviews of how your work went that propose changes to your setup, each on one card where you choose what happens to every finding.
   It brings a weekly crew review on Monday mornings, and a planning card where your first mate offers each of your code projects a development review, an architecture review and backlog upkeep, each on its own weekday.
@@ -132,6 +134,8 @@ Ask your first mate to copy a built-in runbook, such as "Copy Common workflows a
 1. Your first mate copies the whole runbook into **Your runbooks folder**, under a new name.
 2. The copy is listed under **Yours** and starts off, so nothing changes yet.
 3. Change the copy yourself, or ask your first mate to change it.
+   Testing rules, Rigor levels and Commit and PR naming keep separate, shorter rules for crewmates that change your projects, in the files whose names start with `builder`.
+   Make your change there too, or those crewmates won't follow it.
 4. Turn the copy on.
    The built-in one turns off at the same time.
 
@@ -142,9 +146,6 @@ To go back, turn your copy off and the built-in one on.
 
 Ask your first mate to add a runbook from a web address or a folder, such as "Add the runbook at a web address or folder someone shared."
 
-You can also ask for one from the public list of runbooks people share, such as "Find a runbook for standup notes."
-Your first mate offers what it finds, and the card then names the author's GitHub account and the version listed.
-
 Nothing is added until you answer its card, titled with the runbook's name, such as "Add Release notes?".
 The card names where the runbook comes from, who made it, what it reaches, and any built-in runbook it turns off.
 
@@ -152,9 +153,9 @@ The card names where the runbook comes from, who made it, what it reaches, and a
 - **Don't add** turns it down and deletes what was fetched.
 
 A card you put aside keeps the offer waiting.
-An update to an added runbook asks you again on the same kind of card.
+An update to an added runbook asks you again, and [Update or remove what you added](/panels/#update-or-remove-what-you-added) says how you learn of one.
 
-To remove an added runbook, ask your first mate to remove it by its name.
+To remove an added runbook, press **Remove** on its row in **Settings**, **Runbooks**, or ask your first mate to remove it by its name.
 A built-in runbook it turned off stays off until you turn it on again.
 
 Only a built-in runbook or one of your own brings automations, so an added runbook or a project's runbook that holds them shows why, with no switch, and guides nobody.

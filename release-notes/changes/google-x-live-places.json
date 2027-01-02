@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "google-x-live-places",
+      "reason": "Miko Crew holds this off: deleting words from outside reaches the places it reached before this release."
+    }
+  ]
+}

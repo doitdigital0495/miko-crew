@@ -5,9 +5,12 @@ import {
   type GateRuntime,
 } from "@shared/actionGate";
 import type { HookRun } from "@shared/hooks";
+import { hostPlatform } from "../platform";
+import { windowsWorkingCopyWord } from "./hookCommand";
 import { type HookRunContext, runHook } from "./hookRunner";
 import {
   callFor,
+  type HookEnd,
   hookInput,
   matches,
   postAnswer,
@@ -84,7 +87,7 @@ export async function beforeCall(
       set.map(async (hook) => ({
         hook,
         answer: preAnswer(
-          await runHook(hook, wireInput(hooks, "PreToolUse", callFor(hook.matcher, call), cwd), {
+          await endOf(hook, wireInput(hooks, "PreToolUse", callFor(hook.matcher, call), cwd), {
             ...hooks.context,
             cwd,
             ...(options.signal ? { signal: options.signal } : {}),
@@ -136,7 +139,7 @@ export async function afterCall(
       set.map(async (hook) => ({
         hook,
         answer: postAnswer(
-          await runHook(
+          await endOf(
             hook,
             wireInput(hooks, "PostToolUse", callFor(hook.matcher, call), cwd, response),
             {
@@ -183,6 +186,25 @@ export async function afterCall(
     context,
     notes,
   };
+}
+
+/**
+ * One hook's end. A line that names a file of the crewmate's working copy to
+ * cmd.exe never starts there (docs/hooks.md, "Paths on Windows"): only the
+ * computer that runs it knows its shell, so the home that kept the line may
+ * not have read the path.
+ */
+async function endOf(
+  hook: HookRun,
+  input: Record<string, unknown>,
+  context: HookRunContext,
+): Promise<HookEnd> {
+  const windows = (context.platform ?? hostPlatform()) === "win32";
+  const word = windows && hook.refuse === undefined ? windowsWorkingCopyWord(hook) : undefined;
+  if (word === undefined) return runHook(hook, input, context);
+  // i18n-exempt: served to the crewmate's model as why its call stopped.
+  const detail = `${word.slice(0, 200)} is a file from the project's folder with no kept copy`;
+  return { ran: false, why: "start", detail };
 }
 
 function wireInput(

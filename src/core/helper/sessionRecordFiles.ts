@@ -20,8 +20,9 @@ export async function rewriteSessionRecords(
   due: readonly DueFile[],
   rule: Parameters<typeof writeDueOutsideData>[1],
   legacy: Parameters<typeof writeDueOutsideData>[2],
+  held?: Parameters<typeof writeDueOutsideData>[3],
 ): Promise<{ changed: string[]; replaced: number; finished: boolean }> {
-  const written = await writeDueOutsideData(due, rule, legacy);
+  const written = await writeDueOutsideData(due, rule, legacy, held);
   const changed = written.changed.flatMap(
     (file) => recordName(sessions, conversationNameOf(file)) ?? [],
   );

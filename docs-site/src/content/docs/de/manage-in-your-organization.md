@@ -47,6 +47,10 @@ Setzen mehrere Orte die Liste, bleiben nur die Arten erlaubt, die jeder von ihne
 Ein Ort, der nicht gelesen werden kann, erlaubt keine Art.
 Eine Verbindung einer Art, die aus der Liste fällt, schließt sich sofort.
 
+`this-computer-users` hält einer Weiterleitung nicht stand: Leitet jemand eine Verbindung von einem anderen Computer über den verwalteten Computer weiter, zählt dieser andere Computer als weiteres Konto dort und kann Arbeit übernehmen.
+Miko Crew kann beides nicht zuverlässig unterscheiden.
+Darf kein anderer Computer Arbeit ausführen, lass deshalb sowohl `work-computers` als auch `this-computer-users` weg.
+
 Jedes Beispiel enthält die Liste: Lösche im Mac-Profil `disableRemoteAccess` und die beiden Zeilen des Kommentars um die Liste herum; aktiviere unter Windows **Allow only some kinds of remote access** und schreib eine Art in jede Zeile; lösche bei Dateien `disableRemoteAccess` aus `managed-policy.json` und füge `remote-access.json` zu `managed-policy.d` hinzu.
 Unter Windows schränkt **Deaktiviert** für diese Richtlinie nichts ein, ebenso wenig wie **Aktiviert** ohne eine Zeile, genau wie **Nicht konfiguriert**; um dort keine Art zu erlauben, aktiviere **Turn off remote access** (`disableRemoteAccess`).
 
@@ -142,7 +146,7 @@ Ein Hook antwortet wie in Claude Code: Vor einer Aktion stoppt sie der Exit-Code
 Ein Hook, der nicht starten kann oder länger als sein `timeout` in Sekunden läuft (60, wenn er fehlt), stoppt die Aktion oder lässt ihr Ergebnis danach fehlschlagen.
 
 Installiere jedes Programm, das ein Hook ausführt, unter einem absoluten Pfad in einem Ordner, den nur Administratoren beschreiben können, denn wer das Programm ändern kann, bestimmt, was der Hook tut.
-Ein Hook, den Miko Crew nicht so ausführen kann, wie er geschrieben ist, stoppt jede Aktion, die er abdeckt, sodass ein Fehler nie eine Aktion durchlässt: ein Programm oder Skript ohne seinen absoluten Pfad, eine Datei aus dem Ordner des Projekts, ein `matcher`, der kein regulärer Ausdruck ist, oder ein `timeout`, der nicht zwischen 1 und 600 Sekunden liegt.
+Ein Hook, den Miko Crew nicht so ausführen kann, wie er geschrieben ist, stoppt jede Aktion, die er abdeckt, sodass ein Fehler nie eine Aktion durchlässt: ein Programm oder Skript ohne seinen absoluten Pfad, eine Datei aus dem Ordner des Projekts, ein `matcher`, der kein regulärer Ausdruck ist, eine andere `shell` als `bash` oder ein `timeout`, der nicht zwischen 1 und 600 Sekunden liegt.
 Miko Crew liest den `if`-Filter von Claude Code nicht, also läuft ein Hook mit einem solchen Filter bei jeder Aktion, die sein `matcher` abdeckt.
 
 Die Hooks aller Orte werden vereint, und jeder Hook läuft einmal, egal wie viele Orte ihn nennen.

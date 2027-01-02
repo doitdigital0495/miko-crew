@@ -2,13 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HostBrowserFrame, HostPageEvents } from "@core/host";
 import { describe, expect, it } from "vitest";
-import {
-  AskGrants,
-  type ProtocolPage,
-  protocolMessage,
-  protocolState,
-  streamCapture,
-} from "./pageProtocol";
+import { AskGrants } from "./askGrants";
+import { type ProtocolPage, protocolMessage, protocolState, streamCapture } from "./pageProtocol";
 import { cropPng } from "./pngCrop";
 
 /**
@@ -38,11 +33,13 @@ function engine(scrollY: number) {
   const watched: HostBrowserFrame[] = [];
   let scroll = scrollY;
   let laidOut = { ...OWN };
+  /** Whether the page has drawn since it last took a size. */
+  let drawn = true;
   let frame = 0;
   let streaming: string | undefined;
   const events = new Proxy({} as HostPageEvents, { get: () => () => undefined });
   /** The frames a PNG stream sends once started, for the size the page is laid out at. */
-  let next: (size: { width: number; height: number }) => string[] = () => [];
+  let next: (size: { width: number; height: number }, drawn: boolean) => string[] = () => [];
   const send = (data: string): void => {
     frame += 1;
     protocolMessage(shared, state, "Page.screencastFrame", {
@@ -60,6 +57,11 @@ function engine(scrollY: number) {
         calls.push(`scroll ${scroll}`);
         return {} as T;
       }
+      if (method === "Runtime.evaluate" && expression.includes("requestAnimationFrame")) {
+        drawn = true;
+        calls.push("drawn");
+        return {} as T;
+      }
       if (method === "Runtime.evaluate") return {} as T;
       if (method === "Page.getLayoutMetrics") {
         return {
@@ -69,13 +71,14 @@ function engine(scrollY: number) {
       }
       if (method === "Emulation.setDeviceMetricsOverride") {
         laidOut = { width: Number(params.width), height: Number(params.height) };
+        drawn = false;
         calls.push(`size ${laidOut.width}x${laidOut.height}`);
         return {} as T;
       }
       if (method === "Page.startScreencast") {
         calls.push(`stream ${params.format} ${params.maxWidth}x${params.maxHeight}`);
         streaming = String(params.format);
-        const frames = streaming === "png" ? next(laidOut) : [JPEG];
+        const frames = streaming === "png" ? next(laidOut, drawn) : [JPEG];
         queueMicrotask(() => {
           for (const data of frames) send(data);
         });
@@ -154,6 +157,7 @@ describe("a picture from the page's picture stream", () => {
     expect(page.calls).toEqual([
       "scroll 0",
       "size 640x800",
+      "drawn",
       "stream png 640x800",
       "stop",
       "size 640x400",
@@ -165,6 +169,22 @@ describe("a picture from the page's picture stream", () => {
     expect(page.watched.map((frame) => [frame.data, frame.width, frame.height])).toEqual([
       [JPEG, 640, 400],
     ]);
+  });
+
+  it("of a whole page is a frame drawn at the picture's size, never one still holding the old screen", async () => {
+    const page = engine(0);
+    // Chrome's first frame at a new size can hold the old screen's drawing at
+    // its top and white below; it draws the page into that size a frame later.
+    const whole = frameOf(CONTENT.width, CONTENT.height);
+    const half = cropPng(chromeFrame, { x: CONTENT.width, y: 0, ...CONTENT });
+    page.frames((size, drawn) =>
+      size.height === CONTENT.height
+        ? [(drawn ? whole : half).toString("base64")]
+        : [frameOf(size.width, size.height).toString("base64")],
+    );
+    await page.capture({ fullPage: false });
+    const taken = await page.capture({ fullPage: true });
+    expect(taken?.png.equals(whole)).toBe(true);
   });
 
   it("keeps a size the core asked for while a whole page was pictured", async () => {

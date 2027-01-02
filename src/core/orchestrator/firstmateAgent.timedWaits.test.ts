@@ -95,6 +95,7 @@ describe("a time the first mate set reads in the captain's zone with its reason 
         goal: "The benchmarks run while nothing else does.",
         user_words: "run the benchmarks in the quiet window tonight",
         start_after: { at_time: "2026-12-12T11:30:00Z", reason: REASON },
+        shape: { kind: "fix" },
       }),
     );
     expect(spawned).toContain("(its start time: Sat, Dec 12, 3:30 AM PST)");
@@ -114,7 +115,7 @@ describe("a time the first mate set reads in the captain's zone with its reason 
       hold?: string;
     }[];
     const entry = crew.find((row) => row.taskId === queued?.id);
-    expect(entry?.gate).toBe("Waiting for its start time · since Dec 11, 8:00 PM");
+    expect(entry?.gate).toBe("Starts Dec 12, 3:30 AM");
     expect(entry?.hold).toBe(words);
     const byKey = readTaskQueryText(
       text(await tools.get("tasks")?.execute("read", { key: queued?.key })),
@@ -137,6 +138,7 @@ describe("a time the first mate set reads in the captain's zone with its reason 
           goal: "The benchmarks run on a high model.",
           user_words: "run the benchmarks once a high model has allowance",
           start_after: { when_quota_resets: "bucket:high", reason: REASON },
+          shape: { kind: "fix" },
         }),
     ).rejects.toThrow("start_after's reason goes with at_time only");
     expect(f.tasks.list()).toHaveLength(before);

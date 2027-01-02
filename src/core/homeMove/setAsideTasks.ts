@@ -1,7 +1,8 @@
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
-import { removeCrewSignIns } from "../antigravity/antigravityHomes";
+import { crewStore, removeCrewSignIns, removeStore } from "../antigravity/antigravityHomes";
 import { readdir } from "../plainFs";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { MOVED_AWAY_DIR } from "./record";
 
 /** One task's folder a move, join or takeover set aside: a copy no run opens where it is. */
@@ -55,6 +56,9 @@ export async function setAsideTasks(homeData: string): Promise<SetAsideTask[]> {
   return found;
 }
 
+/** The Antigravity folder of a first mate that an earlier version ran there; nothing opens it now. */
+const FIRSTMATE_STORE = ["firstmate", "antigravity"] as const;
+
 /**
  * Removes the Antigravity sign-in links the app made (`removeCrewSignIns`)
  * from the set-aside folders of closed tasks. An open task's folder, and one
@@ -66,4 +70,46 @@ export async function removeSetAsideSignIns(
 ): Promise<void> {
   for (const { dir, taskId } of await setAsideTasks(homeData))
     if (closed(taskId)) await removeCrewSignIns(join(dir, "sessions"));
+}
+
+/**
+ * Removes the Antigravity program's own folders nothing opens any more, with
+ * the conversations and sign-ins they hold: every set-aside task's, an open
+ * one's too, and the first mate's old one, where it stands and where a move
+ * set it aside. A task a move puts back starts a new conversation. One that
+ * could not go is said and tried again at the next start.
+ */
+export async function removeLeftStores(
+  homeData: string,
+  log: (line: string) => void,
+): Promise<void> {
+  const moves = await foldersIn(join(homeData, MOVED_AWAY_DIR));
+  const stores = [
+    ...(await setAsideTasks(homeData)).map(({ dir }) => crewStore(join(dir, "sessions"))),
+    join(homeData, ...FIRSTMATE_STORE),
+    ...moves.map((move) => join(homeData, MOVED_AWAY_DIR, move, ...FIRSTMATE_STORE)),
+  ];
+  for (const store of stores)
+    try {
+      await removeStore(store);
+    } catch (error) {
+      log(
+        `[antigravity] ${store} stays until the next start: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+}
+
+/**
+ * What the home cleans of the Antigravity program in what moves and joins set
+ * aside, once as it starts, since a move or join sets folders aside only
+ * around a start: the sign-in links of closed tasks' folders, and with the
+ * wider deletion on, the program's own folders whole.
+ */
+export async function cleanSetAsideStores(
+  homeData: string,
+  closed: (taskId: string) => boolean,
+  log: (line: string) => void,
+): Promise<void> {
+  if (WIDER_OUTSIDE_DELETION) await removeLeftStores(homeData, log);
+  else await removeSetAsideSignIns(homeData, closed);
 }

@@ -8,6 +8,7 @@ import { BANK_DATA_FENCE, BANK_DATA_KEPT, BANK_DEFAULT_REDIRECT_URL } from "@sha
 import { fencedSpans } from "@shared/outsideData";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { integrationKeys } from "../../../../../tests/helpers/integrationKeys";
+import { outsidePlaces } from "../../../../../tests/helpers/outsidePlaces";
 import { appPathsFor } from "../../../paths";
 import { OutsideReads } from "../../outsideReads";
 import { SavedOutsideData } from "../../savedOutsideData";
@@ -339,9 +340,9 @@ describe("BankIntegration over PA-80 stand-in Enable Banking with real Secrets c
       kept: () => service.kept(),
       legacy: () => [],
       tasks: () => [],
+      openTasks: () => [],
+      places: outsidePlaces(),
       task: () => undefined,
-      runs: { rewrite: () => 0 },
-      inbox: { rewrite: () => 0 },
       conversations: {
         busy: () => false,
         held: () => false,

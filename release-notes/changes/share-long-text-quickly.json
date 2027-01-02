@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-long-text-quickly",
+      "reason": "Miko Crew holds this off: sharing a card as a link is not offered, because this project has no service for it."
+    }
+  ]
+}

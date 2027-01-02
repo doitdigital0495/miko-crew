@@ -115,15 +115,19 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     "Deletes every kept working file for good, on the captain's Remove in Settings → General",
   ],
+  "miko:retention:set-aside:remove": [
+    "destructive",
+    "Deletes for good what a move of the first mate set aside, on the captain's Remove in Settings → General",
+  ],
   "miko:settings:usage-connection:save": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "The person's reporting connection carries header values typed into Settings and kept in Secrets; never a first mate operation, since no value may pass through an agent",
+    "The person's reporting connection carries header values typed into Settings and kept in Secrets, where no value passes through an agent; the first mate hands over a kept one by its reference with give_secret",
   ],
   "miko:settings:web-search:add": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Adds a search service with the key the person typed into Settings, kept in Secrets; never a first mate operation, since no key may pass through an agent",
+    "Adds a search service with the key the person typed into Settings, kept in Secrets, where no key passes through an agent; the first mate hands over a kept one by its reference with give_secret",
   ],
   "miko:settings:web-search:remove": [
     "destructive",
@@ -178,6 +182,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     "Ends a shared card's link; the service deletes its copy and the link stops opening",
   ],
+  "miko:card-links:post-switch": [
+    "consent",
+    "The person's choice to let apps and our server read a shared card's preview picture and title",
+  ],
   "miko:card-link-input:remove": [
     "destructive",
     "Removes a viewer's note and its replies from a shared card's page and from the app",
@@ -193,6 +201,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "miko:task:interrupt": [
     "consent",
     "The captain's own key or click in a task's Crewmate tab; nothing is set",
+  ],
+  "miko:firstmate:interrupt": [
+    "consent",
+    "The captain's own key or click on the first mate's turn, which no agent may end; nothing is set",
+  ],
+  "miko:accounts:try-again": [
+    "consent",
+    "The captain's own Try again on an account an address refused; only their word ends a refusal, and it starts no sign-in",
+  ],
+  "miko:firstmate:try-again": [
+    "consent",
+    "The captain's own click on a message whose turn they interrupted; nothing is set",
   ],
   "miko:task:switch-model": [
     "consent",
@@ -417,6 +437,42 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own presses and typing in a task's browser while they have control; nothing is set",
   ],
+  "miko:browsers:invite": [
+    "credential",
+    "A browser's one-use link is a credential the first mate never holds; only Settings -> Devices shows it",
+  ],
+  "miko:browsers:stop": [
+    "credential",
+    "Ends the one-use link Settings -> Devices opened, which the first mate never holds",
+  ],
+  "miko:browsers:remove": [
+    "destructive",
+    "Cuts a paired browser off at once, and it needs a new link to come back",
+  ],
+  "miko:browsers:tailscale-certificate": [
+    "consent",
+    "The captain's press after the notice that this computer's Tailscale name appears in public certificate logs",
+  ],
+  "miko:browsers:any-device": [
+    "consent",
+    "The captain's own switch beside the words that strangers can then reach this computer's page",
+  ],
+  "miko:browsers:frame-mount": [
+    "window",
+    "A paired browser's own window drawing a card or panel; nothing is set",
+  ],
+  "miko:browsers:frame-unmount": [
+    "window",
+    "A paired browser's own window closing a card or panel it drew; nothing is set",
+  ],
+  "miko:browsers:push-key": [
+    "window",
+    "A paired browser's own page asking the computer's public push key before it subscribes",
+  ],
+  "miko:browsers:push": [
+    "consent",
+    "The browser's own answer after the captain allowed or stopped its notifications there",
+  ],
   "miko:update:install": [
     "consent",
     "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
@@ -482,7 +538,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "miko:star:opened": [
     "not-a-setting",
-    "The stamp main keeps when the person opens the project's page; nothing is set",
+    "The stamp the first mate's computer keeps when the person opens the project's page; nothing is set",
   ],
   "miko:app:first-run:crew-word": ["not-a-setting", "First-run view stamp"],
   "miko:plugins:fetch": ["crew-only", "Panel internal operation"],
@@ -508,9 +564,33 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
+  "miko:settings:listings:add": [
+    "consent",
+    "The captain's own Add on a listed item in Community puts up its consent card, whose click alone adds it; the first mate starts the same add through install_plugin",
+  ],
+  "miko:settings:listings:link": [
+    "consent",
+    "The captain's own word on their shared copies in Community: which item a listing is, or that a change stays theirs alone, which holds it back from a later share",
+  ],
   "miko:settings:runbooks:remove": [
     "destructive",
     "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",
+  ],
+  "miko:settings:share": [
+    "not-a-setting",
+    "The captain's Share, or Take back, on their own panel or runbook starts the task the first mate starts itself when asked to (the Share runbook)",
+  ],
+  "miko:settings:added-panels:remove": [
+    "destructive",
+    "Deletes an added panel's files and saved data on the captain's Remove in Settings → Panels; the first mate removes one through personalize",
+  ],
+  "miko:settings:added:update": [
+    "consent",
+    "The captain's Update on an added panel or runbook's row; the first mate asks for the same version through install_plugin",
+  ],
+  "miko:settings:added:turn-on": [
+    "consent",
+    "The captain's Turn back on for an added panel or runbook withdrawn as harmful: only their own click serves it again",
   ],
   "miko:plugins:remove": [
     "destructive",
@@ -550,6 +630,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "This computer's window saying it is open beside a first mate a command started; nothing is set",
   ],
+  "miko:own-window:unsent-words": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "This computer's window saying whether it holds words not yet sent, which holds an update of the first mate's program; nothing is set",
+  ],
   "miko:own-window:answer": [
     "window",
     "This computer's window answering what its first mate asked of it; nothing is set",
@@ -587,6 +672,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "miko:settings:image-generation:set": [
     "consent",
     "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
+  ],
+  "miko:settings:video-generation:set": [
+    "consent",
+    "The captain's own yes to the crew making videos on their Grok subscription, sent to an outside company, and the model that sets what each costs; a model cannot grant it",
   ],
   "miko:runbooks:folder": [
     "window",
@@ -633,6 +722,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "miko:work:secret-ask": WORK_REQUEST,
   "miko:work:web-search-usage": WORK_REQUEST,
   "miko:work:image-usage": WORK_REQUEST,
+  "miko:work:video-usage": WORK_REQUEST,
   "miko:work:secret-bring": WORK_REQUEST,
   "miko:work:sign-in": [
     "other-computer",
@@ -645,6 +735,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "miko:work:silent": [
     "other-computer",
     "A computer's own server woken or restarted by its guard, told to its home; no one asks it in the app",
+  ],
+  "miko:work:memory-stopped": [
+    "other-computer",
+    "A program a computer's guard stopped, told to its home; no one asks it in the app",
   ],
   "miko:work:policy": [
     "other-computer",
@@ -667,7 +761,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Where the phone that started a call plays the voice, as it reads its own sound",
   ],
-  "miko:call:end": ["window", "Hangs up the call this window started"],
   "miko:settings:live-voice:set": [
     "consent",
     "Picks the model a call's speech goes to; only the person's own approval screen and test call keep a pick",
@@ -676,8 +769,16 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Plays a voice reading the app's own line through this window's speakers, which only the person at it asks for",
   ],
-  "miko:live-voice:key:set": ["credential", "Keeps the person's Gemini key in Secrets for calls"],
+  "miko:live-voice:key:set": [
+    "credential",
+    "Keeps the Gemini key the person typed in Secrets for calls; the first mate hands over a kept one by its reference with give_secret",
+  ],
   "miko:live-voice:key:remove": ["credential", "Forgets the Gemini key kept for calls"],
+  "miko:live-voice:openai-key:set": [
+    "credential",
+    "Keeps the OpenAI key the person typed in Secrets for calls; the first mate hands over a kept one by its reference with give_secret",
+  ],
+  "miko:live-voice:openai-key:remove": ["credential", "Forgets the OpenAI key kept for calls"],
 };
 
 /** Field exceptions name state inside a claimed request that no action changes, with their ground. */
@@ -829,6 +930,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
  */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionException>> = {
+  "miko:browsers:notify-here": [
+    "consent",
+    "The captain's press that has their browser ask to show notifications",
+  ],
   "miko:devices:join": [
     "credential",
     `Joins the first mate on another ${COMPUTER.one} with the link its person pasted; the link is a credential`,
@@ -1006,6 +1111,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "miko:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
   "miko:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
   "miko:window:control": ["window", "The window's own minimize, maximize and close buttons"],
+  "miko:window:solid": [
+    "window",
+    "The window drops its see-through material under a page that covers it; Window wash is the setting behind it",
+  ],
   "miko:window:browser-menu": [
     "window",
     "The window's own Copy, Paste and Select all for a right click on a task's page; only the person's pick acts",
@@ -1069,6 +1178,11 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "The system's picker for one file on the computer the person is at",
   ],
   "miko:files:choose": ["window", "The system's file picker on the computer the person is at"],
+  "miko:capture:begin": [
+    "window",
+    "Opens this computer's camera or microphone for the card whose Allow the person pressed here",
+  ],
+  "miko:capture:end": ["window", "Closes the camera or microphone this window opened for a card"],
   "miko:voice:mic-access": ["window", "Whether this computer lets the app use its microphone"],
   "miko:cards:take-notified": [
     "window",

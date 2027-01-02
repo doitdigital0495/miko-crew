@@ -12,7 +12,6 @@ import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { cardReaderWritesTitle, cardStandingYes } from "../../src/shared/i18n/messages.generated";
-import { sendWriteWords } from "../../src/shared/vocabulary";
 import type { ForgeWriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -266,10 +265,7 @@ test("a side-effect task's reply that names no yes waits for the captain's click
 
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-card.png") });
-  await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
-    "Enter",
-  );
+  await pressKey(page.getByRole("button", { name: "Send it to GitHub", exact: true }), "Enter");
   await expect
     .poll(() => github?.commentsOn(STUB_OPEN_ISSUE), { timeout: 20_000 })
     .toEqual([KEPT_REPLY]);
@@ -357,10 +353,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   const first = await rowTitled(page, SEND_ON_CLICK.title);
   await expect(shownCard(page, KEPT_REPLY_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("button", { name: cardStandingYes(), exact: true })).toHaveCount(0);
-  await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
-    "Enter",
-  );
+  await pressKey(page.getByRole("button", { name: "Send it to GitHub", exact: true }), "Enter");
   await expect
     .poll(() => keptAsks(userDataDir, first.id), { timeout: 20_000 })
     .toMatchObject([{ outcome: { kind: "answered", status: 201 } }]);
@@ -374,14 +367,18 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   const row = await rowTitled(page, SEND_TO_STAND.title);
   const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-miko-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
-  expect(
-    (launched?.mockProvider?.requestBodies() ?? []).some(
-      (raw) =>
-        !raw.includes(FIRSTMATE_PERSONA) &&
-        raw.includes(SEND_TO_STAND.goal) &&
-        raw.includes(STANDING_WITHOUT_WRITE_REFUSAL),
-    ),
-  ).toBe(true);
+  await expect
+    .poll(
+      () =>
+        (launched?.mockProvider?.requestBodies() ?? []).some(
+          (raw) =>
+            !raw.includes(FIRSTMATE_PERSONA) &&
+            raw.includes(SEND_TO_STAND.goal) &&
+            raw.includes(STANDING_WITHOUT_WRITE_REFUSAL),
+        ),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
 
   const cardId = (await page.evaluate(() => window.mikocrew.cards.list())).find(
@@ -428,6 +425,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
     ]);
   const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.filter((one) => one.title === KEPT_REPLY_CARD_TITLE)).toEqual([]);
+  expect(cards.filter((one) => one.id.startsWith("integration-ask-"))).toEqual([]);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([
     REPLY_CALL,
     REPLY_CALL,

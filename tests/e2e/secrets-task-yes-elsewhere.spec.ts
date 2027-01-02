@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { allowButton, askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -15,6 +16,7 @@ import { settingsSection } from "./settings";
 import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 import {
+  adoptProject,
   ask,
   homeAndComputer,
   MINI,
@@ -31,6 +33,11 @@ import {
  * with the same secret on the computer that runs work, with no second card,
  * in place so the file beside the script loads; the card line, the secret's
  * End access row and the use history name that computer.
+ *
+ * Miko Crew's rule that no yes covers a whole project (docs/fork-brand.md,
+ * `widerApprovals`) holds from there too: the card of a run on the computer
+ * that runs work offers no For this project, and the task's yes leaves
+ * another task of the project, on the home, to ask for itself.
  *
  * The home is the built app with disposable Secrets custody and a
  * confirmation stand-in (`launchSecrets`); the computer that runs work is the
@@ -81,12 +88,11 @@ test("Allow for this task on a computer that runs work covers the task's later r
   await resizeWindow(app, page, { width: 1280, height: 860 });
   // Trusted fixture entry only; the crewmate's command, the card and the runs stay real.
   const put = await app.evaluate(
-    async (_electron, input) => {
-      const saved = await (
-        globalThis as SecretsJourneyGlobal
-      ).secretsJourney.core.services.secrets.put(input);
-      return { saved: saved.saved?.ref, message: saved.message };
-    },
+    (_electron, input) =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+        const saved = await core.services.secrets.put(input);
+        return { saved: saved.saved?.ref, message: saved.message };
+      }),
     { ...ENTRY, value: TOKEN, expectedVersion: 0, expectedRevision: null },
   );
   expect(put).toMatchObject({ saved: ENTRY.ref });
@@ -114,15 +120,14 @@ test("Allow for this task on a computer that runs work covers the task's later r
   ]);
 
   // The first run's card offers Allow for this task, its line naming that computer.
-  const title = SECRET_APPROVAL_CARD_WORDS.titleProgram([ENTRY.label], SH);
+  const title = askTitle.secret(TASK_TITLE, ENTRY.label);
   const card = shownCard(page, title);
   // The computer's own setup card may be shown first; the approval waits beside it.
   await expect.poll(() => secretsView(app).then((v) => v.uses.length), { timeout: 90_000 }).toBe(1);
   await showCard(page, title);
   const body = cardBody(card, title).locator("body");
   await expect(body).toContainText(SECRET_APPROVAL_CARD_WORDS.taskOn(SH, false, MINI));
-  const allow = card.getByRole("button", { name: SECRETS_WORDS.task, exact: true });
-  await expect(allow).toBeVisible();
+  const allow = await allowButton(card, "task");
   if (evidence) {
     await regionShot(card, join(evidence, "card-after.png"));
     await heroShot(app, page, { region: card, name: "secret-task-yes-elsewhere" });
@@ -174,4 +179,92 @@ test("Allow for this task on a computer that runs work covers the task's later r
   const history = section.locator('details[data-secrets-area="history"]');
   await expect(history).toContainText(m.settingsSecretsAllowedForItsTaskOn({ computer: MINI }));
   if (evidence) await regionShot(history, join(evidence, "history-after.png"));
+});
+
+test("a yes given for a task's run on a computer that runs work leaves another task of its project to ask on the home", async () => {
+  test.setTimeout(240_000);
+  const f = scripts();
+  const { app: launched, deviceId } = await homeAndComputer([taskYesElsewhere(f.cwd, ENTRY.ref)]);
+  const { app, page, userDataDir } = launched;
+  await resizeWindow(app, page, { width: 1280, height: 860 });
+  // Trusted fixture entry only; the crewmate's command, the card and the runs stay real.
+  await app.evaluate(
+    (_electron, input) =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) => {
+        await core.services.secrets.put(input);
+      }),
+    { ...ENTRY, value: TOKEN, expectedVersion: 0, expectedRevision: null },
+  );
+  const repoId = await adoptProject(page, "website");
+  await page.evaluate(({ repo, device }) => window.mikocrew.devices.runsOn(repo, device), {
+    repo: repoId,
+    device: deviceId,
+  });
+  // e2e-typed-words: the captain asks for a task in the project that runs on the Mac mini
+  await ask(launched, "Upload the release from website.", [
+    {
+      name: "spawn_crewmate",
+      args: {
+        title: TASK_TITLE,
+        goal: TASK_YES_GOAL,
+        user_words: "Upload the release from website.",
+        repo_id: repoId,
+        shape: { skipped_plan_because: "One protected upload and its check" },
+      },
+    },
+  ]);
+  const title = askTitle.secret(TASK_TITLE, ENTRY.label);
+  await expect.poll(() => secretsView(app).then((v) => v.uses.length), { timeout: 90_000 }).toBe(1);
+  await showCard(page, title);
+  await expectYeses(shownCard(page, title), ["once", "task", "always"]);
+  await pressAllow(shownCard(page, title), "task");
+
+  // Both runs there went on the one press.
+  await expect.poll(f.ran, { timeout: 90_000 }).toEqual(["upload", "check"]);
+  const receipt = await app.evaluate(
+    (_electron, { ref, cwd, repoId }) =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+        const task = { id: "website-check-here", title: "Check the website" };
+        services.tasks.create({ ...task, prompt: task.title, repoId });
+        const run = await services.secrets.commandFor({ task: task.id }).inject({
+          id: "check-here",
+          reason: task.title,
+          cwd,
+          argv: ["/bin/sh", "upload.sh"],
+          env: { DEPLOY_KEY: ref },
+        });
+        return run.state;
+      }),
+    { ref: ENTRY.ref, cwd: f.cwd, repoId },
+  );
+  expect(receipt).toBe("waiting");
+  const other = askTitle.secret("Check the website", ENTRY.label);
+  await showCard(page, other);
+  await expect(shownCard(page, other)).toBeVisible();
+  expect((await secretsView(app)).uses.filter((use) => use.state === "waiting")).toHaveLength(1);
+  // A run that waits keeps its own copy of the script, whose text holds the value here.
+  await pressKey(
+    shownCard(page, other).getByRole("button", { name: m.secretsDeny(), exact: true }),
+    "Enter",
+  );
+  expect(f.ran()).toEqual(["upload", "check"]);
+  expect(
+    await app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations),
+  ).toBe(1);
+  await expect
+    .poll(async () => (await secretsView(app)).uses.filter((use) => use.state === "waiting"))
+    .toEqual([]);
+  const view = await secretsView(app);
+  expect(view.history.filter((item) => item.forProject)).toEqual([]);
+  expect(view.history.filter((item) => item.forTask)).toMatchObject([{ computer: MINI }]);
+  for (const { file, text } of savedText(userDataDir)) expect(text, file).not.toContain(TOKEN);
+
+  await runFromSearch(app, page, "settings.secrets");
+  const row = settingsSection(page, "secrets").locator(`[data-secret-row="${ENTRY.ref}"]`);
+  await expect(
+    row.getByText(
+      m.settingsSecretsAllowedForTaskRowOn({ program: SH, task: TASK_TITLE, computer: MINI }),
+    ),
+  ).toBeVisible();
+  await expect(row.locator("[data-secret-project-yes]")).toHaveCount(0);
 });

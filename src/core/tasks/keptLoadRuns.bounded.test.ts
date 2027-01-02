@@ -3,8 +3,8 @@ import type { ResourceObservation } from "@shared/resources";
 import { afterAll, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerLoads } from "../placed/computerLoads";
-import { workLoadLine } from "../placed/loadLine";
 import { type ProcessReading, processesFromPs } from "../placed/processResources";
+import { workLoadLine } from "../placed/workLoadLine";
 import { openInMemoryDatabase } from "../storage/db";
 import { keptLoadRunInEvent, keptLoadRunOf } from "./keptLoadRuns";
 import { seedTask } from "./seedTask";
@@ -152,6 +152,7 @@ async function play(tasks: TaskService, sequence: readonly Step[], index: number
       await order(step === "order" ? "deliver" : step);
     else if (step === "computer-restarts") {
       computer.line.dispose();
+      await computer.line.written();
       computer = workLoadLine(options);
     } else {
       home.dispose();
@@ -164,6 +165,7 @@ async function play(tasks: TaskService, sequence: readonly Step[], index: number
   const settled = counts();
   const unsent = computer.line.endedRuns().length;
   computer.line.dispose();
+  await computer.line.written();
   home.dispose();
   return { seen, settled, unsent, ended: ended.length };
 }

@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { FILE_VIEWER_LIB_DIR } from "@shared/fileViewer";
 import {
   BUILTIN_FRAME_PANELS,
   type BuiltinFramePanel,
   builtinPanelDir,
+  FILE_VIEWER_LIB_DIR,
   type FrameLibPins,
   isFrameLibPath,
 } from "@shared/plugins/frameLib";

@@ -7,6 +7,7 @@ import { sendDraftOnly } from "./draftHandoff";
 import { DraftReadiness } from "./draftReadiness";
 import { MergeCardSteps } from "./mergeCardSteps";
 import { MergeReviews } from "./mergeReviews";
+import { type OpenPulls, readOpenPulls } from "./openPulls";
 import { PullComments } from "./pullComments";
 import type { SettleServiceHost } from "./settleHost";
 
@@ -25,6 +26,8 @@ export type ChangeDelivery = {
     SettleServiceHost,
     "mergePullRequest" | "removeQueuedApproval" | "turnOffAutoMerge" | "mergeReview"
   >;
+  /** The pull requests open from the task's own branches (`SettleServiceHost.openPulls`). */
+  openPulls: (taskId: string) => Promise<OpenPulls>;
   checkTool: CheckChangeTool;
   publication: ChangePublication;
   /** show_merge_card's steps up to the card: the story, the push, the proof and the publication. */
@@ -58,6 +61,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
       turnOffAutoMerge: merges.turnOffAutoMerge.bind(merges),
       mergeReview: reviews.mergeReview.bind(reviews),
     },
+    openPulls: readOpenPulls.bind(null, context),
     checkTool: new CheckChangeTool(context, checks, reviews),
     publication,
     mergeCard: new MergeCardSteps(context, publication),

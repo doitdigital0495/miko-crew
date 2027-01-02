@@ -37,7 +37,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 | **Tích hợp** | Đăng nhập GitHub, GitLab và Bitbucket của bạn, các dịch vụ bạn kết nối như Google, và những gì mỗi thứ được làm mà không cần hỏi bạn | [Tích hợp](/vi/integrations/) |
 | **Bí mật** | Các giá trị thủy thủ đoàn dùng nhưng không bao giờ nhìn thấy, và các trang bạn đã đăng nhập trong trình duyệt của một tác vụ | [Bí mật](/vi/secrets/) |
 | **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính nơi thuyền phó của bạn sống | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
-| **Cộng đồng** | Dự án trên GitHub | [Bên dưới](#community) |
+| **Cộng đồng** | Quy trình và bảng bạn đã thêm, cùng dự án trên GitHub | [Bên dưới](#community) |
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, Giao diện, Bàn phím và Bảng thuộc về máy tính đó, còn các mục khác thuộc về máy tính nơi thuyền phó của bạn sống.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
@@ -47,9 +47,12 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Khởi chạy khi đăng nhập** khởi chạy thuyền phó khi bạn đăng nhập vào máy tính nơi thuyền phó sống.
 - **Hiện trên Dock**, trên máy Mac, ẩn biểu tượng trên Dock khi tắt, còn cửa sổ vẫn giữ nguyên.
 - **Thông báo khi thuyền phó cần tôi** gửi một thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở chế độ nền.
+  Tùy chọn này chỉ áp dụng cho máy tính của bạn: điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.
   Ghi chú của chính Miko Crew, như phần có gì mới sau khi cập nhật, không bao giờ gửi thông báo trên thiết bị nào khi xuất hiện; câu trả lời cho phản hồi của bạn bên dưới thì vẫn gửi.
 - **Hiện thông tin cá nhân** tắt ngay từ đầu, nên email, địa chỉ mạng và khóa hiện thành thanh xám, và bạn có thể chia sẻ, ghi hoặc phát trực tiếp màn hình mà không để lộ chúng.
   Trỏ vào một thanh để xem nó ẩn gì, rồi bấm vào nó, hoặc nhấn Return trên nó, để hiện; Esc ẩn lại.
+  Mật khẩu và các bí mật khác trong thẻ mục **Thủy thủ** của một tác vụ và trong các báo cáo đã lưu của nó cũng là thanh.
+  Mỗi bí mật chờ cú bấm riêng, kể cả khi công tắc đang bật.
   ⌥⌘S (Ctrl+Alt+S trên Linux và Windows) bật hoặc tắt công tắc.
   Hình ảnh giữ nguyên như đã vẽ, và những gì thuyền phó và thủy thủ đoàn của bạn đọc không thay đổi.
   Thông báo và các yêu cầu Touch ID, mật khẩu hay Windows Hello ghi [email đã ẩn] và những chữ tương tự thay vào đó.
@@ -57,6 +60,8 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Ban đầu mục này tắt; khi bật, nó liệt kê từng hook trong cài đặt người dùng Claude Code của bạn, trong cài đặt `.claude` của các dự án và những hook bạn thêm ở đó, kèm lệnh chính xác và các tệp mà hook chạy.
   Không hook nào chạy cho đến khi bạn nhấn **Bật** của nó, và một hook có thể dừng lệnh gọi hoặc đánh dấu kết quả của nó là thất bại.
   Nếu sau đó lệnh hoặc các tệp của một hook thay đổi, nó hiện **Đã thay đổi**, và phiên bản bạn đã bật vẫn tiếp tục chạy cho đến khi bạn nhấn **Bật lại**.
+  Chương trình trong thư mục chính hoặc thư mục dự án của bạn, chẳng hạn Python, chạy tại nơi nó được cài đặt thay vì từ bản sao; nếu chương trình thay đổi, hook dừng mọi lệnh gọi thuộc phạm vi của nó cho đến khi bạn nhấn **Bật lại**.
+  Trên các máy tính khác của bạn, cùng phiên bản đó phải được cài đặt ở cùng vị trí, nếu không hook sẽ dừng mọi lệnh gọi thuộc phạm vi của nó ở đó.
   Mỗi tệp mà lệnh chạy có nút **Đọc** để hiện nội dung của tệp, và dòng này cho biết hook chạy trên máy tính chạy thủy thủ, trong bản sao làm việc của thủy thủ đó.
   Trên máy tính do tổ chức của bạn quản lý, hook của tổ chức hiện trước trong **Do tổ chức của bạn đặt**, kèm nơi đặt từng hook; chúng chạy trước hook của bạn trên mọi mô hình, dù Hook có bật hay không, và bạn không thể thay đổi chúng.
   Với thủy thủ chạy Claude, hook mà cài đặt được quản lý của chính Claude Code cũng có sẽ được để cho Claude Code, nó trả lời theo quy tắc riêng và chạy song song với hook của bạn.
@@ -73,6 +78,12 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Một máy tính chạy phiên bản cũ hơn vẫn xóa thư mục tạm của tác vụ khi tác vụ đóng lại, và giữ nguyên các tệp khác cho đến khi hết thời gian.
   Một số tệp tuân theo quy tắc riêng dù bạn chọn gì: tệp từ Google sau 30 ngày, bản sao làm việc của tác vụ khi tác vụ đóng lại, và các tệp Miko Crew tự tạo cho chính nó.
   Một số tệp khác nằm ngoài tầm tay của Miko Crew: tệp riêng của các chương trình AI, tệp nháp chúng để lại trong thư mục tạm của máy tính, những gì các nhà cung cấp AI giữ, nhật ký trên máy chủ dự án của bạn, và các bản sao lưu của bạn.
+- **Bản sao cũ từ một lần chuyển** xuất hiện khi một máy tính còn giữ những gì một lần chuyển thuyền phó đã để riêng.
+  Khi thuyền phó của bạn chuyển sang máy tính khác hoặc tiếp quản công việc trên một máy, những gì có ở đó trước đây được để riêng, không bị xóa, và có thể chiếm nhiều dung lượng.
+  Mỗi dòng cho biết máy tính, ngày và dung lượng tối đa bạn lấy lại được; con số thật có thể thấp hơn, vì các bản sao trên máy Mac có thể dùng chung dung lượng.
+  Nhấn **Xóa**, rồi **Xóa vĩnh viễn**: những gì chỉ có trong bản sao đó, như một nhánh bạn chưa từng đẩy lên, cũng mất.
+  Tệp làm việc bạn đã chọn giữ vẫn còn, và tệp của công việc chạy nền mà bạn yêu cầu cho chạy tiếp cũng vậy.
+  Bản sao mà lần chuyển vẫn cần thì chưa có nút **Xóa**, và máy tính ngoài tầm với hoặc chạy phiên bản cũ hơn không có trong danh sách.
 - **Xóa sạch dữ liệu tác vụ** xóa mọi tác vụ, cùng bản sao làm việc, ghi chú, thẻ và tệp làm việc đã giữ của nó, và kiến thức thủy thủ đoàn đã ghi nhận.
   Các dự án, thông tin đăng nhập và cài đặt của bạn vẫn được giữ nguyên.
   Nhấn **Xóa sạch**, rồi **Xác nhận xóa sạch**.
@@ -109,6 +120,7 @@ Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản l�
   Hàng này chỉ hiện một vài chủ đề; nhấn **Hiện cả 15 chủ đề** để xem những chủ đề còn lại.
   Một lựa chọn sẽ đổi màu cửa sổ, các thẻ và các bảng ngay lập tức, và các phím mũi tên di chuyển giữa các lựa chọn.
   Để tạo một chủ đề của riêng bạn, hãy mô tả nó cho thuyền phó, chẳng hạn “một màn hình dòng lệnh màu xanh lá kiểu cũ”: thuyền phó lưu chủ đề dưới **Của bạn** và áp dụng nó ngay, và Miko Crew giữ mọi màu luôn dễ đọc.
+  Chủ đề của bạn cũng có thể đổi diện mạo của Miko Crew: hãy yêu cầu góc vuông, đường kẻ rõ hơn, không có ánh sáng, chữ trên thẻ trắng hơn hoặc thanh cuộn rộng hơn.
   **Tự mô tả chủ đề riêng** bắt đầu tin nhắn đó, và **Gỡ bỏ** gỡ chủ đề của riêng bạn đang được dùng.
   Các chủ đề của bạn có trên mọi máy tính, nên **Gỡ bỏ** gỡ một chủ đề khỏi tất cả máy tính, và một máy tính đang dùng nó sẽ quay về **Tối** hoặc **Sáng**.
 
@@ -140,7 +152,7 @@ Nhạc tắt cho đến khi bạn bật lên.
   Ban đầu là **Miko Crew**.
 - **Nhạc của riêng bạn** có **Mô tả phong cách riêng**, để bắt đầu một tin nhắn gửi thuyền phó.
   Hãy mô tả loại nhạc bạn muốn, và thuyền phó viết nó thành một phong cách, được liệt kê dưới **Của bạn** trong **Phong cách**.
-  **Gỡ bỏ** hiện khi một trong các phong cách của riêng bạn đang được chọn, và gỡ nó khỏi danh sách.
+  **Gỡ bỏ** hiện khi một trong các phong cách của riêng bạn đang được chọn. Nút này hỏi lại ngay trên cùng hàng trước: chỉ **Gỡ bỏ** bên cạnh **Hủy** mới gỡ phong cách khỏi danh sách.
   Các phong cách của bạn cũng có trên mọi máy tính, nên **Gỡ bỏ** gỡ một phong cách khỏi tất cả máy tính, và một máy tính đang phát nó sẽ phát **Miko Crew**.
 - **Âm lượng** đặt độ lớn của nhạc.
 - **Tạm dừng khi bạn vắng mặt**, trên máy Mac hoặc máy tính Windows, tạm dừng nhạc khi màn hình tắt hoặc khóa, để nhạc không giữ máy tính của bạn thức.
@@ -166,8 +178,11 @@ Xem [Quy trình](/vi/runbooks/).
 
 ## Cộng đồng {#community}
 
-Cộng đồng có trang của dự án trên GitHub.
-Nút của mục này mở trang đó trong trình duyệt của bạn.
+Cộng đồng có hai thẻ mục và mở ở thẻ mục bạn dùng gần nhất, cho đến khi bạn đóng cửa sổ.
+
+- **Đã thêm** liệt kê mọi quy trình và bảng bạn đã thêm từ nơi khác, kèm **Gỡ bỏ**.
+- **GitHub** có trang của dự án trên GitHub.
+  Nút của mục này mở trang đó trong trình duyệt của bạn.
 
 - **Miko Crew trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
   Miko Crew không bao giờ tặng sao thay bạn.

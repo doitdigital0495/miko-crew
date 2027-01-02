@@ -28,7 +28,7 @@ description: Linux 서버나 아무도 앞에 앉지 않는 다른 컴퓨터에�
 - **그곳의 root가 아닌 일반 계정.**
   아래의 각 단계마다 SSH로 그 계정에 로그인하세요.
 - **두 컴퓨터가 함께 있는 네트워크.**
-  Miko Crew는 컴퓨터를 인터넷에 절대 열지 않으므로, 두 컴퓨터가 로컬 네트워크를 함께 쓰지 않는다면 Tailscale 같은 개인 네트워크에 함께 두세요.
+  다른 컴퓨터는 인터넷으로 이 컴퓨터에 연결할 수 없으므로, 두 컴퓨터가 로컬 네트워크를 함께 쓰지 않는다면 Tailscale 같은 개인 네트워크에 함께 두세요.
 - **아직 설정하지 않은, 다른 컴퓨터의 Miko Crew.**
   일등항해사에는 그 컴퓨터의 처음 실행에서 참여해요.
   그곳에 이미 일등항해사를 설정했다면 [다른 컴퓨터에 이미 일등항해사가 있다면](#if-your-other-computer-already-has-a-first-mate)을 보세요.
@@ -49,6 +49,22 @@ sudo apt install ./infinitary-*.deb
 
 Fedora에서는 같은 방법으로 `sudo dnf install ./infinitary-*.rpm`으로 .rpm을 설치하세요.
 패키지는 Miko Crew가 그곳에서 실행하는 데 필요한 git과 Xvfb도 설치해요.
+
+NixOS에서는 시스템 구성으로 설치하세요.
+그 페이지에서 Nix 레시피의 링크를 복사한 다음, 레시피를 구성 옆에 저장하세요:
+
+```sh
+sudo curl -L -o /etc/nixos/infinitary.nix <the link you copied>
+```
+
+그 구성에 패키지를 추가한 다음 `sudo nixos-rebuild switch`를 실행하세요:
+
+```nix
+environment.systemPackages = [ (pkgs.callPackage ./infinitary.nix { }) ];
+```
+
+레시피는 git과 Xvfb도 함께 가져와요.
+구성이 git 저장소에 있는 flake라면 먼저 레시피에 `git add`를 실행하세요. Nix는 git이 아는 파일만 읽어요.
 
 다른 x64 또는 ARM64 Linux 시스템에서는 AppImage를 받고 `chmod +x`로 실행할 수 있게 하세요.
 AppImage에는 git, Xvfb, FUSE 2가 설치되어 있어야 하고, GTK 3처럼 데스크톱에는 있지만 서버에는 흔히 없는 라이브러리도 필요해요.
@@ -145,6 +161,9 @@ Windows PC는 암호를 묻지 않으므로, Windows PC에서 참여하려면 �
 1단계와 같은 방법으로 새 패키지를 설치하세요.
 그곳의 Miko Crew가 새 버전을 알아차리고, 멈춘 다음 새 버전으로 알아서 다시 시작해요.
 
+NixOS에서는 1단계처럼 새 레시피를 이전 레시피에 덮어써서 저장하고 `sudo nixos-rebuild switch`를 실행하세요.
+그런 다음 `infinitary start-at-boot`를 다시 실행하세요. 그전까지는 그곳에서 이전 버전이 계속 실행돼요.
+
 다른 컴퓨터에서 Ubuntu나 Fedora 패키지를 암호 없이 업데이트하려면, 그 컴퓨터에서 이것을 한 번 실행하세요:
 
 ```sh
@@ -179,5 +198,8 @@ KWallet이나 KeePassXC를 사용한다면 Linux 컴퓨터에서 직접 저장�
   두 컴퓨터가 같은 개인 네트워크에 있는지, 그리고 3단계처럼 포트 47623이 허용되어 있는지 확인하세요.
 - **Miko Crew가 멈췄는데 이유를 모르겠어요.**
   `infinitary status`가 마지막으로 멈춘 이유를 알려 주고, `infinitary start-at-boot`가 알려 준 로그가 나머지를 알려 줘요.
+- **아무도 앞에 없는 Mac에서 작업이 macOS를 기다려요.**
+  macOS는 그 Mac의 화면에서 묻고, 작업에는 그 질문이 표시돼요.
+  [macOS가 파일이나 폴더에 대해 물을 때](/ko/troubleshooting/#macos-asks-about-files-or-folders)를 보세요.
 
 [다른 컴퓨터](/ko/your-other-computers/)와 [문제 해결](/ko/troubleshooting/)도 보세요.

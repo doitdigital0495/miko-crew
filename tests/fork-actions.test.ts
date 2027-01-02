@@ -37,15 +37,24 @@ describe("fork-actions allowlist and apply planner", () => {
     expect(allowlist.activeWorkflows).not.toContain(".github/workflows/contributor-agreement.yml");
     // Upstream's scheduled, issue and push automation has no work on the fork.
     for (const name of [
+      "android-soak",
       "check-images",
+      "contributors-mac",
+      "cut-second-look",
       "ended-requests",
+      "intake-closing",
       "intake-handoff",
       "intake-lab",
       "intake-shadow",
+      "intake-thank-yous",
+      "missing-basics",
+      "outside-review",
+      "outside-start",
       "phone-daily",
       "phone-daily-result",
       "registry",
       "registry-upkeep",
+      "whose-turn",
     ])
       expect(allowlist.activeWorkflows).not.toContain(`.github/workflows/${name}.yml`);
   });

@@ -12,6 +12,7 @@ import {
 } from "../../src/core/forge";
 import type { BatchMember, MergeWay } from "../../src/shared/batches";
 import { branchComparePage } from "../../src/shared/forge";
+import { type Host, run } from "./combineHost";
 import { FakeForge } from "./prCiHarness";
 
 /**
@@ -51,12 +52,17 @@ export class BatchHostForge extends FakeForge {
   batchHead = "";
   /** The default branch's newest commit. */
   mainHead = BATCH_BASE;
+  /** Other tasks' pushed branches, by name, each at its newest commit. */
+  readonly branchTips = new Map<string, string>();
   /** The host's words for failing each merge with a passing error, such as its server error. */
   mergeFails?: string;
   readonly attachments = {
     destination: async () => METER_DESTINATION,
     upload: async () => {
       throw new Error("No upload expected");
+    },
+    download: async () => {
+      throw new Error("No download expected");
     },
   };
 
@@ -82,6 +88,8 @@ export class BatchHostForge extends FakeForge {
   async branchHead(branch: string): Promise<string> {
     this.calls.push(`branchHead ${branch}`);
     if (branch === "main") return this.mainHead;
+    const tip = this.branchTips.get(branch);
+    if (tip) return tip;
     if (!this.pushed) throw new ForgeBranchMissing("GitHub");
     return this.pushed;
   }
@@ -237,12 +245,15 @@ export function standInGit(
 ): Required<
   Pick<
     BatchesOptions,
-    "combine" | "push" | "landed" | "branchName" | "builtOnVersion" | "leftovers"
+    "combine" | "push" | "landed" | "branchCode" | "builtOnVersion" | "leftovers" | "unnamedBase"
   >
 > {
   return {
     // No change here is rebuilt on an open batch's version.
     builtOnVersion: async () => undefined,
+    // Nor moved onto another task's version its record does not name; its real git is
+    // unnamedBase.bounded.test.ts.
+    unnamedBase: async () => undefined,
     combine: async (input: CombineInput): Promise<Combined> => {
       let head = BATCH_BASE;
       const members: BatchMember[] = [];
@@ -261,8 +272,31 @@ export function standInGit(
       forge.batchHead = input.head;
     },
     landed: async (input) => new Map(input.members.map((member) => [member.taskId, member.commit])),
-    branchName: () => "infinitary-batch/3fa9c1d2",
+    branchCode: () => "3fa9c1d2",
     // Its real git is leftovers.test.ts.
-    leftovers: async () => [],
+    leftovers: async () => ({ removed: [], gone: [] }),
   };
+}
+
+/** A project whose git is real: its branches are read from the bare repository itself. */
+export class GitBatchHost extends BatchHostForge {
+  constructor(private readonly at: Host) {
+    super();
+  }
+  override async branchHead(branch: string): Promise<string> {
+    try {
+      return run(this.at.bare, "rev-parse", "--verify", "--quiet", `refs/heads/${branch}`);
+    } catch {
+      throw new ForgeBranchMissing("GitHub");
+    }
+  }
+  override async openChange(input: { branch: string; title: string; body: string }) {
+    this.batchHead = await this.branchHead(input.branch);
+    return super.openChange(input);
+  }
+  override async close(change: ForgeChange) {
+    await super.close(change);
+    const { batch } = this;
+    if (batch && batch.number === change.number) batch.state = "closed";
+  }
 }

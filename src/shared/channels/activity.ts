@@ -19,15 +19,18 @@ import {
   observeSessionSummarySchema,
 } from "../observe";
 import {
-  usageQuerySchema,
   usageReportingSchema,
   usageSummarySchema,
-  usageTaskCostsQuerySchema,
   usageTaskCostsSchema,
-  usageTasksQuerySchema,
   usageTasksSchema,
 } from "../usage";
-import { usageWrappedQuerySchema, usageWrappedSchema } from "../usageWrapped";
+import {
+  usageQuerySchema,
+  usageTaskCostsQuerySchema,
+  usageTasksQuerySchema,
+  usageWrappedQuerySchema,
+} from "../usageReadArgs";
+import { usageWrappedRefusalSchema, usageWrappedSchema } from "../usageWrapped";
 import { commitSchema } from "../workIdentity";
 import type { ChannelDeclaration } from "./common";
 
@@ -224,6 +227,14 @@ export const activityChannels = {
     reach: "views",
     request: z.tuple([usageWrappedQuerySchema]),
     response: usageWrappedSchema,
+  },
+  // Why the last Wrapped read of a period failed, for the view that shows it.
+  "miko:usage:wrapped-refusal": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([usageWrappedQuerySchema]),
+    response: usageWrappedRefusalSchema,
   },
   // Usage's reporting line: the host the usage report sends every model's work to, or where only Claude's own records go.
   "miko:usage:reporting": {

@@ -1,7 +1,10 @@
 import { randomUUID } from "node:crypto";
+import type { CardNote } from "@shared/cardNotes";
+import { noteWhere } from "@shared/cardNoteWhere";
 import {
   CARD_CAPTURE_VERSION,
   type Card,
+  type CardAnswer,
   type CardObservation,
   type CardObservationActor,
   type CardObservationKind,
@@ -17,12 +20,22 @@ import { prepared } from "./statements";
 export const ACTION_OBSERVATIONS =
   "SELECT * FROM card_observations WHERE card_id = ? AND kind = 'action' ORDER BY seq";
 
+// i18n-exempt: SQL, never shown to a person
+const CHOICE_NOTES = `SELECT * FROM card_observations
+  WHERE card_id = ? AND kind = 'action' AND actor = 'captain'
+    AND json_type(payload_json, '$.carried.notes') = 'array'
+  ORDER BY seq`;
+
 export const OFFER_OBSERVATION =
   "SELECT * FROM card_observations WHERE id = ? AND card_id = ? AND kind = 'offer'";
 
 // i18n-exempt: SQL, never shown to a person
 const TASK_OBSERVATIONS =
   "SELECT * FROM card_observations WHERE task_id = ? AND seq <= ? ORDER BY seq";
+
+const TASK_OBSERVATIONS_MARK =
+  // i18n-exempt: SQL, never shown to a person
+  "SELECT COUNT(*) || ':' || COALESCE(MAX(seq), 0) FROM card_observations WHERE task_id = ?";
 
 // i18n-exempt: SQL, never shown to a person
 const CARD_OBSERVATIONS = "SELECT * FROM card_observations WHERE card_id = ? ORDER BY seq";
@@ -39,6 +52,28 @@ type Converted = {
   json: string;
   payload: CardObservation["payload"] | null;
 };
+
+/**
+ * The answers the captain's replies under this opening of a card sent, newest
+ * reply first: what their picks are compared with to say which are unsent.
+ */
+export function sentAnswers(db: AppDatabase, cardId: string, lifecycleId: string): CardAnswer[] {
+  const rows = prepared(
+    db,
+    // i18n-exempt: SQL, never shown to a person
+    `SELECT payload_json FROM card_observations
+      WHERE card_id = ? AND lifecycle_id = ? AND kind = 'message_ref'
+        AND json_extract(payload_json, '$.who') = 'captain'
+        AND json_type(payload_json, '$.answers') = 'array'
+      ORDER BY seq DESC`,
+  ).all(cardId, lifecycleId) as { payload_json: string }[];
+  return rows.flatMap((row) => {
+    const payload = cardObservationPayloadSchemas.message_ref.safeParse(
+      JSON.parse(row.payload_json),
+    );
+    return payload.success ? (payload.data.answers ?? []) : [];
+  });
+}
 
 /**
  * The action observation that closed a resolution, among a card's action
@@ -127,6 +162,9 @@ function observationWith(
 export function updateSightingId(updateId: string): string {
   return `seen-update:${updateId}`;
 }
+
+/** One press of the captain's that sent notes with it: when, the button, and each note with its place. */
+export type ChoiceNotes = { at: number; actionId: string; label: string | null; notes: CardNote[] };
 
 export type CaptainCardInput = {
   sourceId: string;
@@ -308,6 +346,33 @@ export class CardEvidenceStore {
     });
   }
 
+  /**
+   * The notes each of the captain's choices on a card sent, oldest press
+   * first, whatever opening of the card it was made on: a card raised again
+   * under its id, such as an automation run's, keeps its earlier openings here
+   * alone. A note saved before notes named their place is placed from the
+   * offer it was written on.
+   */
+  choiceNotes(cardId: string): ChoiceNotes[] {
+    const rows = prepared(this.db, CHOICE_NOTES).all(cardId) as ObservationRow[];
+    return rows.flatMap((row) => {
+      const press = observationOf(row);
+      if (press?.kind !== "action") return [];
+      const { actionId, label, carried } = press.payload;
+      const offerRow = prepared(this.db, OFFER_OBSERVATION).get(press.offerId, cardId) as
+        | ObservationRow
+        | undefined;
+      const offer = offerRow && observationOf(offerRow);
+      const placed = (note: CardNote): CardNote => {
+        const where =
+          note.where ?? (offer?.kind === "offer" ? noteWhere(offer.payload, note) : undefined);
+        return where ? { ...note, where } : note;
+      };
+      const notes = (carried?.notes ?? []).map(placed);
+      return [{ at: press.recordedAt, actionId, label, notes }];
+    });
+  }
+
   /** How many observation rows a card has, readable or not. */
   observationCount(cardId: string): number {
     return (prepared(this.db, CARD_OBSERVATION_COUNT).get(cardId) as { n: number }).n;
@@ -350,6 +415,15 @@ export class CardEvidenceStore {
       yield;
     }
     return observations;
+  }
+
+  /**
+   * A mark that moves whenever one of the task's observations is written or
+   * erased, read from the index alone. A thread line is written with an
+   * observation of its own, so it moves with those too.
+   */
+  observationsMark(taskId: string): string {
+    return prepared(this.db, TASK_OBSERVATIONS_MARK).pluck().get(taskId) as string;
   }
 
   /** One observation by its id; undefined when it is gone or its payload no longer reads. */
@@ -450,6 +524,19 @@ export class CardEvidenceStore {
     return row?.at ?? undefined;
   }
 
+  /** When its author wrote the version of a card that `offerId` shows: the newest `emitted` offer up to that one. */
+  writtenAt(cardId: string, lifecycleId: string, offerId: string): number | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT MAX(recorded_at) AS at FROM card_observations
+         WHERE card_id = ? AND lifecycle_id = ? AND kind = 'offer'
+           AND json_extract(payload_json, '$.basis') = 'emitted'
+           AND seq <= (SELECT seq FROM card_observations WHERE id = ?)`,
+    ).get(cardId, lifecycleId, offerId) as { at: number | null } | undefined;
+    return row?.at ?? undefined;
+  }
+
   lastAvailableOffer(cardId: string, lifecycleId: string): string | undefined {
     const row = this.db
       .prepare(
@@ -475,6 +562,19 @@ export class CardEvidenceStore {
          ORDER BY seq DESC LIMIT 1`,
     ).get(cardId, lifecycleId, except ?? null) as { offer_id: string | null } | undefined;
     return row?.offer_id ?? undefined;
+  }
+
+  /** The task's newest story note a quiet merge closed unshown, by its exit. */
+  quietNote(taskId: string): string | undefined {
+    const row = this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown
+        `SELECT card_id FROM card_observations
+          WHERE task_id = ? AND kind = 'exit' AND json_extract(payload_json, '$.quietMerge') = 1
+          ORDER BY seq DESC LIMIT 1`,
+      )
+      .get(taskId) as { card_id: string } | undefined;
+    return row?.card_id;
   }
 
   /**

@@ -19,9 +19,11 @@ import { describe, expect, it, vi } from "vitest";
 import { endTurn, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { idleLadderHarness, minutes, settle } from "../../../tests/helpers/idleLadderHarness";
+import { outsidePlaces } from "../../../tests/helpers/outsidePlaces";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import { IntegrationSettingsStore, IntegrationsService } from "../integrations/index";
+import { rowPlace } from "../integrations/outsidePlaces";
 import { FIRSTMATE_READER, OutsideReads } from "../integrations/outsideReads";
 import { INBOX_EVENT, INBOX_FENCE, INBOX_ID, Inbox } from "../integrations/providers/inbox";
 import { SavedOutsideData } from "../integrations/savedOutsideData";
@@ -156,6 +158,7 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
       reads,
       task: (id) => tasks.get(id),
       tasks: () => tasks.list(),
+      openTasks: () => tasks.liveOrClosedSinceIds(Number.POSITIVE_INFINITY),
       kept: () => integrations.kept(),
       legacy: () => integrations.legacyCalls(),
       claudeConfigDirs: () => [join(root, "claude")],
@@ -163,8 +166,12 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
       conversations: { busy: () => false, release: async () => true, held: () => false },
       placed: async () => "gone",
       left: async () => undefined,
-      runs: { rewrite: (scrub) => store.rewriteRuns(scrub) },
-      inbox: { rewrite: () => 0 },
+      places: outsidePlaces({
+        "rule-runs": rowPlace({
+          now: () => clock.now,
+          rewrite: (scrub) => new Set(store.rewriteRuns(scrub) > 0 ? [FIRSTMATE_READER] : []),
+        }),
+      }),
       now: () => clock.now,
       log: () => {},
     });

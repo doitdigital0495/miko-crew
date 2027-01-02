@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { CardPresentation } from "./cards";
+import { formatDurationShort } from "./durationWords.ts";
 import * as m from "./i18n/messages.generated.ts";
 import {
   englishOf,
@@ -8,10 +9,10 @@ import {
   said,
   saidPart,
   saidSchema,
+  saidWords,
   wordedLine,
   wordSaid,
 } from "./i18n/said.ts";
-import { formatDurationShort } from "./quotaSignals.ts";
 
 /**
  * The ids that were the close control while every card had a ×. The 0.6.4
@@ -147,6 +148,11 @@ export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDo
     );
   const restWords = key ? said("cardGotItRestRecord", { key }) : said("cardGotItRest");
   return noteDoneFrom({ label: GOT_IT, restWords }, false);
+}
+
+/** Done on an answer whose task another card keeps open: it closes nothing, so it has no hint (outside #1940). */
+export function heldAnswerDone(): NoteDone {
+  return noteDoneFrom({ label: ANSWER_DONE, restWords: saidWords({ en: "" }) }, false);
 }
 
 /** A note's button worded in the process's language beside the facts it was worded from. */

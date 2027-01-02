@@ -1,5 +1,4 @@
 import {
-  type BatchChange,
   type BatchMember,
   type BatchRecord,
   creditTrailer,
@@ -15,10 +14,11 @@ import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import { type Forge, type ForgeChange, ForgeError, isTransientForgeFailure } from "../forge";
 import { sendMerge } from "../forge/sendMerge";
-import { gitFailure } from "../workspace/git";
 import type { BatchesOptions } from "./batches";
 import { landedCommits, missingCredit } from "./combine";
 import { batchList } from "./description";
+import { failedRead } from "./failedRead";
+import { endBatchBranch } from "./leftovers";
 import {
   abandoned,
   declarationsOf,
@@ -46,12 +46,7 @@ export type MergeOwner = {
   save: (repoId: string, record: BatchRecord) => BatchRecord;
   label: (repo: RepoView, open: OpenBatch) => string;
   atBatchAddress: (repo: RepoView, open: OpenBatch) => boolean;
-  recombine: (
-    repo: RepoView,
-    record: BatchRecord,
-    join: "none" | "line",
-    options?: { holdBack: readonly BatchChange[] },
-  ) => Promise<BatchRecord>;
+  recombine: (repo: RepoView, record: BatchRecord, join: "none") => Promise<BatchRecord>;
   withCurrentApprovals: (repo: RepoView, record: BatchRecord) => BatchRecord;
   title: (members: readonly BatchMember[]) => string;
   settleTold: (record: BatchRecord, branch: string) => void;
@@ -148,29 +143,29 @@ export class BatchMerges {
    * finish, and a host whose merge names no version would merge whatever its
    * branch holds then, so no new version goes on its pull request. The pull
    * request is closed first and read again; once it reads closed, it is kept
-   * as closed, its branch goes and its changes combine with the line on a
-   * new branch and pull request, or alone while new batches are paused. A close the host refused or did not take keeps
+   * as closed, its branch goes, and the same save marks its changes as going up
+   * again (`BatchRecord.goesUp`): a turn that can start over combines them with
+   * the line on a new branch and pull request, or alone while new batches are
+   * paused (`Batches.goUp`). A close the host refused or did not take keeps
    * the wait and answers so; a merge that finished meanwhile is recorded as
-   * merged. Answers the refusal, or nothing once the new batch is combined.
+   * merged. Answers the refusal, or nothing once the batch is closed.
    */
   async replaceWaited(repo: RepoView, record: BatchRecord): Promise<string | Said | undefined> {
     const open = record.open as OpenBatch;
-    const closed = await this.closeAndReadBack(repo, record, (at) => reopened(record, at));
+    const closed = await this.closeAndReadBack(repo, record, (at) => ({
+      ...reopened(record, at),
+      goesUp: {
+        join: "line",
+        branch: open.branch,
+        members: open.members.map((member) => member.taskId),
+      },
+    }));
     if (closed === "ended") return BATCH_WORDS.ended;
     if (closed === "still-open")
       return BATCH_WORDS.stillOpen(
         this.host.label(repo, open),
         this.host.options.forgeFor(repo).place,
       );
-    // While the captain paused new batches, only the waited batch's own changes go up again. The
-    // rest are named to the combine, never saved out of the line: whoever reads the record
-    // meanwhile, a story confirmed for one of them included, still finds them waiting.
-    await this.host.recombine(
-      repo,
-      closed,
-      "line",
-      closed.paused ? { holdBack: record.line } : undefined,
-    );
     return undefined;
   }
 
@@ -209,8 +204,8 @@ export class BatchMerges {
       return "ended";
     }
     if (pull.state !== "closed") return "still-open";
-    await forge.deleteBranch?.(open.branch).catch(() => {});
-    const saved = this.host.save(repo.id, after(this.host.options.now()));
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
+    const saved = this.host.save(repo.id, ended(after(this.host.options.now())));
     this.host.settleTold(saved, open.branch);
     return saved;
   }
@@ -553,7 +548,7 @@ export class BatchMerges {
       // Nothing reads a landed commit again once the receipts are saved and the batch is gone,
       // so the batch stays until its changes' commits can be read: the next pass finishes it.
       console.warn(
-        `[batches] ${repo.name}: ${this.host.label(repo, open)} merged and its commits could not be read; the next pass reads them again: ${gitFailure(caught)}`,
+        `[batches] ${repo.name}: ${this.host.label(repo, open)} merged and its commits could not be read; the next pass reads them again: ${failedRead(caught)}`,
       );
       return record;
     }
@@ -575,6 +570,7 @@ export class BatchMerges {
         open.members.flatMap((member) => declarationsOf(record, member)),
       ),
     );
+    this.host.options.batchMerged?.(repo.id, open, record.repairSet?.passed?.head === open.head);
     this.host.options.note(BATCH_WORDS.merged(repo.name, label, members.length));
     for (const member of members) {
       const people = lost.get(member.taskId);
@@ -601,7 +597,7 @@ export class BatchMerges {
           console.warn(`[batches] closing ${member.branch}'s pull request: ${String(caught)}`),
         );
     }
-    await forge.deleteBranch?.(open.branch).catch(() => {});
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
     // A change left out of this batch whose crewmate was told to rebuild on it, and whose
     // rebuild does not stand since the batch merged without a change it was told about, reads
     // its place again: its left-out reason stands alone.
@@ -614,7 +610,9 @@ export class BatchMerges {
             !saved.leftOut.some((left) => left.taskId === taskId && rebuildStands(saved, left)),
         ),
     ]);
-    return saved;
+    // Read again: the deletion reached the host while the line could change.
+    const now = this.host.record(repo.id);
+    return now.ownBranches ? this.host.save(repo.id, ended(now)) : saved;
   }
 
   /** Every member was withdrawn: close the pull request and drop the branch. */
@@ -628,8 +626,8 @@ export class BatchMerges {
         headSha: open.head,
         url: open.url ?? null,
       });
-    await forge.deleteBranch?.(open.branch).catch(() => {});
-    const saved = this.host.save(repo.id, abandoned(record, this.host.options.now()));
+    const ended = await endBatchBranch(forge, repo.origin, open.branch);
+    const saved = this.host.save(repo.id, ended(abandoned(record, this.host.options.now())));
     this.host.settleTold(saved, open.branch);
     return saved;
   }

@@ -83,7 +83,7 @@ async function fixture() {
           custody,
           initialize,
           environment: () => ({}),
-          projectOf: (task: string) => PROJECT_KEYS[TASKS[task]?.repoId ?? ""],
+          projectKeyOf: (task: string) => PROJECT_KEYS[TASKS[task]?.repoId ?? ""],
           ...(copies
             ? {
                 placedCopy: (task: string, computer: string) =>

@@ -15,12 +15,15 @@ const PROJECT: Record<
     at: (path) => {
       const [, named, numbered] =
         /^(?:\/agents)?(\/repos\/[^/]+\/[^/]+)|^(\/repositories\/\d+)/i.exec(path) ?? [];
-      return named ?? numbered ?? null;
+      return named ?? numbered?.toLowerCase() ?? null;
     },
     field: ["default_branch"],
   },
   gitlab: {
-    at: (path) => /^\/projects\/[^/]+/i.exec(path)?.[0] ?? null,
+    at: (path) => {
+      const project = /^\/projects(\/[^/]+)/i.exec(path);
+      return project ? `/projects${project[1]}` : null;
+    },
     field: ["default_branch"],
   },
   bitbucket: {
@@ -39,9 +42,16 @@ const PROJECT: Record<
   },
 };
 
+/** The path with each name spelled one way: a host reads `%72epositories` as `repositories`. */
+const plainly = (path: string) =>
+  (path.split("?")[0] ?? "")
+    .split("/")
+    .map((name) => encodeURIComponent(decodeURIComponent(name)))
+    .join("/");
+
 /** The address of the project a path names, for a read beside a write to it. */
 export function projectAt(dialect: ApiDialect, path: string): string | null {
-  return PROJECT[dialect].at(path.split("?")[0] ?? "");
+  return PROJECT[dialect].at(plainly(path));
 }
 
 /**

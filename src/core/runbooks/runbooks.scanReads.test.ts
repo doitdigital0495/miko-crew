@@ -23,7 +23,6 @@ import {
 } from "../../../tests/helpers/cardSectionRunbook";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { withAppToolWords } from "../axi/appToolWords";
 import { programsWithheld } from "../orchestrator/crewmatePrograms";
 import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
 import { SettleFacts } from "../orchestrator/settleCardFacts";
@@ -371,7 +370,7 @@ describe("the skill files a crew session is served", () => {
     const books = runbooksWith(() => [], personal);
     const first = books.crew(code);
     expect(first.skills.find(({ name }) => name === "notes-skill")?.files).toEqual({
-      "SKILL.md": base64("End with report."),
+      "SKILL.md": base64("End with infinitary-task-axi report."),
       [join("parts", "card.html")]: base64("<p>Release</p>"),
     });
     expect(first.sha).toBe(
@@ -383,20 +382,6 @@ describe("the skill files a crew session is served", () => {
     expect(read).toBeGreaterThan(0);
     for (let open = 0; open < 5; open += 1) expect(books.crew(code)).toEqual(first);
     expect(readsUnder(home)).toBe(read);
-  });
-
-  it("serves each session the app's tools in its own words, whichever opened first", () => {
-    const personal = join(scratchDir("miko-crew-skills-"), "runbooks");
-    skillBookAt(join(personal, "notes"), "notes", "End with {{tool:report}}.");
-    const books = runbooksWith(() => [], personal);
-    const inTools = books.crew(code);
-    const inCommands = withAppToolWords("commands", () => books.crew(code));
-    const words = (crew: typeof inTools) =>
-      crew.skills.find(({ name }) => name === "notes-skill")?.files["SKILL.md"];
-    expect(words(inTools)).toBe(base64("End with report."));
-    expect(words(inCommands)).toBe(base64("End with infinitary-task-axi report."));
-    expect(inCommands.sha).not.toBe(inTools.sha);
-    expect(books.crew(code)).toEqual(inTools);
   });
 
   // Linux's recursive watch heard neither the second save by rename nor the swapped folder.

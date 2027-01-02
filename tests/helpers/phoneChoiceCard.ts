@@ -34,8 +34,8 @@ const engineProbe = ({ library, engine }: ChoiceEngine) =>
   `<script type="application/octet-stream" id="harbour-engine" src="${engine}"></script>
               <script>(async () => {
                 const src = document.getElementById("harbour-engine").getAttribute("src");
-                const { add } = await Harbour.start(await inf.bytes(src));
-                const other = await inf.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32))).then(() => "escaped", () => "refused");
+                const { add } = await Harbour.start(await miko.bytes(src));
+                const other = await miko.bytes(src.replace(/[0-9a-f]{32}/, "0".repeat(32))).then(() => "escaped", () => "refused");
                 document.getElementById("engine-line").textContent = "Engine counted " + add(2, 3) + " · other file " + other;
               })().catch((error) => { document.getElementById("engine-line").textContent = "Engine failed: " + error.message; });</script>`;
 

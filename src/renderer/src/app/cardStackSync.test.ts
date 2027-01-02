@@ -1,6 +1,7 @@
 import { cardStackVersion } from "@shared/cardStackVersion";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { syncCardStack } from "./cardStackSync";
+import { homeCardsOf } from "./predictedCards";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
 
@@ -25,7 +26,7 @@ describe("card stack sync (SCR-379)", () => {
     });
     await syncCardStack(useShellStore.getState);
     expect(sync).toHaveBeenCalledWith(await cardStackVersion([old]));
-    expect(useShellStore.getState().ownedCards[0]?.body).toBe("Review the launch on Friday.");
+    expect(homeCardsOf(useShellStore.getState())[0]?.body).toBe("Review the launch on Friday.");
   });
 
   it("does not reread a current stack", async () => {
@@ -102,6 +103,6 @@ describe("card stack sync (SCR-379)", () => {
     useShellStore.getState().applyCards([newer]);
     answer([stale]);
     await checking;
-    expect(useShellStore.getState().ownedCards[0]?.body).toBe("Review the launch on Monday.");
+    expect(homeCardsOf(useShellStore.getState())[0]?.body).toBe("Review the launch on Monday.");
   });
 });

@@ -4,7 +4,8 @@
  * through the SDK's first version, the 2026-07-28 one through its second -
  * over stdio as a child program, or over Streamable HTTP on this computer.
  *
- * It lists three tools, two read-only and one that changes the notes, and
+ * It lists three tools, two read-only and one that changes the notes, those
+ * its book names (`NotesBook.tools`), and
  * one resource, `notes://all`, whose changes it tells a subscribed client
  * about. A paced book adds a fourth, which writes several notes one at a
  * time and, as a service that honours cancellation does, checks before each
@@ -32,7 +33,7 @@ import {
   UnsubscribeRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { StdioServerTransport, serveStdio } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod";
 
 export type StandInEra = "legacy" | "modern";
@@ -47,6 +48,12 @@ export type StandInEra = "legacy" | "modern";
  * between its writes, and counts in `cancelled` each of its calls whose
  * cancellation it heard. A paced book in this process whose `release` is set
  * waits for it instead, so its test chooses when the next write comes.
+ * A book in the modern era can name `tools` of its own, each taking any fields
+ * and marked as no read: a call of one is written into the notes as it
+ * arrives (`toolCallNote`), then refused when its input holds `refuses`, or
+ * never answered when it holds `hangs`. A book with `noHints` leaves `ttlMs`
+ * and `cacheScope` out of its modern lists and resource answers, as #2548's
+ * server does; `says` is the line a child writes to stderr as it starts.
  */
 export type NotesBook = {
   notes: string[];
@@ -55,7 +62,32 @@ export type NotesBook = {
   paced?: number;
   cancelled?: number;
   release?: Promise<void>;
+  tools?: string[];
+  refuses?: string;
+  hangs?: string;
+  noHints?: boolean;
+  says?: string;
 };
+
+/** A modern answer as a server that sends no cache hints writes it; `server/discover` keeps its own. */
+function withoutHints<Message>(message: Message): Message {
+  const { result } = message as { result?: Record<string, unknown> };
+  if (!result || "supportedVersions" in result) return message;
+  const { ttlMs: _ttl, cacheScope: _scope, ...rest } = result;
+  return { ...message, result: rest };
+}
+
+/** The same for an HTTP answer's text, a JSON body or an event stream. */
+function textWithoutHints(text: string, type: string | null): string {
+  const less = (json: string) => JSON.stringify(withoutHints(JSON.parse(json)));
+  return type?.includes("event-stream")
+    ? text.replace(/^data: (.+)$/gm, (_line, json: string) => `data: ${less(json)}`)
+    : less(text);
+}
+
+/** The note a call of one of a book's own `tools` leaves. */
+export const toolCallNote = (tool: string, input: unknown): string =>
+  `${tool} ${JSON.stringify(input)}`;
 
 export const NOTES_KEY_VARIABLE = "NOTES_KEY";
 
@@ -174,6 +206,22 @@ function modernNotes(
       { ...ADD_PACED, inputSchema: z.object({ texts: z.array(z.string()) }) },
       ({ texts }, ctx) => addInTurn(book, texts, ctx.mcpReq.signal, added),
     );
+  for (const tool of book.tools ?? [])
+    server.registerTool(
+      tool,
+      { description: `Asks the desk to ${tool}.`, inputSchema: z.looseObject({}) },
+      async (input) => {
+        const note = toolCallNote(tool, input);
+        book.notes.push(note);
+        added();
+        if (book.hangs && note.includes(book.hangs)) await new Promise(() => {});
+        const refused = book.refuses !== undefined && note.includes(book.refuses);
+        return {
+          content: [{ type: "text", text: refused ? "The desk could not do that." : "Done." }],
+          ...(refused ? { isError: true } : {}),
+        };
+      },
+    );
   // INF-1408: a notes workspace can expose one reader per notebook.
   for (const notebook of notebooks)
     server.registerTool(
@@ -276,6 +324,8 @@ export type NotesHttpServer = {
   book: NotesBook;
   /** Each JSON-RPC method the server was sent, in the order it heard them. */
   methods: string[];
+  /** The protocol era it answers in; a test changes it to move the server, whose earlier sessions then end. */
+  era: StandInEra;
   /** Add a note as the person would elsewhere, and tell every subscribed client. */
   addNote: (text: string) => void;
   /** The next add_note is taken, and its connection drops before the server answers. */
@@ -294,83 +344,87 @@ export async function serveNotesHttp(
   guard?: (request: IncomingMessage, reply: ServerResponse) => boolean,
   offered: () => readonly string[] = () => [NOTES_URI],
   paced?: number,
-  /** Sees each request's parsed body after `guard` passed it, and answers it itself when it returns true. */
-  bodyGuard?: (reply: ServerResponse, body: unknown, bearer: string | undefined) => boolean,
+  /**
+   * Sees each request's parsed body after `guard` passed it, and answers it
+   * itself when it returns true; the server waits for one that takes its time.
+   */
+  bodyGuard?: (
+    reply: ServerResponse,
+    body: unknown,
+    bearer: string | undefined,
+  ) => boolean | Promise<boolean>,
 ): Promise<NotesHttpServer> {
   const book: NotesBook = { notes: [...SAMPLE_NOTES], ...(paced !== undefined ? { paced } : {}) };
-  let tell: () => void;
-  let stop: () => Promise<void>;
-  let respond: (request: IncomingMessage, reply: ServerResponse, body: unknown) => Promise<void>;
-  if (era === "modern") {
-    const handler = createMcpHandler(
-      () => modernNotes(book, () => tell(), notebooks(), offered()),
-      {
-        legacy: "reject",
-      },
+  const handler = createMcpHandler(() => modernNotes(book, () => tell(), notebooks(), offered()), {
+    legacy: "reject",
+  });
+  const sessions = new Map<string, { transport: LegacyHttpTransport; server: LegacyMcpServer }>();
+  const tell = () => {
+    handler.notify.resourceUpdated(NOTES_URI);
+    for (const { server } of sessions.values())
+      void server.server.sendResourceUpdated({ uri: NOTES_URI }).catch(() => undefined);
+  };
+  const respondModern = async (request: IncomingMessage, reply: ServerResponse, body: unknown) => {
+    // A fetch server's request ends when its client goes, as a modern
+    // client ends a cancelled call's own request.
+    const gone = new AbortController();
+    reply.once("close", () => {
+      if (!reply.writableFinished) gone.abort();
+    });
+    const response = await handler.fetch(
+      new Request(`http://127.0.0.1${request.url ?? "/"}`, {
+        method: request.method,
+        signal: gone.signal,
+        headers: Object.entries(request.headers).flatMap(([name, value]) =>
+          value === undefined ? [] : [[name, Array.isArray(value) ? value.join(", ") : value]],
+        ) as [string, string][],
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
     );
-    tell = () => handler.notify.resourceUpdated(NOTES_URI);
-    stop = () => handler.close();
-    respond = async (request, reply, body) => {
-      // A fetch server's request ends when its client goes, as a modern
-      // client ends a cancelled call's own request.
-      const gone = new AbortController();
-      reply.once("close", () => {
-        if (!reply.writableFinished) gone.abort();
-      });
-      const response = await handler.fetch(
-        new Request(`http://127.0.0.1${request.url ?? "/"}`, {
-          method: request.method,
-          signal: gone.signal,
-          headers: Object.entries(request.headers).flatMap(([name, value]) =>
-            value === undefined ? [] : [[name, Array.isArray(value) ? value.join(", ") : value]],
-          ) as [string, string][],
-          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        }),
-      );
-      reply.writeHead(response.status, Object.fromEntries(response.headers));
-      if (!response.body) {
-        reply.end();
+    // A subscription's stream never ends, so only an answer that does is read whole.
+    const { method } = (body ?? {}) as { method?: string };
+    if (book.noHints && response.ok && method !== "subscriptions/listen") {
+      const text = await response.text();
+      const headers = new Headers(response.headers);
+      headers.delete("content-length");
+      reply.writeHead(response.status, Object.fromEntries(headers));
+      reply.end(text && textWithoutHints(text, headers.get("content-type")));
+      return;
+    }
+    reply.writeHead(response.status, Object.fromEntries(response.headers));
+    if (!response.body) {
+      reply.end();
+      return;
+    }
+    Readable.fromWeb(response.body as import("node:stream/web").ReadableStream).pipe(reply);
+  };
+  const respondLegacy = async (request: IncomingMessage, reply: ServerResponse, body: unknown) => {
+    const id = request.headers["mcp-session-id"];
+    let session = typeof id === "string" ? sessions.get(id) : undefined;
+    if (!session) {
+      if (request.method !== "POST" || !isInitializeRequest(body)) {
+        reply.writeHead(400, { "content-type": "application/json" });
+        reply.end(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            error: { code: -32000, message: "Bad Request: No valid session ID provided" },
+            id: null,
+          }),
+        );
         return;
       }
-      Readable.fromWeb(response.body as import("node:stream/web").ReadableStream).pipe(reply);
-    };
-  } else {
-    const sessions = new Map<string, { transport: LegacyHttpTransport; server: LegacyMcpServer }>();
-    tell = () => {
-      for (const { server } of sessions.values())
-        void server.server.sendResourceUpdated({ uri: NOTES_URI }).catch(() => undefined);
-    };
-    stop = async () => {
-      for (const { transport } of sessions.values()) await transport.close();
-    };
-    respond = async (request, reply, body) => {
-      const id = request.headers["mcp-session-id"];
-      let session = typeof id === "string" ? sessions.get(id) : undefined;
-      if (!session) {
-        if (request.method !== "POST" || !isInitializeRequest(body)) {
-          reply.writeHead(400, { "content-type": "application/json" });
-          reply.end(
-            JSON.stringify({
-              jsonrpc: "2.0",
-              error: { code: -32000, message: "Bad Request: No valid session ID provided" },
-              id: null,
-            }),
-          );
-          return;
-        }
-        const server = legacyNotes(book, () => tell(), notebooks(), offered());
-        const transport: LegacyHttpTransport = new LegacyHttpTransport({
-          sessionIdGenerator: () => randomUUID(),
-          onsessioninitialized: (sessionId) => {
-            sessions.set(sessionId, { transport, server });
-          },
-        });
-        session = { transport, server };
-        await server.connect(transport);
-      }
-      await session.transport.handleRequest(request, reply, body);
-    };
-  }
+      const server = legacyNotes(book, () => tell(), notebooks(), offered());
+      const transport: LegacyHttpTransport = new LegacyHttpTransport({
+        sessionIdGenerator: () => randomUUID(),
+        onsessioninitialized: (sessionId) => {
+          sessions.set(sessionId, { transport, server });
+        },
+      });
+      session = { transport, server };
+      await server.connect(transport);
+    }
+    await session.transport.handleRequest(request, reply, body);
+  };
   let dropAdd = false;
   const methods: string[] = [];
   const http = createServer((request, reply) => {
@@ -380,11 +434,11 @@ export async function serveNotesHttp(
     }
     const chunks: Buffer[] = [];
     request.on("data", (chunk: Buffer) => chunks.push(chunk));
-    request.on("end", () => {
+    request.on("end", async () => {
       const text = Buffer.concat(chunks).toString("utf8");
       const body = text ? JSON.parse(text) : undefined;
       const bearer = /^Bearer (.+)$/.exec(request.headers.authorization ?? "")?.[1];
-      if (bodyGuard?.(reply, body, bearer)) return;
+      if (await bodyGuard?.(reply, body, bearer)) return;
       const call = body as {
         method?: string;
         params?: { name?: string; arguments?: { text?: string } };
@@ -396,6 +450,7 @@ export async function serveNotesHttp(
         request.socket.destroy();
         return;
       }
+      const respond = served.era === "modern" ? respondModern : respondLegacy;
       void respond(request, reply, body).catch(() => {
         if (!reply.headersSent) reply.writeHead(500);
         reply.end();
@@ -404,10 +459,11 @@ export async function serveNotesHttp(
   });
   await new Promise<void>((resolve) => http.listen(0, "127.0.0.1", resolve));
   const { port } = http.address() as AddressInfo;
-  return {
+  const served: NotesHttpServer = {
     url: `http://127.0.0.1:${port}/mcp`,
     book,
     methods,
+    era,
     addNote: (text) => {
       book.notes.push(text);
       tell();
@@ -416,11 +472,13 @@ export async function serveNotesHttp(
       dropAdd = true;
     },
     close: async () => {
-      await stop();
+      await handler.close();
+      for (const { transport } of sessions.values()) await transport.close();
       http.closeAllConnections();
       await new Promise<void>((resolve) => http.close(() => resolve()));
     },
   };
+  return served;
 }
 
 /**
@@ -438,15 +496,17 @@ export function publishNotes(file: string, book: NotesBook): void {
 }
 
 async function serveNotesStdio(era: StandInEra, file: string): Promise<void> {
-  const { key, paced } = JSON.parse(readFileSync(file, "utf8")) as NotesBook;
+  const { notes: _kept, ...kept } = JSON.parse(readFileSync(file, "utf8")) as NotesBook;
+  const { key } = kept;
   if (key && process.env[NOTES_KEY_VARIABLE] !== key) {
     process.stderr.write(
       `The notes service refused this server: ${NOTES_KEY_VARIABLE} is not its key.\n`,
     );
     process.exit(1);
   }
+  if (kept.says) process.stderr.write(`${kept.says}\n`);
   const read = (): string[] => JSON.parse(readFileSync(file, "utf8")).notes;
-  const book: NotesBook = { notes: read(), ...(paced !== undefined ? { paced } : {}) };
+  const book: NotesBook = { ...kept, notes: read() };
   const servers: { sendResourceUpdated: (params: { uri: string }) => Promise<void> }[] = [];
   const tell = () => {
     for (const server of servers)
@@ -460,17 +520,24 @@ async function serveNotesStdio(era: StandInEra, file: string): Promise<void> {
   // INF-1573: a journey may read while this child writes.
   const added = () =>
     publishNotes(file, {
+      ...kept,
       notes: book.notes,
-      ...(key ? { key } : {}),
-      ...(paced !== undefined ? { paced } : {}),
       ...(book.cancelled ? { cancelled: book.cancelled } : {}),
     });
   if (era === "modern") {
-    serveStdio(() => {
-      const server = modernNotes(book, added);
-      servers.push(server.server);
-      return server;
-    });
+    const transport = new StdioServerTransport();
+    if (book.noHints) {
+      const send = transport.send.bind(transport);
+      transport.send = (message) => send(withoutHints(message));
+    }
+    serveStdio(
+      () => {
+        const server = modernNotes(book, added);
+        servers.push(server.server);
+        return server;
+      },
+      { transport },
+    );
   } else {
     const server = legacyNotes(book, added);
     servers.push(server.server);

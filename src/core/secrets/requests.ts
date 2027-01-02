@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import type { SecretUseFailure } from "@shared/secretUseFailure";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
+import { CustodyWait } from "./custodyWait";
 import type { LinkedUnavailableReason } from "./linkedSource";
 import {
   type CopiedSlot,
@@ -34,9 +35,10 @@ export type UseState =
 /**
  * Why a host consumer's use (`AppServices.use`) answered unavailable:
  * Secrets not attached yet as the app starts, locked, a named secret no
- * longer kept, or a store that could not be read or written.
+ * longer kept, a store that gave no answer in time, or one that could not be
+ * read or written.
  */
-export type KeyUnavailable = "not-ready" | "locked" | "gone" | "unreadable";
+export type KeyUnavailable = "not-ready" | "locked" | "gone" | "silent" | "unreadable";
 /**
  * A use's receipt. `reason` says why an unavailable use asked nothing when
  * that is a typed fact: no allow can be carried out where Secrets is kept
@@ -51,6 +53,8 @@ export type UseReceipt = {
   state: UseState;
   exitCode?: number;
   filesRemoved?: number;
+  /** A signal end where the system's loader reported a library it could not load. */
+  libraryNotLoaded?: true;
   reason?: UseRefused["refused"] | UsePromptReason;
   /** The computer a `onepassword-*` reason names; never part of the Settings view. */
   where?: string;
@@ -66,9 +70,13 @@ export type UseFailure = SecretUseFailure;
  * An inject's answer: its receipt, and `privateCopy` while a run that starts
  * its script or file arguments from private copies waits or runs, so the asker
  * hears where its files go before they are gone. `allowedBy` says it ran with
- * no card because every secret it names is set to Always allowed.
+ * no card because every secret it names is set to Always allowed, or because
+ * its project's yes covers one of them and yeses cover the rest.
  */
-export type InjectAnswer = UseReceipt & { privateCopy?: true; allowedBy?: "setting" };
+export type InjectAnswer = UseReceipt & {
+  privateCopy?: true;
+  allowedBy?: "setting" | "project";
+};
 
 /** What the crew's pre-check reads: an injection's run, before it is asked with a reason. */
 export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
@@ -110,7 +118,7 @@ export type UseCheck =
        * every secret it names is set to Always allowed, or the asking task's
        * allowance covers it (docs/secrets.md, "Allow for this task").
        */
-      allowedBy?: "setting" | "task";
+      allowedBy?: "setting" | "task" | "project";
       program: string;
       interpreter?: string;
       files: string[];
@@ -175,7 +183,7 @@ export type ElsewhereCheck =
        * allowed, or the asking task's allowance covers it (docs/secrets.md,
        * "Allow for this task").
        */
-      allowedBy?: "setting" | "task";
+      allowedBy?: "setting" | "task" | "project";
     };
 
 export type EndedUseReceipt = UseReceipt & {
@@ -193,8 +201,8 @@ export type PreparedUse = {
   /** Canonical digest of the backend-checked complete operation, including secret versions and policy. */
   digest: string;
   rule: "never" | "ask" | "allow";
-  /** Every secret it names is set to Always allowed, which is why `rule` is allow. */
-  allowedBy?: "setting";
+  /** Why `rule` is allow, where the asker is told: every secret set to Always allowed, or its project's yes. */
+  allowedBy?: "setting" | "project";
   /** Revalidates every bound fact, including custody availability, immediately before consumption. */
   current: () => Promise<boolean>;
   /**
@@ -211,6 +219,7 @@ export type PreparedUse = {
         state: "invalidated" | "unavailable" | "unknown";
         filesRemoved?: number;
         failure?: UseFailure;
+        libraryNotLoaded?: true;
       }
     | { state: "unavailable"; reason: UsePromptReason; where: string }
   >;
@@ -237,7 +246,7 @@ export interface SecretsBackend {
    */
   prepare(input: Injection, request: string, expires: number, asker?: UseAsker): Promise<Prepared>;
   /** The same checks `prepare` makes, and nothing recorded, approved or run. */
-  check?(input: UseCheckInput, asker?: UseAsker): Promise<UseCheck>;
+  check?(input: UseCheckInput, asker?: UseAsker, leave?: AbortSignal): Promise<UseCheck>;
   /** A use whose program runs on a computer that runs work, bound there; `asker` as for `prepare`. */
   prepareElsewhere?(
     use: ElsewhereUse,
@@ -255,6 +264,7 @@ export interface SecretsBackend {
     facts: RecipientFacts,
     asker?: UseAsker,
     checkedAgain?: readonly string[],
+    leave?: AbortSignal,
   ): Promise<ElsewhereCheck>;
   /** A registered trusted adapter, not an arbitrary value getter. */
   prepareBrokered?(
@@ -288,8 +298,12 @@ type Kept = {
   receipt: UseReceipt;
   /** Refused because a secret it names is no longer kept. */
   gone?: true;
-  /** When a waiting use ends unanswered; null while it waits for the captain however long. */
+  /**
+   * When a waiting use ends unanswered, its waits on custody left out (`endOf`);
+   * null while it waits for the captain however long.
+   */
   expires: number | null;
+  custody: CustodyWait;
   disposing?: boolean;
   notified?: UseReceipt;
 };
@@ -359,6 +373,7 @@ export class SecretRequests {
         receipt: { ...receipt },
         notified: { ...receipt },
         expires: 0,
+        custody: new CustodyWait(this.now),
       };
       this.requests.set(receipt.request, kept);
       this.earlier.add(receipt.request);
@@ -403,14 +418,15 @@ export class SecretRequests {
   /**
    * The crew's pre-check: what asking for this exact run would meet, before a
    * reason or an intent is spent on it. It records, approves and runs nothing.
+   * `leave` ends its wait on custody, once nobody waits for the answer.
    */
-  async check(input: UseCheckInput, asker?: UseAsker): Promise<UseCheck> {
+  async check(input: UseCheckInput, asker?: UseAsker, leave?: AbortSignal): Promise<UseCheck> {
     const copied: UseCheckInput = JSON.parse(JSON.stringify(input));
     if (!validInjection({ ...copied, id: "check", reason: "Check before asking" }))
       throw new Error("Invalid check request.");
     if (this.paused || !this.backend.check) return { problem: "unavailable" };
     try {
-      return await this.backend.check(copied, asker);
+      return await this.backend.check(copied, asker, leave);
     } catch {
       // Backend errors may contain values; never serialize their text.
       return { problem: "unavailable" };
@@ -468,6 +484,7 @@ export class SecretRequests {
     facts: RecipientFacts,
     asker?: UseAsker,
     checkedAgain: readonly string[] = [],
+    leave?: AbortSignal,
   ): Promise<ElsewhereCheck> {
     if (this.paused || !this.backend.checkElsewhere) return { problem: "unavailable" };
     try {
@@ -476,6 +493,7 @@ export class SecretRequests {
         structuredClone(facts),
         asker ? { task: asker.task } : undefined,
         [...checkedAgain],
+        leave,
       );
     } catch {
       // Backend errors may contain values; never serialize their text.
@@ -525,11 +543,14 @@ export class SecretRequests {
     const kept: Kept = {
       inputDigest,
       expires: waits ? null : this.now() + SECRET_REQUEST_LIFETIME_MS,
+      custody: new CustodyWait(this.now),
       receipt: { request: randomUUID(), state: "unavailable" },
     };
     this.requests.set(kept.receipt.request, kept);
     try {
-      const prepared = await prepare(kept.receipt.request, this.window(kept));
+      const prepared = await kept.custody.run(() =>
+        prepare(kept.receipt.request, this.window(kept)),
+      );
       if (prepared && "gone" in prepared) kept.gone = true;
       else if (prepared && "refused" in prepared) kept.receipt.reason = prepared.refused;
       else kept.prepared = prepared;
@@ -561,7 +582,16 @@ export class SecretRequests {
    * fresh window from when it is asked; any other use's window is its own end.
    */
   private window(kept: Kept): number {
-    return kept.expires ?? this.now() + SECRET_REQUEST_LIFETIME_MS;
+    return this.endOf(kept) ?? this.now() + SECRET_REQUEST_LIFETIME_MS;
+  }
+
+  private endOf(kept: Kept): number | null {
+    return kept.expires === null ? null : kept.expires + kept.custody.ms();
+  }
+
+  private over(kept: Kept): boolean {
+    const end = this.endOf(kept);
+    return end !== null && this.now() >= end;
   }
 
   status(request: string): UseReceipt | undefined {
@@ -575,7 +605,7 @@ export class SecretRequests {
   }
 
   /** Why a use was allowed with no card, when its secrets' Always allowed setting allowed it. */
-  allowedBy(request: string): "setting" | undefined {
+  allowedBy(request: string): "setting" | "project" | undefined {
     return this.requests.get(request)?.prepared?.allowedBy;
   }
 
@@ -588,12 +618,7 @@ export class SecretRequests {
   }
 
   private view(kept: Kept): UseReceipt {
-    if (
-      !this.paused &&
-      kept.receipt.state === "waiting" &&
-      kept.expires !== null &&
-      this.now() >= kept.expires
-    ) {
+    if (!this.paused && kept.receipt.state === "waiting" && this.over(kept)) {
       kept.receipt.state = "expired";
       void this.dispose(kept).then(() => this.notify(kept));
     }
@@ -652,7 +677,8 @@ export class SecretRequests {
   private async recheckNow(request: string): Promise<boolean> {
     const kept = this.requests.get(request);
     if (!kept?.prepared || this.view(kept).state !== "waiting") return false;
-    if (await kept.prepared.current()) return true;
+    const { prepared } = kept;
+    if (await kept.custody.run(() => prepared.current())) return true;
     if (this.view(kept).state !== "waiting") return false;
     kept.receipt.state = "invalidated";
     await this.dispose(kept);
@@ -745,26 +771,31 @@ export class SecretRequests {
     this.notify(kept);
     try {
       await this.beforeUse();
-      const current = await kept.prepared.current();
-      if ((kept.expires !== null && this.now() >= kept.expires) || !current) {
+      const { prepared } = kept;
+      if (!(await kept.custody.run(() => prepared.current())) || this.over(kept)) {
         kept.receipt.state = "invalidated";
       } else {
         let begun = false;
-        const result = await kept.prepared.execute(() => {
-          launched?.();
-          if (begun) return;
-          begun = true;
-          try {
-            this.began(kept.receipt.request);
-          } catch {
-            /* Observers cannot alter the effect's outcome. */
-          }
-        });
+        const result = await kept.custody.run(() =>
+          prepared.execute(() => {
+            launched?.();
+            if (begun) return;
+            begun = true;
+            try {
+              this.began(kept.receipt.request);
+            } catch {
+              /* Observers cannot alter the effect's outcome. */
+            }
+          }),
+        );
         const removed = {
           ...("filesRemoved" in result && result.filesRemoved !== undefined
             ? { filesRemoved: result.filesRemoved }
             : {}),
           ...("failure" in result && result.failure ? { failure: result.failure } : {}),
+          ...("libraryNotLoaded" in result && result.libraryNotLoaded
+            ? { libraryNotLoaded: result.libraryNotLoaded }
+            : {}),
         };
         if ("state" in result) {
           kept.receipt = { ...kept.receipt, state: result.state, ...removed };
@@ -924,6 +955,8 @@ function controlVariable(name: string): boolean {
 /** Closed command facade. Context is for organization only, never authority. */
 export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" | "cancel"> & {
   inject: (input: Injection) => Promise<InjectAnswer>;
+  /** What a yes on a run's card may cover (`ProtectedSecretsOptions.widerApprovals`), for the check's words. */
+  widerApprovals?: () => boolean;
   /** Searches the 1Password vaults shared with the crew (docs/secrets.md, "The crew's vault search"). */
   find?: (input: { words: string } | { item: string }) => Promise<VaultFind>;
   /** A lazy native owner may need to read its durable receipts before answering. */

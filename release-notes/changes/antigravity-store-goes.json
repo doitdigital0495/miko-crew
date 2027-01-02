@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-store-goes",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Antigravity's own conversation files go when a task closes",
+      "body": "Crewmates on Antigravity also keep their conversations in the Antigravity program's own files, and those files stayed on the disk after the work ended, with any Google content in them. Miko Crew now removes them when a task closes, on every computer that runs work. An open task keeps its files until it closes.",
+      "noPicture": "Nothing on screen changes; the content goes from files on disk, and the Delete rows look as they did.",
+      "noDocsSite": "The integrations page already says what your crew read does not stay for good, and this makes that true of a closed task's Antigravity files.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

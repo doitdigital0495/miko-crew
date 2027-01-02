@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { asAView } from "../askedFromAView";
+import { checkWords } from "./commandWords";
 import type { SecretChangeElsewhere } from "./fromAWindow";
 import { ProtectedSecrets } from "./protected";
 import type { RecoveryFiles } from "./recoveryArchive";
@@ -320,6 +321,20 @@ describe("Allow for this task", () => {
   });
 
   // Review finding precheck-parity-home: the pre-check says what inject will do.
+  // Intent: INA-802, 1 January 2027: the check told a crewmate its next runs of any program were
+  // covered, which a yes here covers only for the program it was pressed for.
+  it("tells the asking crewmate what this yes covers before its card", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const argv = ["/bin/sh", w.script("check.sh"), "--first"];
+    const command = f.settings.commandFor({ task: TASK });
+    const check = await command.check({ cwd: w.cwd, argv, env: { KEY: "release-key" } });
+    const words = checkWords(check, command.widerApprovals?.());
+    expect(words).toContain("later runs of this program with these secrets");
+    expect(words).not.toMatch(/Allow for this project|any program/);
+  });
+
   it("makes the crew's pre-check answer allow for a run it covers, and ask for anything else", async () => {
     const f = fixture();
     await f.put("release-key");

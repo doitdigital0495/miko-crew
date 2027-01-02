@@ -21,12 +21,19 @@ Wenn dein erster Offizier auf einem Mac lebt, steht dort in der Zeile unter der 
 Auf einem Computer, der ihn steuert, nennt die Zeile stattdessen jenen Mac, etwa „Auf Mac mini aufbewahrt, wo dein erster Offizier lebt. Deine Crew nutzt sie, sieht sie aber nie.“
 Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe nutzt, dass aber jedes Programm, das du ausführst, sie erreichen kann, solange der Geheimnisspeicher deines Systems entsperrt ist.
 
-Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt Miko Crew nach dem Entsperren nach Möglichkeit das TPM des Computers.
-Ohne Geheimnisspeicher behält ein Computer mit aktivem TPM keine Kopie im Schlüsselbund.
+Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt Miko Crew nach Möglichkeit das TPM des Computers.
+Ist der Schlüsselbund gesperrt, entsperre ihn vorher einmal.
+Ohne Geheimnisspeicher oder ohne Schlüsselbund behält ein Computer mit aktivem TPM keine Kopie im Schlüsselbund.
 Das TPM öffnet die Geheimnisse beim Start.
 Ab dann können Programme, die unter deinem Konto laufen, sie lesen.
 Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.
 systemd 250–255: Auch andere Mitglieder der Gruppe tss können sie öffnen.
+
+Unter Ubuntu 24.04 kann die Karte nach dem Neustart zum Beispiel `sudo usermod -aG tss` gefolgt von deinem Kontonamen anbieten.
+Damit erhält dein Konto Zugriff auf das gesamte TPM.
+Wähle auf einem Computer, der deinen ersten Offizier steuert, **Über SSH ausführen**, oder wähle **Zeile kopieren**, führe den Befehl selbst aus und wähle **Ich habe ihn selbst ausgeführt**.
+Wenn der Befehl erfolgreich war, starte den Linux-Computer neu und entsperre den Schlüsselbund einmal, damit das TPM bei weiteren Neustarts die Geheimnisse öffnen kann.
+Wenn die Karte stattdessen fehlende Pakete nennt, installiere sie zuerst.
 
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen **Einstellungen**, dann **Geheimnisse** dieselben Geheimnisse.
@@ -86,11 +93,15 @@ Bitte ihn um einen, und er bringt dir eine Karte, zum Beispiel „Website-Veröf
 
 ## Eine Nutzung erlauben {#allow-a-use}
 
-Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt Miko Crew eine Karte, zum Beispiel „App-Store-Connect-Schlüssel an python3 geben?“, mit der Aufgabe, die gefragt hat, über dem Titel.
+Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt Miko Crew eine Karte, deren Titel die fragende Aufgabe nennt, zum Beispiel „‚Build ausliefern‘ die Nutzung von App-Store-Connect-Schlüssel erlauben?“.
 Die Karte sagt genau, was es erhalten würde:
 
+- **Warum gefragt wird**: warum du jetzt gefragt wirst, etwa weil diese Aufgabe das Geheimnis zum ersten Mal nutzt.
 - **Geheimnis**: jedes Geheimnis und der Name, unter dem das Programm es bekommt.
 - **Führt aus**: der genaue Befehl.
+- **Läuft in**: der eigene Container oder die eigene virtuelle Maschine der Aufgabe, wenn ihre Befehle [dort laufen](/de/projects/#working-copies).
+  Das Programm startet dort, und andere Programme darin sind während des Laufs nicht vom Geheimnis abgeschirmt.
+  In einer [Cloud-Sandbox](/de/projects/#cloud-sandboxes) verlässt das Geheimnis deine Computer, deshalb fragt Miko Crew jedes Mal, was auch immer du vorher erlaubt hast.
 - **Grund des Crewmitglieds**: der Grund des Crewmitglieds, in seinen eigenen Worten.
 
 **Alles, was überprüft wurde** listet auf, was Miko Crew am Programm überprüft hat und was es nicht überprüfen konnte.
@@ -107,7 +118,8 @@ Wähl dann:
   Alles andere fragt erneut.
 - **Nicht jetzt** lehnt ab, und der nächste Lauf fragt erneut.
 
-Eine Zeile über den Schaltflächen sagt, wie weit jede reicht.
+Die Erlaubnisse teilen sich einen Knopf zum **Erlauben**, der auf **Für diese Aufgabe erlauben** steht, wenn die Karte das anbietet; sein Pfeil öffnet die anderen ([Die Erlaubnis wählen](/de/cards-and-decisions/#choose-which-yes)).
+Die Zeile über dem Knopf sagt, wie weit die genannte reicht.
 
 Jedes Erlauben bittet dich zuerst um eine Bestätigung: auf einem Mac mit Touch ID oder deinem Passwort, unter Linux mit deinem Passwort und unter Windows mit Windows Hello oder deinem Windows-Passwort.
 Wo Windows Hello eingerichtet ist, fragt Windows nach deinem Gesicht, deinem Fingerabdruck oder deiner PIN statt nach deinem Passwort.
@@ -144,6 +156,21 @@ Drücke es auf dem Computer, auf dem dein erster Offizier lebt: Ein Telefon oder
 Was du dort auf „Immer erlauben“ gestellt hast, bleibt, und mit demselben Klick kannst du einen neuen Server hinzufügen.
 Startet das Programm mit dem Schlüssel nicht, ändert sich nichts.
 Die Verbindung behält eine eigene Kopie: **Ersetzen** aktualisiert sie auch dort, während **Vergessen** sie dort lässt, bis du die Verbindung entfernst.
+
+### Wenn ein anderer Dienst eines braucht {#when-another-service-needs-one}
+
+Dein erster Offizier kann ein aufbewahrtes Geheimnis auch allem anderen in den Einstellungen geben, das einen Schlüssel braucht, sodass du ihn dort nie einfügen musst:
+
+- einem Dienst für die **Websuche**, Gemini oder OpenAI unter **Live-Sprache**, einem Entscheidungsmodell und den **Nutzungsberichten**
+- dem Discord-Bot, deinem eigenen Google-Client und deiner eigenen App für einen MCP-Server
+- einem Code-Host wie GitLab und einer eigenen API
+
+Die Karte nennt das Geheimnis, wer es bekommt und jede Adresse, an die der Schlüssel gesendet wird.
+**Erlauben** lässt dich einmal bestätigen; danach probiert Miko Crew den Schlüssel dort aus und behält nur eine Kopie, wenn er funktioniert.
+Die Kopie wird ohne weitere Rückfrage genutzt, bis du sie in den Einstellungen entfernst.
+Google und ein MCP-Server bitten dich danach weiterhin, dich im Browser anzumelden.
+**Ersetzen** aktualisiert die Kopie auch dort, während **Vergessen** sie dort lässt und sagt, wo.
+Du kannst einen Schlüssel weiterhin selbst in den Einstellungen eingeben.
 
 ## Gespeicherte Entscheidungen {#saved-decisions}
 
@@ -253,6 +280,7 @@ Auf einem Linux-Computer mit dem .deb-, .rpm- oder Arch-Paket, der keinen Deskto
 Auf einem solchen Windows-PC nennt der Hinweis, ein Passwort in den Windows-Einstellungen unter Konten → Anmeldeoptionen festzulegen; dort kannst du auch Windows Hello einrichten.
 Nach jedem Start von Miko Crew erscheint er, sobald du in Windows-Sicherheit auf OK klickst, ohne ein Passwort einzugeben.
 **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** sind aus, ebenso **Gibt Geheimnisse frei** in Einstellungen → **Geräte** auf diesem Computer, **entfernen** in **Gespeicherte Entscheidungen** und **Freigaben beenden**.
+**Verschlüsselte Sicherung speichern** und **Aus Sicherung wiederherstellen** sind ebenfalls aus, da beide brauchen, dass dieser Computer bestätigt, dass du es bist.
 Eine Nutzung, die du mit **Immer erlauben** gespeichert hast, läuft weiter.
 Wenn ein Telefon, Mac oder Windows-PC schon Geheimnisse freigibt, nennen der Bereich und jede wartende Nutzung es: Erlaube jede Nutzung von dort, einmal oder für ihre Aufgabe, und **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** bleiben an.
 Wenn ein verknüpftes Fenster eines Macs oder Windows-PCs Freigaben erteilen kann, sind Entfernen und Freigaben beenden in den Geheimniseinstellungen des ersten Offiziers wieder verfügbar.
@@ -296,6 +324,7 @@ Lebt dein erster Offizier auf einem Linux-Computer ohne Bildschirm, kann sich di
 Ist dieser Speicher GNOME Keyring, öffne **Einstellungen**, dann **Geheimnisse** auf dem Computer, von dem aus du deinen ersten Offizier steuerst: **Schlüsselbund einrichten** fragt zweimal nach einem neuen Schlüsselbund-Passwort, und **Entsperren** fragt nach dem Schlüsselbund-Passwort.
 Das Passwort geht einmal an den Computer ohne Bildschirm und wird nirgends aufbewahrt.
 Bei einem anderen Geheimnisspeicher sagt Geheimnisse, dass ihn nur der eigene Bildschirm dieses Computers öffnet.
+Hat dieser Computer ein funktionierendes TPM und noch keinen Schlüsselbund, nutzt Miko Crew das TPM, und du musst keinen Schlüsselbund einrichten.
 
 Wenn Miko Crew nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
 **Wiederherstellungsoptionen** öffnet **Sichern und Wiederherstellen**, um aus einer Sicherung wiederherzustellen.

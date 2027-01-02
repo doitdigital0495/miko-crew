@@ -22,6 +22,7 @@ const SECRET_ASK_HOW = contractChange("secret-ask-how");
 const SECRET_ASK_STATUS = contractChange("secret-ask-status");
 /** A home that hands a kept secret to one of its connections for a task here (`secret-gives-elsewhere.md`). */
 const SECRET_GIVES_ELSEWHERE = contractChange("secret-gives-elsewhere");
+const SECRET_GIVE_PLACES = contractChange("secret-give-places");
 /** A home that hands a bring's kept keys to its program here (`secret-bring-uses-elsewhere.md`). */
 const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere");
 /** A home that takes a key this task's own browser shows (`secret-bring-pages.md`). */
@@ -34,6 +35,11 @@ const SECRET_RUN_FILES = contractChange("secret-run-files");
 const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
 /** A home that reads a failed Secrets run's typed reason (`secret-use-failure.md`). */
 const SECRET_USE_FAILURE = contractChange("secret-use-failure");
+/** A home that reads that a Secrets program could not load a library (`secret-library-not-loaded.md`). */
+const SECRET_LIBRARY_NOT_LOADED = contractChange("secret-library-not-loaded");
+
+/** A home that names a run's environment and decides by it (`secret-runs-inside.md`). */
+const SECRET_RUNS_INSIDE = contractChange("secret-runs-inside");
 
 /** What the uses lean on of `SessionHost`, which holds the tasks. */
 type SecretsHost = {
@@ -49,7 +55,7 @@ export class SessionHostSecrets {
   constructor(
     private readonly options: Pick<
       SessionHostOptions,
-      "tasks" | "commandFolders" | "homeChanges" | "commands"
+      "tasks" | "commandFolders" | "homeChanges" | "commands" | "environments"
     >,
     private readonly host: SecretsHost,
   ) {}
@@ -70,7 +76,12 @@ export class SessionHostSecrets {
           listsChange(this.options.homeChanges?.() ?? null, SECRET_RUN_FILES),
         takesCheckedAgain: () =>
           listsChange(this.options.homeChanges?.() ?? null, SECRET_FIRST_RUN_IN_PLACE),
+        environmentOf: async () => this.options.environments?.insideOf(held.task),
+        takesEnvironment: () =>
+          listsChange(this.options.homeChanges?.() ?? null, SECRET_RUNS_INSIDE),
         takesFailure: () => listsChange(this.options.homeChanges?.() ?? null, SECRET_USE_FAILURE),
+        takesLibraryNotLoaded: () =>
+          listsChange(this.options.homeChanges?.() ?? null, SECRET_LIBRARY_NOT_LOADED),
         kept: {
           read: () => this.options.tasks.secretReceipts(held.task),
           write: (receipts) => this.options.tasks.keepSecretReceipts(held.task, receipts),
@@ -112,6 +123,7 @@ export class SessionHostSecrets {
     );
     uses.offerGives(
       listsChange(this.options.homeChanges?.() ?? null, SECRET_GIVES_ELSEWHERE) ? asks : undefined,
+      listsChange(this.options.homeChanges?.() ?? null, SECRET_GIVE_PLACES),
     );
     uses.offerFind(listsChange(this.options.homeChanges?.() ?? null, SECRETS_VAULT_SEARCH));
     // Its brings from another tool here, kept by the home's Secrets, while the home takes them.

@@ -8,6 +8,8 @@ import {
 } from "@shared/automation";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
+import { outsideMarkIn } from "./keptLabels";
+import type { RowScrub } from "./outsideDataScrub";
 import { SettingsStore } from "./settingsStore";
 import { prepared } from "./statements";
 
@@ -241,11 +243,8 @@ type RunRow = {
 /** What a run keeps that words from outside can be in. */
 export type RunTexts = Pick<RunRow, "fired_at" | "prompt" | "events" | "found">;
 
-/** A text of a run fired at `at`, with what is due in it replaced. */
-export type RunScrub = (text: string, at: number) => { value: string; replaced: number };
-
 /** A run's texts written again through `scrub` (`ScheduleStore.rewriteRuns`); only an event's summary holds words. */
-export function scrubbedRun(row: RunTexts, scrub: RunScrub): RunTexts & { replaced: number } {
+export function scrubbedRun(row: RunTexts, scrub: RowScrub): RunTexts & { replaced: number } {
   const prompt = scrub(row.prompt, row.fired_at);
   const found = row.found === null ? null : scrub(row.found, row.fired_at);
   let events = row.events;
@@ -783,11 +782,12 @@ export class ScheduleStore {
    * A delivery still waiting has its own message (`InboxStore.rewritePending`).
    * Answers how many it replaced.
    */
-  rewriteRuns(scrub: RunScrub): number {
+  rewriteRuns(scrub: RowScrub): number {
     return this.db.transaction(() => {
       const rows = this.db
         .prepare(
-          "SELECT id, fired_at, prompt, events, found FROM schedule_runs WHERE instr(prompt, '[[') > 0 OR instr(COALESCE(events, ''), '[[') > 0 OR instr(COALESCE(found, ''), '[[') > 0",
+          `SELECT id, fired_at, prompt, events, found FROM schedule_runs
+           WHERE ${["prompt", "events", "found"].map(outsideMarkIn).join(" OR ")}`,
         )
         .all() as Pick<RunRow, "id" | "fired_at" | "prompt" | "events" | "found">[];
       const update = this.db.prepare(

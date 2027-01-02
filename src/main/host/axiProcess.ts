@@ -4,7 +4,7 @@ import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * A process that runs task commands (`infinitary-browser-axi`,
- * docs/axi-commands.md "The command process"), one at a time, as a utility process: axi-sdk-js
+ * docs/axi-commands.md "The command process"), as a utility process: axi-sdk-js
  * writes `process.exitCode`, so it never runs in the app's own process, and
  * the packaged app's run-as-node fuse is off, so Node's own `fork` would
  * start the whole app. The entry is the built `axiProcess`

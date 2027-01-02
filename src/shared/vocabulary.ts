@@ -1,6 +1,18 @@
+import { FACT_GAP } from "./factGap.ts";
 import { formatNumber } from "./i18n/format.ts";
+import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { englishOf, type Said, type SaidPart, said, saidPart } from "./i18n/said.ts";
+import {
+  type BareMessage,
+  englishOf,
+  type Said,
+  type SaidPart,
+  said,
+  saidList,
+  saidPart,
+  saidWords,
+} from "./i18n/said.ts";
+import type { ShareAskFacts } from "./listingShare";
 import type { RepoDelivery } from "./repos";
 import type { Rigor } from "./rigor";
 import type { RunChecks, TaskDeliveryView } from "./tasks";
@@ -118,6 +130,14 @@ export const REVIEW_CAREFULLY_WORDS = englishOf(REVIEW_CAREFULLY_SAID);
 export const MERGE_ANYWAY_SAID: Said = said("mergeButtonAnyway");
 export const MERGE_ANYWAY_WORDS = englishOf(MERGE_ANYWAY_SAID);
 
+/**
+ * The button beside a merge that waits for the approval a project's Merges
+ * need a review asks for: the click merges with none, which someone working
+ * alone needs (docs/forge.md, "A project whose merges need a review").
+ */
+export const MERGE_WITHOUT_APPROVAL_SAID: Said = said("mergeButtonWithoutApproval");
+export const MERGE_WITHOUT_APPROVAL_WORDS = englishOf(MERGE_WITHOUT_APPROVAL_SAID);
+
 /** The host's button on a card that merges past the branch rules (FI3-1571 piece 2). */
 export function skipRulesMergeWords(): string {
   return m.mergeButtonSkippingRules();
@@ -143,6 +163,19 @@ export function sendWriteWords(place: string): string {
  */
 export function submitFeedbackWords(): string {
   return m.feedbackSubmitButton();
+}
+
+/**
+ * The host's button on a share's card (docs/listing-share.md, "The card"). A
+ * bringing named beside the version that shares it says it stops short of that.
+ */
+export function shareWords(
+  { change, bring }: Pick<ShareAskFacts, "change" | "bring">,
+  beside = false,
+): string {
+  if (change === "withdraw") return m.listingTakeBackButton();
+  if (change === "bring") return beside ? m.listingBringOnlyButton() : m.listingBringButton();
+  return bring ? m.listingBringShareButton() : m.listingPublishButton();
 }
 
 export const RIGOR_WORDS: Words<Rigor> = {
@@ -285,6 +318,7 @@ export const BATCH_CHECK_SAID = {
         : saidPart("settleBatchSentBackSummaryTimes", { count }),
   neverRan: (checks: readonly string[]): SaidPart =>
     saidPart("settleBatchNeverRan", { checks: checks.join(", ") }),
+  neverRanCount: (count: number): SaidPart => saidPart("settleBatchNeverRanCount", { count }),
   neverRanUnknown: saidPart("settleBatchNeverRanUnknown"),
 } as const;
 
@@ -328,7 +362,7 @@ export const PULL_REQUEST_WORDS = {
  * count reads as the other.
  */
 export function changeLinesWords(added: number, deleted: number): string {
-  return `+${formatNumber(added)} added · −${formatNumber(deleted)} deleted`;
+  return `+${formatNumber(added)} added${FACT_GAP}−${formatNumber(deleted)} deleted`;
 }
 
 /** The same counts and words as a fact each window words in its own language. */
@@ -433,66 +467,65 @@ export function reviewSameFilesWords(head?: string): string {
 /**
  * What a plugin can read, in the person's words (the consent card, one
  * plugin vehicle Phase A; the design skill's vocabulary table): the app's
- * own reads a panel may declare, by catalog name.
+ * own reads a panel may declare, by catalog name. Each names its message, so
+ * a saved card's line is worded in the language of whoever shows it.
  */
-export const READ_WORDS: Record<string, string> = {
-  "quota.snapshot": "your plans' allowance",
-  "tasks.board": "your tasks",
-  "tasks.detail": "each task in full, with your words and its reports",
-  "tasks.search": "your closed tasks, found by a key or title",
-  get "tasks.asks"() {
-    return m.panelReadsTaskAsks();
-  },
-  "feed.recent": "the activity feed",
-  "forge.changes": "your pull requests",
-  "automation.list": "your automations and when they run",
-  "automation.kept": "the jobs kept running after their task closed",
-  get "batches.list"() {
-    return m.batchesReadWords();
-  },
-  "knowledge.collections": "what your crew learned, counted by collection",
-  "knowledge.graph": "how the ideas your crew learned connect",
-  "knowledge.concepts": "the ideas your crew learned",
-  "knowledge.findings": "what your crew found, with how well it was checked",
-  "knowledge.entry": "each idea and finding in full, with its evidence",
-  "knowledge.directions": "your standing directions",
-  "knowledge.direction": "a standing direction and its edit history",
-  // Worded in the language the app speaks when the card is written.
-  get "settings.current"() {
-    return m.panelReadsSettings();
-  },
+const READ_MESSAGES: Readonly<Record<string, BareMessage>> = {
+  "quota.snapshot": "panelReadsAllowance",
+  "tasks.board": "panelReadsTasks",
+  "tasks.detail": "panelReadsTaskDetail",
+  "tasks.search": "panelReadsClosedTasks",
+  "tasks.asks": "panelReadsTaskAsks",
+  "feed.recent": "panelReadsActivity",
+  "forge.changes": "panelReadsPullRequests",
+  "automation.list": "panelReadsAutomations",
+  "automation.kept": "panelReadsKeptJobs",
+  "batches.list": "batchesReadWords",
+  "knowledge.collections": "panelReadsKnowledgeCollections",
+  "knowledge.graph": "panelReadsKnowledgeGraph",
+  "knowledge.concepts": "panelReadsKnowledgeIdeas",
+  "knowledge.findings": "panelReadsKnowledgeFindings",
+  "knowledge.entry": "panelReadsKnowledgeEntries",
+  "knowledge.directions": "panelReadsDirections",
+  "knowledge.direction": "panelReadsDirectionHistory",
+  "settings.current": "panelReadsSettings",
 };
 
 /**
  * The views of the app's record a plugin may query, by the name before the
  * version (`v_usage` for `v_usage_v1`), so a later `_v2` still reads.
  */
-export const VIEW_WORDS: Record<string, string> = {
-  v_version: "which version of the app's data this is",
-  v_tasks: "your tasks",
-  v_task_events: "what happened on each task",
-  v_usage: "the tokens each task used",
-  v_feed: "the activity feed",
-  v_quota_windows: "your plans' allowance",
-  v_routing: "which model each task ran on",
-  v_projects: "your projects",
-  v_repos: "how each of your projects is set up",
-  // The captain's own words and choices, worded in the language the app
-  // speaks when the card is written, as `READ_WORDS`' own getters are.
-  get v_cards() {
-    return m.panelViewCards();
-  },
-  get v_card_answers() {
-    return m.panelViewCardAnswers();
-  },
-  get v_card_threads() {
-    return m.panelViewCardThreads();
-  },
-  get v_captain_messages() {
-    return m.panelViewCaptainMessages();
-  },
+const VIEW_MESSAGES: Readonly<Record<string, BareMessage>> = {
+  v_version: "panelViewDataVersion",
+  v_tasks: "panelReadsTasks",
+  v_task_events: "panelViewTaskEvents",
+  v_usage: "panelViewUsage",
+  v_feed: "panelReadsActivity",
+  v_quota_windows: "panelReadsAllowance",
+  v_routing: "panelViewRouting",
+  v_projects: "panelViewProjects",
+  v_repos: "panelViewProjectSetups",
+  v_cards: "panelViewCards",
+  v_card_answers: "panelViewCardAnswers",
+  v_card_threads: "panelViewCardThreads",
+  v_captain_messages: "panelViewCaptainMessages",
 };
 
-export function viewWords(view: string): string {
-  return VIEW_WORDS[view.replace(/_v[0-9]+$/, "")] ?? view;
+/**
+ * What a panel reads as one list, worded where it is shown (`saidList`); undefined
+ * when it reads nothing. A name with no words of its own here is said as it is.
+ */
+export function readsSaid(
+  reads: readonly string[],
+  views: readonly string[],
+): SaidPart | undefined {
+  const messages = new Set([
+    ...reads.map((name) => READ_MESSAGES[name] ?? saidWords({ [SOURCE_LANGUAGE]: name })),
+    ...views.map(
+      (view) =>
+        VIEW_MESSAGES[view.replace(/_v[0-9]+$/, "")] ?? saidWords({ [SOURCE_LANGUAGE]: view }),
+    ),
+  ]);
+  const [first, ...rest] = messages;
+  return first && saidList([first, ...rest]);
 }

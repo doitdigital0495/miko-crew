@@ -98,11 +98,14 @@ describe("which Android journeys a change reaches", () => {
   it.for([
     ["tests/fixtures/phone-panels/phone-desk/panel.tsx", ["panels"]],
     ["tests/fixtures/phone-panels/phone-desk/manifest.json", ["panels"]],
-    ["tests/fixtures/phone-panels/phone-tally/server.ts", ["panels"]],
+    ["tests/fixtures/phone-panels/phone-tally/server.ts", ["panels", "project-filter"]],
     ["tests/fixtures/phone-panels/phone-shy/panel.tsx", ["panels"]],
-    ["tests/fixtures/panel-cards/reading-list/panel.tsx", ["panels"]],
+    ["tests/fixtures/panel-cards/reading-list/panel.tsx", ["panels", "project-filter"]],
     ["tests/fixtures/panel-files/reports/kept.ts", ["panels-files"]],
-    ["tests/helpers/phonePanels.ts", ["panels", "panels-files"]],
+    [
+      "tests/helpers/phonePanels.ts",
+      ["panels", "panels-folded", "panels-files", "panel-card-read", "project-filter", "languages"],
+    ],
   ] as const)("reaches the journeys that seed %s, and the batch skips it", ([path, expected]) => {
     expect(journeyReach([path]).parts).toEqual(expected);
     expect(batchRunsAndroid([path])).toBe(false);
@@ -122,20 +125,36 @@ describe("which Android journeys a change reaches", () => {
         "panels",
         "panels-files",
         "project-filter",
+        "rest",
         "sent-rows",
+        "shortcuts",
+        "talk-compose",
         "talk-drafts",
+        "talk-tasks",
         "task-files",
       ],
     ],
     [
       "tests/helpers/phoneCrewCards.ts",
       [
+        "card-body-read",
         "card-questions",
+        "cards-copy",
         "cards-diagram",
+        "cards-drafts",
         "cards-edges",
+        "cards-end",
+        "cards-form",
+        "cards-merge",
+        "cards-new-version",
+        "cards-place",
         "cards-reader",
         "cards-revised-scroll",
         "cards-run",
+        "cards-stack",
+        "cards-top-bar",
+        "cards-turn-place",
+        "languages",
         "task-files",
         "tasks-rest",
       ],
@@ -145,7 +164,7 @@ describe("which Android journeys a change reaches", () => {
       "tests/fixtures/demo/moving-box.mp4",
       ["body-field", "cards-form", "cards-media", "talk-drafts", "task-files"],
     ],
-    ["tests/helpers/phoneAskedCards.ts", []],
+    ["tests/helpers/phoneAskedCards.ts", ["cards-stack"]],
     ["tests/fixtures/app-store/launch/map-data.json", []],
   ] as const)(
     "reaches the journeys whose tests use %s, and the batch skips it",
@@ -226,7 +245,7 @@ describe("a change to a shared Android journey helper", () => {
 });
 
 // INF-16910: no part owned the Settings words bundle, so a regenerated one, mostly desktop code it pulls in, ran every
-// journey on six shapes, though only a journey that opens Settings on a joined computer runs it.
+// journey on six shapes, though only a journey that opens Settings runs it.
 describe("a change to the Settings words bundle", () => {
   const helpers = (part: AndroidPartRow) => ancestors(part.test.split(".").at(-1));
   // `Journey` joins a disposable test home; a class outside it, as the sample's and the stylus's are, shows the sample.
@@ -239,7 +258,7 @@ describe("a change to the Settings words bundle", () => {
       );
     });
 
-  it("reaches the parts that open Settings on a joined computer, in fewer jobs than every part", () => {
+  it("reaches the parts that open Settings, in fewer jobs than every part", () => {
     const reach = journeyReach([ANDROID_SETTINGS_SCRIPT]);
     expect(reach.parts).toEqual([
       "join-read",
@@ -249,15 +268,21 @@ describe("a change to the Settings words bundle", () => {
       "push",
       "widget",
       "shortcuts",
+      "cards-capture",
       "cards-swipe",
       "panels",
+      "big-home",
       "languages",
       "rest",
       "google",
       "settings-pages",
+      "settings-community",
+      "settings-items",
       "secrets-approvals",
       "fold",
       "keys",
+      "stylus",
+      "sample",
     ]);
     const times = readAndroidPartTimes();
     expect(dealAndroidJobs(reach.parts, times).length).toBeLessThan(
@@ -279,11 +304,12 @@ describe("a change to the Settings words bundle", () => {
     },
   );
 
-  it("leaves out the parts whose Settings shows only the sample", () => {
+  // INF-21809: the sample's Settings builds Community's page with the bundle, so a change to it can break both parts.
+  it("chooses the parts whose Settings shows only the sample", () => {
     const sampleOnly = onDefault().filter((part) => !joins(part) && opensSettings(part));
     expect(sampleOnly.map((part) => part.name)).toEqual(["stylus", "sample"]);
-    expect(journeyReach([ANDROID_SETTINGS_SCRIPT]).parts).not.toContain("stylus");
-    expect(journeyReach([ANDROID_SETTINGS_SCRIPT]).parts).not.toContain("sample");
+    expect(journeyReach([ANDROID_SETTINGS_SCRIPT]).parts).toContain("stylus");
+    expect(journeyReach([ANDROID_SETTINGS_SCRIPT]).parts).toContain("sample");
   });
 });
 

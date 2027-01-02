@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { offForFocus } from "@shared/panelProjects";
@@ -94,7 +95,7 @@ export function Rail({
       const ownPadding =
         Number.parseFloat(probed.marginTop) + Number.parseFloat(probed.marginBottom);
       probe.remove();
-      const readings = panels.flatMap((panel) => {
+      const shown = panels.flatMap((panel) => {
         const node = rail.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(panel.id)}"]`);
         if (!node || node.hasAttribute("data-side-panel-off-rail")) return [];
         const body = node.querySelector<HTMLElement>("[data-side-panel-body]");
@@ -112,6 +113,8 @@ export function Rail({
           },
         ];
       });
+      const newest = railStore.newestExpanded(shown.map((panel) => panel.id));
+      const readings = shown.map((panel) => ({ ...panel, newest: panel.id === newest }));
       const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");
       const slotRoom = slot ? slot.offsetHeight + gap : 0;
       const height = rail.clientHeight - px("padding-top") - px("padding-bottom") - slotRoom;
@@ -207,7 +210,7 @@ export function Rail({
               },
             }))}
           />
-          <span data-rail-more-titles="">{hidden.map((panel) => panel.title).join(" · ")}</span>
+          <span data-rail-more-titles="">{hidden.map((panel) => panel.title).join(FACT_GAP)}</span>
           <svg
             aria-hidden="true"
             width="14"
@@ -240,13 +243,16 @@ function focusPanelFrame(id: string): void {
     ?.focus({ preventScroll: true });
 }
 
-function PanelMount({
+/** One panel under its header, on a rail or in the phone layout's column (`../phone/PhonePanels.tsx`). */
+export function PanelMount({
   panel,
   theme,
   resting,
   folded,
   held,
   overflow,
+  column = false,
+  whole = false,
 }: {
   panel: SidePanelContribution;
   theme: FrameTheme;
@@ -255,12 +261,16 @@ function PanelMount({
   folded: boolean;
   held: boolean;
   overflow: boolean;
+  /** In the phone layout's column, where a header folds its panel and never moves or removes it. */
+  column?: boolean;
+  /** A page of its own there, always open whatever its rail's fold. */
+  whole?: boolean;
 }) {
   const content = useSyncExternalStore(panel.source.subscribe, panel.source.get, panel.source.get);
   const running = panel.running ?? notRunning;
   const busy = useSyncExternalStore(running.subscribe, running.get, running.get) === true;
   const chosenCollapsed = usePanelCollapsed(panel.id);
-  const collapsed = chosenCollapsed || folded;
+  const collapsed = !whole && (chosenCollapsed || folded);
   const [reveal, setReveal] = useState(hasShellPainted);
   // Asked by F6 to take focus (railStore.askBodyFocus): the window gives
   // the panel's frame focus, as a click on it would, and asks the panel
@@ -303,7 +313,7 @@ function PanelMount({
   };
   // The header is the panel's handle (INF-2344): a press that travels
   // picks it up, ⌥ and an arrow on its controls moves it one place.
-  const removable = removablePanel(panel);
+  const removable = column ? undefined : removablePanel(panel);
   const onHeaderPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     const section = event.currentTarget.closest<HTMLElement>("[data-side-panel]");
     if (!section) return;
@@ -360,9 +370,13 @@ function PanelMount({
   return (
     <SidePanelChrome
       id={panel.id}
-      onHeaderPointerDown={onHeaderPointerDown}
-      onHeaderKeyDown={onHeaderKeyDown}
-      moveKeys={removable ? `${PANEL_MOVE_KEYS} ${PANEL_REMOVE_KEYS}` : PANEL_MOVE_KEYS}
+      {...(column
+        ? {}
+        : {
+            onHeaderPointerDown,
+            onHeaderKeyDown,
+            moveKeys: removable ? `${PANEL_MOVE_KEYS} ${PANEL_REMOVE_KEYS}` : PANEL_MOVE_KEYS,
+          })}
       hidden={offRail || overflow}
       offRail={offRail}
       folded={folded}
@@ -527,6 +541,7 @@ function TemplatePanelBody({
       layout={panel.size === "fill" ? "fill" : "auto"}
       minAutoHeight={0}
       maxAutoHeight={FRAME_PANEL_MAX_AUTO_HEIGHT}
+      keepsPage={panel.id}
     />
   );
 }
@@ -560,8 +575,8 @@ function SaidSummary({
           parts={parts}
           fit={false}
           style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
+            fontFamily: "var(--font-ui)",
+            fontSize: "var(--text-sm)",
             color: "var(--fg-3)",
             whiteSpace: "nowrap",
             flexShrink: 0,
@@ -582,7 +597,7 @@ function moreDetail(summary: RailSaid["summary"]): string | undefined {
     .map((part) =>
       "line" in part ? part.line : "since" in part ? feedRelativeAge(part.since, now) : part.text,
     )
-    .join(" · ");
+    .join(FACT_GAP);
 }
 
 /**

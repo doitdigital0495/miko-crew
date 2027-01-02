@@ -128,11 +128,31 @@ After a merge, check that each is still off and still read where its behavior st
 - `LATER_PERSONAL_RULES_TURN_ON` (`src/core/orchestrator/runbookRuleKeeper.ts`): a personal rule added or changed after its runbook was turned on arrives paused.
 - `ALLOWANCE_PASSES_STARTED_WORK` (`src/core/tasks/taskHolds.ts`): an allowance wait still stops a merge or close without a click.
 - `STALL_DIRECTION_STARTS` (`src/core/orchestrator/noticeWakes.ts`): a stall fix starts from a card, never from a direction.
-- `CREW_READS_CONVERSATION` (`src/shared/crewReads.ts`): a crewmate reads neither the person's conversation nor their presses and replies across tasks.
+- `CREW_READS_CONVERSATION` (`src/shared/crewReads.ts`):
+  a crewmate reads neither the person's conversation nor their presses and replies across tasks,
+  and its word search of earlier tasks reads titles,
+  goals and reports alone.
 - `REMOTE_SIGNS_GIVES` (`src/core/secrets/remoteDecisions.ts`), with `signsGives` in both phone kits: a secret is given to a connection only by a press on the first mate's computer.
-- `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer.
-- `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`): a kept app is not reused, and a sign-in split over two hosts, X's included, is refused.
-- `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`): set-aside folders and copies left after a move are outside the deletion of outside content.
+- `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer; no yes covers a whole project, and the settings' words say so.
+- `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`):
+  a kept app is not reused,
+  and a sign-in split over two hosts,
+  X's included,
+  is refused,
+  by the form and by a card that gives a kept secret.
+- `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`):
+  deleting words from outside touches the saved conversations,
+  due saved files,
+  waiting messages,
+  rule runs and panel entries it touched before 0.8.25.
+  It leaves set-aside folders,
+  copies left after a move,
+  outputs saved beside a conversation,
+  an open task's Antigravity conversation,
+  overflow texts,
+  timeline lines and kept questions (`docs/task-retention.md`,
+  "The one list of live places"),
+  and the one-time step over earlier cards changes nothing.
   A conversation over 2 GiB is inside it, on the captain's decision; another text file that large is not.
 - `RESTING_PASS_HELD`,
   `WAIT_MOVES_HELD`,
@@ -141,7 +161,29 @@ After a merge, check that each is still off and still read where its behavior st
   the app clears no resting task's caches,
   moves no waiting work,
   deletes no batch branch but its own,
-  moves no task when an account is disconnected and reads the shared list only when it is opened.
+  moves no task when an account is disconnected and reads the shared list only when a person opens it or adds from it, never after a share ended.
+- `SHARED_LIST_OFFERED` (`src/shared/sharedList.ts`):
+  the project has no public list of shared panels and runbooks,
+  so Find, Mine and Share stay away on the computer and both phones,
+  no agent is told of a list and none is read.
+  Create the `registry` branch before turning it on.
+  A welcome says whether its home has one (`shared-list`), which is why the name is among the held changes.
+
+## What arrives as upstream made it
+
+These came with Infinitary 0.8.25 and have no hold here, so a person meets each of them as upstream wrote it:
+
+- **Cloud sandboxes.**
+  A task can run in a rented cloud machine.
+  Nothing leaves before the person connects an account and presses Allow (`docs/helper/runs-on-a-cloud-sandbox.md`).
+- **The app's web address opened to any device.**
+  Off until the person turns it on (`docs/devices.md`).
+- **Allow for this task.**
+  It is the first button of an approval card.
+- **A local merge closes the task's earlier pull request** when that one is still open.
+- **Videos.**
+  A crewmate can make a clip on the person's Grok allowance.
+  With Videos turned off for Grok, `videoRefusal` refuses every request (`docs/video-generation.md`).
 
 ## Installing over an older copy
 

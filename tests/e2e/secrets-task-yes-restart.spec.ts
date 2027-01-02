@@ -1,13 +1,12 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { SECRETS_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import type { LaunchedApp } from "./launch";
-import { programTitle, SH, TOKEN } from "./secretsFixtures";
+import { TOKEN } from "./secretsFixtures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
 
 /**
  * Intent: Miko Crew's rule that Allow for this task covers the named program
@@ -54,7 +53,7 @@ test("Allow for this task ends at a restart, so the task's next run asks again",
     );
   const confirmations = () =>
     launched.app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations);
-  const useCard = () => shownCard(launched.page, programTitle([ENTRY], SH));
+  const useCard = () => shownCard(launched.page, askTitle.secret(TASK.title, ENTRY.label));
   /** Quits and starts the app again with the same password store. */
   const restart = async () => {
     const slots = await launched.app.evaluate(() =>
@@ -84,10 +83,7 @@ test("Allow for this task ends at a restart, so the task's next run asks again",
 
     await test.step("one press on the first run's card allows the task", async () => {
       expect(await run(1)).toBe("waiting");
-      await pressKey(
-        useCard().getByRole("button", { name: SECRETS_WORDS.task, exact: true }),
-        "Enter",
-      );
+      await pressAllow(useCard(), "task");
       await expect.poll(runs, { timeout: 30_000 }).toEqual(["--build-1"]);
       expect(await confirmations()).toBe(1);
     });

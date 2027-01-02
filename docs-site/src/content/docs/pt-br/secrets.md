@@ -21,12 +21,19 @@ Quando seu imediato mora em um Mac, a linha abaixo da lista nele diz “Guardado
 Em um computador que o controla, a linha nomeia esse Mac, como “Guardados em Mac mini, onde vive seu imediato. Sua tripulação os usa, mas nunca os vê.”
 No Linux e no Windows, ela diz que sua tripulação só os usa com a sua aprovação, mas que qualquer programa que você executa pode alcançá-los enquanto o cofre de segredos do seu sistema estiver desbloqueado.
 
-No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o Miko Crew usa o TPM do computador, se disponível, assim que você desbloqueia o chaveiro.
-Se o computador usa o TPM sem armazenamento de segredos, não há cópia no chaveiro.
+No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o Miko Crew usa o TPM do computador, se disponível.
+Se o chaveiro estiver bloqueado, desbloqueie-o uma vez antes.
+Se o computador usa o TPM sem armazenamento de segredos ou sem chaveiro, não há cópia no chaveiro.
 O TPM abre os segredos na inicialização.
 A partir daí, os programas executados na sua conta podem lê-los.
 Criptografe o disco para protegê-los em caso de roubo do computador.
 systemd 250–255: Outros membros do grupo tss também podem abri-los.
+
+No Ubuntu 24.04, por exemplo, o cartão de reinicialização pode oferecer o comando `sudo usermod -aG tss` seguido do nome da sua conta.
+Isso dá à sua conta acesso a todo o TPM.
+Escolha **Executar via SSH** em um computador que controla seu imediato ou escolha **Copiar linha**, execute o comando e escolha **Executei por conta própria**.
+Se o comando for concluído com sucesso, reinicie o computador Linux e desbloqueie o chaveiro uma vez para que o TPM possa abrir os segredos nas próximas reinicializações.
+Se o cartão indicar pacotes ausentes em vez do comando, instale-os primeiro.
 
 Os segredos ficam no computador onde seu imediato mora.
 Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois **Segredos** mostra os mesmos segredos.
@@ -86,11 +93,15 @@ Peça um a ele, e ele traz um cartão, como “Abrir Publicação do site em Seg
 
 ## Permitir um uso {#allow-a-use}
 
-Quando um tripulante quer usar um segredo, o Miko Crew mostra um cartão, como “Dar a chave do App Store Connect a python3?”, com a tarefa que pediu acima do título.
+Quando um tripulante quer usar um segredo, o Miko Crew mostra um cartão com a tarefa que pede no título, como “Permitir que ‘Publicar a versão’ use chave do App Store Connect?”.
 O cartão diz exatamente o que o receberia:
 
+- **Por que pergunta**: por que a pergunta vem agora, como o primeiro uso do segredo nesta tarefa.
 - **Segredo**: cada segredo, e o nome com que o programa o recebe.
 - **Executa**: o comando exato.
+- **Roda em**: o contêiner ou a máquina virtual da própria tarefa, quando os comandos dela [rodam ali](/pt-br/projects/#working-copies).
+  O programa inicia ali, e o segredo não fica protegido dos outros programas que estão ali enquanto ele roda.
+  Em um [sandbox na nuvem](/pt-br/projects/#cloud-sandboxes) o segredo sai dos seus computadores, então o Miko Crew pergunta toda vez, não importa o que você permitiu antes.
 - **Motivo do tripulante**: o motivo do tripulante, com as próprias palavras.
 
 **Tudo o que foi verificado** lista o que o Miko Crew verificou sobre o programa, e o que não conseguiu verificar.
@@ -107,7 +118,8 @@ Depois escolha:
   Qualquer coisa diferente pergunta de novo.
 - **Agora não** recusa, e a próxima execução pergunta de novo.
 
-Uma linha acima dos botões diz até onde vai cada um.
+As opções que permitem ficam em um único botão **Permitir**, que começa em **Permitir nesta tarefa** quando o cartão oferece essa opção; a seta abre as outras ([Escolher qual permissão dar](/pt-br/cards-and-decisions/#choose-which-yes)).
+A linha acima do botão diz até onde vai a que ele mostra.
 
 Cada permissão pede que você confirme antes: no Mac com Touch ID ou sua senha, no Linux com sua senha, e no Windows com o Windows Hello ou sua senha do Windows.
 Onde o Windows Hello está configurado, o Windows pede seu rosto, sua digital ou seu PIN no lugar da sua senha.
@@ -144,6 +156,21 @@ Pressione-o no computador onde o seu imediato está: um celular ou outro computa
 O que você tinha ali em Sempre permitir continua, e você pode adicionar um novo servidor com o mesmo toque.
 Se o programa não iniciar com a chave, nada muda.
 A conexão guarda a própria cópia: **Substituir** a atualiza ali também, enquanto **Esquecer** a deixa ali até você remover a conexão.
+
+### Quando outro serviço precisa de um {#when-another-service-needs-one}
+
+Seu imediato também pode dar um segredo guardado a qualquer outra coisa em Ajustes que peça uma chave, para que você nunca precise colá-la ali:
+
+- um serviço de **Pesquisa na web**, o Gemini ou a OpenAI em **Voz ao vivo**, um modelo de decisão e os **Relatórios de uso**
+- o bot do Discord, seu próprio cliente do Google e seu próprio app para um servidor MCP
+- um host de código, como o GitLab, e uma API personalizada
+
+O cartão mostra o segredo, o que o recebe e cada endereço para onde a chave é enviada.
+**Permitir** pede que você confirme uma vez; depois o Miko Crew testa a chave ali e só guarda uma cópia se funcionar.
+A cópia é usada sem mais perguntas até você removê-la em Ajustes.
+O Google e um servidor MCP ainda pedem que você faça login no navegador depois.
+**Substituir** atualiza a cópia ali também, enquanto **Esquecer** a deixa ali e diz onde.
+Você ainda pode digitar uma chave em Ajustes.
 
 ## Decisões salvas {#saved-decisions}
 
@@ -253,6 +280,7 @@ Em um computador Linux com o pacote .deb, .rpm ou Arch que não tem desktop na p
 Em um PC com Windows assim, o aviso indica definir uma senha nas Configurações do Windows, em Contas → Opções de entrada, onde você também pode configurar o Windows Hello.
 Depois de cada início do Miko Crew, ele aparece quando você clica em OK em Segurança do Windows sem digitar uma senha.
 **Adicionar segredo** e **Trazer de outra ferramenta** ficam desativados, assim como **Aprova usos de segredos** em Ajustes → **Dispositivos** nesse computador, **Remover** em **Decisões salvas** e **Parar aprovações**.
+**Salvar backup criptografado** e **Restaurar do backup** também ficam desativados, porque os dois precisam que esse computador confirme que é você.
 Um uso que você salvou com **Sempre permitir** continua rodando.
 Se um celular, Mac ou PC com Windows já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso a partir dele, uma vez ou para a tarefa dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.
 Se uma janela vinculada de Mac ou de PC com Windows já pode aprovar, Remover e Parar aprovações voltam a ficar disponíveis nos Ajustes de Segredos do imediato.
@@ -296,6 +324,7 @@ Se seu imediato mora em um computador Linux sem tela, o aviso do próprio armaze
 Se esse armazenamento for o GNOME Keyring, abra **Ajustes** e depois **Segredos** no computador de onde você controla seu imediato: **Configurar chaveiro** pede duas vezes uma nova senha de chaveiro, e **Desbloquear** pede a senha do chaveiro.
 A senha vai uma única vez para o computador sem tela e não fica guardada em lugar nenhum.
 Com outro armazenamento de segredos, Segredos diz que só a própria tela daquele computador o abre.
+Se esse computador tem um TPM que funciona e ainda não tem chaveiro, o Miko Crew usa o TPM, e não há chaveiro para configurar.
 
 Se o Miko Crew não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
 **Opções de recuperação** abre **Backup e restauração**, para restaurar de um backup.

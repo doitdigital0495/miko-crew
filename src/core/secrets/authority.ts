@@ -81,6 +81,21 @@ export type AlwaysAllowedRule = {
  */
 export type CrewVaults = { connection: string; vaults: string[] };
 
+/**
+ * One computer's lock the captain confirmed on that computer, which the
+ * home seals the copies' Secrets to (docs/devices.md, "Secrets on a computer
+ * that keeps a copy"): its X25519 public half, its ML-KEM-768 half once it
+ * gave one, and when it was kept.
+ */
+export type StandbyLockEntry = {
+  device: string;
+  /** X25519 SPKI DER as base64. */
+  key: string;
+  /** ML-KEM-768 SPKI DER as base64. */
+  pq?: string;
+  at: number;
+};
+
 /** The protected record that produces authority: rules, approval devices and the home they bind to. */
 export type Authority = {
   /** This enforcing home. A remote decision names it, so it cannot be replayed at another. */
@@ -107,6 +122,15 @@ export type Authority = {
    * drops it on its next save, which turns the search off, never on.
    */
   crewVaults?: CrewVaults;
+  /**
+   * The locks the home seals Secrets to for the computers that keep a copy,
+   * held here so that only this owner adds or swaps one: a program that
+   * writes the data folder cannot. Absent in a record from before the list
+   * moved here, and in one an older build saved: it keeps the list inside the
+   * check and drops it on its next save. `ConfirmedLocks` says which locks of
+   * the record's lock file count then.
+   */
+  standbyLocks?: StandbyLockEntry[];
 };
 
 /** Where a crew run comes from, as the host's own records say: never the request. */
@@ -189,7 +213,14 @@ export class ProtectedAuthority {
         // Do not replay that candidate; initialize a new, empty authority.
         await rm(next);
       }
-      const fresh: Authority = { home: randomUUID(), revision: 0, rules: [], devices: [] };
+      const fresh: Authority = {
+        home: randomUUID(),
+        revision: 0,
+        rules: [],
+        devices: [],
+        // A new home trusts no lock it did not confirm itself.
+        standbyLocks: [],
+      };
       const authority = new ProtectedAuthority(dir, keys, custody, fresh);
       return (await authority.write(fresh)) === "stored" ? authority : "unavailable";
     }
@@ -230,13 +261,14 @@ export class ProtectedAuthority {
   /**
    * What the captain approves before a save: the digest of the next revision.
    * A change that names no `grants`, `alwaysAllowed` or `crewVaults` keeps the
-   * current ones, so a rule or device change never drops a key's setting.
+   * current ones, so a rule or device change never drops a key's setting; one
+   * that names no `standbyLocks` keeps the confirmed locks the same way.
    */
   proposal(next: AuthorityChange): { authority: Authority; digest: string } {
     const grants = next.grants ?? this.current.grants;
     const allowed = next.alwaysAllowed ?? this.current.alwaysAllowed ?? [];
     const crewVaults = next.crewVaults ?? this.current.crewVaults;
-
+    const locks = next.standbyLocks ?? this.current.standbyLocks;
     const authority: Authority = {
       home: this.current.home,
       revision: this.current.revision + 1,
@@ -245,6 +277,7 @@ export class ProtectedAuthority {
       ...(grants !== undefined ? { grants } : {}),
       ...(allowed.length > 0 ? { alwaysAllowed: [...allowed] } : {}),
       ...(crewVaults ? { crewVaults: structuredClone(crewVaults) } : {}),
+      ...(locks ? { standbyLocks: structuredClone(locks) } : {}),
     };
     return { authority, digest: sha256(canonical(authority)) };
   }
@@ -441,6 +474,25 @@ export class ProtectedAuthority {
     if (!this.current.devices.some((device) => device.paired === controller)) return undefined;
     const proposal = this.enrollment(next, controller);
     return proposal && this.signedChange(proposal.authority, controller, expires, now, "enroll");
+  }
+
+  /**
+   * The confirmed locks replaced, and nothing else (docs/devices.md, "Secrets
+   * on a computer that keeps a copy"). No confirmation is asked here: each
+   * lock was confirmed on its own computer, and only the home's own process
+   * calls this.
+   */
+  saveStandbyLocks(
+    locks: readonly StandbyLockEntry[],
+  ): Promise<"stored" | "invalid" | "locked" | "unavailable"> {
+    const current = this.current;
+    return this.save(
+      this.proposal({
+        rules: structuredClone(current.rules),
+        devices: structuredClone(current.devices),
+        standbyLocks: structuredClone([...locks]),
+      }).authority,
+    );
   }
 
   /** Save a revision the caller has already checked fresh authentication for. */
@@ -647,7 +699,35 @@ async function readKept(
 /** A change to the saved authority; what it leaves out of `grants`, `alwaysAllowed` and `crewVaults` is kept. */
 export type AuthorityChange = Pick<Authority, "rules" | "devices" | "grants" | "crewVaults"> & {
   alwaysAllowed?: string[];
+  standbyLocks?: StandbyLockEntry[];
 };
+
+/** At most as many locks as the sealed file holds keys. */
+const MOST_LOCKS = 64;
+
+function validStandbyLocks(locks: unknown): boolean {
+  if (locks === undefined) return true;
+  if (!Array.isArray(locks) || locks.length > MOST_LOCKS) return false;
+  const devices = new Set<string>();
+  return locks.every((lock: StandbyLockEntry) => {
+    const fresh =
+      lock !== null &&
+      typeof lock === "object" &&
+      typeof lock.device === "string" &&
+      !devices.has(lock.device);
+    if (fresh) devices.add(lock.device);
+    return (
+      fresh &&
+      lock.device.length > 0 &&
+      lock.device.length <= 64 &&
+      typeof lock.key === "string" &&
+      lock.key.length > 0 &&
+      (lock.pq === undefined || (typeof lock.pq === "string" && lock.pq.length > 0)) &&
+      Number.isInteger(lock.at) &&
+      lock.at >= 0
+    );
+  });
+}
 
 function validAuthority(authority: Authority): boolean {
   const ids = new Set<string>();
@@ -679,6 +759,7 @@ function validAuthority(authority: Authority): boolean {
           (ref, index, all) => validRef(ref) && all.indexOf(ref) === index,
         ))) &&
     (authority.crewVaults === undefined || validCrewVaults(authority.crewVaults)) &&
+    validStandbyLocks(authority.standbyLocks) &&
     Array.isArray(authority.devices) &&
     authority.devices.every((device) => {
       const fresh = typeof device.device === "string" && !devices.has(device.device);

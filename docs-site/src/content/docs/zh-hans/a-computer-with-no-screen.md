@@ -28,7 +28,7 @@ Miko Crew 也可以替你完成这些设置。
 - **那里的一个普通账户，不是 root。**
   下面的每一步都通过 SSH 登录那个账户来做。
 - **一个两台电脑都在的网络。**
-  Miko Crew 从不把电脑开放到互联网，所以除非两台电脑在同一个本地网络中，否则请把它们放在同一个私有网络中，例如 Tailscale。
+  你的其他电脑无法通过互联网连接到它，所以除非两台电脑在同一个本地网络中，否则请把它们放在同一个私有网络中，例如 Tailscale。
 - **你另一台电脑上还没设置过的 Miko Crew。**
   你在它首次启动时加入你的大副。
   如果你已经在那里设置了一位大副，请参阅[如果你的另一台电脑已经有大副](#if-your-other-computer-already-has-a-first-mate)。
@@ -49,6 +49,22 @@ sudo apt install ./infinitary-*.deb
 
 在 Fedora 上，用同样的方式安装 .rpm：`sudo dnf install ./infinitary-*.rpm`。
 软件包还会安装 git 和 Xvfb，Miko Crew 在那里运行需要它们。
+
+在 NixOS 上，通过系统配置安装。
+在该页面上复制 Nix 配方的链接，然后把配方保存到你的配置旁边：
+
+```sh
+sudo curl -L -o /etc/nixos/infinitary.nix <the link you copied>
+```
+
+把软件包添加到该配置中，然后运行 `sudo nixos-rebuild switch`：
+
+```nix
+environment.systemPackages = [ (pkgs.callPackage ./infinitary.nix { }) ];
+```
+
+配方还会带来 git 和 Xvfb。
+如果你的配置是 git 仓库中的 flake，请先对配方运行 `git add`，因为 Nix 只读取 git 已知的文件。
 
 在其他 x64 或 ARM64 Linux 系统上，下载 AppImage，并用 `chmod +x` 允许它运行。
 它需要安装 git、Xvfb 和 FUSE 2，还需要桌面电脑上有、服务器上却常常没有的库，例如 GTK 3。
@@ -145,6 +161,9 @@ Miko Crew 随后会自己向在那里运行的 Miko Crew 要一条链接。
 用第 1 步中同样的方式安装新的软件包。
 那里的 Miko Crew 会注意到新版本，自己停止，然后用新版本重新启动。
 
+在 NixOS 上，按第 1 步的方式用新配方覆盖旧配方，并运行 `sudo nixos-rebuild switch`。
+然后再次运行 `infinitary start-at-boot`：在此之前，那里会一直运行旧版本。
+
 要从你的另一台电脑免密码更新 Ubuntu 或 Fedora 软件包，请在那台电脑上运行一次以下命令：
 
 ```sh
@@ -179,5 +198,8 @@ infinitary start-at-boot --off
   检查两台电脑是否在同一个私有网络中，以及端口 47623 是否已按第 3 步放行。
 - **Miko Crew 停止了，你不知道为什么。**
   `infinitary status` 会说明它上次停止的原因，`infinitary start-at-boot` 指出的日志会说明其余的情况。
+- **任务在一台没有人在旁边的 Mac 上等待 macOS。**
+  macOS 会在那台 Mac 自己的屏幕上询问，任务会写明这个问题。
+  请参阅[macOS 询问文件或文件夹](/zh-hans/troubleshooting/#macos-asks-about-files-or-folders)。
 
 另请参阅[你的其他电脑](/zh-hans/your-other-computers/)与[故障排除](/zh-hans/troubleshooting/)。

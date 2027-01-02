@@ -21,8 +21,6 @@ import { GroupedActions } from "./IntegrationGroups";
 import { ActionPlaceKept, ActionPlaces, DirectionYeses, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine, ruleWords } from "./IntegrationRule";
 
-export const pressKey = (id: string, action: string) => `${id}\n${action}`;
-
 /** Past this many actions the groups start closed and a search field stands over them. */
 const OPEN_ACTIONS_MAX = 8;
 
@@ -32,15 +30,13 @@ const PER_ACTION = "per-action";
 type ActionsProps = {
   integration: IntegrationView;
   places: IntegrationPlacesView;
-  /** The rules just pressed, by `pressKey`, shown until the core answers. */
-  pressed?: ReadonlyMap<string, IntegrationRule>;
   onForget: (action: string, scope: string) => void;
   onAction: (name: string, enabled: boolean) => void;
   onRule: (name: string, allowed: boolean) => void;
   /** Absent where the first mate's computer takes no rule for a group. */
   onRules?: (choice: IntegrationRulesChoice) => void;
   /** A standing rule for one effect's line (docs/integrations.md, "Group rules"). */
-  onGroupRule?: (effect: IntegrationEffect, allowed: boolean) => Promise<unknown>;
+  onGroupRule?: (effect: IntegrationEffect, allowed: boolean) => void;
 };
 
 type RenderAction = (action: IntegrationActionView) => ReactNode;
@@ -64,7 +60,7 @@ function takesGroupRules(integration: IntegrationView): boolean {
  * listens to.
  */
 export function IntegrationActions(props: ActionsProps) {
-  const { integration, places, pressed, onGroupRule } = props;
+  const { integration, places, onGroupRule } = props;
   // The same three functions on every draw, calling the newest ones given, so
   // an action whose line did not change is not drawn again.
   const given = useRef(props);
@@ -75,21 +71,18 @@ export function IntegrationActions(props: ActionsProps) {
     onRule: (name: string, allowed: boolean) => given.current.onRule(name, allowed),
   }));
   const asker = integration.asker;
-  const line: RenderAction = (action) => {
-    const rule = action.enabled ? pressed?.get(pressKey(integration.id, action.name)) : undefined;
-    return (
-      <IntegrationActionLine
-        key={action.name}
-        action={rule && rule !== action.rule ? { ...action, rule } : action}
-        asker={asker}
-        places={places.places.filter(
-          (place) => place.integration === integration.id && place.action === action.name,
-        )}
-        {...calls}
-      />
-    );
-  };
   const groupRules = integration.groupRules;
+  const line: RenderAction = (action) => (
+    <IntegrationActionLine
+      key={action.name}
+      action={action}
+      asker={asker}
+      places={places.places.filter(
+        (place) => place.integration === integration.id && place.action === action.name,
+      )}
+      {...calls}
+    />
+  );
   return (
     <>
       <AskerLine integration={integration} />

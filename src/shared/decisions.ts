@@ -4,6 +4,7 @@ import {
   type DecisionUseId,
   decisionUseViewSchema,
 } from "./decisionUses";
+import { FACT_GAP } from "./factGap.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { catalogEntry } from "./providers";
 
@@ -296,7 +297,7 @@ export function decisionModelDone(value: unknown): string {
     answerer.kind === "native"
       ? answerer.id
       : pick
-        ? `${decisionProviderName(pick.provider)} · ${pick.model}`
+        ? `${decisionProviderName(pick.provider)}${FACT_GAP}${pick.model}`
         : answerer.kind === "adapted" && answerer.offering !== "auto"
           ? answerer.offering
           : undefined;
@@ -378,6 +379,23 @@ export function decisionConsent(row: DecisionModelCatalogRow): DecisionConsentTe
     `Turn off any use in the Decisions list, or remove ${row.name}.`,
     `${row.vendor} charges your key per token. If ${row.name} cannot answer, your own models answer instead.`,
   ];
+}
+
+/** The approval screen's row names, in the order `DecisionConsentText` holds their text. */
+export function decisionDisclosureLabels(): readonly [string, string, string] {
+  return [
+    m.settingsDecisionsDisclosureShared(),
+    m.settingsDecisionsDisclosureChoice(),
+    m.settingsDecisionsDisclosureCost(),
+  ];
+}
+
+/** A native model's whole approval screen as named rows. */
+export function decisionConsentRows(
+  row: DecisionModelCatalogRow,
+): { name: string; value: string }[] {
+  const text = decisionConsent(row);
+  return decisionDisclosureLabels().map((name, index) => ({ name, value: text[index] ?? "" }));
 }
 
 /** A native model's row state on the Models board (report section 5.2). */
@@ -595,7 +613,8 @@ export const decisionsViewSchema = z.strictObject({
   uses: z.array(decisionUseViewSchema).optional(),
   /**
    * Whether the pinned offering is the model answering, so the row names
-   * it only while it is. Absent unless a specific model is pinned.
+   * it only while it is. On Auto it is only ever `held`, while no placed
+   * model can answer; otherwise absent.
    */
   pinned: decisionPinStateSchema.optional(),
   /**

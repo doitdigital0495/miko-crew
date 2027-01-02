@@ -13,6 +13,7 @@ import { recordsOfTasks } from "./storage/taskRecords";
 import { seedTask } from "./tasks/seedTask";
 import { TaskProtocol } from "./tasks/taskProtocol";
 import { TaskService } from "./tasks/taskService";
+import { TaskTempFiles } from "./tasks/taskTemp";
 
 vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -124,22 +125,43 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
     for (const id of closedIds)
       if (args.some((arg) => String(arg).includes(id))) read.push({ id, by, ahead: ahead.has(id) });
   });
+  // One at a time: both read in turns, and a read made while the two run beside
+  // each other would be written to whichever of them started last.
+  let turn: Promise<unknown> = Promise.resolve();
   const during = <T extends object>(owner: T, name: keyof T & string, as: typeof by) => {
     const real = owner[name] as (...args: unknown[]) => Promise<unknown>;
     vi.spyOn(owner, name as never).mockImplementation(async function (
       this: unknown,
       ...args: unknown[]
     ) {
-      by = as;
-      try {
-        return await real.apply(this, args);
-      } finally {
-        by = undefined;
-      }
+      const before = turn;
+      const own = (async () => {
+        await before.catch(() => undefined);
+        by = as;
+        try {
+          return await real.apply(this, args);
+        } finally {
+          by = undefined;
+        }
+      })();
+      turn = own;
+      return own;
     } as never);
   };
   during(CrewWatch.prototype, "reconcileIdleInTurns", "sweep");
   during(TaskProtocol.prototype, "boardRead", "board");
+  // The pass over closed tasks' temporary folders asks after each of them too,
+  // and a record it read is kept, so the board would not read it again.
+  const temp = TaskTempFiles.prototype as unknown as { pass: () => Promise<void> };
+  const pass = temp.pass;
+  let boardDrawn = () => {};
+  const drawn = new Promise<void>((resolve) => {
+    boardDrawn = resolve;
+  });
+  vi.spyOn(temp, "pass").mockImplementation(async function (this: unknown) {
+    await drawn;
+    await pass.apply(this as never);
+  });
   saved.close();
   vi.stubEnv("PI_OFFLINE", "1");
   vi.stubEnv("INFINITARY_QUOTA_FIXTURE_DIR", quotaFixture("infinitary-start-reads-quota-"));
@@ -154,6 +176,7 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
       expect(readBy("board")).toEqual(new Set(["origin", "almanac", "regatta", "tides"]));
       expect(read.filter((each) => !each.ahead)).toEqual([]);
     } finally {
+      boardDrawn();
       await core.dispose();
       await catalogRefreshesSettled();
     }

@@ -1,7 +1,6 @@
 import type { HomeUpdate } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
-import { versionName } from "@shared/releaseTracking";
-import { UPDATE_WORDS } from "@shared/updateWords";
+import { UPDATE_WORDS, versionLabel } from "@shared/updateWords";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   checkHomeUpdate,
@@ -27,6 +26,7 @@ import {
   homeUpdateView,
 } from "./homeUpdateWords";
 import { PasswordFreeLine } from "./PasswordFreeLine";
+import { pendingWhile } from "./PressedButton";
 import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 
 /** How often the row reads the home's update again while it moves on by itself. */
@@ -39,8 +39,6 @@ export const HOME_UPDATE_ROW =
   "[data-home-update-primary]:not([disabled]), [data-home-update]:not(:has([data-home-update-primary])) button:not([disabled])";
 /** Its Check for updates, which the Check for updates command presses on a window that controls another. */
 export const HOME_UPDATE_CHECK = "[data-home-update-check]";
-
-const capitalized = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 
 const TONE_COLOR = {
   plain: SETTINGS_QUIET_TEXT,
@@ -240,7 +238,7 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
         id="home-update"
         title={m.viewHomeUpdateRow({ name })}
         titleTag={<Badge tone="accent">{m.settingsHomeUpdateFirstMate()}</Badge>}
-        description={m.settingsVersionRunning({ name: capitalized(versionName(update.version)) })}
+        description={m.settingsVersionRunning({ name: versionLabel(update.version) })}
         detail={
           <>
             <div
@@ -342,6 +340,11 @@ export function HomeFollowers({
   inReach: boolean;
 }) {
   const followers = update.followers ?? [];
+  const [installing, setInstalling] = useState(false);
+  const install = () => {
+    setInstalling(true);
+    void installHomeVersion().finally(() => setInstalling(false));
+  };
   const setDevices = () => useShellStore.setState({ view: "settings", settingsSection: "devices" });
   if (followers.length === 0) return null;
   return (
@@ -357,10 +360,7 @@ export function HomeFollowers({
     >
       <div
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-xs)",
-          letterSpacing: "var(--tracking-label)",
-          textTransform: "uppercase",
+          fontSize: "var(--text-sm)",
           color: "var(--fg-3)",
         }}
       >
@@ -441,9 +441,8 @@ export function HomeFollowers({
               <Button
                 variant={said.button.action === "devices" ? "ghost" : "secondary"}
                 size="sm"
-                onClick={() =>
-                  said.button?.action === "devices" ? setDevices() : void installHomeVersion()
-                }
+                {...pendingWhile(installing && said.button.action !== "devices")}
+                onClick={() => (said.button?.action === "devices" ? setDevices() : install())}
               >
                 {said.button.label}
               </Button>
@@ -524,8 +523,8 @@ function StopsList({
                 <span
                   style={{
                     flexShrink: 0,
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "var(--text-xs)",
+                    fontFamily: "var(--font-ui)",
+                    fontSize: "var(--text-sm)",
                     color: "var(--warn)",
                   }}
                 >

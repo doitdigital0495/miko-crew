@@ -122,7 +122,7 @@ import { fontFaceUrls } from "./fontFaces";
  * as a classic script, which it never runs; copies each beside the pictures
  * under a name its own bytes give it; and rewrites only that `src`. The page
  * runs a library's kept text by its own hash, and reads a binary file's
- * bytes through the bridge (`inf.bytes`). One named by a URL is left as
+ * bytes through the bridge (`miko.bytes`). One named by a URL is left as
  * written, and loads nothing.
  */
 
@@ -156,7 +156,16 @@ export const DEMO_UNPLAYED_WORDS = "did not play back";
 
 /** What the probe decoded: the size Chromium shows (0 × 0 for a sound clip) and how long it plays. */
 export type MediaProbeResult =
-  | { ok: true; width: number; height: number; durationMs: number }
+  | {
+      ok: true;
+      width: number;
+      height: number;
+      durationMs: number;
+      /** The recording's middle frame as a JPEG `data:` URL, when a poster was asked for. */
+      poster?: string;
+      /** The start, middle and end pictures as base64 JPEG, when `stills` asked for them. */
+      stills?: string[];
+    }
   | { ok: false; reason: string };
 
 /**
@@ -168,6 +177,10 @@ export type MediaProbeResult =
 export type MediaProbe = (recording: {
   bytes: Buffer;
   contentType: (typeof CARD_MEDIA_TYPES)["mp4" | CardSoundKind];
+  /** Also answer a frame, for a recording that came with no poster of its own. */
+  poster?: true;
+  /** Also answer the pictures it decoded, which a crewmate's new clip shows (docs/video-generation.md). */
+  stills?: true;
 }) => Promise<MediaProbeResult>;
 
 /** The largest project font a card may name; it counts toward the card's total with its pictures. */

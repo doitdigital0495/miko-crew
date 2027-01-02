@@ -142,6 +142,39 @@ export function reconcileRows(store: IntegrationSettingsStore, rows: ConnectionR
 }
 
 /**
+ * Why an ask kept for a connection no longer kept runs nothing: its id may
+ * stand for another connection now, which the ask never follows (INF-947).
+ */
+export function replacedWhy(place: string): string {
+  // i18n-exempt: words served to the crew, which stay English
+  return `${place} was removed or replaced since it was asked; ask again`;
+}
+
+/**
+ * The connection references kept, a signed-out connection's included: an ask
+ * naming any other was kept for a connection removed or replaced since, and
+ * its click is refused (`IntegrationsService.sendTaken`).
+ */
+export class StandingRefs {
+  /** What `moved` last read, so a push that changed no reference tells nothing. */
+  private last: string | undefined;
+
+  constructor(private readonly store: Pick<IntegrationSettingsStore, "connections">) {}
+
+  refs(): ReadonlySet<string> {
+    return new Set(Object.values(this.store.connections()).map((entry) => entry.ref));
+  }
+
+  /** Whether the references kept differ from the last read, the first read included. */
+  moved(): boolean {
+    const now = [...this.refs()].sort().join("\n");
+    const moved = now !== this.last;
+    this.last = now;
+    return moved;
+  }
+}
+
+/**
  * The connection and action a call was checked against, as they stand after a
  * wait on a model: undefined once the connection is gone, replaced or paused,
  * or the action is gone, off, unavailable, declared differently
@@ -250,6 +283,17 @@ export function forgetConnectionRef(
   if (!refs[id] || (onlyRef !== undefined && refs[id].ref !== onlyRef)) return;
   delete refs[id];
   store.writeConnections(refs);
+}
+
+/** Puts back a reference forgotten for a removal the binding then refused, unless the id has one again. */
+export function keepConnectionRef(
+  store: IntegrationSettingsStore,
+  id: string,
+  kept: ReturnType<IntegrationSettingsStore["connections"]>[string] | undefined,
+): void {
+  const refs = store.connections();
+  if (!kept || refs[id]) return;
+  store.writeConnections({ ...refs, [id]: kept });
 }
 
 /** A connection's reference as `reconcileRows` gives it. */

@@ -108,7 +108,7 @@ export const CARD_DATA_TYPE = "application/json";
  * model. The host keeps each copy beside the pictures under a name its own
  * bytes give it. No host of the frame scheme serves either: a library's text
  * is put into the page that names it (`guardFrameScripts`), and a binary
- * file's bytes reach the page's script through the bridge (`inf.bytes`).
+ * file's bytes reach the page's script through the bridge (`miko.bytes`).
  */
 export const CARD_CODE_HOST = "code";
 export const CARD_BINARY_HOST = "binary";

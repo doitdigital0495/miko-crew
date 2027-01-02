@@ -1,8 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
-import type { ApprovalDevice } from "./authority";
+import type { ApprovalDevice, StandbyLockEntry } from "./authority";
 import { openBeside, sealBeside } from "./besideArchive";
 import type { SealedForCopies } from "./carriedLinks";
+import { openLocks } from "./carriedLocks";
 import { canonical } from "./custody";
 import type { RecoveryFiles } from "./recoveryArchive";
 
@@ -14,19 +15,25 @@ import type { RecoveryFiles } from "./recoveryArchive";
  * the one lock the captain confirmed at Move now. Only a first mate that
  * opens the archive with that same lock starts with these devices.
  */
-const KIND = "infinitary-move-approvers/1";
+const MAGIC = "infinitary-move-approvers/1";
 /**
  * The archive, key and links a copy or a move hands over, with a move's sealed
- * approving devices and the public half of the lock that opened the archive.
+ * approving devices and the public half of the lock that opened the archive,
+ * and the confirmed locks of the computers that keep a copy, sealed beside
+ * the archive (`sealLocks`).
  */
-export type StandbyFiles = SealedForCopies & { carried?: { approvers: string; lock: string } };
-/** A move's seal: the archive under a fresh key, this home, the lock the captain confirmed and the approving devices held now. */
+export type StandbyFiles = SealedForCopies & {
+  carried?: { approvers: string; lock: string };
+  locks?: string;
+};
+/** A move's seal: the archive under a fresh key, this home, the lock the captain confirmed, the approving devices held now and the copies' confirmed locks. */
 export type MoveSeal<T> = (
   files: SealedForCopies,
   home: string,
   /** The destination's lock the captain confirmed, with its ML-KEM half when it gave one. */
   lock: { device: string; key: string; pq?: string },
   devices: ApprovalDevice[],
+  locks: StandbyLockEntry[],
 ) => T;
 
 const carriedSchema = z.strictObject({
@@ -53,27 +60,28 @@ export function sealApprovers(
   lock: string,
   devices: ApprovalDevice[],
 ): string {
-  return sealBeside(
-    files,
-    KIND,
-    Buffer.from(
-      canonical(
-        carriedSchema.parse({
-          format: 1,
-          lock,
-          // Only the fields this format carries, so a destination of any version opens it:
-          // which computer confirmed a device's setup (`confirmedOn`) stays with the old home.
-          devices: devices.map(({ device, label, generation, publicKey, paired }) => ({
-            device,
-            label,
-            generation,
-            publicKey,
-            ...(paired ? { paired } : {}),
-          })),
-        }),
-      ),
+  const body = Buffer.from(
+    canonical(
+      carriedSchema.parse({
+        format: 1,
+        lock,
+        // Only the fields this format carries, so a destination of any version opens it:
+        // which computer confirmed a device's setup (`confirmedOn`) stays with the old home.
+        devices: devices.map(({ device, label, generation, publicKey, paired }) => ({
+          device,
+          label,
+          generation,
+          publicKey,
+          ...(paired ? { paired } : {}),
+        })),
+      }),
     ),
   );
+  try {
+    return sealBeside(files, MAGIC, body);
+  } finally {
+    body.fill(0);
+  }
 }
 
 /**
@@ -86,20 +94,29 @@ export function openApprovers(
   sealed: string,
   lock: string,
 ): ApprovalDevice[] | undefined {
-  const parsed = carriedSchema.safeParse(openBeside(files, KIND, sealed));
-  if (!parsed.success || parsed.data.lock !== lock) return undefined;
-  return parsed.data.devices.map((device) => ({
-    device: device.device,
-    label: device.label,
-    generation: device.generation,
-    publicKey: device.publicKey,
-    ...(device.paired ? { paired: device.paired } : {}),
-  }));
+  const body = openBeside(files, MAGIC, sealed);
+  if (!body) return undefined;
+  try {
+    const parsed = carriedSchema.safeParse(JSON.parse(body.toString("utf8")));
+    if (!parsed.success || parsed.data.lock !== lock) return undefined;
+    return parsed.data.devices.map((device) => ({
+      device: device.device,
+      label: device.label,
+      generation: device.generation,
+      publicKey: device.publicKey,
+      ...(device.paired ? { paired: device.paired } : {}),
+    }));
+  } catch {
+    return undefined;
+  } finally {
+    body.fill(0);
+  }
 }
 
 /**
  * What a copy's or a move's takeover starts with: the carried devices only
- * when they were sealed for the lock that opened `files`, and, when it
+ * when they were sealed for the lock that opened `files`, the confirmed
+ * locks sealed beside the archive, none when it carries none, and, when it
  * replaces values kept here, the confirmation reason, which names the
  * devices a move brings.
  */
@@ -107,9 +124,18 @@ export function takeoverStart(
   files: StandbyFiles,
   replaceOwn: boolean,
   standbyReason: string,
-): { reason: string | null; devices: ApprovalDevice[] | undefined } {
+): {
+  reason: string | null;
+  devices: ApprovalDevice[] | undefined;
+  locks: StandbyLockEntry[];
+} {
   const carried = files.carried;
   const devices = carried && openApprovers(files, carried.approvers, carried.lock);
-  if (!replaceOwn) return { reason: null, devices };
-  return { reason: devices?.length ? m.secretsMoveReplaceReason() : standbyReason, devices };
+  const locks = (files.locks && openLocks(files, files.locks)) || [];
+  if (!replaceOwn) return { reason: null, devices, locks };
+  return {
+    reason: devices?.length ? m.secretsMoveReplaceReason() : standbyReason,
+    devices,
+    locks,
+  };
 }

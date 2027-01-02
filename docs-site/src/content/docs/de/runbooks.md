@@ -65,7 +65,9 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
   Jede Antwort und jedes Schließen wartet auf deinen Klick, sofern du es nicht erlaubt hast.
   Er legt auch fest, was ein Crewmitglied, das ein Issue liest, vorschlagen darf und welche Optionen dir seine Karte gibt, etwa **Pull Request willkommen** bei einer Idee: Nichts wird abgelegt, und das Crewmitglied bittet darum, auf die Art des Projekts zu antworten, dass ein Pull Request willkommen ist.
   Siehe [Ein Schritt, der auf Arbeit wartet](/de/tasks-and-crewmates/#a-step-that-waits-on-work).
-- **Herzschlag**: Wenn Arbeit zu warten beginnt und nichts sie zur Sprache bringt, oder nach langer Ruhe, sieht dein erster Offizier die wartende Arbeit durch, bringt sie voran oder fragt dich einmal.
+- **Herzschlag**: Wenn begonnene Arbeit 2 Stunden lang nicht wirklich vorankommt, oder nach langer Ruhe, sieht dein erster Offizier nach, was sie aufhält, bringt sie voran oder fragt dich einmal.
+  Er sieht jedes Mal wieder nach, wenn sich diese Wartezeit verdoppelt, und spricht Arbeit, die du aufgeschoben hast, nie an, solange sich daran nichts geändert hat.
+  Wenn etwas außerhalb der Kontrolle deiner Crew, etwa ein Dienst, der jede Anfrage ablehnt, laufende Arbeit länger als einen Tag blockiert, sagt er dir einmal, was sie blockiert, seit wann, und welche Auswege es gibt und was sie kosten.
   Er bringt eine Automatisierung mit, die du in Einstellungen → **Automatisierung** pausieren kannst; schaltest du den Leitfaden aus, verschwindet sie.
 - **Selbstverbesserung**: Rückblicke darauf, wie deine Arbeit lief, die Änderungen an deinem Setup vorschlagen, jeder auf einer Karte, auf der du für jeden Befund wählst, was passiert.
   Er bringt einen wöchentlichen Crew-Rückblick am Montagmorgen mit und eine Planungskarte, auf der dein erster Offizier jedem deiner Code-Projekte einen Entwicklungs-Rückblick, einen Architektur-Rückblick und eine Backlog-Pflege anbietet, jeden an seinem eigenen Wochentag.
@@ -84,7 +86,7 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
 - **Erweiterte Architektur**: zeichnet die Teile eines Projekts und ihre Verbindungen und zeigt, was eine Änderung auf dieser Karte verschiebt.
   Sie ist ein Experiment.
 - **Formale Verifikation**: Wenn eine Änderung eine Regel schafft oder ändert, die in jedem Fall gelten muss, etwa wer was darf oder in welcher Reihenfolge Dinge geschehen dürfen, prüft ein Crewmitglied diese Regel am echten Code deines Projekts, mit der stärksten Methode, die passt: einem Beweis, einer Prüfung jeder Reihenfolge von Ereignissen oder jedes Falls bis zu einer Grenze, sonst über viele erzeugte Fälle, und seine Merge-Karte nennt die Regel, wie sie geprüft wurde und was ungeprüft blieb.
-  Die Karte zeigt sie in einem Block mit der englischen Überschrift Formal verification, der jede Regel als Zeile auflistet, angeführt davon, wie sie geprüft wurde, auf Englisch etwa Property test · 2,000 cases tried, und Proof nur bei einem echten Beweis schreibt; ein Druck auf die Zeile zeigt, was die Prüfung fand, jeder nicht geprüfte Punkt hat eine eigene Zeile Not checked, und die Fußzeile der Karte zählt die geprüften Regeln.
+  Die Karte zeigt sie in einem Block mit der englischen Überschrift Formal verification, der jede Regel als Zeile auflistet, angeführt davon, wie sie geprüft wurde, auf Englisch etwa Property test 2,000 cases tried, und Proof nur bei einem echten Beweis schreibt; ein Druck auf die Zeile zeigt, was die Prüfung fand, jeder nicht geprüfte Punkt hat eine eigene Zeile Not checked, und die Fußzeile der Karte zählt die geprüften Regeln.
   Eine Änderung ohne solche Regel kostet nur eine Zeile in ihrem Bericht.
   Sie ist ein Experiment.
 
@@ -132,6 +134,8 @@ Bitte deinen ersten Offizier, einen mitgelieferten Leitfaden zu kopieren, etwa �
 1. Dein erster Offizier kopiert den ganzen Leitfaden unter einem neuen Namen in **Dein Leitfäden-Ordner**.
 2. Die Kopie steht unter **Deine** und startet ausgeschaltet, also ändert sich noch nichts.
 3. Ändere die Kopie selbst oder bitte deinen ersten Offizier, sie zu ändern.
+   Testregeln, Sorgfaltsstufen und Commit- und PR-Namen enthalten eigene, kürzere Regeln für Crewmitglieder, die deine Projekte ändern, in den Dateien, deren Namen mit `builder` beginnen.
+   Nimm deine Änderung auch dort vor, sonst befolgen diese Crewmitglieder sie nicht.
 4. Schalte die Kopie ein.
    Der mitgelieferte Leitfaden schaltet sich zur selben Zeit aus.
 
@@ -142,9 +146,6 @@ Um zurückzugehen, schalte deine Kopie aus und den mitgelieferten wieder ein.
 
 Bitte deinen ersten Offizier, einen Leitfaden von einer Webadresse oder aus einem Ordner hinzuzufügen, etwa „Füge den Leitfaden unter einer Webadresse oder in einem Ordner hinzu, den jemand geteilt hat.“
 
-Du kannst auch um einen aus der öffentlichen Liste geteilter Leitfäden bitten, etwa „Such einen Leitfaden für Standup-Notizen.“
-Dein erster Offizier bietet an, was er findet, und die Karte nennt dann das GitHub-Konto des Autors und die gelistete Version.
-
 Nichts wird hinzugefügt, bevor du die Karte beantwortest, die den Namen des Leitfadens im Titel trägt, etwa „Release-Notes hinzufügen?“.
 Die Karte nennt, woher der Leitfaden kommt, wer ihn erstellt hat, worauf er zugreift und welchen mitgelieferten Leitfaden er ausschaltet.
 
@@ -152,9 +153,9 @@ Die Karte nennt, woher der Leitfaden kommt, wer ihn erstellt hat, worauf er zugr
 - **Nicht hinzufügen** lehnt ihn ab und löscht, was geholt wurde.
 
 Eine Karte, die du beiseitelegst, hält das Angebot bereit.
-Ein Update eines hinzugefügten Leitfadens fragt dich auf derselben Art Karte erneut.
+Ein Update eines hinzugefügten Leitfadens fragt dich erneut, und [Aktualisieren oder entfernen, was du hinzugefügt hast](/de/panels/#update-or-remove-what-you-added) sagt, wie du davon erfährst.
 
-Um einen hinzugefügten Leitfaden zu entfernen, bitte deinen ersten Offizier, ihn mit seinem Namen zu entfernen.
+Um einen hinzugefügten Leitfaden zu entfernen, drück **Entfernen** in seiner Zeile in **Einstellungen**, **Leitfäden**, oder bitte deinen ersten Offizier, ihn mit seinem Namen zu entfernen.
 Ein mitgelieferter Leitfaden, den er ausgeschaltet hat, bleibt aus, bis du ihn wieder einschaltest.
 
 Nur ein mitgelieferter oder ein eigener Leitfaden bringt Automatisierungen mit, deshalb zeigt ein hinzugefügter Leitfaden oder ein Leitfaden aus einem Projekt, der welche enthält, den Grund, hat keinen Schalter und leitet niemanden an.

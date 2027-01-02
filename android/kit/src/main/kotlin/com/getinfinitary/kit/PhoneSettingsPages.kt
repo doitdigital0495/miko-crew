@@ -9,6 +9,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
 
 /*
  * The Settings pages as the computer's own Settings script answers them (docs/android.md, "Settings pages in the
@@ -238,6 +239,9 @@ data class PhoneProjectsPage(
     data class Asks(val title: String, val label: String, val description: String, val fixed: Boolean, val asksFirst: Boolean)
     @Serializable
     data class Rigor(val title: String, val description: String, val fixed: String? = null, val value: String, val choices: List<PhoneChoice>)
+    /** Whether work that merges on its own leaves a note, and what on and off do behind the row's info mark; absent as [DecisionCards] is. */
+    @Serializable
+    data class MergeNotes(val title: String, val info: String, val on: Boolean)
     /** Who answers its crewmates' decision cards; absent for the personal workspace and from an older computer. */
     @Serializable
     data class DecisionCards(val title: String, val description: String, val consents: String, val value: String, val choices: List<PhoneChoice>)
@@ -265,6 +269,7 @@ data class PhoneProjectsPage(
         val personal: Boolean,
         val delivery: Delivery,
         val asks: Asks,
+        val mergeNotes: MergeNotes? = null,
         val decisionCards: DecisionCards? = null,
         val rigor: Rigor,
         val cost: Cost? = null,
@@ -280,11 +285,97 @@ data class PhoneRunbooksPage(
     val groups: List<Group>,
     val foot: String,
 ) {
-    /** `from`, `notes` and `apply` belong to a project's runbook: its repository and commit, what waits, and Apply. */
+    /**
+     * `from` is where an added or a project's runbook comes from and `notes` what waits; `apply` belongs to a project's
+     * runbook, and `presses` to an added one: its Update or Turn back on, and its Remove.
+     */
     @Serializable data class Book(
         val id: String, val name: String, val description: String, val enabled: Boolean, val error: String? = null,
         val from: String? = null, val notes: List<String>? = null, val apply: Apply? = null,
+        val presses: List<Press>? = null,
     )
+
+    /**
+     * A press on an added runbook's row, by its record's id; `ask` is the question that comes first, and `refused` what
+     * an Update that changed nothing says.
+     */
+    @Serializable data class Press(
+        val kind: String, val id: String, val label: String, val ask: Ask? = null, val refused: String? = null,
+    )
+    @Serializable data class Ask(val question: String, val confirm: String, val keep: String)
     @Serializable data class Apply(val commit: String, val label: String)
     @Serializable data class Group(val id: String, val label: String, val empty: String? = null, val books: List<Book>)
+}
+
+/**
+ * Settings → Community: the switch between Find, Added and Mine, the side shown with one section per kind of item, each
+ * whole on its own, the project's pages under Find, and the page of the item opened.
+ */
+@Serializable
+data class PhoneCommunityPage(
+    val summary: String,
+    /** Absent on the sample, which has only the links. */
+    val sides: Choices? = null,
+    val find: Find? = null,
+    val notice: Notice? = null,
+    val none: String? = null,
+    val sections: List<Section>,
+    val links: Links? = null,
+    val item: Item? = null,
+) {
+    /** A set of choices under one name, such as the switch, and the one chosen. */
+    @Serializable data class Choices(val name: String, val choices: List<PhoneChoice>, val value: String)
+    /** The search field, one kind at a time once there is more than fits, and the order of the rows. */
+    @Serializable data class Find(val label: String, val kinds: Choices? = null, val order: Choices? = null)
+    /** An item whose page opens: what its row knows of it, which the page is asked with. `kind` is `runbook` or `panel`. */
+    @Serializable data class Open(val id: String, val kind: String, val name: String, val author: String? = null) {
+        internal val json get() = PhoneJson.obj(
+            "id" to JsonPrimitive(id), "kind" to JsonPrimitive(kind), "name" to JsonPrimitive(name), "author" to author?.let(::JsonPrimitive),
+        )
+    }
+    /** A shared panel's pictures by theme; none, and its name stands in their place. `caption` is what its page says under it. */
+    @Serializable data class Pictures(val alt: String, val themes: List<Theme>, val caption: String? = null)
+    /** `theme` is `dark` or `light`. */
+    @Serializable data class Theme(val theme: String, val sha256: String, val width: Int, val height: Int)
+    /** A line that opens the text of a file or another item's page. */
+    @Serializable data class Door(val id: String, val name: String, val line: String? = null, val file: String? = null, val open: Open? = null)
+    /** What opens the rest of a list: its first `shown` stand before the press. */
+    @Serializable data class Rest(val shown: Int, val label: String)
+    @Serializable data class Address(val label: String, val url: String)
+    @Serializable data class Fact(
+        val id: String, val term: String, val lines: List<String>? = null, val doors: List<Door>? = null,
+        val link: Address? = null, val rest: Rest? = null,
+    )
+    @Serializable data class Part(val id: String, val label: String, val facts: List<Fact>, val note: String? = null)
+    @Serializable data class Report(val label: String, val name: String, val url: String)
+    @Serializable data class MoreBy(val label: String, val doors: List<Door>, val rest: Rest? = null)
+    /** A shared item's own page; `back` is the side it was opened from, which Back names. */
+    @Serializable data class Item(
+        val id: String, val name: String, val by: String? = null, val line: String? = null, val adds: String? = null,
+        val state: String? = null, val error: String? = null, val presses: List<Press>, val pictures: Pictures? = null,
+        val notice: Notice? = null, val parts: List<Part>, val report: Report? = null, val more: MoreBy? = null, val back: String,
+    )
+    /**
+     * A row's button: `item` is `runbook` or `panel`, `name` what TalkBack reads, naming the item, and `ask` the question
+     * that comes first.
+     */
+    @Serializable data class Press(
+        val kind: String, val id: String, val item: String, val label: String, val name: String,
+        val ask: PhoneRunbooksPage.Ask? = null,
+    )
+    /**
+     * `state` stands in the place of a button, and `error` says what is wrong or why the last press came to nothing.
+     * `facts` are how often it was added and what it holds, `pictures` a shared panel's, whose row is then a tile, and
+     * `open` the page the row opens.
+     */
+    @Serializable data class Row(
+        val id: String, val name: String, val lines: List<String>, val state: String? = null, val error: String? = null,
+        val presses: List<Press>, val facts: List<String>? = null, val pictures: Pictures? = null, val open: Open? = null,
+    )
+    /** The rows a section leaves out: `alone` shows its kind alone, else that kind's next page follows. */
+    @Serializable data class More(val label: String, val alone: Boolean)
+    @Serializable data class Section(val id: String, val label: String, val empty: String? = null, val rows: List<Row>, val more: More? = null)
+    @Serializable data class Notice(val text: String, val retry: String? = null)
+    @Serializable data class Link(val id: String, val title: String, val line: String, val url: String, val name: String)
+    @Serializable data class Links(val label: String, val open: String, val rows: List<Link>)
 }

@@ -160,10 +160,10 @@ describe("the phone's Intelligence page for a pay-per-use account", () => {
   it("adds the month to the row's words, a computer's from the home's ledger", () => {
     const rows = states(snapshot);
     expect(rows.get("acct_b1")).toBe(
-      "Billed by use on your AWS account. About $0.17 this month, estimated · 1 reply had no price",
+      "Billed by use on your AWS account. About $0.17 this month, estimated\u20031 reply had no price",
     );
     expect(rows.get("acct_mb")).toBe(
-      "Billed by use on your AWS account. No estimate this month · 2 replies had no price",
+      "Billed by use on your AWS account. No estimate this month\u20032 replies had no price",
     );
     expect(rows.get("acct_cx")).not.toMatch(/this month/);
   });
@@ -182,12 +182,12 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     ]);
     expect(groups[1]?.note).toBeUndefined();
     expect(groups[1]?.rows[1]?.signIn).toBe("Sign in on Mac mini.");
-    expect(summary).toBe("3 accounts · 1 needs a sign-in");
+    expect(summary).toBe("3 accounts\u20031 needs a sign-in");
   });
 
   it("keeps the last reading of a computer that went out of reach, and says so", () => {
     const [, away] = page("out-of-reach").groups;
-    expect(away?.note).toMatch(/^out of reach · as of /);
+    expect(away?.note).toMatch(/^out of reach\sas of /);
     expect(away?.rows[0]?.meters).toMatchObject([{ label: "weekly", text: "38%" }]);
   });
 
@@ -199,14 +199,14 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     expect(computers).toBe("Computers");
     expect(groups.map((group) => [group.id, group.marked])).toEqual([
       ["home", undefined],
-      ["mini", "Mac mini: 2 accounts · 1 needs a sign-in"],
+      ["mini", "Mac mini: 2 accounts\u20031 needs a sign-in"],
     ]);
   });
 
   it("marks a computer out of reach with its away note", () => {
     const [, away] = page("out-of-reach").groups;
     expect(away?.marked).toBe(`Mac mini: ${away?.note}`);
-    expect(away?.note).toMatch(/^out of reach · as of /);
+    expect(away?.note).toMatch(/^out of reach\sas of /);
   });
 
   it("offers no pick with only the first mate's computer", () => {
@@ -228,6 +228,35 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
   it("says where a waiting account signs in in the phone's language", () => {
     const { groups } = inLanguage("de", () => page("in-reach"));
     expect(groups[1]?.rows[1]?.signIn).toBe("Anmelden auf Mac mini.");
+  });
+
+  // Outside issue #2408, and the captain's answer on its two buttons: the
+  // phone names each way back the computer's row offers.
+  it("says an address that refused is tried again, or signed in to until a reading is accepted", () => {
+    const line = (accepted?: true) =>
+      intelligencePage({
+        accounts: [
+          account("acct_h1", "Personal", {
+            cutOff: {
+              class: "signed_out",
+              since: 1,
+              gateway: {
+                source: "claude-settings",
+                said: "Only its own key.",
+                ...(accepted ? { accepted } : {}),
+              },
+            },
+          }),
+        ],
+        snapshot: null,
+        providers,
+        devices: [],
+        firstmateAccount: null,
+        home: "Studio",
+        now: NOW,
+      }).groups[0]?.rows[0]?.signIn;
+    expect(line()).toMatch(/^Try again or sign in /);
+    expect(line(true)).toMatch(/^Try again (?!or)/);
   });
 
   // INF-9589's approved plan, from the captain's ask to make clear that "active" holds within one
@@ -587,7 +616,7 @@ describe("the phone's Usage page for a model with no price", () => {
   it("names the recorded tokens on the row, in dollars only", () => {
     expect(page("usd").models.rows[0]).toMatchObject({
       name: "Gemini 4 Neon",
-      line: "Antigravity · 428.20M tokens recorded, no price",
+      line: "Antigravity\u2003428.20M tokens recorded, no price",
       value: "Not available",
     });
     expect(page("tokens").models.rows[0]).toMatchObject({
@@ -652,7 +681,7 @@ describe("the phone's Runbooks page under a policy that locks a runbook", () => 
 /**
  * INF-13784: the Runbooks and Automation rows' one line is said in the
  * phone's language, as the other rows' lines are; an Arabic phone read
- * "11 on · 7 off" and "1 active · 2 paused" in English, laid out right to
+ * "11 on 7 off" and "1 active\u20032 paused" in English, laid out right to
  * left. Fixture: runbooks and rules as the home lists them, parsed by the
  * published schemas, with a draft among the rules that neither count names.
  */
@@ -666,7 +695,7 @@ describe("the phone's Runbooks and Automation rows in the phone's language", () 
       runbookViewSchema.parse({ ...book, name: book.id, description: "", source: "builtin" }),
     );
     const summary = inLanguage("ar", () => runbooksPage({ books, home: "Studio Mac" }).summary);
-    expect(summary).toBe("مفعّلة: 2 · معطّلة: 1");
+    expect(summary).toBe("مفعّلة: 2\u2003معطّلة: 1");
   });
 
   it("say how many automations are active and paused, and when they cannot be read", () => {
@@ -680,10 +709,105 @@ describe("the phone's Runbooks and Automation rows in the phone's language", () 
     ];
     const summary = (list: AutomationList) =>
       inLanguage("ar", () => automationPage({ list, home: "Studio Mac" }).summary);
-    expect(summary({ state: "ready", rules })).toBe("نشطة: 1 · موقوفة مؤقتًا: 2");
+    expect(summary({ state: "ready", rules })).toBe("نشطة: 1\u2003موقوفة مؤقتًا: 2");
     expect(summary({ state: "unavailable", reason: "The rules file is locked", rules })).toBe(
-      "نشطة: 1 · موقوفة مؤقتًا: 2 · تتعذّر قراءتها",
+      "نشطة: 1\u2003موقوفة مؤقتًا: 2، تتعذّر قراءتها",
     );
+  });
+});
+
+/**
+ * INF-17608's goal: "a row the app joins from a name and its own Arabic words
+ * [...] reads right to left with its parts in the order Android and the
+ * desktop show." iOS and Android give these rows the direction of their first
+ * letter, so an Arabic row opens with a right-to-left mark and sets a Latin
+ * name apart (docs/i18n/arabic-lines-on-the-iphone.md). Fixture: a rule file's
+ * unmerged change, a project of two repositories, and accounts as the home
+ * lists them, parsed by the published schemas.
+ */
+describe("the phone's rows joined from a name and Arabic words", () => {
+  const inArabic = <T>(words: () => T) => inLanguage("ar", words);
+
+  it("lead a rule's new name and times", () => {
+    const rule = automationRuleSchema.parse({
+      ...eventRule("enabled"),
+      lastFired: null,
+      pending: {
+        commit: "3f2a91c",
+        name: "Triage new items",
+        spec: { kind: "weekly", days: [1], hour: 9, minute: 30, timeZone: "America/Los_Angeles" },
+        prompt: "Triage these.",
+      },
+    });
+    const page = inArabic(() =>
+      automationRulePage({
+        rule,
+        dates: [],
+        runs: [],
+        projects: [],
+        integrations: null,
+        home: "Studio Mac",
+        now: NOW,
+      }),
+    );
+    const after = page.facts.find((fact) => fact.term === inArabic(m.projectFilesAfter));
+    expect(after?.value).toMatch(/^\u200F\u2068Triage new items\u2069\u2003.*\p{sc=Arab}/u);
+  });
+
+  it("lead a project's key and its repository count", () => {
+    const repos = ["harbor-ledger", "harbor-ledger-api"].map((name) =>
+      repoViewSchema.parse({
+        id: `r-${name}`,
+        name,
+        path: `/Users/sam/Projects/${name}`,
+        setupKind: "clone",
+        kind: "project",
+        origin: `https://github.com/sam/${name}.git`,
+        host: { kind: "github", name: null },
+        delivery: "direct-pr",
+        autonomy: false,
+        rigor: null,
+        runsOn: null,
+      }),
+    );
+    const shapes = repos.map(({ name }) => ({ name, delivery: "direct-pr", autonomy: false }));
+    const project = projectViewSchema.parse({
+      id: "proj-harbor",
+      key: "HBL",
+      name: "Harbor Ledger",
+      repo: shapes[0],
+      repos: shapes,
+      archived: false,
+      counts: { needsYou: 0, waitingOnYou: 0, open: 1, active: 0, doneRecent: 2 },
+    });
+    const page = inArabic(() =>
+      projectsPage({ repos, projects: [project], folder: null, devices: null, home: "Studio Mac" }),
+    );
+    expect(page.projects[0]?.group?.line).toBe("\u200F\u2068HBL\u2069\u20032 مستودعان");
+  });
+
+  it("lead an account's plan and its Arabic words, and leave a plan and an email as they are", () => {
+    const rows = inArabic(() =>
+      intelligencePage({
+        accounts: [
+          account("acct_claude", "Work", {
+            providerId: "anthropic-claude",
+            plan: "Max",
+            claudeLogin: "own-folder",
+          }),
+          account("acct_codex", "Personal", { plan: "Plus", identity: "ada@example.com" }),
+        ],
+        snapshot: null,
+        providers,
+        devices: [],
+        firstmateAccount: null,
+        home: "Studio Mac",
+        now: NOW,
+      }).groups.flatMap((group) => group.rows),
+    );
+    const sub = (id: string) => rows.find((row) => row.id === id)?.sub;
+    expect(sub("acct_claude")).toMatch(/^\u200F\u2068Max\u2069\u2003.*\p{sc=Arab}/u);
+    expect(sub("acct_codex")).toBe("Plus\u2003ada@example.com");
   });
 });
 
@@ -718,5 +842,67 @@ describe("the phone's Runbooks page for a project runbook whose panels ask for m
     expect(row(true)?.apply).toEqual({ commit: "fedcba9876543210", label: "Allow" });
     expect(row(false)?.notes?.join(" ")).toContain("in a change you did not merge");
     expect(row(false)?.apply).toEqual({ commit: "fedcba9876543210", label: "Apply" });
+  });
+});
+
+// INF-17153's approved plan, part "updates-and-withdrawals": the phone's Runbooks page shows an added
+// runbook's mark and Remove as the computer's row does. Fixture: the views the computer publishes.
+describe("the phone's Runbooks page for a runbook added from Community", () => {
+  const row = (added: Record<string, unknown>) =>
+    runbooksPage({
+      books: [
+        runbookViewSchema.parse({
+          id: "standup-notes",
+          name: "Standup notes",
+          description: "",
+          enabled: true,
+          source: "installed",
+          added: {
+            id: "standup-notes",
+            author: "ana-r",
+            source: "https://github.com/ana-r/desk/standup-notes",
+            version: "1.0.0",
+            ...added,
+          },
+        }),
+      ],
+      home: "Studio Mac",
+    }).groups.flatMap((group) => group.books)[0];
+
+  it("names where it came from, says a newer version is listed and offers Update and Remove", () => {
+    const marked = row({ update: "1.1.0" });
+    expect(marked?.from).toBe(
+      "By ana-r\u2003https://github.com/ana-r/desk/standup-notes\u2003version 1.0.0",
+    );
+    expect(marked?.notes).toEqual(["Version 1.1.0 is in Community."]);
+    // INF-21958's approved plan: the version's note shows "on the Update row of people who added it".
+    expect(row({ update: "1.1.0", updateNote: "Adds a reading list." })?.notes).toEqual([
+      "Version 1.1.0 is in Community. Adds a reading list.",
+    ]);
+    expect(marked?.presses?.map((press) => [press.kind, press.label])).toEqual([
+      ["update", "Update"],
+      ["remove", "Remove"],
+    ]);
+    expect(marked?.presses?.[1]?.ask?.question).toContain("Standup notes");
+  });
+
+  it("offers Turn back on in place of Update while it is stopped", () => {
+    const stopped = row({ withdrawn: "harmful", stopped: true, update: "1.1.0" });
+    expect(stopped?.error).toBe(
+      "Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.",
+    );
+    expect(stopped?.presses?.map((press) => press.kind)).toEqual(["turn-on", "remove"]);
+  });
+
+  it("says a listing taken back or gone on a quiet line, and offers only Remove", () => {
+    for (const withdrawn of ["author", "gone"]) {
+      const quiet = row({ withdrawn });
+      expect(quiet?.notes?.join(), withdrawn).toContain("Your copy keeps working.");
+      expect(quiet?.error, withdrawn).toBeUndefined();
+      expect(
+        quiet?.presses?.map((press) => press.kind),
+        withdrawn,
+      ).toEqual(["remove"]);
+    }
   });
 });

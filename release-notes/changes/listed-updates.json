@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "listed-updates",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Remove what you added from elsewhere in Settings",
+      "body": "Every panel and runbook you added from elsewhere now has Remove on its row in Settings, Community. Ask your first mate to update a runbook, and its card shows each changed file before and after.",
+      "picture": {
+        "dark": "listed-updates-dark.webp",
+        "light": "listed-updates-light.webp",
+        "alt": "A card asking to update an added runbook: under What changes, a guide file's text before and after the new version, above Update it and Keep the old one."
+      },
+      "docsSite": [
+        "panels",
+        "runbooks"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

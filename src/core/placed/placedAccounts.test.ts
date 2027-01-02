@@ -13,10 +13,10 @@ import {
   writeAnthropicText,
 } from "../../../tests/helpers/anthropicDialect";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
-import { inertForges } from "../../../tests/helpers/inertForges";
 import { manualClock } from "../../../tests/helpers/manualClock";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import { homeWorkspace } from "../../../tests/helpers/placedHome";
+import { signedInTo } from "../../../tests/helpers/placedWorld";
 import {
   orderPolicyOnlyRoute,
   preparePolicyOnlyRoute,
@@ -43,13 +43,11 @@ import { type HomeConnection, startConnection } from "../connection/connection";
 import { DevicePairing } from "../devices/pairing";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
-import type { ComputerAccounts } from "../helper/accounts";
 import { bindHere, ownAccounts } from "../helper/conversations";
 import { joinHome } from "../helper/join";
 import { PlacedTasks } from "../helper/placedTasks";
-import { type HelperRun, startHelper } from "../helper/run";
+import { startHelper } from "../helper/run";
 import { SessionHost } from "../helper/sessionHost";
-import { startSignIns } from "../helper/signIns";
 import { WorkingCopies } from "../helper/workingCopies";
 import { absentKeychain } from "../host";
 import { jobExitWake } from "../jobs/jobManager";
@@ -457,35 +455,13 @@ async function world(options: {
   );
   const noteCutOff = (accountId: string, cutOff: CutOff) =>
     allowance.noteCutOff(accountId, cutOff, null);
-  const computerAccounts: ComputerAccounts = {
-    vault: own.vault,
-    providers: () => [],
-    allowance: () => null,
-    readAllowance: async () => null,
-    setKeepGoingOnCredits: () => {},
-    noteCutOff,
-    recordClaudeRateLimit: () => {},
-    close: () => {},
-  };
   const bound: { described?: string | undefined; resolved?: string | undefined }[] = [];
-  let run: HelperRun | undefined;
+  const loadSignIns = vi.fn(signedInTo([]));
   const started = startHelper({
     dataDir,
     say: () => {},
     retryMs: [20],
-    // The computer holds a sign-in, so the helper loads its own sign-ins as
-    // it starts (`loadOwnWork`). `startSignIns`'s own store would read the
-    // model list and the allowance through the Claude client and login of the
-    // machine running this test; its real `SignInHost` answers from the vault
-    // above instead, the one its conversations bind. The home here reads that
-    // vault directly (its `signIns`) and refuses what the host reports, so
-    // the host's forges need hold nothing.
-    signIns: (start) =>
-      startSignIns({
-        ...start,
-        accounts: async () => computerAccounts,
-        forges: () => inertForges(),
-      }),
+    signIns: loadSignIns,
     conversations: async ({ dataDir: dir, ask }) => {
       const copies = new WorkingCopies(dir, { pool: false });
       const host = new SessionHost({
@@ -508,8 +484,10 @@ async function world(options: {
     },
   });
   if (!started.ok) throw new Error(started.reason);
-  run = started.run;
-  stops.push(() => run?.stop());
+  stops.push(async () => {
+    await started.run.stop();
+    expect.soft(loadSignIns).not.toHaveBeenCalled();
+  });
   await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
   return {
     home,
@@ -561,8 +539,10 @@ describe("a task on another computer, on that computer's own sign-in", () => {
       routedTo: { provider: CLAUDE_PROVIDER_ID, id: HAIKU },
       piRuntime,
       computerVault: async (dataDir) => {
+        // The helper reopens accounts/registry.json at startup and asks the installed
+        // client for models. Only the injected vault should serve these scripted accounts.
         computerVault = AccountVault.create(
-          { accountsDir: join(dataDir, "accounts") },
+          { accountsDir: join(dataDir, "scripted-accounts") },
           { backends: [claudeCredential("mac-mini-login")] },
         );
         const account = await computerVault.add(CLAUDE_PROVIDER_ID, "oauth", bridge);

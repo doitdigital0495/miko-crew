@@ -37,9 +37,18 @@ export function knowledgeHandlers(
     "miko:knowledge:directions": (args = { scope: "all" }) =>
       knowledgeOf(services).directions.page(args),
     "miko:knowledge:direction": (args) => knowledgeOf(services).directions.read(args),
-    "miko:knowledge:direction:set": (change) =>
-      knowledgeOf(services).directions.change(resolveDirectionUntil(services.tasks, change)),
-    "miko:knowledge:refs": (args) => knowledgeOf(services).window.refs(args),
+    "miko:knowledge:direction:set": (change, heardAt?: number) =>
+      knowledgeOf(services).directions.change(
+        resolveDirectionUntil(services.tasks, change),
+        heardAt,
+      ),
+    "miko:knowledge:refs": (args) => {
+      const { window, directions } = knowledgeOf(services);
+      const read = window.refs(args);
+      if (read.state !== "ready" || !args.directions) return read;
+      const named = directions.refs(args.directions);
+      return Array.isArray(named) ? { ...read, directions: named } : named;
+    },
     "miko:knowledge:uses": (args) => knowledgeOf(services).window.uses(args),
   };
 }

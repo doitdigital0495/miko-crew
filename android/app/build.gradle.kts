@@ -82,6 +82,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // lintVitalRelease, the lint every release build runs, reads only the fatal checks, and NewApi is an error by
+        // default, so no build refused a call Android 10 lacks (docs/android-build.md, "The Android 10 call check").
+        // Never checkOnly, which would drop the release build's other fatal checks.
+        fatal += "NewApi"
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
         // The words tests read the catalog itself, the source every language's strings.xml is written from.
@@ -129,12 +136,16 @@ androidComponents.onVariants { variant ->
 }
 tasks.configureEach {
     if (name.startsWith("merge") && name.endsWith("JniLibFolders")) dependsOn(tailscaleLibrary)
+    if (name == "preBuild") dependsOn(":phoneFiles")
 }
 
 // Credentials come from ANDROID_PUBLISHER_CREDENTIALS, which only android-release.yml's Play jobs set.
 play {
     track.set("internal")
     defaultToAppBundles.set(true)
+    // The plugin leaves its edit open for `scripts/android-release.ts commit`, which asks Play to refuse the commit
+    // rather than cancel a review Google is running; the plugin's own commit cannot ask that.
+    commit.set(false)
 }
 
 // One profile for every build type, kept under src/main where git tracks it: the repository ignores every release/ folder.

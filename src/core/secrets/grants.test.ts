@@ -49,7 +49,7 @@ async function owner(copy?: string) {
     authentication: person,
     environment: () => hostEnv({}),
     initialize: true,
-    projectOf: (task) => PROJECTS[task],
+    projectKeyOf: (task) => PROJECTS[task],
     ...(copy
       ? {
           workingCopy: (task: string) =>

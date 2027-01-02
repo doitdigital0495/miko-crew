@@ -25,7 +25,10 @@ The migration history guard refuses a build that predates the new column before 
 
 The guard checks `saved-data-format.json` and the database migration history.
 Every recorded migration must be an integer in this build's embedded migration list.
-Unknown migrations, unreadable history, and databases with tables but no recognized history are refused.
+Unknown migrations,
+unreadable history,
+and databases with tables but no recognized history are refused;
+a check that could not run is not a refusal of the data (`docs/saved-data/temporary-folder.md`).
 Fresh state and known older/current history remain supported; forward migrations still run normally after the guard.
 
 SQLite can create WAL/SHM sidecars even on a read-only connection.
@@ -50,9 +53,10 @@ with a `copy.json` naming them,
 made as an installed update's copy is (`docs/saved-data/before-update-copy.md`) while the run holds the single-instance lock and before services start.
 A build changes how the record is saved when it has a database migration the record or the knowledge collection has not had,
 or the record has no format marker yet (`formatChangeDue`);
-a database it cannot read is not one,
+a database that is damaged is not one,
 since the guard refuses it and nothing migrates it,
-so it never replaces a good copy;
+so it never replaces a good copy,
+while one whose check could not run stops the start (`docs/saved-data/temporary-folder.md`);
 a newer copy replaces the older one,
 so the copy is the record as it stood just before the newest such change.
 A folder with no record yet keeps no copy.
@@ -141,7 +145,7 @@ The move runs in this order, and writes its record, `folder-move.json`, before e
    Electron's own `chromium/`,
    `service.log`,
    `work.log`,
-   the guard's `guard.log` and `silence-guard.json`,
+   the guard's `guard.log`, `silence-guard.json` and `memory-stops.json`,
    the route and its lock,
    `running.lock`,
    the display's key,
@@ -299,7 +303,13 @@ No persisted format revision changes.
 
 A GitHub host's `forges/<host>/sign-in.json` may name the way `cli` and GitHub CLI's `program` and hold no `token` (`docs/forge.md`, "GitHub CLI's sign-in").
 Files written before it read the same.
-An older build reads such a file as unreadable, because it has no token: the row reads "signed in · checking", git gets no answer and fails at once, and the sign-in card asks for GitHub; nothing is rewritten or deleted, so the sign-in works again in a build that knows the way.
+An older build reads such a file as unreadable,
+because it has no token:
+the row reads "signed in checking",
+git gets no answer and fails at once,
+and the sign-in card asks for GitHub;
+nothing is rewritten or deleted,
+so the sign-in works again in a build that knows the way.
 The format revision therefore stays at 1.
 
 ## Linux TPM credentials and the keyring copy
@@ -323,7 +333,7 @@ on a computer that runs work with a native store it holds the value sealed (`sea
 A file written before holds its tokens and reads the same; at launch it moves once and loses its token fields, and a computer without a native store keeps writing files as before.
 An older build reads a moved file as unreadable,
 because it has no token:
-the row reads "signed in · checking",
+the row reads "signed inchecking",
 git gets no answer and fails at once,
 and the sign-in card asks for the host,
 as for GitHub CLI's way above;
@@ -1039,10 +1049,9 @@ when that version joined the line (`BatchChange.admitted`,
 "Batches of your own"),
 beside the approval time that orders the line.
 An entry saved by an earlier build has none and is never given one:
-the standing list judges it by its approval time,
-as before,
-and names no time it joined (`docs/report-sort.md`,
-"A change passed over").
+whether a batch formed without it is judged by its approval time,
+the earliest it could have joined (`batchPlaces`,
+`src/core/orchestrator/standingWork.ts`).
 An older build's schema strips the field on read, so a line it saves loses its join times and reads here as entries saved before them.
 No database migration or saved-data format revision is needed.
 
@@ -1119,7 +1128,7 @@ The first mate never runs on Antigravity (`docs/antigravity-client.md`, "Crewmat
 A saved first mate model on an Antigravity model moves to the Auto pick at the next start: the new model is saved in place of the old, and one host card row (`card-fm-crew-only`) names it; with nothing else connected the connect screen asks for a subscription.
 An older build that still seats the first mate on Antigravity reads the new model as any other choice.
 Earlier builds kept the seat's conversation id in a settings row of its own, `firstmate-antigravity-session`, and the program's agent file, tool server entry and conversation store in the app's `firstmate/antigravity` folder (`firstmateAntigravityDir`).
-This build writes neither; it keeps both as saved data, so Forget removes them and the move leaves them in place, and an older build that still seats the first mate there finds them as it left them.
+This build writes neither, and removes the folder at its next start (`docs/saved-data/antigravity-store-goes.md`).
 
 Each Antigravity account signed in after per-account folders landed keeps its agy folder at `accounts/google-antigravity/<id>/home/.gemini` (mode `0700`) and writes `antigravity-folder.json` (`{ "version": 1 }`) in its vault directory; crewmates (`<task>/sessions/antigravity/antigravity-cli`), and on an earlier build the first mate seat (`firstmate/antigravity/antigravity-cli`), keep their own real `antigravity-cli` folders and conversations, linking only `antigravity-oauth-token` to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux, hard link on Windows) and running with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
 Removing the account empties the shared token inode (clearing any Windows hard links left in task or seat folders even if ACP logout fails or unlinks the account's copy) and deletes its `home` folder without touching any task's or the seat's `antigravity-cli` conversations, and forgetting the first mate removes `firstmate/antigravity` (including its `agy` conversation copy) while leaving the account's token file intact.
@@ -1433,7 +1442,10 @@ On a computer that runs work, a task's `secret-receipts.json` may carry the same
 
 ## A reword and a full approval card
 
-A reword keeps its ask's id and adds `revision` to the `ForgeWriteAsk` in a task's `writeAsks`, and an approval card's ninth ask waits there unpruned until its own card comes up (`docs/forge.md`, "A write that asks"); both ride the existing delivery JSON.
+A reword keeps its ask's id and adds `revision` to the `ForgeWriteAsk` in a task's `writeAsks`,
+and an ask past a full approval card waits there unpruned until its own card comes up (`docs/forge.md`,
+"A write that asks");
+both ride the existing delivery JSON.
 A migration that changes nothing marks the boundary (`guardStableWriteAsks`), and an older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 That build would otherwise send a reword from a card still showing its earlier words, and prune asks past eight that nobody answered.
 Removing the migration's history row undoes it; the older build then reads `revision` as an unknown field it drops, and the two risks above come back for any ask still waiting.
@@ -1662,8 +1674,8 @@ leaving the rest of the row readable.
 An answer recorded before the question read the radar names the earlier question version,
 `merge1`,
 so it is never reused;
-the current version names the merge question's and the reading question's versions,
-such as `merge14+reading11`,
+the current version names each question's version,
+such as `merge16+reading11+words2`,
 the merge question's served-bytes hash beside the first,
 so a change to either asks again;
 raising the reading version from `reading5` leaves earlier kept readings unread,
@@ -1677,7 +1689,7 @@ and `stoppedBy`,
 the direction whose unclear or missing reading stopped a merge answer;
 an older build strips both on read,
 and a shape this build cannot read drops alone.
-A direction's kept risk radar reading is a `decisions` row of the new kind `merge-reading`:
+A direction's kept reading is a `decisions` row of the new kind `merge-reading`:
 `wake` holds the direction's id,
 `rule` a hash of its words and the reading question's version,
 and `verdict` the reading (`MergeReadings`,
@@ -1847,14 +1859,17 @@ The format revision therefore stays at 1.
 
 ## A kept job its task's close decides
 
-A job a task left running on a computer that runs work while still open,
+A job still waiting for a close to decide it,
+one a task left running on a computer that runs work while still open,
 as after a move off it,
+or one of a task another carries on,
+on the home or on a computer that runs work,
 is saved in `kept/jobs.json` beside the task folders with the optional `untilClose: true` (`KeptJobs`,
 `src/core/tasks/keptJobs.ts`,
 its one writer while a first mate runs;
 docs/leftover-programs.md,
 "A job the captain asked to keep").
-The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
+The close of the task it names takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
 An older build's schema strips the field on read,
 so it lists the job under Kept running as any kept job,
 its Remove still works,
@@ -1928,8 +1943,14 @@ No published view reads the columns; undoing it drops both columns and removes t
 
 ## A task's stay
 
-`task_execution` has `stay`, an integer that is never null and defaults to 0, and `stay_on`, the computer the stay is on, null for the first mate's computer (docs/helper.md, "A task's stay").
-Only `TaskExecutionStore` writes them, through `advanceStay`, and no published view reads them.
+`task_execution` has `stay`,
+an integer that is never null and defaults to 0,
+and `stay_on`,
+the computer the stay is on,
+null for the first mate's computer and empty while it has none yet (docs/helper.md,
+"A task's stay";
+[the empty value](saved-data/stay-with-no-computer-yet.md)).
+Only `TaskExecutionStore` writes them, through `advanceStay` and `placeStay`, and no published view reads them.
 The migration that adds them numbers every task already there as in its first stay,
 on the computer it runs on now (`addTaskStays`,
 `src/core/storage/taskStayMigration.ts`);

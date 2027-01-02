@@ -6,6 +6,11 @@ import type { IntegrationAnswer } from "../integrations/binding";
 const integrationAnswerSchema = workRequests["miko:work:use-integration"].response;
 type IntegrationWireAnswer = ReturnType<typeof integrationAnswerSchema.parse>;
 
+/** Why a change of a waiting call never went to an older home. */
+export const CALL_REPLACES_REFUSAL =
+  // i18n-exempt: served to the crewmate as a tool answer
+  "Refused: the home app is too old to change a waiting call, so nothing was kept or run. Update Miko Crew on the home computer, or leave the call as it is.";
+
 /** What a computer that runs work asks its home for the integrations command, by work request. */
 export type AskHomeForIntegrations = (
   channel:
@@ -54,6 +59,7 @@ function narrowed(
 export function integrationsAskedOfHome(
   ask: AskHomeForIntegrations,
   homeAsksAhead: () => boolean = () => false,
+  homeReplaces: () => boolean = () => false,
 ): TaskIntegrations {
   const asked = async (
     channel:
@@ -83,14 +89,25 @@ export function integrationsAskedOfHome(
       );
       return answer.data ? narrowed(answer.data, action) : words(answer);
     },
-    call: async (name, action, input, signal, reason) =>
-      words(
+    // A change of a waiting call is asked only of a home that reads `replaces`
+    // (`integration-call-replaces.md`): an older one would keep both versions.
+    call: async (name, action, input, signal, reason, replaces) => {
+      if (replaces !== undefined && !homeReplaces())
+        return { text: CALL_REPLACES_REFUSAL, refused: "refused" };
+      return words(
         await asked(
           "miko:work:use-integration",
-          { name, action, input, ...(reason !== undefined ? { reason } : {}) },
+          {
+            name,
+            action,
+            input,
+            ...(reason !== undefined ? { reason } : {}),
+            ...(replaces !== undefined ? { replaces } : {}),
+          },
           signal,
         ),
-      ),
+      );
+    },
     // Asked only of a home that keeps rows asked ahead (`integrations-ask-ahead.md`).
     ahead: async (rows, signal) => {
       if (!homeAsksAhead())

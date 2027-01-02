@@ -42,6 +42,7 @@ import {
   sessionHostHooks,
   TASK,
 } from "../../../tests/helpers/sessionHostWorld";
+import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import { CLAUDE_STEER_PRIORITY } from "../claude/claudeSessionOptions";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import type { SecretsCommand } from "../secrets/requests";
@@ -50,6 +51,7 @@ import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { ConversationFacts } from "../session/conversationRules";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
 import { packConversation, readKept } from "../storage/packedSession";
+import { keepWorkBelowUi, workStaysBelowUi } from "../workPriority";
 import { PlacedTasks } from "./placedTasks";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { PLACED_REQUEST_WAIT_MS } from "./toolWait";
@@ -96,7 +98,11 @@ describe("a conversation held on a computer that runs work", () => {
         expect.objectContaining({
           type: "tool_observation",
           // Whether the call failed crosses to the home (`repetition-outcome.md`).
-          fact: expect.objectContaining({ kind: "completed", toolName: "tasks", failed: false }),
+          fact: expect.objectContaining({
+            kind: "completed",
+            toolName: APP_COMMAND_TOOL_NAME,
+            failed: false,
+          }),
         }),
       );
   });
@@ -196,7 +202,7 @@ describe("a conversation held on a computer that runs work", () => {
       );
       const ended = at.home.events.find(
         (record) =>
-          record.event.type === "tool_end" && record.event.toolName === "revise_required_action",
+          record.event.type === "tool_end" && record.event.toolName === APP_COMMAND_TOOL_NAME,
       )?.event;
       expect(sent).toHaveLength(1);
       expect(sent[0]?.request).toMatchObject({
@@ -250,10 +256,11 @@ describe("a conversation held on a computer that runs work", () => {
       typeof result?.content === "string"
         ? result.content
         : result?.content?.map((block) => block.text ?? "").join("\n");
-    expect(served).toBe(savedAnswerText(path, answer));
+    expect(served).toContain(savedAnswerText(path, answer));
     expect(
       at.home.events.find(
-        (record) => record.event.type === "tool_end" && record.event.toolName === "github_read",
+        (record) =>
+          record.event.type === "tool_end" && record.event.toolName === APP_COMMAND_TOOL_NAME,
       )?.event,
     ).toMatchObject({ isError: false });
   });
@@ -326,7 +333,8 @@ describe("a conversation held on a computer that runs work", () => {
       });
       expect(
         at.home.events.find(
-          (record) => record.event.type === "tool_end" && record.event.toolName === "report",
+          (record) =>
+            record.event.type === "tool_end" && record.event.toolName === APP_COMMAND_TOOL_NAME,
         )?.event,
       ).toMatchObject({ isError: false });
     },
@@ -352,7 +360,8 @@ describe("a conversation held on a computer that runs work", () => {
       expect(input?.snapshot).toBe(true);
       expect(
         at.home.events.find(
-          (record) => record.event.type === "tool_end" && record.event.toolName === "tasks",
+          (record) =>
+            record.event.type === "tool_end" && record.event.toolName === APP_COMMAND_TOOL_NAME,
         )?.event,
       ).toMatchObject({ isError: false });
     },
@@ -379,9 +388,9 @@ describe("a conversation held on a computer that runs work", () => {
 
     const served = api.requests.at(-1)?.body;
     expect(JSON.stringify(served?.system)).toContain("You are a crewmate on another Mac.");
-    expect(served?.tools?.map((tool) => tool.name)).toEqual(
-      expect.arrayContaining(["emit_card", "report", "note_progress", "file_followup", "tasks"]),
-    );
+    const offered = served?.tools?.map((tool) => tool.name);
+    expect(offered).toContain(APP_COMMAND_TOOL_NAME);
+    expect(offered).not.toContain("report");
 
     // Each callback once, as the computer itself, after every event before it.
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
@@ -396,9 +405,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(at.home.actors.length).toBeGreaterThan(0);
     for (const actor of at.home.actors)
       expect(actor).toEqual({ kind: "device", deviceId: at.deviceId });
-    const reportStart = at.home.events.find(
-      (record) => record.event.type === "tool_start" && record.event.toolName === "report",
-    );
+    const reportStart = at.home.events.findLast((record) => record.event.type === "tool_start");
     expect(at.home.effects[1]?.after).toBeGreaterThanOrEqual(reportStart?.seq ?? Number.NaN);
 
     expect(at.home.events.map((record) => record.seq)).toEqual(
@@ -417,10 +424,16 @@ describe("a conversation held on a computer that runs work", () => {
     });
     // What the home keeps, the computer forgets: its outbox holds nothing kept
     // but the newest event's line, which keeps the newest number on disk
-    // whatever state.json says, so a start never numbers an event the home holds (#740).
+    // whatever state.json says, so a start never numbers an event the home holds (#740),
+    // after the state the trim carries, which counts the turn's end (INF-17462).
     const outbox = join(placedTaskFolders(join(at.dataDir, "tasks"), TASK).root, "outbox.jsonl");
     const newest = at.home.events.at(-1);
-    await expect.poll(() => readFileSync(outbox, "utf8")).toBe(`${JSON.stringify(newest)}\n`);
+    await expect
+      .poll(() => readFileSync(outbox, "utf8").split("\n").at(-2))
+      .toBe(JSON.stringify(newest));
+    const [carried, ...rest] = readFileSync(outbox, "utf8").trimEnd().split("\n");
+    expect(rest).toEqual([JSON.stringify(newest)]);
+    expect(JSON.parse(carried ?? "")).toMatchObject({ state: { turn: 1, seq: newest?.seq } });
   });
 
   // INF-14680, from INF-14670's approved plan: a computer that runs work
@@ -586,12 +599,14 @@ describe("a conversation held on a computer that runs work", () => {
   it("rebinds an idle conversation when a later open names a tool it lacked (INF-398)", async () => {
     const at = await placed();
     const opened = await at.open();
-    model([{ text: "Started." }, { text: "Has the tool." }]);
+    const change = {
+      tools: [{ name: "open_change", args: { title: "feat: count presses", presentation: 1 } }],
+    };
+    model([change, { text: "Started." }, change, { text: "Has the tool." }]);
     await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
     await at.ended(1);
-    expect(api.requests.at(-1)?.body.tools?.map((tool) => tool.name)).not.toContain(
-      "prepare_change",
-    );
+    const asked = () => at.home.effects.map((effect) => effect.channel);
+    expect(asked()).toEqual([]);
     const held = await at.open();
     expect(held.state.sessionId).toBe(opened.state.sessionId);
     expect(held.state.resume).toBeTruthy();
@@ -602,7 +617,7 @@ describe("a conversation held on a computer that runs work", () => {
         task: TASK,
         spec: {
           ...at.spec,
-          tools: [...at.spec.tools, "prepare_change"],
+          tools: [...at.spec.tools, "open_change"],
           resume: held.state.resume,
         },
       },
@@ -610,7 +625,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(again.state?.resume).toBe(held.state.resume);
     await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
     await at.ended(2);
-    expect(api.requests.at(-1)?.body.tools?.map((tool) => tool.name)).toContain("prepare_change");
+    expect(asked()).toEqual(["miko:work:open-change"]);
   });
 
   // The captain's answer on the audit stream's review: a computer that runs
@@ -888,6 +903,7 @@ describe("a conversation held on a computer that runs work", () => {
           granted.push(tools.secrets);
           return { shell: { env: {}, path: [] } };
         },
+        grantAppTools: () => ({ env: {}, path: [] }),
         close: () => {},
       },
     });
@@ -1511,7 +1527,8 @@ describe("a conversation held on a computer that runs work", () => {
     expect(at.home.effects[0]?.request).toMatchObject({ input: { title, presentation: 2 } });
     expect(at.home.effects[0]?.request).not.toHaveProperty("input.around");
     const ends = at.home.events.filter(
-      (record) => record.event.type === "tool_end" && record.event.toolName === "open_change",
+      (record) =>
+        record.event.type === "tool_end" && record.event.toolName === APP_COMMAND_TOOL_NAME,
     );
     expect(ends.map((record) => record.event)).toMatchObject([{ isError: true }, {}]);
     expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
@@ -1553,9 +1570,11 @@ describe("a conversation held on a computer that runs work", () => {
 
   it("keeps a crewmate's builds and tests below the UI as another user on the home's own Mac", async () => {
     // Captain on INF-255. This world joins by a link for another user here (`work`).
+    // From the other answer, so only the run's own word can put it back.
+    keepWorkBelowUi(false);
     const at = await placed();
     await at.open();
-    expect(at.belowUi()).toBe(true);
+    expect(workStaysBelowUi()).toBe(true);
   });
 
   // A user's report: crew conversations summarized far past their model's

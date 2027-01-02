@@ -278,8 +278,8 @@ import PhoneTestIdentity
     /// `ReadOnlySession.patience` while it awaits no answer. The computer cut a long frame into parts a quarter of what
     /// it lets go ahead of an answer, measured on the link as it was, so a link that slowed after a fast spell carried
     /// the next frame in messages sized for the faster link, and the phone cut its own connection while one arrived.
-    /// A card list of about a megabyte goes out on a fast link here; the link then slows so that the list without it,
-    /// the heavy card's, takes about 25 s: longer than the phone's patience, and shorter than the computer's 30 s
+    /// A card list of about a megabyte goes out on a fast link here; the link then slows so that the changed cards
+    /// sent as it closes, the heavy card written anew, take about 25 s: longer than the phone's patience, and shorter than the computer's 30 s
     /// heartbeat, so the computer keeps the connection and only the phone could cut it.
     func testALinkThatSlowedAfterAFastSpellKeepsItsConnection() async throws {
         let session = try await joined()
@@ -346,7 +346,8 @@ import PhoneTestIdentity
         func allowed() async -> Bool { true }
         func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
                    played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws { self.hear = hear }
-        func play(_ pcm: Data) {}
+        func play(_ pcm: Data, reply: String?) {}
+        func played(_ reply: String) -> PhoneCallPlayed? { nil }
         func cut() {}
         func stop() { hear = nil }
         var speaking: Bool { false }

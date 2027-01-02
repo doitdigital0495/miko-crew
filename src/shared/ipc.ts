@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { browsersViewSchema } from "./browsers";
 import { callAskSchema, sharedCallSchema } from "./callShare";
+import { captureEndedSchema } from "./capture";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
@@ -17,6 +19,7 @@ import { panelChannels } from "./channels/panels";
 import { secretsChannels } from "./channels/secrets";
 import { settingsChannels } from "./channels/settings";
 import {
+  parkedWindowSchema,
   presenceSchema,
   shellChannels,
   windowFenceSchema,
@@ -36,6 +39,7 @@ import {
 import { dictationSettingsSchema } from "./dictation";
 import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
+import { firstmateTurnSchema } from "./firstmateTurn";
 import { forgesViewSchema } from "./forges";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
@@ -49,18 +53,20 @@ import {
 } from "./keyboard";
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
-import { callLiveSchema } from "./liveVoice";
+import { callLiveSchema, callNowSchema } from "./liveVoice";
 import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
 import { personalSnapshotSchema, personalStoreChangeSchema } from "./personal/manifest";
 import { shellPreferencesSchema } from "./preferences";
+import { privateSitesViewSchema } from "./privateSites";
 import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { releaseNotesViewSchema } from "./releaseTracking";
 import { computerResourcesSchema } from "./resources";
 import { sharingViewSchema } from "./sharing";
+import { SIGN_IN_PAGE_MAX } from "./signInAddress";
 import { deviceSignInEventSchema, deviceSignInsSchema } from "./signIns";
 import { standbyViewsSchema } from "./standby";
 import { deviceTailscaleSchema, tailscaleStatusSchema } from "./tailscale";
@@ -205,7 +211,7 @@ export const HOST_INVOKE_CHANNELS = INVOKE_CHANNELS.filter(
  * ChannelReach): one rule for every view, whatever started its first mate
  * (docs/connection.md, "Requests").
  */
-type ViewInvokeChannel = {
+export type ViewInvokeChannel = {
   [C in CoreInvokeChannel]: (typeof invokeContract)[C]["reach"] extends "views" ? C : never;
 }[CoreInvokeChannel];
 
@@ -330,7 +336,7 @@ const recordedKeySchema = z.object({
 export type RecordedKey = z.infer<typeof recordedKeySchema>;
 
 /** A page to open in a browser, by its address (`miko:app:open-page`). */
-export const openPageSchema = z.object({ url: z.string().min(1).max(4096) }).strict();
+export const openPageSchema = z.object({ url: z.string().min(1).max(SIGN_IN_PAGE_MAX) }).strict();
 
 /** A return's id, as the first mate's computer names a waiting sign-in's (src/core/signInReturns.ts). */
 export const signInReturnIdSchema = z.string().min(1).max(64);
@@ -342,7 +348,7 @@ export const signInReturnIdSchema = z.string().min(1).max(64);
  */
 export const signInPageSchema = z
   .object({
-    url: z.string().min(1).max(4096),
+    url: z.string().min(1).max(SIGN_IN_PAGE_MAX),
     id: signInReturnIdSchema,
     port: z.number().int().min(1).max(65_535),
   })
@@ -354,7 +360,14 @@ export const signInEndedSchema = z.object({ id: signInReturnIdSchema }).strict()
 /** Push channels (main to renderer). Payloads are validated in the preload. */
 export const pushContract = {
   "miko:secrets:changed": { payload: z.object({}), surface: "core" },
+  /** What the public list says of an added panel or runbook changed: Settings reads its rows again. */
+  "miko:settings:added:changed": { payload: z.object({}), surface: "core" },
   "miko:event": { payload: fmEventSchema, surface: "core" },
+  // The turn a window can interrupt, whole, whenever it reads differently.
+  "miko:firstmate:turn": {
+    payload: z.object({ turn: firstmateTurnSchema.nullable() }),
+    surface: "core",
+  },
   // Desktop transport only: the core and paired computers keep individual events.
   "miko:events": { payload: z.array(fmEventSchema), surface: "host" },
   "miko:cards": { payload: cardsSnapshotSchema, surface: "core" },
@@ -399,8 +412,13 @@ export const pushContract = {
   "miko:card-link-input": { payload: cardLinkInputCountsSchema, surface: "core" },
   // The release notes the app showed, whole, after a new one is shown.
   "miko:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
+  // The captain's Private sites list, whole, after every change at the home: a
+  // card opens plain http to a name it covers (docs/task-browser.md, "Private sites").
+  "miko:browser:private-sites": { payload: privateSitesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).
   "miko:forges": { payload: forgesViewSchema, surface: "core" },
+  // The call on now and the device it is on, whole, at its start and its end (docs/live-voice/a-call-on-another-device.md).
+  "miko:call:now": { payload: callNowSchema, surface: "core" },
   // The integrations, whole, after every change to one or to a sign-in it reads.
   "miko:integrations": { payload: integrationsViewSchema, surface: "core" },
   // The whisper model download the renderer drives; the shell serves it.
@@ -409,6 +427,8 @@ export const pushContract = {
   // reads of a computer that runs work (docs/devices.md, "Your devices").
   "miko:computers:presence": { payload: z.array(computerPresenceSchema), surface: "core" },
   "miko:devices": { payload: z.array(deviceViewSchema), surface: "core" },
+  // The paired browsers and where one finds this computer, whole, after any change (docs/browser-door.md).
+  "miko:browsers": { payload: browsersViewSchema, surface: "core" },
   "miko:computers:resources": { payload: computerResourcesSchema, surface: "core" },
   // Where devices find this Mac, whole, after it reads differently - the
   // captain's choice, or this Mac's network moving (docs/devices.md).
@@ -469,8 +489,12 @@ export const pushContract = {
   "miko:composer:kept": { payload: z.object({}), surface: "host" },
   // The window filled the screen or stopped filling it.
   "miko:window:state": { payload: windowStateSchema, surface: "host" },
+  // The window was parked past a display's edge or came back (src/main/parkedWindow.ts).
+  "miko:window:parked": { payload: parkedWindowSchema, surface: "host" },
   // Someone came back to this computer or left it (src/main/presence.ts).
   "miko:window:presence": { payload: presenceSchema, surface: "host" },
+  // A card's capture in this window ended here: the computer locked or slept, or another window started one.
+  "miko:capture:ended": { payload: captureEndedSchema, surface: "host" },
   // The fence the window asked for, behind every push it was sent before it.
   "miko:window:fence": { payload: windowFenceSchema, surface: "host" },
   // One picture of a watched task's page, to whoever watches it alone: a
@@ -496,6 +520,10 @@ export const pushContract = {
   // program untouched in the moments before says nobody is at its computer
   // until its next touch (`miko:window:someone-here`; docs/phone-push.md).
   "miko:window:captain-on-phone": { payload: z.strictObject({}), surface: "core" },
+  // A change is made, but the first mate's disk did not confirm its save (docs/composer.md,
+  // "Recall and a failed send"): told to every window and phone for work a card's press
+  // started, and by a window's own link for a change that window asked.
+  "miko:save:unconfirmed": { payload: z.strictObject({}), surface: "core" },
   ...ownWindowPushes,
 } as const;
 

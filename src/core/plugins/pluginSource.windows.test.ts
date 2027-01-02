@@ -62,7 +62,7 @@ vi.mock("node:child_process", async (importOriginal) => ({
   },
 }));
 
-import { configureWindowsGit } from "../windowsGit";
+import { configureWindowsGit } from "../windowsGitChosen";
 import { fetchPluginSource } from "./pluginSource";
 
 const roots: string[] = [];

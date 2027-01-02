@@ -984,6 +984,30 @@ export const FORK_RELEASE_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: str
   { check: "the bundle's assembly", job: "Manual request · Assemble fork release bundle" },
 ];
 
+const LATER_REQUIRED_SINCE = "0.8.25-alpha.0";
+
+/**
+ * Jobs a build from `LATER_REQUIRED_SINCE` on must have passed too. A draft
+ * of an earlier version, built before fork-release.yml asked for them,
+ * publishes without them.
+ */
+export const FORK_RELEASE_LATER_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: string }> = [
+  {
+    check: "the reading of which Linux tests failed",
+    job: "Manual request · Linux packages / Manual request · Read which Linux package checks failed",
+  },
+  ...[29, 30, 31, 32, 33, 34, 35].map((api) => ({
+    check: `the join on an older Android (API ${api})`,
+    job: `Manual request · Android checks / Manual request · Join a computer on an older Android (emulator; API ${api})`,
+  })),
+];
+
+/** The second try's name of a Linux install test, or null for a job that is never tried twice. */
+function secondTryName(job: string): string | null {
+  const [, call, test] = /^(Manual request · Linux packages \/ Manual request · )(Install and run .+)$/.exec(job) ?? [];
+  return call && test ? `${call}Second try: ${test}` : null;
+}
+
 /**
  * The fresh Windows 11 desktop checks. A build runs them only while the fork
  * registers a runner for them (`WINDOWS_CLEAN_RUNNER`). The manifest records
@@ -994,11 +1018,11 @@ export const FORK_RELEASE_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: str
 export const FORK_RELEASE_FRESH_WINDOWS_JOBS: ReadonlyArray<{ check: string; job: string }> = [
   {
     check: "the fresh Windows 11 install check",
-    job: "Manual request · Windows installer / Manual request · Install and run the Windows app (fresh Windows 11)",
+    job: "Manual request · Windows installer / Manual request · Install and run the Windows app (fresh Windows)",
   },
   {
     check: "the fresh Windows 11 card overlay check",
-    job: "Manual request · Windows installer / Manual request · Show the card overlay over a game (fresh Windows 11)",
+    job: "Manual request · Windows installer / Manual request · Show the card overlay over a game (fresh Windows)",
   },
   {
     check: "the fresh Windows 11 update check on Alpha",
@@ -1013,7 +1037,8 @@ export const FORK_RELEASE_FRESH_WINDOWS_JOBS: ReadonlyArray<{ check: string; job
 /**
  * The jobs a build lists as skipped by design: only a publish run starts the
  * publish job, the update-check call starts only when the fork registers a
- * clean Windows 11 runner, and the others start only in a run of their own
+ * clean Windows 11 runner, a second try starts only after a failed Linux
+ * test, and the others start only in a run of their own
  * workflow, never when fork-release.yml calls it. None of them checks the
  * build. GitHub lists a skipped job of a called workflow whose name is an
  * expression unexpanded, in its own spelling of it.
@@ -1023,12 +1048,21 @@ export const FORK_RELEASE_NOT_STARTED_JOBS: readonly string[] = [
   "Manual request · Windows update check",
   "Manual request · Android checks / Manual request · Replace an older request of the same Android check",
   "Manual request · Android checks / Manual request · Play listing pictures",
-  "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
-  "Manual request · Windows update check / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
   "Manual request · Linux packages / ${{ ((inputs.trigger || 'Manual request')) }} · Mark the Linux packages passed",
+  // Both kinds of computer list their second tries under this name, skipped when no first try failed.
+  "Manual request · Linux packages / ${{ ((inputs.trigger || 'Manual request')) }} · Second try: Install and run ${{ matrix.label }}",
 ];
 
-const FRESH_WINDOWS_MARK = "(fresh Windows 11";
+/**
+ * Skipped jobs windows.yml no longer holds, which a draft built while it did
+ * still lists: that draft publishes from the default branch of a later day.
+ */
+const SAVED_DRAFT_SKIPPED_JOBS: readonly string[] = [
+  "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+  "Manual request · Windows update check / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+];
+
+const FRESH_WINDOWS_MARK = "(fresh Windows";
 
 /** The fields of GitHub's release answer the gate reads. */
 export type ReleaseAnswer = {
@@ -1261,10 +1295,11 @@ export function verifyForkDraft(options: DraftCheck): ReturnType<typeof readFork
 /**
  * What keeps a build run from covering a publish of its draft: that attempt
  * must be a dispatched fork-release.yml run in this repository that passed,
- * with no job failed, every required job passed, and the SHA256SUMS it kept
+ * with no job failed but a Linux install test whose second try passed, every required job passed, and the SHA256SUMS it kept
  * byte for byte the draft's. Empty when it covers it.
  */
 export function forkBuildChecksProblems(options: {
+  version: string;
   run: RunAnswer;
   jobs: JobAnswer[];
   repository: string;
@@ -1302,16 +1337,22 @@ export function forkBuildChecksProblems(options: {
     problems.push(`${label} ended ${run.conclusion}.`);
   }
   const fresh = jobs.filter((job) => job.name.includes(FRESH_WINDOWS_MARK));
+  const passedAgain = (job: JobAnswer) => {
+    if (job.conclusion !== "failure" && job.conclusion !== "timed_out") return false;
+    const again = jobs.filter((other) => other.name === secondTryName(job.name));
+    return again.length === 1 && again[0]?.conclusion === "success";
+  };
   for (const job of jobs) {
     if (job.status !== "completed") {
       problems.push(`${job.name} is still ${job.status}.`);
-    } else if (job.conclusion === "skipped" && !fresh.includes(job) && !FORK_RELEASE_NOT_STARTED_JOBS.includes(job.name)) {
+    } else if (job.conclusion === "skipped" && !fresh.includes(job) && !FORK_RELEASE_NOT_STARTED_JOBS.includes(job.name) && !SAVED_DRAFT_SKIPPED_JOBS.includes(job.name)) {
       problems.push(`${job.name} was skipped, so its check never ran.`);
-    } else if (job.conclusion !== "success" && job.conclusion !== "skipped") {
+    } else if (job.conclusion !== "success" && job.conclusion !== "skipped" && !passedAgain(job)) {
       problems.push(`${job.name} ended ${job.conclusion}.`);
     }
   }
   const needed = [...FORK_RELEASE_REQUIRED_JOBS];
+  if ((compareSemver(options.version, LATER_REQUIRED_SINCE) ?? 0) >= 0) needed.push(...FORK_RELEASE_LATER_REQUIRED_JOBS);
   if (options.windowsChecks === "fresh") {
     needed.push(...FORK_RELEASE_FRESH_WINDOWS_JOBS);
   } else {
@@ -1329,7 +1370,7 @@ export function forkBuildChecksProblems(options: {
     const ran = jobs.filter((job) => job.name === required.job);
     if (ran.length === 0) {
       problems.push(`${label} never ran ${required.check} ("${required.job}").`);
-    } else if (!ran.every((job) => job.status === "completed" && job.conclusion === "success")) {
+    } else if (!ran.every((job) => job.status === "completed" && (job.conclusion === "success" || passedAgain(job)))) {
       problems.push(`${label} did not pass ${required.check} ("${required.job}").`);
     }
   }
@@ -1624,6 +1665,7 @@ function main() {
     const { values } = parseArgs({
       args: rest,
       options: {
+        version: { type: "string" },
         run: { type: "string" },
         jobs: { type: "string" },
         repository: { type: "string" },
@@ -1636,6 +1678,7 @@ function main() {
       },
     });
     for (const key of [
+      "version",
       "run",
       "jobs",
       "repository",
@@ -1650,6 +1693,7 @@ function main() {
     }
     const keptSums = values["kept-sums"]!;
     const problems = forkBuildChecksProblems({
+      version: values.version!,
       run: readJson<RunAnswer>(values.run!),
       jobs: readJsonLines<JobAnswer>(values.jobs!),
       repository: values.repository!,

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
+import { catalogPatch } from "./catalog-reach.ts";
 import { choosingTurnFolder, takeChoosingTurn } from "./choosing-turn.ts";
 import {
   mayAskLine,
@@ -16,6 +17,7 @@ import {
   wholeCoreFiles,
 } from "./heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
+import { type LimitUse, nearLimitLines } from "./near-limit.ts";
 import { prRuns } from "./pr-paths.ts";
 import { workingTree } from "./rebase-recheck.ts";
 import {
@@ -25,6 +27,7 @@ import {
   readShardTimings,
   type ShardTimings,
 } from "./shard-balance.ts";
+import { onceRewritten, type Rewritten, rewriteStale } from "./stale-version.ts";
 import { unitFiles, VITEST_FILE } from "./unit-files.ts";
 import { directUnitReach } from "./unit-reach.ts";
 import { PNPM_LOCKFILE } from "./unit-reach-links.ts";
@@ -55,7 +58,7 @@ import {
  *   node scripts/unit-repeats.ts --reach [--base <ref>] --later-parts   (the code checks job: the parts past
  *     REACH_PARTS_AT_ONCE, as the job matrix that runs them)
  *   node scripts/unit-repeats.ts --reach [--base <ref>] --windows   (the journeys list job: the selected files
- *     windows.yml's tests job runs, as its `tests` output, for the branch check's Windows job)
+ *     windows.yml's tests job runs; add --branch-parts for the deferred Linux part matrix and browser decision)
  *   node scripts/unit-repeats.ts --owed --root <checkout> [--base <ref>] --all-parts | --part <index>/<count> [--end-history] --run
  *     (ci.yml's `edited_rounds` request, for another checkout's version: only the edited files' rounds and the
  *     unedited probes, what a branch check from before INF-17739 left to local rounds, so its branch needs no new push)
@@ -91,6 +94,8 @@ export const LINUX_SKIPS: Readonly<Record<string, string>> = {
   "src/core/claude/claudeLoginProbe.test.ts": "runs only when asked, on a real Claude sign-in",
   "src/core/claude/claudeModelProbe.test.ts": "runs only when asked, on a signed-in Claude",
   "src/core/claude/claudeTimedWait.live.test.ts": "runs only when asked, on a signed-in Claude",
+  "src/core/claude/claudeTurnFreed.integration.test.ts":
+    "needs an installed Claude client from 2.1.354, which the branch check's machines lack",
   "src/core/plugins/pluginSource.windows.integration.test.ts":
     "runs only on Windows, as a step of its own in windows.yml's tests job",
   "src/main/host/chrome/chromeEngine.pointer.integration.test.ts":
@@ -102,12 +107,22 @@ export const LINUX_SKIPS: Readonly<Record<string, string>> = {
 const WINDOWS_ONLY: ReadonlySet<string> = new Set(windowsOnlyTests(ROOT));
 
 /**
- * Why no hosted Linux round proves all of this file, or undefined when one does. The lists are this script's own, never
- * those of the version under `--root`, which may be older than a list.
+ * The Windows-only test files: this script's own list, and that of the version under `root`, which may add one of its
+ * own. `edited_rounds` runs main's script on another version, so main's list alone refused a version's new Windows-only
+ * test as skipped for no listed reason and ran none of its later rounds. An older version may have no list at all.
  */
-export function linuxCannotProve(file: string): string | undefined {
+export function windowsOnly(root = ROOT): ReadonlySet<string> {
+  if (root === ROOT || !existsSync(join(root, ".github/windows-tests"))) return WINDOWS_ONLY;
+  return new Set([...WINDOWS_ONLY, ...windowsOnlyTests(root)]);
+}
+
+/**
+ * Why no hosted Linux round proves all of this file, or undefined when one does. The Mac and Linux lists are this
+ * script's own, never those of the version under `root`, which may be older than a list; the Windows list is both.
+ */
+export function linuxCannotProve(file: string, root = ROOT): string | undefined {
   if (MAC_LISTED.has(file)) return "needs a Mac: scripts/mac-unit-tests.ts lists it";
-  if (WINDOWS_ONLY.has(file))
+  if (windowsOnly(root).has(file))
     return "its Windows cases run only on Windows: the branch check's Windows job runs them once";
   return LINUX_SKIPS[file];
 }
@@ -117,11 +132,12 @@ export function selectLocalUnits(
   changed: readonly string[],
   root = ROOT,
   lockfilePatch = "",
+  catalogDiff = "",
 ): LocalPick {
   const edited = selectRepeats(changed, (file) => existsSync(join(root, file)));
-  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
+  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch, undefined, catalogDiff);
   const once = readers.filter((file) => MAC_LISTED.has(file));
-  const repeat = edited.repeat.filter((file) => linuxCannotProve(file) !== undefined);
+  const repeat = edited.repeat.filter((file) => linuxCannotProve(file, root) !== undefined);
   return {
     repeat,
     once,
@@ -170,16 +186,18 @@ export function selectLinuxReach(
   changed: readonly string[],
   root = ROOT,
   lockfilePatch = "",
+  catalogDiff = "",
 ): LinuxReach {
   // The paths step's own verdict on the same change (scripts/pr-paths.ts).
   // This list leaves out a rename's old path, which that step reads too, so
   // at worst a browser file runs in both steps, and never in neither.
   const browserStep = prRuns(changed).browser;
   const reach: LinuxReach = { run: [], repeat: [], elsewhere: [], windows: [] };
+  const windowsListed = windowsOnly(root);
   const edited = new Set(selectRepeats(changed, (file) => existsSync(join(root, file))).repeat);
-  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
+  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch, undefined, catalogDiff);
   for (const file of [...new Set([...edited, ...readers])].toSorted()) {
-    if (WINDOWS_ONLY.has(file)) reach.windows.push(file);
+    if (windowsListed.has(file)) reach.windows.push(file);
     // Linux runs every file, a Mac-listed one's portable cases included
     // (scripts/mac-unit-tests.ts), so an edited one runs here too: #1420's
     // edited tests/run-temp-root.test.ts is Mac-listed and failed on Linux.
@@ -325,30 +343,29 @@ export function reachParts(
   return balanceShards(files, fewest, timings).map((part) => part.toSorted());
 }
 
-/**
- * How many parts start beside the first, before anything counts them: ci.yml's reached-tests-parts lists parts 2 to
- * this one, and each machine counts the parts itself and ends after its install when the version needs fewer. They
- * once waited for the code checks job to count them, which started them a median 3.2 minutes after the first part in
- * 13 multi-part checks (INF-8593's velocity review); an unneeded one now costs about a minute of a hosted machine.
- * Parts 5 to 8 waited for the code checks too, a median 3.2 minutes per wide check, once refreshed test times made
- * more selections need more than four parts (INF-10719's velocity review, the captain's pick "start branch-check parts
- * 5 to 8 with 2 to 4"). The code checks still count and start any part past it (`laterParts`).
- */
+/** Pull requests start eight parts before any count is available. */
 export const REACH_PARTS_AT_ONCE = 8;
 
-/**
- * The most parts the floor spreads a selection over (`reachParts`), fewer than start at once: a selection that four
- * parts of REACH_PART_SECONDS hold takes no more than four, as before parts 5 to 8 started at once, so a light change
- * adds no Chromium, test tools and Vitest start on the machines past these, which end after counting.
- */
+/** The floor can split a selection across the four machines a pushed branch starts immediately. */
 export const REACH_SPREAD_PARTS = 4;
 
+/** Branch checks always start parts 1 through 4 without waiting for selection. */
+export function branchReaderParts(parts: readonly string[][]): string {
+  return partMatrix(parts, REACH_SPREAD_PARTS) || "[]";
+}
+
 /**
- * The files of the part `--part <index>[/<count>]` names. The count, when given, is the one the code checks job
- * counted for the matrix that starts the parts past REACH_PARTS_AT_ONCE: a machine that counts otherwise fails rather
- * than leave a part unrun.
+ * The files of the part `--part <index>[/<count>]` names. A runner that counts differently from its matrix fails
+ * rather than leaving a selected part unrun.
  */
 export function reachPart(parts: readonly string[][], spec: string): string[] {
+  // When both planners fail to publish a count, the runners themselves
+  // count again. The overflow runner needs no precomputed upper bound.
+  const fallback = /^([1-9]\d*)([?+])$/.exec(spec);
+  if (fallback) {
+    const index = Number(fallback[1]) - 1;
+    return fallback[2] === "+" ? parts.slice(index).flat() : [...(parts[index] ?? [])];
+  }
   const match = /^([1-9]\d*)(?:\/([1-9]\d*))?$/.exec(spec);
   if (!match) throw new Error(`Invalid reader step part: ${spec}`);
   const index = Number(match[1]);
@@ -396,22 +413,30 @@ export function endHistoryAtHead(root: string): void {
   writeFileSync(resolve(root, git("rev-parse", "--git-path", "shallow")), `${git("rev-parse", "HEAD")}\n`);
 }
 
-type FileReport = { name: string; assertionResults?: { status: string }[] };
+type FileReport = {
+  name: string;
+  assertionResults?: {
+    status: string;
+    fullName?: string;
+    /** What our patch to `@vitest/runner` keeps of a passing test's limit; none for a test without a limit. */
+    meta?: { mikoCrewLimitUse?: { usedMs: number; limitMs: number } };
+  }[];
+};
 type ReachRun = (args: string[], reportFile: string) => number | null;
 
 /**
  * Run the selected files once, in runs of at most REACH_RUN_FILES one after another. Every run goes, so one push
  * shows each failing file; a failed run, an interrupted one, which ends the step there, or a file no run's report
- * shows fails it.
+ * shows fails it. `failed` holds the files of each failed run when every run went.
  */
 function reachOnce(
   files: readonly string[],
   run: ReachRun,
   report: (lines: string[]) => void,
   root: string,
-): { status: number; ran: FileReport[] } {
+): { status: number; ran: FileReport[]; failed: string[][] } {
   const ran: FileReport[] = [];
-  if (files.length === 0) return { status: 0, ran };
+  if (files.length === 0) return { status: 0, ran, failed: [] };
   const runs = reachRuns(files);
   if (runs.length > 1)
     report([
@@ -419,25 +444,27 @@ function reachOnce(
     ]);
   const dir = mkdtempSync(join(tmpdir(), "unit-reach-"));
   try {
-    let failed = 0;
+    let firstFailed = 0;
+    const failed: string[][] = [];
     for (const [index, part] of runs.entries()) {
       const file = join(dir, `report-${index + 1}.json`);
       const status = run(reachArgs(part, file), file);
-      if (status === null) return { status: failed || 1, ran };
+      if (status === null) return { status: firstFailed || 1, ran, failed: [] };
       if (status !== 0) {
-        failed ||= status;
+        firstFailed ||= status;
+        failed.push(part);
         continue;
       }
       if (existsSync(file)) ran.push(...(JSON.parse(readFileSync(file, "utf8")).testResults ?? []));
     }
-    if (failed !== 0) return { status: failed, ran };
+    if (firstFailed !== 0) return { status: firstFailed, ran, failed };
     const missing = unreported(files, { testResults: ran }, root);
-    if (missing.length === 0) return { status: 0, ran };
+    if (missing.length === 0) return { status: 0, ran, failed };
     report([
       `These selected test files did not run in ${REACH_PROJECTS.join(", ")}:`,
       ...missing.map((path) => `- \`${path}\``),
     ]);
-    return { status: 1, ran };
+    return { status: 1, ran, failed };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -456,7 +483,8 @@ export function runLinuxReach(
 /**
  * The edited files' three rounds on Linux: fresh Vitest runs, never a retry, ending at the first failed or
  * interrupted round. A file with no passing case proved nothing here, so it is named, and fails the step unless a
- * list says why and so keeps its local rounds (`linuxCannotProve`).
+ * list says why and so keeps its local rounds (`linuxCannotProve`). Once every round passed, a test whose slowest
+ * run came too near its time limit still fails the step (`nearLimitLines`).
  */
 export function runEditedRounds(
   files: readonly string[],
@@ -464,14 +492,27 @@ export function runEditedRounds(
   report: (lines: string[]) => void,
   root = ROOT,
 ): number {
-  if (files.length === 0) return 0;
+  return editedRounds(files, run, report, root).status;
+}
+
+/** `runEditedRounds`, saying too whether Vitest's first round failed, rather than a later one or a rule about a passing one. */
+function editedRounds(
+  files: readonly string[],
+  run: ReachRun,
+  report: (lines: string[]) => void,
+  root: string,
+): { status: number; firstFailed: boolean } {
+  const ended = (status: number, firstFailed = false) => ({ status, firstFailed });
+  if (files.length === 0) return ended(0);
+  const uses: LimitUse[] = [];
   for (let round = 1; round <= REPEATS; round++) {
     report([`Edited test files, round ${round} of ${REPEATS}`]);
-    const { status, ran } = reachOnce(files, run, report, root);
+    const { status, ran, failed } = reachOnce(files, run, report, root);
     if (status !== 0) {
       report([`Round ${round} of ${REPEATS} failed; later rounds did not run.`]);
-      return status;
+      return ended(status, round === 1 && failed.length > 0);
     }
+    uses.push(...limitUses(ran, root));
     if (round > 1) continue;
     const proved = new Set(
       ran
@@ -479,21 +520,65 @@ export function runEditedRounds(
         .map(({ name }) => relative(root, name)),
     );
     const skipped = files.filter((file) => !proved.has(file));
-    const unlisted = skipped.filter((file) => linuxCannotProve(file) === undefined);
+    const unlisted = skipped.filter((file) => linuxCannotProve(file, root) === undefined);
     if (skipped.length > 0)
       report([
         "No case of these edited files passed on Linux, so these rounds do not prove them:",
-        ...skipped.map((file) => `- \`${file}\` (${linuxCannotProve(file) ?? "no list says why"})`),
+        ...skipped.map((file) => `- \`${file}\` (${linuxCannotProve(file, root) ?? "no list says why"})`),
       ]);
     if (unlisted.length > 0) {
       report([
         "A file that needs a Mac belongs in scripts/mac-unit-tests.ts, and any other in LINUX_SKIPS (scripts/unit-repeats.ts); either keeps its three local rounds. Later rounds did not run.",
       ]);
-      return 1;
+      return ended(1);
     }
   }
   report([`All ${REPEATS} rounds of the edited test files passed.`]);
-  return 0;
+  const near = nearLimitLines(uses);
+  if (near.length === 0) return ended(0);
+  report(near);
+  return ended(1);
+}
+
+/**
+ * The readers' one round and the edited files' rounds. Both go, so one push shows a failing reader and a failing
+ * round. On a branch built on a version whose generators then change a file (scripts/stale-version.ts), what failed
+ * goes once more: each failed Vitest run whole, since its report leaves out an error no test caught, and the edited
+ * files' three rounds from the first. A later round that failed gets none: the first passed on the same files.
+ */
+export function runReach(
+  { run: readers, repeat }: Pick<LinuxReach, "run" | "repeat">,
+  run: ReachRun,
+  report: (lines: string[]) => void,
+  root = ROOT,
+  rewrite: () => Rewritten | undefined = () => rewriteStale(root),
+): number {
+  const read = reachOnce(readers, run, report, root);
+  const rounds = editedRounds(repeat, run, report, root);
+  const failed = [
+    ...read.failed.map((files) => () => reachOnce(files, run, report, root).status),
+    ...(rounds.firstFailed ? [() => editedRounds(repeat, run, report, root).status] : []),
+  ];
+  const still = onceRewritten(
+    failed,
+    "test run",
+    (tries) => tries.filter((again) => again() !== 0),
+    rewrite,
+  );
+  const givenNoTry =
+    (read.status !== 0 && read.failed.length === 0) || (rounds.status !== 0 && !rounds.firstFailed);
+  return givenNoTry || still.length > 0 ? read.status || rounds.status : 0;
+}
+
+/** What each passing case of a round used of its time limit. */
+function limitUses(ran: readonly FileReport[], root: string): LimitUse[] {
+  return ran.flatMap(({ name, assertionResults = [] }) =>
+    assertionResults.flatMap(({ status, fullName, meta }) =>
+      status === "passed" && meta?.mikoCrewLimitUse
+        ? [{ test: `\`${relative(root, name)}\`, ${fullName}`, ...meta.mikoCrewLimitUse }]
+        : [],
+    ),
+  );
 }
 
 /** Every edited surviving Vitest file, and the Mac-listed ones among them. */
@@ -748,11 +833,13 @@ async function main(): Promise<void> {
         { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
       )
     : "";
+  const catalogDiff = catalogPatch(changed, [`${base}...${comparedHead}`], root);
   const owed = args.includes("--owed");
   if (owed || args.includes("--reach")) {
-    const whole = selectLinuxReach(changed, root, lockfilePatch);
+    const whole = selectLinuxReach(changed, root, lockfilePatch, catalogDiff);
     const reach = owed ? owedRounds(whole) : whole;
     const { run, repeat, elsewhere, windows } = reach;
+    const branchParts = args.includes("--branch-parts");
     if (args.includes("--windows")) {
       console.log(
         windows.length > 0
@@ -760,13 +847,23 @@ async function main(): Promise<void> {
           : "The change reaches no Windows-only test file.",
       );
       if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `tests=${windows.join(" ")}\n`);
-      return;
+      if (!branchParts) return;
     }
     const selected = [...run, ...repeat];
     const timings = reachSeconds(reach, reachTimings());
     const parts = reachParts(selected, timings);
     const seconds = (files: readonly string[]) =>
       Math.round(files.reduce((sum, file) => sum + (timings[file] ?? 0), 0));
+    if (branchParts) {
+      if (process.env.GITHUB_OUTPUT) {
+        appendFileSync(
+          process.env.GITHUB_OUTPUT,
+          `reader-parts=${branchReaderParts(parts)}\nbrowser=${prRuns(changed).browser}\n`,
+        );
+      }
+      console.log(`The change reaches ${parts.length} Linux reader parts.`);
+      return;
+    }
     if (args.includes("--all-parts")) {
       const matrix = selected.length > 0 ? partMatrix(parts) : "";
       console.log(
@@ -795,10 +892,10 @@ async function main(): Promise<void> {
       const later = laterParts(parts);
       console.log(
         later
-          ? `The ${selected.length} selected files hold about ${seconds(selected)} measured seconds, so they run as ${parts.length} parts; the code checks start parts ${REACH_PARTS_AT_ONCE + 1} to ${parts.length}: ${later}`
+          ? `The ${selected.length} selected files hold about ${seconds(selected)} measured seconds, so they run as ${parts.length} parts; the fallback count lists parts ${REACH_PARTS_AT_ONCE + 1} to ${parts.length}: ${later}`
           : `The ${selected.length} selected files hold about ${seconds(selected)} measured seconds, ${parts.length} part${parts.length === 1 ? "" : "s"}, which start without waiting for this count.`,
       );
-      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `later=${later}\n`);
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `later=${later || "[]"}\n`);
       return;
     }
     let mine: string[];
@@ -812,7 +909,7 @@ async function main(): Promise<void> {
     const lines = [
       `Edited test files since ${base}, ${REPEATS} rounds in CI:`,
       ...repeat.map((file) => {
-        const why = linuxCannotProve(file);
+        const why = linuxCannotProve(file, root);
         return `- \`${file}\`${why ? ` (keeps its local rounds too: ${why})` : ""}`;
       }),
     ];
@@ -851,10 +948,12 @@ async function main(): Promise<void> {
     const vitest = (command: string[]) =>
       spawnSync("pnpm", command, { cwd: root, stdio: "inherit" }).status;
     const edited = new Set(repeat);
-    // Both go, so one push shows a failing reader and a failing round.
-    const readers = runLinuxReach(mine.filter((file) => !edited.has(file)), vitest, report, root);
-    const rounds = runEditedRounds(mine.filter((file) => edited.has(file)), vitest, report, root);
-    process.exitCode = readers || rounds;
+    process.exitCode = runReach(
+      { run: mine.filter((file) => !edited.has(file)), repeat: mine.filter((file) => edited.has(file)) },
+      vitest,
+      report,
+      root,
+    );
     return;
   }
   // A run about to wait in line chooses in turn; its hold's payload chooses again inside the memory the line gave it.
@@ -864,7 +963,7 @@ async function main(): Promise<void> {
     args.includes("--run") && !ownHoldPayload() && mayAskLine() && process.execve
       ? await takeChoosingTurn(choosingTurnFolder(ROOT))
       : undefined;
-  const whole = selectLocalUnits(changed, ROOT, lockfilePatch);
+  const whole = selectLocalUnits(changed, ROOT, lockfilePatch, catalogDiff);
   const shard = args.includes("--shard") ? value("--shard", "") : undefined;
   const workers = args.includes("--workers") ? value("--workers", "") : undefined;
   // The tree as the run starts: an edit made while it runs differs from it, so the next run runs what that edit reaches.
@@ -930,7 +1029,9 @@ function sinceKeptPass(
           whole,
           kept,
           since,
-          (paths) => directUnitReach(paths, unitFiles(ROOT), ROOT),
+          (paths) => directUnitReach(
+            paths, unitFiles(ROOT), ROOT, "", undefined, catalogPatch(paths, [kept.tree, tree], ROOT),
+          ),
           wholeRunFiles(ROOT),
         );
   if (narrowed.kind === "whole")

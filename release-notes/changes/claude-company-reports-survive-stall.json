@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "claude-company-reports-survive-stall",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Your company's Claude Code reporting no longer loses records when Miko Crew is briefly busy",
+      "body": "When Miko Crew stalled for about a second or more, some of the logs and metrics Claude Code was sending your company's collector could be lost for good, with no warning. They now arrive once Miko Crew catches up.",
+      "noPicture": "Nothing on screen changes; the records just reach the collector.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

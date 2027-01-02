@@ -431,6 +431,8 @@ describe("Allow for this task on a computer that runs work", () => {
       );
       expect(answers.length).toBeGreaterThan(0);
       for (const answer of answers) expect(answer).not.toHaveProperty("inPlace");
+      // INF-18859's approved plan: the card says why a task with a yes still asks.
+      expect(h.cards.at(-1)?.body).toContain("Your yes to this task did not cover this request.");
       expect(await f.ran()).toEqual(["upload --beta"]);
     },
   );

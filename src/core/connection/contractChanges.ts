@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sharedListOffered } from "../../shared/sharedList";
 import { CHANGES_LISTED_FIRST } from "./changesListedFirst";
 
 /**
@@ -26,9 +27,10 @@ import { CHANGES_LISTED_FIRST } from "./changesListedFirst";
  * names every older build may know, fixed in `CHANGES_LISTED_FIRST`, and
  * every name added since.
  *
- * This module imports only Node and that list, as
- * `src/core/prompts/contractVersion.ts` imports only Node: a packaged app has
- * no source folder to read, so its build lists the files once and bakes the
+ * This module imports Node, that list and `sharedList.ts` alone, each by its
+ * path, since the build's configuration loads it before any alias exists. As
+ * with `src/core/prompts/contractVersion.ts`, a packaged app has no source
+ * folder to read, so its build lists the files once and bakes the
  * list in (`electron.vite.config.ts`); tests read the folder.
  */
 
@@ -59,8 +61,9 @@ const CHANGE_FILE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md$/;
 const LAST_TYPED = { major: 10, minor: 1 } as const;
 
 /**
- * Upstream changes this build does not offer: each opens to a paired view what
- * Miko Crew did only at the first mate's own computer (docs/fork-brand.md). No
+ * Changes this build does not offer (docs/fork-brand.md): each opens to a
+ * paired view what Miko Crew did only at the first mate's own computer, save
+ * `shared-list`, which names the public list there is none of. No
  * hello or welcome lists them, so no view shows their controls; their channels
  * keep `reach` "home". A fixed list: only the captain's decision, as a code
  * change, takes a name off it.
@@ -70,6 +73,7 @@ export const HELD_CONTRACT_CHANGES: readonly string[] = [
   "home-settings",
   "home-update-check",
   "move-from-a-view",
+  "shared-list",
 ];
 
 /**
@@ -115,6 +119,10 @@ export const CONTRACT_CHANGES: ContractChanges = readContractChanges(
     ? contractChangeFiles()
     : __INF_CONTRACT_CHANGES__,
 );
+
+/** What this home's welcome lists: this build's changes, and `shared-list` while an unpackaged run has a stand-in one. */
+export const offeredChanges = (): readonly string[] =>
+  sharedListOffered() ? [...CONTRACT_CHANGES.names, "shared-list"] : CONTRACT_CHANGES.names;
 
 const LISTED_FIRST = new Set(CHANGES_LISTED_FIRST);
 

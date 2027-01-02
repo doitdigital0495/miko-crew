@@ -12,6 +12,7 @@ import {
   fakeQueuedSteerCrewmate,
   intentOf,
   reboot,
+  saysStoppedAsItGoes,
   served,
 } from "../../../tests/helpers/crewHarness";
 import { idleLadderHarness, settle } from "../../../tests/helpers/idleLadderHarness";
@@ -53,7 +54,7 @@ describe("the durable inbox (design A)", () => {
       vi.fn(async () => bootCrewmate),
       { now: hostClock, cardStore },
     );
-    new InboxStore(db, { now: hostClock }).resetInFlight();
+    new InboxStore(db, { now: hostClock }).holds.resetInFlight();
     await fresh.watch.sweepInbox(clock.now);
     await settle();
 
@@ -78,6 +79,7 @@ describe("the durable inbox (design A)", () => {
       tasks: [{ id: "bybac1mss", description: "Run the long suite" }],
     });
     clock.now += 12 * 60_000;
+    saysStoppedAsItGoes(crewmate, [{ id: "bybac1mss", description: "Run the long suite" }]);
 
     await supervisor.disposeAll();
     const bootCrewmate = fakeCrewmate();
@@ -87,7 +89,7 @@ describe("the durable inbox (design A)", () => {
       vi.fn(async () => bootCrewmate),
       { now: hostClock, cardStore, inbox },
     );
-    inbox.resetInFlight();
+    inbox.holds.resetInFlight();
     // Boot tells each job end the quit left before its sweep (`recoverAtBoot`).
     fresh.jobEnds.recover();
     await fresh.watch.sweepInbox(clock.now);
@@ -126,6 +128,10 @@ describe("the durable inbox (design A)", () => {
       ],
     });
     clock.now += 12 * 60_000;
+    saysStoppedAsItGoes(crewmate, [
+      { id: "bybac1mss", description: "Run the long suite" },
+      { id: "bq7tx2kd0", description: "Build the docs site" },
+    ]);
 
     await supervisor.disposeAll();
     const bootCrewmate = fakeCrewmate();
@@ -135,7 +141,7 @@ describe("the durable inbox (design A)", () => {
       vi.fn(async () => bootCrewmate),
       { now: hostClock, cardStore, inbox },
     );
-    inbox.resetInFlight();
+    inbox.holds.resetInFlight();
     // As `recoverAtBoot` does, one end a page, with time between pages for a
     // conversation the first page asked for to open and begin its turn.
     const deliver = fresh.watch.holdJobDeliveries();
@@ -346,7 +352,7 @@ describe("the durable inbox (design A)", () => {
       vi.fn(async () => bootCrewmate),
       { now: hostClock, cardStore, inbox },
     );
-    inbox.resetInFlight();
+    inbox.holds.resetInFlight();
     await fresh.watch.sweepInbox(clock.now);
     await settle();
 
@@ -398,7 +404,7 @@ describe("the durable inbox (design A)", () => {
         retryConverse: vi.fn(),
       });
       // The boot: the quit left the brief in flight.
-      expect(new InboxStore(db, { now: hostClock }).resetInFlight()).toBe(1);
+      expect(new InboxStore(db, { now: hostClock }).holds.resetInFlight()).toBe(1);
       passGrace();
       await fresh.watch.sweepInbox(clock.now);
       await settle();

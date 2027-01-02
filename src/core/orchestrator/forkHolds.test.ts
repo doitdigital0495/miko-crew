@@ -72,7 +72,13 @@ it("keeps at the first mate's computer what a paired view could not do", () => {
     "miko:auth:install-client",
   ] as const)
     expect(invokeContract[channel].reach, channel).toBe("home");
-  for (const name of ["admin-steps", "home-settings", "home-update-check", "move-from-a-view"])
+  for (const name of [
+    "admin-steps",
+    "home-settings",
+    "home-update-check",
+    "move-from-a-view",
+    "shared-list",
+  ])
     expect(listsChange(CONTRACT_CHANGES.names, contractChange(name)), name).toBe(false);
 });
 
