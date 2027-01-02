@@ -169,7 +169,7 @@ jobs:
       # download each one, for minutes; without that, it answers at once.
       - run: pnpm --dir docs-site build
         env:
-          GIT_NO_LAZY_FETCH: 1
+          GIT_NO_LAZY_FETCH: "1"
       - run: pnpm --dir docs-site test
       - run: pnpm --dir docs-site rehearse
       - uses: ./.github/actions/browser-chromium

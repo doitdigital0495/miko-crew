@@ -148,14 +148,14 @@ jobs:
           rm -rf -- ./*
           git init -q .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          # The token rides this fetch alone, never the saved config, so no
+          # The token rides this step's downloads alone, never the saved config, so no
           # later step reads it from the checkout.
           auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           # Three tries, as actions/checkout makes, for a fetch the network drops.
           for try in 1 2 3; do
-            if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$COMMIT" \
+            if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules --filter=blob:none origin "$COMMIT" \
               '+refs/heads/main:refs/remotes/origin/main' \
               '+refs/tags/v*:refs/tags/v*'; then
               break
@@ -163,8 +163,10 @@ jobs:
             [ "$try" = 3 ] && exit 1
             sleep $((try * 10))
           done
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          # The checkout downloads the commit's files, which the blobless
+          # fetch left behind, so it keeps the token for that read.
           git checkout -q --force --detach "$COMMIT"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
       - name: Wait until GitHub takes the job's token
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         env:
@@ -285,8 +287,13 @@ jobs:
       - name: Install the site's own packages
         if: steps.newest.outputs.publish == 'true'
         run: pnpm --dir docs-site install --frozen-lockfile
+      # What's new asks for hundreds of release commits this history never held
+      # (release-notes/archive.json). After a blobless fetch git would try to
+      # download each one, for minutes; without that, it answers at once.
       - name: Build the site
         if: steps.newest.outputs.publish == 'true'
+        env:
+          GIT_NO_LAZY_FETCH: "1"
         run: pnpm --dir docs-site build
       - name: Test the publish checks
         if: steps.newest.outputs.publish == 'true'

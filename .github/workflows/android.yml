@@ -366,7 +366,9 @@ jobs:
           auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          fetch() { git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$@"; }
+          # Without file contents, which GitHub can take minutes of silence to pack
+          # for a long history, past the minute after which git gives up.
+          fetch() { git -c protocol.version=2 fetch --no-tags --no-recurse-submodules --filter=blob:none origin "$@"; }
           # Reject refspec syntax in an input that names a single source version.
           git check-ref-format --allow-onelevel "$SOURCE_REF" || exit 1
           source_spec() {
@@ -415,9 +417,19 @@ jobs:
                 ;;
             esac
           fi
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           git checkout -q --force --detach refs/infinitary/checkout
           git update-ref -d refs/infinitary/checkout
+          # The chooser reads the base's copies of the changed files. They come
+          # down here, while the token rides: GitHub refuses some unsigned reads
+          # (docs/testing/older-files.md).
+          if commit=$(git rev-parse --verify --quiet --end-of-options "$BASE_REF^{commit}") && base=$(git merge-base "$commit" HEAD); then
+            for try in 1 2 3; do
+              git diff --no-renames "$base" HEAD > /dev/null && break
+              [ "$try" = 3 ] && exit 1
+              sleep $((try * 10))
+            done
+          fi
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
       - name: Wait until GitHub takes the job's token
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         env:

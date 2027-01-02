@@ -171,6 +171,7 @@ describe("narrow journey checkouts", () => {
     ["journeys.yml", "choose-journeys"],
     ["journeys.yml", "affected-journeys"],
     ["source-journeys.yml", "source-desktop"],
+    ["android.yml", "request"],
   ])(
     "%s %s leaves old file contents out and signs its read of the base's copies",
     async (file, job) => {
