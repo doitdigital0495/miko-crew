@@ -196,8 +196,16 @@ function linuxPauses(pid: number): Pauses {
       if (performance.now() > until) throw new Error(`Linux did not freeze ${pid}`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
     }
-    for (const other of read("cgroup.procs").split("\n").filter(Boolean))
-      if (other !== String(pid)) writeTo(join(CGROUPS, came, "cgroup.procs"), other);
+    const held = () => read("cgroup.procs").split("\n").filter(Boolean);
+    for (const other of held()) {
+      if (other === String(pid)) continue;
+      try {
+        writeTo(join(CGROUPS, came, "cgroup.procs"), other);
+      } catch (error) {
+        // One that ended since the list was read has nothing left to move.
+        if (held().includes(other)) throw error;
+      }
+    }
   };
   return {
     once: () => {

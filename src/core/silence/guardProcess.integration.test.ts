@@ -82,9 +82,13 @@ async function guarded(dataDir = scratchDir("miko-crew-guarded-"), speed = SPEED
     pauses: () => pausesOf(pid, (source) => child.send(source)),
     /** Whether it still runs what it is sent, once it does. */
     answers: async () => {
+      const from = answers.length;
       child.send("7 * 6");
       // Not `expect.poll`, which refuses a case that runs beside others.
-      await vi.waitFor(() => expect(answers).toContain(42), { timeout: 60_000, interval: 100 });
+      await vi.waitFor(() => expect(answers.slice(from)).toContain(42), {
+        timeout: 60_000,
+        interval: 100,
+      });
     },
   };
 }
@@ -132,19 +136,23 @@ describe.runIf(canPause())("a server the system pauses", () => {
       const server = await guarded();
       const pauses = server.pauses();
       const made = join(server.dataDir, "made");
-      // Its child writes the file a second after it starts, by when the server is paused.
+      const go = join(server.dataDir, "go");
       server.child.send(
-        `process.getBuiltinModule("node:child_process").spawn("sh", ["-c", 'sleep 1; echo ran > "$0"', ${JSON.stringify(made)}], { stdio: "ignore" })`,
+        `process.getBuiltinModule("node:child_process").spawn("sh", ["-c", 'until [ -e "$1" ]; do sleep 0.05; done; echo ran > "$0"', ${JSON.stringify(made)}, ${JSON.stringify(go)}], { stdio: "ignore" })`,
       );
       await server.answers();
-      pauses.held();
-      expect(existsSync(made)).toBe(false);
-      await vi.waitFor(() => expect(readFileSync(made, "utf8")).toBe("ran\n"), {
-        timeout: 15_000,
-        interval: 50,
-      });
-      expect(await (await serverProcess(server.pid))?.read()).not.toBe("gone");
-      pauses.letGo();
+      try {
+        pauses.held();
+        writeFileSync(go, "");
+        await vi.waitFor(() => expect(readFileSync(made, "utf8")).toBe("ran\n"), {
+          timeout: 15_000,
+          interval: 50,
+        });
+      } finally {
+        // Nothing but this ends the program when the check fails.
+        pauses.letGo();
+        writeFileSync(go, "");
+      }
       await server.answers();
     },
   );
