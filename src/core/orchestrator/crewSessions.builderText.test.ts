@@ -1,3 +1,4 @@
+import { BRAND_REPOSITORY } from "@shared/brand";
 import type { WorkKind } from "@shared/routingPolicy";
 import { expect, it, vi } from "vitest";
 import {
@@ -74,7 +75,7 @@ it("opens a builder on the short text and its own guides, and a researcher on th
 
 it("leaves the app's own source facts out of a builder's text unless its project is the app", async () => {
   expect((await opened("implement")).spec.withoutSource).toBe(true);
-  const own = await opened("implement", "https://github.com/infinitary-labs/infinitary-apps.git");
+  const own = await opened("implement", `https://github.com/${BRAND_REPOSITORY}.git`);
   expect(own.spec.withoutSource).toBeUndefined();
   expect((await opened("research")).spec.withoutSource).toBeUndefined();
 });

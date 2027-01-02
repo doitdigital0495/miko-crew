@@ -30,7 +30,12 @@ describe("the journey hold after a proof (ci.yml, journeys.yml)", () => {
         };
         await script(
           { rest: { repos: { createCommitStatus } } },
-          { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, sha: "6073f48", runId: 1 },
+          {
+            repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+            sha: "6073f48",
+            runId: 1,
+            payload: {},
+          },
           { setOutput: (name: string, value: string) => (outputs[name] = value) },
           { env: { JOURNEYS: "3" } },
         ).catch(() => undefined);

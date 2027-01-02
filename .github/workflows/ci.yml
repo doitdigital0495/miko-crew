@@ -1730,6 +1730,7 @@ jobs:
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       - run: pnpm test --project pure --project unit --project unit-isolated --shard="$SHARD/$SHARDS"
+        shell: *own-session
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}

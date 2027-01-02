@@ -1,5 +1,6 @@
 import type { PlacedSpec } from "@shared/work";
 import { expect, it, vi } from "vitest";
+import { CREW_COMMAND_TOOL } from "../axi/crewCommandTool";
 import { crewmateBackendNote } from "../pi/piResources";
 import {
   askedSpec,
@@ -272,7 +273,7 @@ it("names the app's tools to a computer from before the rename as that computer 
     binding: { backend: "claude", runtime: {} },
     model: STARTER,
     thinking: { level: "medium" },
-    instructions: { base: crewmateBackendNote("claude") },
+    instructions: { base: crewmateBackendNote("claude", CREW_COMMAND_TOOL) },
     tools: [{ name: "report" }],
     shape: { turns: "rolling", record: {} },
   } as unknown as HeldSpec;
@@ -295,11 +296,12 @@ it("names the app's tools to a computer from before the rename as that computer 
     project: null,
   });
   const older = askedSpec("claude", held, there([])).instructions;
-  expect(older).toContain("mcp__infinitary__report");
+  expect(older).toContain("mcp__infinitary__app_command");
   expect(older).not.toContain("mikocrew");
   const current = askedSpec("claude", held, there(["miko-crew-names"])).instructions;
-  expect(current).toContain("mcp__mikocrew__report");
-  expect(current).not.toContain("infinitary");
+  expect(current).toContain("mcp__mikocrew__app_command");
+  // The commands themselves are named `infinitary-*-axi` on every version.
+  expect(current).not.toContain("mcp__infinitary__app_command");
 });
 
 // The approved plan for organizations adopting the app (docs/managed-policy.md):

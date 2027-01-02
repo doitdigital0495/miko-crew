@@ -202,7 +202,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
 
   it("names the build's own public source, which a fork keeps its own", () => {
     // Intent: the captain's "completely detach it from the upstream": the first mate is never told upstream's page.
-    expect(core).toContain(`The same source is public at ${BRAND_REPOSITORY_PAGE};`);
+    expect(core).toContain(`The source is public at ${BRAND_REPOSITORY_PAGE};`);
   });
 
   it("keeps the dispatch-policy standing rules", () => {

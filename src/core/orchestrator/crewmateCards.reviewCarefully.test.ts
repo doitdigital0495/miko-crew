@@ -30,6 +30,12 @@ import { KnowledgeService } from "../knowledge/knowledgeService";
 import { DecisionStore } from "../storage/decisionStore";
 import type { SettleLease } from "./settleLocks";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );

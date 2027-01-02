@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { thisDeviceSystem } from "../platform";
 import { readNixProfile } from "./nixProfile";
+import { releaseSource } from "./releaseSource";
 import { createInstalledUpdateChecker } from "./updateChecker";
 
 // Issue #2296: every Nix copy was shown `nix-env -iE`, which Nix refuses on a
@@ -15,7 +16,7 @@ const STORE_PATH = "/nix/store/w2bi7mfadz05hpcb8kcrbiiwm9yh3a7q-infinitary-alpha
 const OFFERED = "0.8.23-alpha.281";
 const ASSET = `infinitary-alpha-${OFFERED}.nix`;
 const SHA256 = "5add5a6c4925e91a1afc3041801a1c77f726a7d990d4ec164ad4e1db93f57f82";
-const URL_OFFERED = `https://downloads.getinfinitary.com/releases/v${OFFERED}/${ASSET}`;
+const URL_OFFERED = `${releaseSource.downloadBase}releases/v${OFFERED}/${ASSET}`;
 const BUILD = `(import <nixpkgs> {}).callPackage (builtins.fetchurl { url = "${URL_OFFERED}"; sha256 = "${SHA256}"; }) {}`;
 const NIX = "nix --extra-experimental-features 'nix-command flakes' profile";
 
@@ -30,7 +31,7 @@ const BUILDS = {
   channels: {
     alpha: {
       version: OFFERED,
-      releaseUrl: "https://getinfinitary.com/alpha-downloads/",
+      releaseUrl: releaseSource.releaseUrl(OFFERED),
       sourceCommit: "a3225fb635c9351e8d0c2e3aaf35fcf3fb78cc6e",
       systems: {
         linux: {

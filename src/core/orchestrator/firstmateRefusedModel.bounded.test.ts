@@ -102,8 +102,23 @@ it("asks the refused model again only for the captain, and moves only on their p
       }
       const before = t.prompts().length;
       if (event === "time" || event === "restart") await t.later();
-      else if (event === "wake") await t.wake(`check the build ${told.length}`);
-      else if (event === "message") {
+      else if (event === "wake") {
+        // A ready task, not a scheduled run: one that waited out an outage gets a try of its
+        // own (`outageRuns.ts`), so a step would hold two.
+        const title = `check the build ${told.length}`;
+        t.agent.notifyOp(
+          {
+            facts: {
+              kind: "ready-start",
+              task: { id: `t${told.length}`, key: `T-${told.length}`, title },
+              at: Date.now(),
+              waits: [],
+            },
+          } as never,
+          "agent",
+        );
+        await tick();
+      } else if (event === "message") {
         await t.agent.converse("are you there?");
         await tick();
       } else {

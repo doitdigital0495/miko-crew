@@ -31,6 +31,8 @@ test("two panels that name no maker differ only in Share, which the workspace's 
   bridge.answer("miko:plugins:personal:list", () => ({
     extensions: [NOTES, { ...NOTES, id: "clock", title: "Clock", source: "installed", order: 1 }],
   }));
+  // Share shows where the first mate has a shared list.
+  bridge.answer("miko:devices:this-mac", () => ({ role: "home", left: null, sharedList: true }));
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

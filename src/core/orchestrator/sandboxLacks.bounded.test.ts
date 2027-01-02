@@ -70,7 +70,9 @@ const LEAVING = [`${TASK} brought`, `${TASK} left`, `${TASK} deleted`];
 /** A move under way goes to its end, or waits for the turn. */
 async function settle(w: World): Promise<void> {
   await tick();
-  for (let turn = 0; turn < 500; turn++) {
+  // Each turn lets real file work end. A move also clears its own pack folder, so a busy disk
+  // takes hundreds of them; the test's own time limit ends one that never rests.
+  for (let turn = 0; turn < 20_000; turn++) {
     const move = moveOf(w);
     if (!move || (move.phase === "waiting" && w.crewmate.isStreaming())) {
       // Words sent to the crewmate open its conversation from real files: this waits for that open.

@@ -1,9 +1,22 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": "back-to-backlog-stays",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Back to backlog keeps a waiting task in the backlog",
+      "body": "A queued task that was just looking for a computer could return to the queue by itself after you pressed Back to backlog. It now stays in the backlog until you start it.",
+      "noPicture": "The button and the record look as they did; only what happens after the press changed.",
+      "noDocsSite": "The tasks page already says a task in the backlog waits for your word, and this makes that hold in every case.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
   "exclusions": [
     {
       "id": "upstream-0-8-25-repairs",
-      "reason": "Repairs to the merge of the upstream 0.8.25 release, which the notes of its own changes already describe. Nothing that Miko Crew released before behaves differently because of them."
+      "reason": "Other repairs to the merge of the upstream 0.8.25 release, which the notes of its own changes already describe. Nothing that Miko Crew released before behaves differently because of them."
     }
   ]
 }

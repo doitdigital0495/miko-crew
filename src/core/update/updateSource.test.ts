@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fileRequestsSettled } from "../../../tests/helpers/fileRequests";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { releaseSource } from "./releaseSource";
 import { downloadUpdate, UpdateChecksumProblem } from "./updateDownload";
 import { githubTwin, worthMoving } from "./updateSource";
 
@@ -12,8 +13,9 @@ import { githubTwin, worthMoving } from "./updateSource";
 // copy, and only a file matching our feed's checksum is ever kept.
 
 const NAME = "infinitary-0.8.22-linux-x86_64.AppImage";
-const HOST = `https://downloads.getinfinitary.com/releases/v0.8.22/${NAME}`;
-const GITHUB = `https://github.com/infinitary-labs/infinitary-apps/releases/download/v0.8.22/${NAME}`;
+const BASE = releaseSource.downloadBase;
+const HOST = `${BASE}releases/v0.8.22/${NAME}`;
+const GITHUB = `https://github.com/${releaseSource.repository}/releases/download/v0.8.22/${NAME}`;
 
 /** The published file, which a crawl of `CRAWL` bytes a second takes 750 seconds to send. */
 const FILE = Buffer.alloc(300_000, "the published build ");
@@ -160,17 +162,15 @@ describe("an update's two places", () => {
   it("names GitHub's copy of a release file on our host, and of nothing else", () => {
     expect(githubTwin(HOST)).toBe(GITHUB);
     expect(
-      githubTwin(
-        "https://downloads.getinfinitary.com/releases/v0.8.23-alpha.286/Infinitary-0.8.23-alpha.286-universal.zip",
-      ),
+      githubTwin(`${BASE}releases/v0.8.23-alpha.286/Infinitary-0.8.23-alpha.286-universal.zip`),
     ).toBe(
-      "https://github.com/infinitary-labs/infinitary-apps/releases/download/v0.8.23-alpha.286/Infinitary-0.8.23-alpha.286-universal.zip",
+      `https://github.com/${releaseSource.repository}/releases/download/v0.8.23-alpha.286/Infinitary-0.8.23-alpha.286-universal.zip`,
     );
     for (const other of [
-      "https://downloads.getinfinitary.com/feeds/alpha-mac.yml",
-      "https://downloads.getinfinitary.com/feeds/versions/0.8.22.json",
-      `https://downloads.getinfinitary.com/releases/v0.8.22/../../${NAME}`,
-      `https://downloads.getinfinitary.com.example.com/releases/v0.8.22/${NAME}`,
+      `${BASE}feeds/alpha-mac.yml`,
+      `${BASE}feeds/versions/0.8.22.json`,
+      `${BASE}releases/v0.8.22/../../${NAME}`,
+      `${BASE.slice(0, -1)}.example.com/releases/v0.8.22/${NAME}`,
       `https://example.com/releases/v0.8.22/${NAME}`,
       `${HOST}?from=elsewhere`,
     ])

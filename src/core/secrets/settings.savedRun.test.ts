@@ -25,14 +25,14 @@ describe("trusted Secrets settings", () => {
     expect(first.state).toBe("waiting");
     const card = f.cards.at(-1);
     expect(card?.title).toBe(STAGING);
-    // INF-4087's answer 5: refusal first. The default comes first here and the
-    // footer draws it last, so the card reads Not now, Always allow, Allow for
-    // this task, Only this time (INF-7339's plan, piece 4).
+    // INF-18856's plan: a secret's card starts on Allow for this task. The default
+    // comes first here; an older window's footer draws it last, refusal first
+    // (INF-4087's answer 5).
     expect(card?.actions.map((action) => action.label)).toEqual([
+      SECRETS_WORDS.task,
       SECRETS_WORDS.once,
       SECRETS_WORDS.deny,
       SECRETS_WORDS.always,
-      SECRETS_WORDS.task,
     ]);
     expect(card?.actions.map((action) => action.variant)).toEqual([
       "primary",

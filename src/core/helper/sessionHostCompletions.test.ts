@@ -24,6 +24,7 @@ const spec: PlacedSpec = {
   thinking: { level: "off" },
   instructions: "You are a crewmate on another Mac.",
   tools: ["report"],
+  appCommandTool: true,
 };
 
 /** The outbox's writer, whose disk stops answering at the first write that holds a tool completion. */

@@ -4,6 +4,7 @@ import {
   type CaptureSaid,
   cardCapture,
 } from "../../../../ios/MikoCrew/CardRuntime/cardCapture";
+import { freeSpentMemory } from "../../../../tests/helpers/spentMemory";
 import type { CaptureAnswer, CaptureKind } from "../../../shared/plugins/capture";
 import { OPEN_BOTH, StandInTrack, settled } from "./captureTestKit";
 
@@ -387,6 +388,7 @@ it(`keeps the rules in every order of up to ${BOUND} events on a phone`, async (
     const longer: typeof orders = [];
     for (const { front, steps } of orders) {
       const phone = await run(front, steps);
+      await freeSpentMemory();
       ran += 1;
       if (phone.live("camera") + phone.live("microphone") === 2) opened += 1;
       const standing = phone.standing();

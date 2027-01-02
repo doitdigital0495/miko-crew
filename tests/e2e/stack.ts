@@ -79,6 +79,10 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
  * contract's (`src/shared/ipc.ts`), so a renamed channel or a changed card
  * fails the typecheck here rather than pushing nothing. INF-2456 repairs
  * the hand-built pushes INF-2417's ledger found in two journeys.
+ *
+ * The window checks its cards against the core's every ten seconds and takes
+ * the core's back (`cardStackSync.ts`), which would undo the push: from the
+ * first push on, that check answers that nothing is newer.
  */
 export async function pushCards(
   app: ElectronApplication,
@@ -86,7 +90,9 @@ export async function pushCards(
 ): Promise<void> {
   const channel: PushChannel = "miko:cards";
   await app.evaluate(
-    ({ BrowserWindow }, { channel, cards }) => {
+    ({ BrowserWindow, ipcMain }, { channel, cards }) => {
+      ipcMain.removeHandler("miko:cards:sync");
+      ipcMain.handle("miko:cards:sync", (_event, version) => ({ stale: false, version }));
       BrowserWindow.getAllWindows()[0]?.webContents.send(channel, cards);
     },
     { channel, cards },

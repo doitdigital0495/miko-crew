@@ -121,11 +121,10 @@ describe("what an agent reads of a connection", () => {
     expect(service.roster()[0]).toEqual({
       ...facts,
       name: "Notes",
-      actions: [
-        { name: "list_notes", rule: "ask" },
-        { name: "add_note", rule: "never", required: ["text"] },
-        { name: "export_notes", rule: "ask" },
-        { name: "sync_notes", rule: "ask" },
+      // The list counts each group's actions by rule; one integration shown names them.
+      groups: [
+        { group: "read", actions: 2, allow: 0, ask: 2, never: 0 },
+        { group: "change", actions: 2, allow: 0, ask: 1, never: 1 },
       ],
       events: ["note_added", "answer_changed"],
     });
@@ -136,21 +135,23 @@ describe("what an agent reads of a connection", () => {
     const { actions, events, ...rest } = shown;
     expect(rest).toEqual({ ...facts, integration: "Notes", about: "A note's number is its id." });
     expect(actions.slice(0, 2)).toEqual([
-      {
-        name: "list_notes",
-        effect: "reads",
-        rule: "ask",
-        description: "Lists every note with its number. Shelves: home, work.",
-        input: { type: "object", properties: {} },
-      },
-      {
-        name: "add_note",
-        effect: "changes",
-        rule: "never",
-        description: "Adds a note to the end of the list.",
-        input: expect.objectContaining({ required: ["text"] }),
-      },
+      { name: "list_notes", group: "read", effect: "reads", rule: "ask" },
+      { name: "add_note", group: "change", effect: "changes", rule: "never" },
     ]);
+    // Only an action shown by its name says what it does and takes.
+    const whole = (name: string) => (service.show("notes", name) as { action: unknown }).action;
+    expect(whole("list_notes")).toEqual({
+      name: "list_notes",
+      group: "read",
+      effect: "reads",
+      rule: "ask",
+      description: "Lists every note with its number. Shelves: home, work.",
+      input: { type: "object", properties: {} },
+    });
+    expect(whole("add_note")).toMatchObject({
+      description: "Adds a note to the end of the list.",
+      input: { required: ["text"] },
+    });
     expect(events[0]).toMatchObject({
       name: "note_added",
       listen: expect.stringContaining('on_event "mcp-notes/note_added"'),
@@ -160,9 +161,9 @@ describe("what an agent reads of a connection", () => {
   it("leaves out every fact a plain connection does not have", () => {
     const { service, ref } = open({ account: null, events: undefined, actions: [] });
     const [listed] = service.roster();
-    const facts = { id: "mcp-notes", connection: ref(), kind: "mcp", health: "ok", actions: [] };
-    expect(listed).toEqual({ ...facts, name: "Notes" });
-    expect(service.show("Notes")).toEqual({ ...facts, integration: "Notes" });
+    const facts = { id: "mcp-notes", connection: ref(), kind: "mcp", health: "ok" };
+    expect(listed).toEqual({ ...facts, name: "Notes", groups: [] });
+    expect(service.show("Notes")).toEqual({ ...facts, integration: "Notes", actions: [] });
     expect(service.rosterLine()).toBe("Notes");
   });
 
@@ -187,19 +188,22 @@ describe("what an agent reads of a connection", () => {
     });
   });
 
-  it("marks a tool the administrator denies, in the list and shown", () => {
+  it("counts a tool the administrator denies in the list, and marks it shown", () => {
     const deniedMcpTools = [JSON.stringify({ serverCommand: COMMAND, tools: ["add_note"] })];
     const { service } = open(
       {},
       { mcpPolicy: () => ({ allowedMcpServers: null, deniedMcpTools }) },
     );
     const denied = "denied by the administrator's policy; a call is refused";
-    const marks = (read: unknown) =>
-      (read as { actions: { name: string; denied?: string }[] }).actions.flatMap((action) =>
-        action.denied ? [[action.name, action.denied]] : [],
-      );
-    expect(marks(service.roster()[0])).toEqual([["add_note", denied]]);
-    expect(marks(service.show("Notes"))).toEqual([["add_note", denied]]);
+    const { groups } = service.roster()[0] as { groups: { group: string; denied?: number }[] };
+    expect(groups.map(({ group, denied }) => [group, denied])).toEqual([
+      ["read", undefined],
+      ["change", 1],
+    ]);
+    const { actions } = service.show("Notes") as { actions: { name: string; denied?: string }[] };
+    expect(actions.filter((action) => action.denied)).toEqual([
+      expect.objectContaining({ name: "add_note", denied }),
+    ]);
   });
 
   it("gives the first mate one line of names, each with what it must know", () => {
@@ -887,7 +891,7 @@ describe("editing a connection", () => {
     service.configure("mcp-notes", { actions: { add_note: false, list_notes: true } });
     expect(ruleChanged).toHaveBeenCalledTimes(1);
     service.configure("mcp-notes", { actions: { add_note: true } });
-    expect(service.roster()[0]).toMatchObject({
+    expect(service.show("Notes")).toMatchObject({
       actions: [
         { name: "list_notes", rule: "allow" },
         { name: "add_note", rule: "ask" },

@@ -427,6 +427,23 @@ export function githubReviewHost(rules: GitHubRules): ScriptedHost {
         const at = `${method} ${path}`;
         if (at === "POST /graphql") {
           const query = String(body.query);
+          // This repository's branch has no merge queue, so a merge goes the ordinary way.
+          if (query.includes("isMergeQueueEnabled"))
+            return {
+              json: {
+                data: {
+                  repository: {
+                    pullRequest: {
+                      id: "PR_meter",
+                      headRefOid: HEAD,
+                      isMergeQueueEnabled: false,
+                      isInMergeQueue: false,
+                      autoMergeRequest: null,
+                    },
+                  },
+                },
+              },
+            };
           if (query.includes("markPullRequestReadyForReview")) {
             host.draft = false;
             host.writes.push("marked ready");

@@ -20,7 +20,8 @@ import {
  * there and no start is set aside there, so at most one start without room
  * is under way on a physical computer at a time. At critical, with no level
  * read, and on Windows and Linux, nothing starts without room. Wherever a
- * computer has room, the choice is the one made before the rule.
+ * computer has room, the choice is the one made before the rule, which
+ * counts the swap a computer uses against it.
  *
  * The decision model's picks are the exception to both halves. A pick to
  * start passes room, as it did before the rule. A pick to wait for a Mac
@@ -315,6 +316,9 @@ function expected(at: Case): Answer {
     const aside = HELD[at.held] === id ? { cpu: 0.5, gib: 2 } : { cpu: 0, gib: 0 };
     const cpu = Math.min(...own.map((state) => state.room.cpu)) - aside.cpu;
     const gib = Math.max(0, Math.min(...own.map((state) => state.room.gib)) - aside.gib);
+    // Swap in use counts against a computer in the choice, never against starting there.
+    const { memory }: State = states[index] as State;
+    const swap = (memory.swapUsedBytes ?? 0) / 1024 ** 3;
     const runs = index === 0 || otherRuns;
     const cpuFits = cpu >= need.cpu;
     const memoryFits = gib >= need.gib;
@@ -326,7 +330,8 @@ function expected(at: Case): Answer {
       cpu,
       cpuFits,
       memoryFits,
-      room: Math.min(cpu / need.cpu, gib / need.gib),
+      room: Math.min(cpu / need.cpu, Math.max(0, gib - swap) / need.gib),
+      swap,
       asOneTask:
         cpuFits &&
         !memoryFits &&
@@ -349,10 +354,10 @@ function expected(at: Case): Answer {
 
   const roomy = rows
     .filter((row) => row.served && row.cpuFits && row.memoryFits)
-    .sort((a, b) => b.room - a.room);
+    .sort((a, b) => b.room - a.room || a.swap - b.swap);
   const one = rows
     .filter((row) => row.served && row.asOneTask)
-    .sort((a, b) => b.room - a.room || b.cpu - a.cpu);
+    .sort((a, b) => b.room - a.room || a.swap - b.swap || b.cpu - a.cpu);
   const able = roomy.length ? roomy : one;
   const basis = BASES[at.basis];
   const row = able.find((each) => basis && each.computerId === basis.computerId) ?? able[0];

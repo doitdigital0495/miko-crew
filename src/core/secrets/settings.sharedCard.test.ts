@@ -474,27 +474,33 @@ describe("crew secret uses that wait together share one card", () => {
   });
 
   // The outside request #3434: a card that was answered stays in history as last
-  // drawn, where it said a fingerprint prompt was still open.
+  // drawn. This app's presses raise no fingerprint prompt, so no drawing names one.
   it.each([
     ["one use", 1],
     ["several uses", 2],
-  ])("an allowed card of %s ends without the line saying a prompt is open", async (_name, uses) => {
-    const f = fixture();
-    await f.put("release-key");
-    const w = await scriptFolder();
-    const requests: string[] = [];
-    for (let n = 1; n <= uses; n++)
-      requests.push((await ask(f, w, `task-${n}`, `${n}`, ["/bin/sh", w.script, `${n}`])).request);
-    const card = f.up()[0];
-    await f.click(SECRETS_WORDS.once, card, uses > 1 ? boxes(requests) : undefined);
-    for (const request of requests) await f.ended(request);
-    const drawings = f.cards.filter(({ id }) => id === card?.id);
-    expect(f.up()).toEqual([]);
-    expect(drawings.some(({ body }) => body.includes(m.secretsApprovalPromptOpen()))).toBe(true);
-    expect(drawings.at(-1)?.body).not.toContain(m.secretsApprovalPromptOpen());
-    expect(drawings.at(-1)?.body).toContain("upload.sh 1");
-    expect(await w.ran()).toHaveLength(uses);
-  });
+  ])(
+    "an allowed card of %s never says a prompt is open, and ends naming what ran",
+    async (_name, uses) => {
+      const f = fixture();
+      await f.put("release-key");
+      const w = await scriptFolder();
+      const requests: string[] = [];
+      for (let n = 1; n <= uses; n++)
+        requests.push(
+          (await ask(f, w, `task-${n}`, `${n}`, ["/bin/sh", w.script, `${n}`])).request,
+        );
+      const card = f.up()[0];
+      await f.click(SECRETS_WORDS.once, card, uses > 1 ? boxes(requests) : undefined);
+      for (const request of requests) await f.ended(request);
+      const drawings = f.cards.filter(({ id }) => id === card?.id);
+      expect(f.up()).toEqual([]);
+      expect(drawings.filter(({ body }) => body.includes(m.secretsApprovalPromptOpen()))).toEqual(
+        [],
+      );
+      expect(drawings.at(-1)?.body).toContain("upload.sh 1");
+      expect(await w.ran()).toHaveLength(uses);
+    },
+  );
 
   it("a cancelled row leaves the card, which is drawn again with the others", async () => {
     const f = fixture();

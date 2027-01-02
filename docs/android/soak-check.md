@@ -106,7 +106,7 @@ The quotes below are that script's own text, written by its `--write-page`, and 
 > - Google did not approve it, a freeze to look at, or a missing reading: find out why, fix what the crew can, and tell me only what needs me.
 > - its days in public ended: tell me the result in one line and finish the build's task.
 > Publish for everyone and a resume wait for my own choice on a card, every time. For several records of one build, start with the newest.
-> Rule text e8f05073b16e
+> Rule text e8d1cc077adb
 
 ### Android build with an iPhone release
 
@@ -116,4 +116,4 @@ The quotes below are that script's own text, written by its `--write-page`, and 
 > First it lists the release notes added since the newest public Android build, git diff --diff-filter=A --name-only from that version's android-v tag to main under release-notes/changes, and reads whether any is for Android: its words name Android, or they describe a change both phone apps have. When none is, it starts nothing and says so in one line. It also starts nothing while an upload is running or a build is on its way.
 > Otherwise it requests android-release.yml with the next version and move none, which needs no yes from me, and once the upload passes it requests closed with three things to try from those notes. The rule Android soak check takes the build from there.
 > A crash fix never waits for this rule: its own task starts the build as soon as the fix is merged. A desktop release starts no Android build, except one that needs a new phone build first (docs/alpha.md).
-> Rule text 823aacd75d9a
+> Rule text 406ae6233aa4

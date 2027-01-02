@@ -56,8 +56,11 @@ const archive = readFileSync(
   new URL("./fixtures/android-play-capture/pictures.tar", import.meta.url),
 );
 const digest = `${createHash("sha256").update(archive).digest("hex")}  -\n`;
-// The picture inside that archive (its README).
-const picture = readFileSync(new URL("../packaging/build/linux-icons/48x48.png", import.meta.url));
+// The picture is that archive's first member: a 512-byte ustar header with its size in octal at byte 124, then its bytes.
+const picture = archive.subarray(
+  512,
+  512 + Number.parseInt(archive.toString("latin1", 124, 135), 8),
+);
 const cutShort = archive.subarray(0, 2048);
 
 const listed = {

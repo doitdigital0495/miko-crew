@@ -401,6 +401,11 @@ export class TaskTempFiles {
       this.retry.add(record.id);
       try {
         await this.options.leftoversSettled?.(record.id);
+        // Reopened while its leftovers settled: its folders are in use again.
+        if (!this.stillClosed(record.id, record.closedAt)) {
+          this.retry.delete(record.id);
+          continue;
+        }
         // Its programs have ended, so the program's folder goes whole, with any
         // sign-in in it. One a live session holds stays, and
         // `removeSessionFolders` answers for it below.
@@ -434,6 +439,12 @@ export class TaskTempFiles {
     }
   }
 
+  /** Whether the task is still closed by the close a pass read. */
+  private stillClosed(taskId: string, closedAt: number): boolean {
+    const latest = this.options.tasks.get(taskId);
+    return latest !== undefined && TaskService.isClosed(latest) && latest.closedAt === closedAt;
+  }
+
   /** Whether the task's record here holds no program folder now; one still in use stays for the next pass. */
   private async removeProgramStore(taskId: string): Promise<boolean> {
     try {
@@ -455,8 +466,7 @@ export class TaskTempFiles {
     // Only a task with session folders costs the full read: a start's first pass
     // meets every closed task, and reads none it has nothing to remove for.
     if (!(await lstat(join(folder, "sessions")).catch(() => undefined))) return true;
-    const latest = this.options.tasks.get(taskId);
-    if (!latest || !TaskService.isClosed(latest) || latest.closedAt !== closedAt) return true;
+    if (!this.stillClosed(taskId, closedAt)) return true;
     const pendingFolders = await removeClosedSessionFolders(
       folder,
       this.options.paths.worktreeTrashDir,

@@ -44,7 +44,9 @@ describe("a crewmate's tasks read", () => {
     expect(listed?.rows.map((row) => row.key)).toContain(ran.key);
     expect(marks).toContainEqual({ running: "crew-task-read", unsettled: [] });
     const tallied = passes.at(-1)?.tallied?.find((entry) => entry.name === "crew-task-read");
-    expect(tallied).toMatchObject({ runs: 2, maxSyncMs: expect.any(Number) });
+    // The key read is one step. The list is two: it is selected in the parts a crewmate may
+    // search (`CREW_SEARCH_SOURCES`), then its rows are built.
+    expect(tallied).toMatchObject({ runs: 3, maxSyncMs: expect.any(Number) });
     expect(passes.at(-1)?.steps.map((step) => step.name)).not.toContain("crew-task-read");
   });
 });

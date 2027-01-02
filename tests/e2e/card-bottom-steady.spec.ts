@@ -40,7 +40,7 @@ const card = (minutes: number): Card => ({
 
 /** The window shows this card alone: the core, whose record holds no pull request for it, would write its strip away. */
 const hold = (app: ElectronApplication, shown: Card) =>
-  app.evaluate(({ BrowserWindow }, shown) => {
+  app.evaluate(({ BrowserWindow, ipcMain }, shown) => {
     const contents = BrowserWindow.getAllWindows()[0]?.webContents;
     if (!contents) throw new Error("The app has no window");
     const held = globalThis as {
@@ -48,6 +48,9 @@ const hold = (app: ElectronApplication, shown: Card) =>
       send?: (channel: string, ...args: unknown[]) => void;
     };
     if (!held.send) {
+      // The window checks its cards against the core's and takes the core's back (`cardStackSync.ts`).
+      ipcMain.removeHandler("miko:cards:sync");
+      ipcMain.handle("miko:cards:sync", (_event, version) => ({ stale: false, version }));
       const send = contents.send.bind(contents);
       held.send = send;
       contents.send = (channel: string, ...args: unknown[]) =>

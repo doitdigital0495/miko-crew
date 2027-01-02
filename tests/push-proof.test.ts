@@ -125,8 +125,14 @@ describe("a push's proof", () => {
     expect(typecheckIn(pushed)).toEqual([]);
     expect(typecheckIn(requested)).toEqual(["code-checks"]);
     expect(pushed.find(({ id }) => id === "code-checks")?.runs).toContain("pnpm check");
+    // No push starts this workflow here, so only a request or a pull request lists journeys,
+    // and on a batch's version its list stops after the base step.
+    const journeysList = requested.filter(({ id }) => id === "journeys-list");
+    expect(journeysList).toHaveLength(1);
+    expect(journeysList[0]?.runs.join("\n")).not.toContain("scripts/journey-status.ts");
+    const shared = requested.filter((job) => !journeysList.includes(job));
     expect(
-      requested.map(({ id, runs }) => [id, runs.filter((run) => run !== "pnpm typecheck")]),
+      shared.map(({ id, runs }) => [id, runs.filter((run) => run !== "pnpm typecheck")]),
     ).toEqual(pushed.map(({ id, runs }) => [id, runs]));
   });
 });

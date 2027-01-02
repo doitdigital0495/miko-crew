@@ -102,7 +102,7 @@ it("lists each branch that edits the file and leaves nothing in the git folder",
 it("never calls a merge git could not try a clean one", () => {
   const { run, mergeWith } = project();
   mergeWith("exit 200");
-  expect(run().stdout).toMatch(/inf\/other-line: .* conflicts: unknown, git merge-tree failed/);
+  expect(run().stdout).toMatch(/miko\/other-line: .* conflicts: unknown, git merge-tree failed/);
 });
 
 it("needs no ref lock of the project's folder", () => {

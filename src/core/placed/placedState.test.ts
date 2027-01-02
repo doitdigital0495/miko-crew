@@ -36,6 +36,7 @@ async function load(
   } as unknown as PlacedHome;
   const log: string[] = [];
   const placed = loadPlaced(new Map(), "t-footer", "mac-mini", home, (line) => log.push(line), 1);
+  await placed.ledgerRead;
   return { placed, log };
 }
 

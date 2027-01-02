@@ -460,7 +460,8 @@ export class PutOffs {
   }
 
   private letGo(taskId: string): void {
-    const entries = this.forTask(taskId);
+    // The cards are read whole only for a host that hears of the end: one parse a card.
+    const entries = this.host.ended ? this.forTask(taskId) : [];
     for (const { cardId, putOff } of this.refsForTask(taskId)) this.drop(cardId, putOff);
     if (entries.length > 0) this.host.ended?.(taskId, entries);
   }

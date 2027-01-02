@@ -108,6 +108,12 @@ export const KEPT: readonly KeptName[] = [
     until: "never",
     path: /^release-notes\//,
   },
+  {
+    match: /(?<=replaceAll\(")Infinitary(?=", "MikoCrew"\))/g,
+    why: "the iPhone project's folders as a fixture of real past changes names them",
+    until: "never",
+    path: /^tests\/phone-worked-out\.test\.ts$/,
+  },
   { match: /Infinitary-Outside-Pull-Request/g, why: "a trailer in commits already made, which the release notes read", until: "never" },
 
   {
@@ -167,14 +173,14 @@ export const KEPT: readonly KeptName[] = [
     path: /^(resources\/personal-workspace\/retired-skills\.json|src\/core\/(storage\/sessionReader|personal\/workspace)(\.test)?\.ts|tsconfig\.(node|web)\.json|(electron\.vite|vitest)\.config\.ts)$/,
   },
   {
-    match: /(?<=still writes `|was told the older one, `|an older version's name", ")mcp__infinitary__|(?<=\(\?!)mcp__infinitary__|mcp__infinitary__report(?=["|])|(?<=wrote for )mcp__infinitary\b/g,
+    match: /(?<=still writes `|was told the older one, `|an older version's name", ")mcp__infinitary__|(?<=\(\?!)mcp__infinitary__|mcp__infinitary__(report|app_command)(?=["|])|(?<=wrote for )mcp__infinitary\b/g,
     why: "an app tool's older name, by the words that say an older version wrote it",
     until: "old-versions-gone",
     path: /^(docs\/hooks\.md|release-notes\/changes\/miko-crew-name-in-the-source\.json|src\/core\/(claude|hooks|placed)\/)/,
   },
   {
-    match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction|cacheRetention|provider)\b)/g,
-    why: "this app's own settings in a person's connection file",
+    match: /infinitary(?=: \{ (tart|secretHeaders|defaultLevel|compaction|cacheRetention|provider)\b)/g,
+    why: "this app's own settings in a person's connection file or a project's devcontainer.json",
     until: "hidden-names",
   },
   { match: /infinitary:\/\//g, why: "a join link, which older phones and computers open", until: "hidden-names" },

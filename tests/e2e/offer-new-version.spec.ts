@@ -9,7 +9,7 @@ import { STUB_LOGIN, STUB_USER_ID, seedGitHubSignIn } from "./githubStub";
 import { contributionHome } from "./homeFixtures";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
-import { listing, standInIndex } from "./listedItems";
+import { listing, readSharedList, standInIndex } from "./listedItems";
 import { openMine } from "./mineRows";
 import { seedPersonalWorkspace } from "./personalFixtures";
 import { heroShot, regionShot } from "./pictures";
@@ -164,6 +164,7 @@ test("the note of a finished change offers a new version of each shared item it 
     );
 
   await test.step("both shared items start level with GitHub", async () => {
+    await readSharedList(page);
     await expect
       .poll(
         () =>

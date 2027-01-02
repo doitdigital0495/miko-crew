@@ -284,11 +284,12 @@ test("a Gemini crewmate resumes on the work computer and its signed-out account 
   await expect(home.supervisor.placement.placedBinding(deviceId, model.provider)).rejects.toThrow();
 });
 
-// INF-17920: Google or X content past its days "no longer stays in the Antigravity
-// program's own conversation store ... on every computer that runs work". The store there
-// goes whole with the words, and a task still open goes on in a new conversation that is
-// told what it was doing.
-test("Google's words go with a Gemini crewmate's own store on the work computer, and its next turn hears its brief again", async () => {
+// Miko Crew deletes words from outside in the app's own record only and leaves an open
+// task's Antigravity conversation as it is (docs/fork-brand.md, `WIDER_OUTSIDE_DELETION`):
+// the words leave both computers' records, the task goes on in the same conversation, and
+// the program's store goes when the task closes. The wider deletion of INF-17920 is tested
+// with the switch on in `placedOutside.reopen.test.ts`.
+test("Google's words leave a Gemini crewmate's record on both computers, and its own store only when the task closes", async () => {
   test.setTimeout(120_000);
   const words = "Payment for invoice 2214 is due by Nov 4.";
   const readAt = Date.now() - 31 * 24 * 60 * 60 * 1000;
@@ -326,23 +327,22 @@ test("Google's words go with a Gemini crewmate's own store on the work computer,
 
   const note = outsideDataDeletedNote(GOOGLE_DATA_KEPT.what);
   const kinds = [{ label: GOOGLE_DATA_FENCE, until: readAt + 1, note }];
-  expect(await home.placed.deleteOutside(record, { kinds, legacy: [], store: true })).toMatchObject(
-    { visit: "changed", storeWent: true },
+  expect(await home.placed.deleteOutside(record, { kinds, legacy: [], store: true })).toBe(
+    "changed",
   );
-  expect(existsSync(join(there, "antigravity"))).toBe(false);
-  expect([...holding(there), ...holding(here)]).toEqual([]);
+  expect(holding(there)).toEqual(["conversation.db"]);
+  expect(holding(here)).toEqual([]);
 
   await home.supervisor.steer.steerCrewmate(owner, "Check the next page.", "captain");
   await expect.poll(() => home.tasks.get(owner)?.outcome).toBe("The next page is aligned.");
-  expect(home.tasks.get(owner)?.sessionFile).not.toBe(first);
+  expect(home.tasks.get(owner)?.sessionFile).toBe(first);
   const prompts = readFileSync(agy.logPath, "utf8")
     .split("\n")
     .filter((line) => line.includes('"session/prompt"'));
-  expect(prompts.at(-1)).toContain("your earlier conversation could not be reopened");
-  expect(prompts.at(-1)).toContain("Check the alignment of the print proof.");
+  expect(prompts.at(-1)).not.toContain("your earlier conversation could not be reopened");
   expect(prompts.at(-1)).toContain("Check the next page.");
 
-  // The new conversation's store goes with the close, whatever it read.
+  // The store goes with the close, whatever it read.
   expect(existsSync(join(there, "antigravity"))).toBe(true);
   home.tasks.close(owner, { status: "done", reason: "answered", actor: "captain" });
   const closed = home.tasks.get(owner);

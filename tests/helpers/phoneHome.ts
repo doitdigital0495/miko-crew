@@ -39,7 +39,7 @@ import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
 import { pastEndingWords } from "@shared/pastCard";
 import { RISK_WORDS } from "@shared/risk";
 import { SECRET_ASK_CARD_WORDS, SECRET_DEVICE_WORDS } from "@shared/secrets";
-import { CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
+import { offeredChanges } from "../../src/core/connection/contractChanges";
 import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
@@ -675,7 +675,7 @@ export async function startPhoneHome(
       // Major 16 folded these names in: a home before it listed them, and the phone still reads one by them.
       changes: sceneSupport
         ? [
-            ...CONTRACT_CHANGES.names.filter((name) => !without.includes(name)),
+            ...offeredChanges().filter((name) => !without.includes(name)),
             ...(speaksSince(protocolVersion, FOLDED_INTO_16_SINCE)
               ? []
               : [

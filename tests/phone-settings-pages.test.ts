@@ -490,8 +490,6 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(all[0]?.more).toBeUndefined();
     expect(open.links?.rows.map((row) => [row.id, new URL(row.url).host])).toEqual([
       ["github", "github.com"],
-      ["discord", "discord.gg"],
-      ["x", "x.com"],
     ]);
     const asked = (words: string, answer: ListedFound) =>
       community({ question: { words }, answered: { question: { words }, pages: [answer] } });

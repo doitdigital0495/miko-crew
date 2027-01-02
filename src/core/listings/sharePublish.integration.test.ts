@@ -7,7 +7,7 @@ import { SENTENCE } from "../../../scripts/contributor-agreement.mjs";
 import { changeRefusals, listingText } from "../../../scripts/registry/rules.mjs";
 import { readyPanel } from "../../../tests/helpers/readyPanel";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { AUTHOR, REGISTRY, ShareGitHubStandIn } from "../../../tests/helpers/shareGitHub";
+import { AUTHOR, forkOf, REGISTRY, ShareGitHubStandIn } from "../../../tests/helpers/shareGitHub";
 import { checkListing } from "../plugins/listingCheck";
 import { type DraftInput, draftShare, draftWithdrawal } from "./shareDraft";
 import { ShareGitHub } from "./shareGitHub";
@@ -95,7 +95,7 @@ const publish = (share: ShareAskFacts) =>
 async function judged(before: Listing | null = null): Promise<Listing> {
   const [pull] = hub.pulls.filter((one) => one.state === "open");
   if (!pull) throw new Error("no open pull request");
-  const fork = `${AUTHOR.login}/infinitary-apps`;
+  const fork = forkOf(AUTHOR.login);
   const registry = hub.files(REGISTRY, "registry");
   const files = hub.files(fork, pull.head);
   const changed = Object.keys(files).filter((path) => files[path] !== registry[path]);
@@ -220,10 +220,7 @@ describe("a share", () => {
   it("pushes nothing while it is drafted, to a repository or a fork already there", async () => {
     await publish(await drafted(panel()));
     hub.accept(100);
-    const there = () => [
-      hub.branches("octocat/tokyo-clock"),
-      hub.branches("octocat/infinitary-apps"),
-    ];
+    const there = () => [hub.branches("octocat/tokyo-clock"), hub.branches(forkOf(AUTHOR.login))];
     const before = there();
     await drafted(panel("1.1.0"), TOLD);
     await draftWithdrawal(join(root, "share"), "tokyo-clock", draftHost());

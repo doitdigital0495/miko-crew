@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { type StartFacts, startChecks, startVerdict } from "../scripts/intake/start-checks.mjs";
 import {
@@ -572,10 +573,11 @@ describe("the whole script over every order of events", () => {
             if (broken.length > 0 && wrong.length < 5)
               wrong.push(`${order.join(", ")}: ${broken.join(", ")}`);
             // Two orders that leave GitHub the same go on the same way, so only one is followed.
-            const state = shapeOf(after);
+            const state = createHash("sha256").update(shapeOf(after)).digest("base64");
             if (seen.has(state)) continue;
             seen.add(state);
-            next.push({ world: after, told: order });
+            // Nothing follows the last event, and the worlds kept for it filled the file's share of memory.
+            if (depth < depths - 1) next.push({ world: after, told: order });
           }
         reached = next;
       }

@@ -10,13 +10,11 @@ import {
   GOOGLE_CLIENT_SETUP_PAGE,
   GOOGLE_CLIENTS_PAGE,
   GOOGLE_DATA_KEPT,
-  INTEGRATION_APPROVAL_WORDS,
   INTEGRATION_KIND_NAMES,
   INTEGRATION_NOTICES,
   INTEGRATION_RULE_WORDS,
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_WORDS,
-  integrationApprovalsTitle,
 } from "@shared/integrations";
 import { fenced, fencedSpans } from "@shared/outsideData";
 import { outsideDataDeletedNote, SAVED_OUTSIDE_DATA_WORDS } from "@shared/savedOutsideData";
@@ -45,6 +43,7 @@ import {
   startGoogleStandIn,
 } from "../helpers/googleStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
@@ -1238,7 +1237,7 @@ test("Google's actions sit in six groups by keys, and a crewmate's share waits f
 
   await test.step("one card holds both asks: the ticked share reaches Google once, and the unticked request never does", async () => {
     expect(called("share_file")).toEqual([]);
-    const title = integrationApprovalsTitle(2, INTEGRATION_KIND_NAMES.google);
+    const title = askTitle.actions(GOOGLE_CREW_MARKER, 2, INTEGRATION_KIND_NAMES.google);
     await showCard(page, title);
     const card = shownCard(page, title);
     const rows = cardBody(page, title).locator("[data-miko-ask-row]");
@@ -1253,10 +1252,7 @@ test("Google's actions sit in six groups by keys, and a crewmate's share waits f
       .getByRole("checkbox");
     await pressKey(access, " ");
     await expect(access).not.toBeChecked();
-    await pressKey(
-      card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
-      "Enter",
-    );
+    await pressAllow(card, "once");
     await expect
       .poll(() => called("share_file").map(({ args }) => args), { timeout: 30_000 })
       .toEqual([

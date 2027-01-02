@@ -13,7 +13,7 @@ function naming(image: unknown): string {
   mkdirSync(join(cwd, ".devcontainer"));
   writeFileSync(
     join(cwd, ".devcontainer/devcontainer.json"),
-    JSON.stringify({ customizations: { mikocrew: { tart: { linux: image } } } }),
+    JSON.stringify({ customizations: { infinitary: { tart: { linux: image } } } }),
   );
   return cwd;
 }

@@ -302,7 +302,8 @@ describe("a work computer's Secrets receipts across a restart there", () => {
         return read.success ? [read.data] : [];
       }),
     );
-    expect(await older.status(asked.request)).toEqual(receipt);
+    // Read from the kept file alone: this home still answers from its journal, fact included.
+    expect(older.receipts()).toEqual([receipt]);
   });
 });
 

@@ -266,14 +266,13 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     expect(await promptInput(tab).getAttribute("placeholder")).not.toContain(dictationCap());
 
     // Settings in the browser leaves out what only the desktop program does: no dictation, Dock,
-    // update or Start at login of its own, which the first mate's computer leads, and no overlay key.
+    // update or Start at login of its own, and no overlay key.
     await tab.getByRole("button", { name: "Settings", exact: true }).click();
     await tab.getByRole("tab", { name: "General", exact: true }).click();
     await expect(tab.locator('[data-setting="home-update"]')).toBeVisible();
-    for (const own of ["dictation", "show-in-dock", "version"])
+    // Nor the first mate's computer's own Start at login, which Miko Crew keeps to that computer.
+    for (const own of ["dictation", "show-in-dock", "version", "start-at-login"])
       await expect(tab.locator(`[data-setting="${own}"]`)).toHaveCount(0);
-    // The one Start at login row is the first mate's computer's own.
-    await expect(tab.locator('[data-setting="start-at-login"]')).toHaveCount(1);
     await tab.getByRole("tab", { name: "Keyboard", exact: true }).click();
     await expect(tab.locator('[data-setting="keyboard-preset"]')).toBeVisible();
     await expect(tab.locator('[data-setting="keyboard-card-overlay"]')).toHaveCount(0);

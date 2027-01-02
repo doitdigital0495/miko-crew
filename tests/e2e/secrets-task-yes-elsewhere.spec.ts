@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_APPROVAL_CARD_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
-import { allowButton, askTitle, pressAllow } from "./allowMenu";
+import { allowButton, askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -34,10 +34,10 @@ import {
  * in place so the file beside the script loads; the card line, the secret's
  * End access row and the use history name that computer.
  *
- * INF-18860's goal adds For this project, whose yes covers "any program in any
- * task of that project, on any of the person's computers": given for the run
- * on the computer that runs work, it covers that task's next run there and
- * another task's run on the home, and Settings names no computer for it.
+ * Miko Crew's rule that no yes covers a whole project (docs/fork-brand.md,
+ * `widerApprovals`) holds from there too: the card of a run on the computer
+ * that runs work offers no For this project, and the task's yes leaves
+ * another task of the project, on the home, to ask for itself.
  *
  * The home is the built app with disposable Secrets custody and a
  * confirmation stand-in (`launchSecrets`); the computer that runs work is the
@@ -181,7 +181,7 @@ test("Allow for this task on a computer that runs work covers the task's later r
   if (evidence) await regionShot(history, join(evidence, "history-after.png"));
 });
 
-test("Allow for this project, given for a run on a computer that runs work, covers its next run there and another task's run on the home", async () => {
+test("a yes given for a task's run on a computer that runs work leaves another task of its project to ask on the home", async () => {
   test.setTimeout(240_000);
   const f = scripts();
   const { app: launched, deviceId } = await homeAndComputer([taskYesElsewhere(f.cwd, ENTRY.ref)]);
@@ -216,9 +216,10 @@ test("Allow for this project, given for a run on a computer that runs work, cove
   const title = askTitle.secret(TASK_TITLE, ENTRY.label);
   await expect.poll(() => secretsView(app).then((v) => v.uses.length), { timeout: 90_000 }).toBe(1);
   await showCard(page, title);
-  await pressAllow(shownCard(page, title), "project");
+  await expectYeses(shownCard(page, title), ["once", "task", "always"]);
+  await pressAllow(shownCard(page, title), "task");
 
-  // Both runs there went on the one press, the second by another program.
+  // Both runs there went on the one press.
   await expect.poll(f.ran, { timeout: 90_000 }).toEqual(["upload", "check"]);
   const receipt = await app.evaluate(
     (_electron, { ref, cwd, repoId }) =>
@@ -236,21 +237,34 @@ test("Allow for this project, given for a run on a computer that runs work, cove
       }),
     { ref: ENTRY.ref, cwd: f.cwd, repoId },
   );
-  expect(["executing", "completed"]).toContain(receipt);
-  await expect.poll(f.ran, { timeout: 30_000 }).toEqual(["upload", "check", "upload"]);
+  expect(receipt).toBe("waiting");
+  const other = askTitle.secret("Check the website", ENTRY.label);
+  await showCard(page, other);
+  await expect(shownCard(page, other)).toBeVisible();
+  expect((await secretsView(app)).uses.filter((use) => use.state === "waiting")).toHaveLength(1);
+  // A run that waits keeps its own copy of the script, whose text holds the value here.
+  await pressKey(
+    shownCard(page, other).getByRole("button", { name: m.secretsDeny(), exact: true }),
+    "Enter",
+  );
+  expect(f.ran()).toEqual(["upload", "check"]);
   expect(
     await app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations),
   ).toBe(1);
+  await expect
+    .poll(async () => (await secretsView(app)).uses.filter((use) => use.state === "waiting"))
+    .toEqual([]);
   const view = await secretsView(app);
-  expect(view.uses.filter((use) => use.state === "waiting")).toEqual([]);
-  expect(view.history.filter((item) => item.forProject).map((item) => item.computer)).toEqual(
-    expect.arrayContaining([MINI, undefined]),
-  );
+  expect(view.history.filter((item) => item.forProject)).toEqual([]);
+  expect(view.history.filter((item) => item.forTask)).toMatchObject([{ computer: MINI }]);
   for (const { file, text } of savedText(userDataDir)) expect(text, file).not.toContain(TOKEN);
 
   await runFromSearch(app, page, "settings.secrets");
   const row = settingsSection(page, "secrets").locator(`[data-secret-row="${ENTRY.ref}"]`);
-  await expect(row.locator("[data-secret-project-yes]")).toHaveText(
-    new RegExp(m.settingsSecretsAllowedForProjectRow({ project: "website" })),
-  );
+  await expect(
+    row.getByText(
+      m.settingsSecretsAllowedForTaskRowOn({ program: SH, task: TASK_TITLE, computer: MINI }),
+    ),
+  ).toBeVisible();
+  await expect(row.locator("[data-secret-project-yes]")).toHaveCount(0);
 });

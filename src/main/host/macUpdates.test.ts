@@ -84,7 +84,7 @@ vi.mock("electron-updater", async () => {
 
 /** What the library answers for a published version, its one file at the feed's address. */
 function published(version: string) {
-  const url = `https://downloads.getinfinitary.com/releases/v${version}/Infinitary-${version}-universal.zip`;
+  const url = `${releaseSource.downloadBase}releases/v${version}/Infinitary-${version}-universal.zip`;
   return {
     isUpdateAvailable: true,
     updateInfo: { version, files: [{ url, sha512: "published" }] },
@@ -408,10 +408,8 @@ describe("Mac updater native effects", () => {
 // The approved plan "app updates on networks that reach Cloudflare badly": a Mac
 // update that crawls or loses our host finishes from GitHub's copy.
 describe("a Mac update's two places", () => {
-  const HOST =
-    "https://downloads.getinfinitary.com/releases/v0.5.0-alpha.10/Infinitary-0.5.0-alpha.10-universal.zip";
-  const GITHUB =
-    "https://github.com/infinitary-labs/infinitary-apps/releases/download/v0.5.0-alpha.10/Infinitary-0.5.0-alpha.10-universal.zip";
+  const HOST = `${releaseSource.downloadBase}releases/v0.5.0-alpha.10/Infinitary-0.5.0-alpha.10-universal.zip`;
+  const GITHUB = `https://github.com/${releaseSource.repository}/releases/download/v0.5.0-alpha.10/Infinitary-0.5.0-alpha.10-universal.zip`;
 
   /** Runs one download, answering the addresses the library was asked for, in order. */
   async function download(answer: (url: string) => Promise<void>, signal?: AbortSignal) {

@@ -262,13 +262,20 @@ export class QueuedStarts {
     const asked = options.requested?.behind === true && options.requested.by !== "captain";
     if (options.requested) this.settle.beginAttempt(taskId);
     const blockers = this.core.options.tasks.graph.blockers(taskId);
+    // Back to backlog pressed during an await below ends a start nobody asked
+    // for: a wait written after it would queue the task again.
+    const wasQueued = record.startPolicy === "when-ready";
+    const unqueued = () =>
+      wasQueued &&
+      !options.requested &&
+      this.core.options.tasks.get(taskId)?.startPolicy === "on-request";
     try {
       await this.classifyQueued(record);
       // Classification awaits a provider. An edit during that await must
       // reach the first turn, not the earlier snapshot used to classify:
       // the row routes from its own shape as the record now holds it.
       record = this.core.options.tasks.get(taskId);
-      if (record?.status !== "open" || record.kind !== "work") return;
+      if (record?.status !== "open" || record.kind !== "work" || unqueued()) return;
       const shape = this.queuedShape(record);
       this.restampGroundedTier(record.id, shape);
       // Placement and routing can wait on a computer, and a model or basis
@@ -304,6 +311,7 @@ export class QueuedStarts {
       // Nor on a computer for one whose Runs on names a cloud sandbox that cannot take it now.
       if (cloud) {
         if (await this.cloud.held(record, ignoreAsk)) return;
+        if (unqueued()) return;
         if (moved()) return this.dispatchOnce(taskId, options);
         this.core.options.tasks.placement.setPlacementWait(taskId, null);
       }
@@ -353,6 +361,7 @@ export class QueuedStarts {
         if (this.core.disposed()) return;
         // Automatic declines a task that changed while computers were
         // compared, which is no wait for room.
+        if (unqueued()) return;
         if (moved()) return this.dispatchOnce(taskId, options);
         // A wait whose computers were compared says why; another keeps what was said.
         const waiting = choice && "wait" in choice ? choice : undefined;
@@ -424,6 +433,7 @@ export class QueuedStarts {
       // tries nothing until that computer reports one.
       if (!selected && target !== null && ready && !this.core.tasks.has(taskId)) {
         const waitFor = await this.core.placement.placedWaitFor(target, record.repoId);
+        if (unqueued()) return;
         if (moved()) return this.dispatchOnce(taskId, options);
         if (waitFor) {
           this.core.placement.waitForSetup(taskId, target, waitFor);
@@ -442,6 +452,7 @@ export class QueuedStarts {
           : undefined);
       // From here to the claim nothing waits; a quit that came meanwhile starts nothing.
       if (this.core.disposed()) return;
+      if (unqueued()) return;
       if (moved()) return this.dispatchOnce(taskId, options);
       if (!routed?.choice && signInWait()) return;
       // A named model runs only where served, never silently as another; the first mate hears once.

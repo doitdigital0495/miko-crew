@@ -78,6 +78,9 @@ describe("the real rebuilds that lost a pass", () => {
       readFileSync("tests/fixtures/phone-changes/inf-19657-rebuilds.json.br"),
     ).toString(),
   ) as { changes: Record<string, { versions: Rebuild }>; texts: Record<string, string> };
+  // The fixture's changes were made before the iPhone project's folders took this app's name.
+  const named = (path: string) =>
+    path.startsWith("ios/") ? path.replaceAll("Infinitary", "MikoCrew") : path;
   const read = () => {
     const names = Object.keys(changes);
     const results = kept(
@@ -85,7 +88,7 @@ describe("the real rebuilds that lost a pass", () => {
         const files = (at: keyof Versions) =>
           Object.fromEntries(
             Object.entries(changes[name]!.versions[at].files).map(([path, blob]) => [
-              path,
+              named(path),
               texts[blob] ?? blob,
             ]),
           );

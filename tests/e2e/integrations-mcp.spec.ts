@@ -1025,7 +1025,9 @@ test("Mollie connects read-only from its chip with pinned read scopes and non-re
 
     await test.step("the row connects at Mollie's address, hides the chip, and starts write and unknown tools off", async () => {
       const row = tab.locator('[data-integration-row="mcp-mollie"]');
-      await expect(row).toContainText(INTEGRATIONS_MCP_WORDS.connected, { timeout: 30_000 });
+      await expect(row).toContainText(sentenceCase(INTEGRATIONS_MCP_WORDS.connected), {
+        timeout: 30_000,
+      });
       await expect(tab.locator(`[data-integration-mcp-pick="${MOLLIE_NAME}"]`)).toHaveCount(0);
       expect(mollie.scopesAsked).toEqual([MOLLIE_READ_SCOPES.join(" ")]);
       expect(mollie.lasting.size).toBe(1);
@@ -1143,7 +1145,9 @@ test("Rentman connects from its chip with its named actions in groups, and a rea
 
     await test.step("the row connects at Rentman's address and shows 186 actions in closed groups, deletes and feedback off", async () => {
       const row = tab.locator('[data-integration-row="mcp-rentman"]');
-      await expect(row).toContainText(INTEGRATIONS_MCP_WORDS.connected, { timeout: 30_000 });
+      await expect(row).toContainText(sentenceCase(INTEGRATIONS_MCP_WORDS.connected), {
+        timeout: 30_000,
+      });
       await expect(tab.locator(`[data-integration-mcp-pick="${RENTMAN_NAME}"]`)).toHaveCount(0);
       const view = await page.evaluate(() => window.mikocrew.integrations.list());
       const rentmanRow = view.integrations.find((entry) => entry.id === "mcp-rentman");

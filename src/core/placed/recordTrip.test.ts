@@ -290,9 +290,9 @@ describe("a record with more files than one order names", () => {
   const BIG = 20_000;
   const TRANSCRIPT = "f3c1a9d2-7b4e-4c8a-9e11-2d6f0a5b8c74.jsonl";
   const step = (index: number) =>
-    `antigravity/antigravity-cli/brain/c1/.system_generated/steps/${String(index).padStart(5, "0")}/output.txt`;
+    `b7e0c4d1-52fa-4f0e-8c36-91ad7e3b6f28/tool-results/${String(index).padStart(5, "0")}.txt`;
 
-  /** An Antigravity record, a file per step, and its transcript, which sorts after them. */
+  /** A Claude record: a file per long tool result of an earlier session, and a transcript, which sorts after them. */
   function longRecord(count: number, bytes: (index: number) => number) {
     const root = scratchDir("record-trip-long-");
     const tasks = new PlacedTasks(join(root, "work"));

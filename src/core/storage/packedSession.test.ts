@@ -124,11 +124,13 @@ describe("a packed conversation", () => {
     const look = async () => {
       const store = new SessionRecordStore(dir);
       await store.catchUp(SESSION);
+      const entry = store.index(SESSION).byUuid.get("a-411");
+      if (!entry) throw new Error("The record holds no entry a-411.");
       return {
         has: store.has(SESSION),
         entries: store.entries(SESSION).length,
         index: store.index(SESSION).entries.map((entry) => entry.uuid),
-        whole: JSON.stringify(store.index(SESSION).byUuid.get("a-411")),
+        whole: store.json(entry),
       };
     };
     const before = await look();

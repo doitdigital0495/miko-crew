@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync }
 import { join } from "node:path";
 import { entryComment, RECORD_TITLE } from "../../scripts/contributor-agreement.mjs";
 import type { ForgeApiResponse } from "../../src/core/forge/api";
+import { BRAND_REPOSITORY } from "../../src/shared/brand";
 import type { Listing } from "../../src/shared/listings";
 
 /**
@@ -13,7 +14,11 @@ import type { Listing } from "../../src/shared/listings";
  */
 
 export const AUTHOR = { id: 583231, login: "octocat" };
-export const REGISTRY = "infinitary-labs/infinitary-apps";
+/** The project whose branch holds the public list, as the app asks it (`homeShareHost`). */
+export const REGISTRY = BRAND_REPOSITORY;
+const [REGISTRY_OWNER = "", REGISTRY_NAME = ""] = REGISTRY.split("/");
+/** An account's own fork of that project. */
+export const forkOf = (login: string) => `${login}/${REGISTRY_NAME}`;
 /** The locked issue that holds who accepted the agreement. */
 const RECORD = 7;
 const BOT = { id: 41898282, login: "github-actions[bot]" };
@@ -55,7 +60,7 @@ export class ShareGitHubStandIn {
   ) {
     // A copied folder already holds its registry, so a test can prepare one and copy it for each case.
     const prepared = existsSync(this.dir(REGISTRY));
-    this.make(REGISTRY, { id: 1, login: "infinitary-labs" });
+    this.make(REGISTRY, { id: 1, login: REGISTRY_OWNER });
     if (prepared) return;
     this.commit(REGISTRY, "main", {
       "CLA.md": "# Contributor License Agreement\n\nVersion 1\n\nWords.\n",
@@ -185,7 +190,7 @@ export class ShareGitHubStandIn {
   /** The registry's workflow accepting a pull request: its listing lands on the registry branch. */
   accept(number: number): Listing {
     const pull = this.pull(number);
-    const files = this.files(`${pull.owner}/infinitary-apps`, pull.head);
+    const files = this.files(forkOf(pull.owner), pull.head);
     const [path] = Object.keys(files).filter((name) => name.startsWith("listings/"));
     if (!path) throw new Error("the pull request holds no listing");
     this.commit(REGISTRY, "registry", { [path]: files[path] as string });
@@ -405,7 +410,7 @@ export class ShareGitHubStandIn {
 
   private openPull(body: Record<string, unknown>): Answer {
     const [owner = "", branch = ""] = String(body.head).split(":");
-    const head = this.branches(`${owner}/infinitary-apps`).get(branch);
+    const head = this.branches(forkOf(owner)).get(branch);
     const twin = this.pulls.some(
       (pull) => pull.state === "open" && pull.owner === owner && this.branchOf(pull) === branch,
     );
@@ -430,8 +435,7 @@ export class ShareGitHubStandIn {
   /** As GitHub shows it: an open pull request's head follows its branch. */
   private pullView(pull: StandInPull) {
     if (pull.state === "open")
-      pull.head =
-        this.branches(`${pull.owner}/infinitary-apps`).get(this.branchOf(pull)) ?? pull.head;
+      pull.head = this.branches(forkOf(pull.owner)).get(this.branchOf(pull)) ?? pull.head;
     return {
       number: pull.number,
       title: pull.title,

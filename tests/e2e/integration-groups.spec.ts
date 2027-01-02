@@ -2,12 +2,9 @@ import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import {
-  INTEGRATION_APPROVAL_WORDS,
-  type IntegrationRule,
-  integrationApprovalTitle,
-} from "../../src/shared/integrations";
+import type { IntegrationRule } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -232,7 +229,8 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${STAND_IN_NOTES_MARKER} ${transcript}`);
   await input.press("Enter");
-  const title = integrationApprovalTitle(
+  const title = askTitle.action(
+    STAND_IN_NOTES_MARKER,
     "Rename a note",
     await page.evaluate(
       async () =>
@@ -276,13 +274,7 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
   });
 
   await showCard(page, title);
-  await pressKey(
-    shownCard(page, title).getByRole("button", {
-      name: INTEGRATION_APPROVAL_WORDS.once,
-      exact: true,
-    }),
-    "Enter",
-  );
+  await pressAllow(shownCard(page, title), "once");
   await expect.poll(at.ran, { timeout: 30_000 }).toEqual([
     { action: "read_note", input: { note: "Packing" } },
     { action: "rename_note", input: { note: "Packing", to: "Luggage" } },

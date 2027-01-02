@@ -43,7 +43,7 @@ it("makes the whole list from the held one, for every move between lists of up t
       expect(payloadOf(second.frame(9))).toEqual(to);
       const change = second.change();
       if (!change) throw new Error("The second list changes nothing it can name");
-      const frame = cardsDeltaFrame(change, change.upserts.frame, "inf") ?? "";
+      const frame = cardsDeltaFrame(change, change.upserts.frame, "miko") ?? "";
       const sent = payloadOf(frame);
       expect(view.changed(9, sent)).toEqual(to);
       // Only what is new or changed crosses.
@@ -67,7 +67,7 @@ it("writes and reads the changes the phone apps are tested on", () => {
     push.frame(seq);
     const change = push.change();
     if (!change) throw new Error(`No change was written for: ${name}`);
-    const sent = payloadOf(cardsDeltaFrame(change, change.upserts.frame, "inf") ?? "");
+    const sent = payloadOf(cardsDeltaFrame(change, change.upserts.frame, "miko") ?? "");
     expect(sent, name).toEqual(payload);
     expect(view.changed(seq, sent), name).toEqual(cards);
   }

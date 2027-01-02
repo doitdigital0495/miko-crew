@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "nod
 import { createServer, type IncomingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
+import type { Page } from "@playwright/test";
 import type { ListedAdds, ListedHolds, Listing } from "../../src/shared/listings";
 import { scratchDir } from "../helpers/scratchDirs";
 
@@ -272,4 +273,15 @@ export async function standInCounter() {
         server.closeAllConnections();
       }),
   };
+}
+
+/**
+ * As a person opening Community does: the list read now, then each linked copy asked about. Miko Crew
+ * reads neither at its start (`DAILY_LISTING_READ_HELD`, src/core/plugins/listingIndex.ts).
+ */
+export async function readSharedList(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await window.mikocrew.listings.find({ words: "", read: "newest" });
+    await window.mikocrew.listings.copies(true);
+  });
 }

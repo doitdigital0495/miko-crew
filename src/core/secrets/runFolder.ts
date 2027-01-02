@@ -57,5 +57,5 @@ function plainlySpelled(inside: string, { platform, home }: Place): string {
   if (platform !== "darwin" || pathToFileURL(inside).pathname === inside) return inside;
   const mark = createHash("sha256").update(resolve(inside)).digest("hex").slice(0, 16);
   // i18n-exempt: folder names on disk, never shown as words
-  return join(home, "Library", "Miko Crew", "secret-runs", mark);
+  return join(home, "Library", "MikoCrew", "secret-runs", mark);
 }

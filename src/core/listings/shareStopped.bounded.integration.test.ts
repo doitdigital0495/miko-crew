@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { SENTENCE } from "../../../scripts/contributor-agreement.mjs";
 import { readyPanel } from "../../../tests/helpers/readyPanel";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { AUTHOR, REGISTRY, ShareGitHubStandIn } from "../../../tests/helpers/shareGitHub";
+import { AUTHOR, forkOf, REGISTRY, ShareGitHubStandIn } from "../../../tests/helpers/shareGitHub";
 import { draftShare } from "./shareDraft";
 import { ShareGitHub } from "./shareGitHub";
 import { publishShare } from "./sharePublish";
@@ -27,7 +27,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 const CLICKED_AT = Date.UTC(2026, 11, 20, 12);
-const FORK = `${AUTHOR.login}/infinitary-apps`;
+const FORK = forkOf(AUTHOR.login);
 const ITEM = `${AUTHOR.login}/tokyo-clock`;
 const now = () => CLICKED_AT + 60_000;
 

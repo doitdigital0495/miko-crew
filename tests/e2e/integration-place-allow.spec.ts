@@ -104,8 +104,9 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
   await expect(removalBody.locator("[data-miko-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.remove("issues/comments/1"),
   );
-  // INF-18859's approved plan: the card says why a task with a yes in this project still asks.
-  await expect(removalBody.locator("[data-miko-ask-asks]")).toHaveText(m.allowWhyOtherRequest());
+  // INF-18859's approved plan: the card says why it asks. A task's yes covers one
+  // action, so this is the first time the task asks for a removal.
+  await expect(removalBody.locator("[data-miko-ask-asks]")).toHaveText(m.allowWhyFirst());
   await expect(removalBody.locator("[data-miko-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillElse} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );

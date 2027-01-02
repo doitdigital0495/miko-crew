@@ -132,7 +132,11 @@ describe("the allowance's detached model-list reads", () => {
     let finishRetry: () => void = () => {};
     const retry = new Promise<void>((resolve) => (finishRetry = resolve));
     const allowance = ownAllowance(
-      { vault: {}, served: { retryDeferred: () => retry }, readAccount: async () => {} } as never,
+      {
+        vault: { list: () => [] },
+        served: { retryDeferred: () => retry },
+        readAccount: async () => {},
+      } as never,
       {
         access: async () => undefined,
         configDir: () => "/none",

@@ -35,7 +35,7 @@ const ONCE = { button: "Allow only this time", reach: "Covers this one request."
 const TASK = {
   button: "Allow for this task",
   reach:
-    "Covers any add or change in octo/meterlab, until the task closes. Deleting anything in it still asks.",
+    "Covers any add or change in octo/meterlab, until the task closes. Anything else still asks.",
 };
 const HERE = {
   button: "Always allow here",

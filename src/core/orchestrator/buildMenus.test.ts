@@ -13,7 +13,7 @@ import { hasBuildMenu } from "@shared/buildMenu";
 import type { BuildSettings } from "@shared/buildSettings";
 import { PLAN_CRITIQUE_ACTION } from "@shared/planCritique";
 import { signInPlace } from "@shared/signIns";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   fakeCrewTimersEachTest,
   type SetupExtras,
@@ -26,6 +26,9 @@ import type { CrewMachines } from "../placed/crewMachines";
 import { seedProject } from "../workspace/seedProject";
 import { CardDrafts } from "./cardDrafts";
 import type { ChoiceSource } from "./voiceClickOnly";
+
+// The hold on a spoken yes (`spokenYes.ts`) is off here: this file tests what it keeps.
+vi.mock("./spokenYes", () => ({ SPOKEN_YES_APPROVES: true }));
 
 fakeCrewTimersEachTest();
 

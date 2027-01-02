@@ -2,6 +2,7 @@
  * A task lane whose oldest due rows, as many as one delivery takes, are all standing notices
  * (`CrewFacts.deliverableRows`; docs/inbox.md, "The honest retry"). SCR-1896: an idle task's lane
  * held 50 policy notices, and no message, nudge or model switch after them ever started a turn.
+ * The notices fold into the newest one before a delivery reads the lane (`standingNotices.ts`).
  * Each case drives public doors of the crew harness and reads the session's prompts and steers.
  */
 
@@ -47,7 +48,8 @@ async function noticed(changes: number) {
     ...h,
     crewmate,
     taskId,
-    notices: notices.map((row) => laneTurnText([row])),
+    /** The newest notice, which the others fold into. */
+    notice: laneTurnText(notices.slice(-1)),
     turns: crewmate.promptCalls.length,
   };
 }
@@ -68,12 +70,7 @@ describe("a lane whose first delivery is all standing notices", () => {
 
     await h.supervisor.steer.steerCrewmate(h.taskId, "Count the long presses too.", "firstmate");
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.turns + 1));
-    await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
-    expect(h.crewmate.steer).toHaveBeenCalledTimes(1);
-    expectInOrder([h.crewmate.promptCalls.at(-1), h.crewmate.steer.mock.calls[0]?.[0]].join("\n"), [
-      ...h.notices,
-      "Count the long presses too.",
-    ]);
+    expectInOrder(String(h.crewmate.promptCalls.at(-1)), [h.notice, "Count the long presses too."]);
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
   });
 
@@ -89,13 +86,11 @@ describe("a lane whose first delivery is all standing notices", () => {
       vi.fn(async () => boot),
     );
     await fresh.watch.sweepTaskLane(h.taskId, Date.now());
-    for (let turn = 1; turn <= 3; turn += 1) {
-      await vi.waitFor(() => expect(boot.promptCalls).toHaveLength(turn));
-      await endTurn(boot, h.taskId, "Noted.");
-    }
-    expectInOrder(boot.promptCalls.join("\n"), [...h.notices, ...messages]);
+    await vi.waitFor(() => expect(boot.promptCalls).toHaveLength(1));
+    await endTurn(boot, h.taskId, "Noted.");
+    expectInOrder(boot.promptCalls.join("\n"), [h.notice, ...messages]);
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
-    expect(boot.promptCalls).toHaveLength(3);
+    expect(boot.promptCalls).toHaveLength(1);
     await fresh.disposeAll();
   });
 
@@ -110,18 +105,15 @@ describe("a lane whose first delivery is all standing notices", () => {
     await h.supervisor.steer.steerCrewmate(h.taskId, "Count the long presses too.", "firstmate");
     h.inbox.enqueue(h.taskId, "A check finished.");
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.turns + 1));
-    await endTurn(h.crewmate, h.taskId, "Noted.");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.turns + 2));
     await endTurn(h.crewmate, h.taskId, "Counted.");
     expectInOrder(h.crewmate.promptCalls.slice(h.turns).join("\n"), [
-      ...h.notices,
+      h.notice,
       "Count the long presses too.",
     ]);
     expect(h.inbox.allFor(h.taskId).map((row) => row.text)).toEqual(["A check finished."]);
   });
 
   it("tells a renewed conversation why on its first turn, though the reason was queued last", async () => {
-    // Past a second delivery's rows too: the turn's own 50 have left the lane when it looks for the reason.
     const h = await noticed(101);
     h.inbox.enqueue(h.taskId, "Count the long presses too.");
     const restart = h.inbox.enqueue(
@@ -142,7 +134,7 @@ describe("a lane whose first delivery is all standing notices", () => {
     expectInOrder(String(h.crewmate.promptCalls.at(-1)), [
       reason.slice(0, reason.indexOf(closing)).trim(),
       closing,
-      ...h.notices.slice(0, 50),
+      h.notice,
     ]);
   });
 });

@@ -58,7 +58,7 @@ describe("a batch branch name", () => {
     );
     for (const [name, start] of [
       ["miko/batch-", "miko/"],
-      ["inf", "miko/"],
+      ["miko", "miko/"],
       ["fm/task-batch-", "fm/task-"],
       ["fm/", "fm/task-"],
     ] as const)

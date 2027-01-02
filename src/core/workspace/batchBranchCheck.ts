@@ -14,7 +14,7 @@ import { gitRefusal, TASK_BRANCH_PREFIX, TITLE_BRANCH_PREFIX } from "./taskBranc
 export function batchBranchNameRefusal(name: string): string | undefined {
   if (gitRefusal(`${name}${BATCH_CODE_EXAMPLE}`))
     return m.settingsProjectsBatchBranchInvalid({ name });
-  // `inf` is refused with `miko/batch-`: every task branch there would start with it too.
+  // `miko` is refused with `miko/batch-`: every task branch there would start with it too.
   const tasks = [TITLE_BRANCH_PREFIX, TASK_BRANCH_PREFIX].find(
     (own) => name.startsWith(own) || own.startsWith(name),
   );

@@ -808,8 +808,9 @@ export function GeneralTab() {
               changes={thisMac.homeUpdateChecks === true && thisMac.readOnly === null}
             />
             {/* A first mate's computer from before followers were named: this
-                computer's own row says how it follows, never past that computer. */}
-            {thisMac.homeUpdateChecks !== true && <VersionRow />}
+                computer's own row says how it follows, never past that computer.
+                A browser's page is served by that computer, so it has no version to follow. */}
+            {thisMac.homeUpdateChecks !== true && !thisDesktop().inBrowser && <VersionRow />}
           </>
         ) : (
           <>

@@ -15,6 +15,7 @@ import { type BackgroundContext, readInstalled, writeInstalled } from "../helper
 import { downloadHere } from "../helper/update";
 import { isWindowsCopy, type WindowsCopies } from "../helper/windowsCopy";
 import type { Schtasks } from "../helper/windowsTask";
+import { releaseSource } from "../update/releaseSource";
 
 /**
  * A Windows PC that runs work, updated by its home as a Mac elsewhere is
@@ -154,8 +155,8 @@ describe("a Windows PC whose work keeps its own copy", () => {
       vi.unstubAllGlobals();
     });
     const name = `Infinitary-${HOME_APP}-windows-x64.zip`;
-    const host = `https://downloads.getinfinitary.com/releases/v${HOME_APP}/${name}`;
-    const github = `https://github.com/infinitary-labs/infinitary-apps/releases/download/v${HOME_APP}/${name}`;
+    const host = `${releaseSource.downloadBase}releases/v${HOME_APP}/${name}`;
+    const github = `https://github.com/${releaseSource.repository}/releases/download/v${HOME_APP}/${name}`;
     const asked: string[] = [];
     vi.stubGlobal("fetch", (async (input, init) => {
       const place = { [host]: "host", [github]: "github" }[String(input)] ?? String(input);

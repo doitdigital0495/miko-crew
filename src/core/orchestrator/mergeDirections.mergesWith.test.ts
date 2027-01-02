@@ -1,6 +1,6 @@
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import type { RepoDelivery } from "@shared/repos";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -11,6 +11,12 @@ import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { MergeDirections } from "./mergeDirections";
+
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 
 /**
  * Intent: INF-19882 - tell the merge question which account and sign-in would

@@ -10,7 +10,7 @@ import { STUB_LOGIN, STUB_USER_ID, seedGitHubSignIn } from "./githubStub";
 import { contributionGitHome } from "./homeFixtures";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
-import { listing, standInIndex } from "./listedItems";
+import { listing, readSharedList, standInIndex } from "./listedItems";
 import { commitTurn, line, openMine, row, tab } from "./mineRows";
 import { seedPersonalWorkspace } from "./personalFixtures";
 import { regionShot } from "./pictures";
@@ -116,6 +116,7 @@ test("another window brings what changed on GitHub into a runbook, and publishes
   const loans = GUIDE.replace("a purchase", "a purchase or a loan");
 
   await test.step("the item's page says the shared copy is ahead, and brings it in with one press", async () => {
+    await readSharedList(home.page);
     await runFromSearch(app, page, "settings.community");
     await tab(page, "mine").click();
     await expect(line(page, ITEM)).toHaveText(m.communityMineShared(version), { timeout: 30_000 });

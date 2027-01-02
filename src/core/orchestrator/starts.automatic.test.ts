@@ -422,6 +422,41 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toEqual([`"Fix the ledger totals": ${waits[0]?.words}`]);
   });
 
+  // Intent: the Back to backlog button's own promise, "It waits for your word."
+  // (tests/e2e/start-anyway.spec.ts): a comparison already under way undid the
+  // press by writing its wait for room over it.
+  it("leaves a task the captain moved back to the backlog while its computers were compared", async () => {
+    const dir = scratchDir("miko-crew-automatic-unqueued-");
+    execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
+    execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
+    const room = compared({
+      rejections: ["cpu-busy"],
+      capacity: { cpu: 0.2, memoryBytes: 5 * 1024 ** 3 },
+    });
+    const moved: unknown[] = [];
+    const { supervisor, repos, tasks } = setup(fakeCrewmate(), {
+      automatic: {
+        choose: async (record) => {
+          moved.push(tasks.starts.setQueued(record.id, "unqueue-task", { actor: "captain" }));
+          return { wait: room };
+        },
+      },
+    });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
+    repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
+    const task = seedTask(tasks, {
+      id: "totals",
+      title: "Fix the ledger totals",
+      repoId: repo.id,
+      status: "queued",
+      startPolicy: "when-ready",
+    });
+    await supervisor.starts.dispatchQueuedTask(task.id);
+    expect(moved).toEqual([{ ok: true, changed: true }]);
+    expect(tasks.get(task.id)).toMatchObject({ status: "open", startPolicy: "on-request" });
+    expect(tasks.get(task.id)?.shape?.placement_wait).toBeUndefined();
+  });
+
   // INF-416 piece F (T5): the words lived in supervisor memory, so a restart
   // forgot them and said the line again. They are not the could-not-start notice.
   it("keeps one line and its words across a restart", async () => {

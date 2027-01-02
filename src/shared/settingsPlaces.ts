@@ -61,7 +61,11 @@ const FONT_ROW_PREFIX = "font-";
 // A null family has no individually named places; the section owns any arrivals.
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
-  "community-": ["github", "discord", "x"],
+  "community-": [
+    "github",
+    ...(COMMUNITY.discord ? ["discord"] : []),
+    ...(COMMUNITY.x ? ["x"] : []),
+  ],
   "image-generation-": null,
   "policy-": null,
   "added-panel-": null,
@@ -74,10 +78,8 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
 };
 
 // These hooks do not accept a generic arrival: the section owns it, the row
-// only reports state, or this build has no community address to draw it for.
+// only reports state.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
-  ...(COMMUNITY.discord ? [] : (["community-discord"] as const)),
-  ...(COMMUNITY.x ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",

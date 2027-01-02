@@ -205,6 +205,11 @@ test("one yes for a Discord forum lets any task answer its posts, and a post in 
       await pressKey(tab.locator('[data-integration-toggle="discord"]'), "Enter");
       const list = tab.locator('[data-integration-actions="discord"]');
       const place = list.locator("[data-integration-place]");
+      // Groups start closed on a connection with this many actions.
+      const send = list.locator("[data-integration-group]").filter({
+        has: page.getByText(m.settingsIntegrationsGroupSend(), { exact: true }),
+      });
+      await pressKey(send.getByRole("button", { expanded: false }), "Enter");
       await expect(place).toHaveCount(1);
       if (evidenceDir) await regionShot(place, shot("settings-place"));
       await expect(place).toContainText(

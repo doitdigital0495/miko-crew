@@ -23,7 +23,7 @@
  * every answer to the merge question, and every setting that may merge.
  */
 import type { DecisionAnswer } from "@shared/decisions";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { beforeWordsQuestion, wordsRead } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -37,6 +37,14 @@ import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { MergeDirections } from "./mergeDirections";
 import { mergeGate } from "./settleRefusals";
+
+// The setup files load some modules that read the switch before this file's stand-in for it.
+vi.hoisted(() => vi.resetModules());
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 
 const HEAD = "3379ba48f52c7bb148dec39110463c4d0b280d09";
 

@@ -4,6 +4,7 @@ import { type ElectronApplication, expect, type Page, test } from "@playwright/t
 import { panelAddedLine } from "../../src/core/personal/panelLines";
 import { panelConsentTitle } from "../../src/core/plugins/consentWords";
 import { runbookAddedLine, runbookConsentTitle } from "../../src/core/runbooks/words";
+import { BRAND_REPOSITORY_PAGE } from "../../src/shared/brand";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { findableListings } from "../helpers/findableListings";
 import { pngOf } from "../helpers/pngs";
@@ -161,7 +162,7 @@ test("a listed runbook and a listed panel are found, read and added from Communi
         .poll(opened)
         .toEqual([
           `https://github.com/${AUTHOR}/desk/tree/${repo.listed}/${NOTES_ID}`,
-          `https://github.com/infinitary-labs/infinitary-apps/issues/new?template=listing-report.yml&listing=${NOTES_ID}&version=1.0.0`,
+          `${BRAND_REPOSITORY_PAGE}/issues/new?template=listing-report.yml&listing=${NOTES_ID}&version=1.0.0`,
         ]);
       await page.keyboard.press("Escape");
       await expect(itemPage(page, NOTES_ID)).toHaveCount(0);

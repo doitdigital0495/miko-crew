@@ -82,6 +82,12 @@ const isolatedUnit = [
   "src/core/orchestrator/crewmateCards.heldNote.test.ts",
   "src/core/orchestrator/mergeDirections.directionsChanged.test.ts",
   "src/core/orchestrator/mergeDirections.start.test.ts",
+  "src/core/orchestrator/buildMenus.test.ts",
+  "src/core/orchestrator/crewmateCards.reviewCarefully.test.ts",
+  "src/core/orchestrator/mergeDirections.mergesWith.test.ts",
+  "src/core/orchestrator/mergeDirections.review.test.ts",
+  "src/core/orchestrator/mergeDirections.unreadAnswer.bounded.test.ts",
+  "src/core/orchestrator/mergePermission.bounded.test.ts",
   // Turn on app merges counting as approval, which ships switched off.
   "src/core/projectFiles/captainMerges.test.ts",
   // Turn on app merges counting as approval, which ships switched off.
